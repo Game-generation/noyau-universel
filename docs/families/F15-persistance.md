@@ -1,0 +1,80 @@
+# F15 — Persistance, versions et reprise
+
+**Statut : proposition de conception et plan.** F15 permet de conserver et restaurer une composition sans imposer un stockage unique aux familles. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [l'intégration](../INTEGRATION_PROGRESSIVE.md) et [les formats portables](../PORTABILITE_ET_DEPENDANCES.md).
+
+## 1. Responsabilité et sous-familles
+
+- **Export et import** : enveloppes versionnées, données des composants, références et définitions.
+- **Points de reprise** : instantané cohérent, état temporel et ensemble des propriétaires.
+- **Journal** : commandes acceptées, événements et changements de règles utiles à la reprise.
+- **Migrations** : conversion de schéma, compatibilité de capacités, rapport de perte et refus.
+- **Transport de données** : fichiers, flux locaux et adaptateurs de stockage.
+- **Livraison des effets** : boîte de sortie, déduplication et accusés de traitement.
+- **Conservation** : rétention, compactage, archivage et validation d'intégrité.
+
+F15 possède les artefacts sauvegardés et leurs métadonnées. Les familles métier restent propriétaires du sens de leurs états et de la validité de leurs migrations. Une base de données ne devient pas l'autorité des règles parce qu'elle contient leurs données.
+
+## 2. Primitive et exigences minimales
+
+La primitive est **un enregistrement versionné d'état, d'événement ou de définition, lié à un domaine et une révision**. Un ensemble de tels enregistrements forme un point de reprise cohérent.
+
+Une fonction pure n'a pas d'état à exporter. Un composant avec état qui veut participer à une application sauvegardable doit en revanche fournir un export/import minimal complet ou un procédé de reconstruction équivalent vérifié. Il n'est pas obligé d'importer SQLite, de gérer un fichier ou de conserver lui-même un historique illimité.
+
+| Donnée | Nécessaire pour une reprise | Optionnel |
+| --- | --- | --- |
+| Enveloppe | Schéma, version, domaine, révision, date logique | Métadonnées de diagnostic |
+| Composition | Fournisseurs, capacités, règles actives et propriétaires | Informations d'environnement d'exécution |
+| État | Tous les faits persistants du domaine | Caches explicitement reconstructibles |
+| Identités | Références, correspondances et objets retirés encore cités | Étiquettes de présentation |
+| Temps | Horloges, époques, dates atteintes, files et annulations | Historique d'avancement |
+| Engagements | Intentions, travail engagé, réservations, sorties à livrer | Trace détaillée des calculs préparatoires |
+| Aléatoire | Générateur établi, version et état des flux utilisés | Journal des tirages si nécessaire au diagnostic |
+
+Enregistrer une graine sans la position des flux n'est pas suffisant pour reprendre une partie commencée. Une file d'événements comprend l'ordre de départage et les annulations ; une liste de dates seule ne restaure pas l'ordonnanceur.
+
+## 3. Cohérence, import et erreurs
+
+Un point de reprise correspond à une frontière validée commune. Il ne mélange pas le stock avant consommation et le produit après fabrication. L'application suspend brièvement la validation des mutations ou utilise une vue cohérente dont les garanties sont définies.
+
+L'import suit une préparation isolée : lecture bornée, vérification des versions, résolution des références, migration et validation des invariants. L'état importé remplace l'état courant seulement après réussite de l'ensemble concerné. Un fichier incomplet, une capacité indispensable inconnue ou une référence impossible produit un diagnostic sans mutation partielle.
+
+Les champs inconnus peuvent être conservés comme extensions opaques si le contrat le permet. Si leur sens affecte les conséquences de la simulation, leur ignorance impose un refus. Une ancienne sauvegarde sans conduites ne reçoit pas un passé technique inventé : le jeu conserve son abstraction ou enregistre un aménagement conventionnel.
+
+## 4. API conceptuelle et temps
+
+Les opérations proposées sont `exporter_domaine`, `préparer_import`, `valider_import`, `créer_checkpoint`, `lire_journal`, `migrer`, `compacter` et `décrire_compatibilité`. Les migrations sont des transformations contrôlées d'une version identifiée vers une autre. Leur sortie précise les changements et pertes.
+
+Une sauvegarde périodique n'est pas nécessairement une persistance de chaque événement. Le profil de reprise choisit son niveau : dernier point cohérent seulement, ou point accompagné d'un journal permettant de rejouer les validations suivantes. La perte possible entre deux points doit être annoncée.
+
+Les événements à livrer sont engagés avec l'état lorsqu'ils doivent survivre à une interruption. Le destinataire conserve les identifiants déjà traités selon son contrat. Après reprise, une livraison peut être répétée sans appliquer deux fois l'effet. Un effet externe irréversible demande son propre protocole ; relire un journal ne suffit pas à l'annuler.
+
+## 5. Dépendances, autonomie et stockage
+
+| Famille | Échange | Condition |
+| --- | --- | --- |
+| F00 | Schémas, identités et erreurs | Types et compatibilités connus |
+| F01 | Chronologie, événements et conversions | Frontière cohérente et ordre restaurable |
+| F02–F14 | États et migrations par domaine | Chaque propriétaire valide son contenu |
+| F16 | Export demandé ou reprise affichée | L'interface ne contourne pas la validation |
+| F17 | Relecture et injection de fautes | Artefacts isolés, sans toucher aux parties originales |
+
+F15 peut être utilisé pour sauvegarder un moteur relationnel isolé ou quelques stocks. Il peut aussi être remplacé par le stockage de l'application hôte, si celui-ci respecte les contrats de reprise.
+
+Le premier adaptateur peut manipuler des documents portables ; SQLite reste une option pour regrouper état, journal et boîte de sortie. Le guide de portabilité cite ses garanties techniques. Le mode de sauvegarde et la copie d'une base active doivent utiliser une procédure cohérente adaptée, pas une copie arbitraire de fichiers ouverts.
+
+## 6. Coût et limites
+
+Les exports se font par domaines ou blocs bornés. Les caches reconstruisibles peuvent être exclus ; les réservations et intentions ne le peuvent pas. Le journal est compacté après un point vérifié, avec une politique de conservation explicite. Une simulation longue ne doit pas imposer un historique infini en mémoire.
+
+Les données sont limitées en taille et profondeur avant import. Une vérification d'intégrité détecte certaines corruptions ; elle ne prouve pas à elle seule la cohérence métier. Les migrations peuvent être irréversibles : le retour utilise alors l'artefact original conservé. Aucune durée de sauvegarde ni résistance aux interruptions système n'est annoncée sans validation de l'adaptateur concerné.
+
+## 7. Plan de développement
+
+| Lot | Livrable | Dépendances | Critères de passage |
+| --- | --- | --- | --- |
+| **F15.1** | Enveloppe portable et export/import d'un domaine | F00 | Références stables ; rejet d'un import invalide sans effet |
+| **F15.2** | Point de reprise composé et file temporelle | F15.1 ; F01 et deux propriétaires | Reprise au milieu d'un travail identique selon son profil ; aucune consommation répétée |
+| **F15.3** | Migrations, journal et boîte de sortie | F15.2 | Versions incompatibles refusées ; livraison répétée dédupliquée ; rapport de migration |
+| **F15.4** | Adaptateurs, compactage et recettes d'interruption | F15.3 ; F17 | Point cohérent après interruption injectée ; rétention bornée ; original préservé |
+
+Les cas d'épreuve comprennent un réseau matériel, une relation avec événement futur et une population partiellement agrégée. Ils vérifient la reprise réelle du fonctionnement, au-delà d'une égalité superficielle des écrans.

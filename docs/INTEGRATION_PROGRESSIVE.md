@@ -1,0 +1,195 @@
+# Préparer un jeu à recevoir les composants génériques
+
+**Statut :** architecture proposée, 26 décembre 2026. Ce document décrit une méthode de construction et de migration ; les interfaces présentées ne constituent pas une API déjà implémentée. Les familles F00 à F17 désignent le catalogue du projet.
+
+## 1. Le principe : commencer par une petite capacité remplaçable
+
+Un jeu peut fonctionner avant que tous ses mécanismes soient détaillés. Il lui faut néanmoins savoir quels faits il conserve, qui les modifie et quelles opérations il demande à chaque composant. Une première simulation de village peut utiliser une production journalière, des déplacements abstraits et des relations entre quelques groupes. Plus tard, le calcul du travail, les trajets et certaines relations individuelles deviennent plus détaillés sans remplacer la sauvegarde entière.
+
+La préparation consiste à définir des frontières utiles, puis à fournir une première implémentation honnête de chaque capacité nécessaire au jeu. Une absence de simulation doit être un choix du scénario. Elle ne doit pas se présenter comme un calcul physique réussi. Un composant futur est admissible s'il respecte le contrat exposé et annonce ses besoins supplémentaires.
+
+L'application reste responsable de son univers, de ses règles de jeu, du scénario et des capacités qu'elle active. La bibliothèque apporte des mécanismes configurables. Une collection de modules dans un même processus suffit au départ : la modularité n'exige ni serveur, ni réseau, ni microservices.
+
+## 2. Séparer six responsabilités
+
+| Responsabilité | Exemple | Frontière à préserver |
+| --- | --- | --- |
+| Données de définition | Une recette, un type de relation, un matériau | Références et versions ; pas d'état courant caché dans le catalogue |
+| État faisant autorité | Quantité d'eau, contrat signé, position | Un propriétaire de chaque fait, identifié dans la composition |
+| Commandes | Construire, transférer, affecter un travail | Demandes contrôlées ; elles peuvent être refusées |
+| Calculs | Débit, échéance, choix d'un trajet | Entrées explicites, hypothèses et précision déclarées |
+| Événements validés | Réservoir vidé, commande achevée | Conséquences d'une mutation acceptée, pas promesses d'effets futurs |
+| Présentation | Carte, animation, journal, terminal | Projections en lecture ; actions envoyées par commandes |
+
+Le propriétaire est défini par domaine ou champ, pas nécessairement par entité entière. Un objet peut avoir une identité commune, une position gérée par F02/F04 selon le profil, un stock géré par son composant de matière, et un titre de propriété géré par F12. Les propriétaires se raccordent par des contrats, sans écrire directement dans les structures internes des autres.
+
+**La quantité d'eau ne doit pas exister comme deux stocks modifiables**, l'un dans la physique et l'autre dans l'économie. L'économie référence ce stock et possède les droits, réservations commerciales ou écritures comptables qui le concernent. Un cache de lecture reste une projection avec une révision et une règle d'invalidation.
+
+## 3. Définir un port avant une implémentation
+
+Un port est un petit ensemble d'opérations décrivant un besoin du consommateur. Un atelier demande par exemple : « quelles ressources sont disponibles ? », « puis-je réserver ces quantités ? », « quel résultat produit cet engagement ? ». Il n'a pas besoin de connaître la classe interne d'un réservoir ni le solveur de débit.
+
+Chaque port documente :
+
+- le nom et la version du contrat ;
+- les types, unités, repères et domaines des identifiants ;
+- les préconditions, erreurs et effets autorisés ;
+- les champs lus et les faits dont il est propriétaire ;
+- la temporalité : lecture instantanée, intervalle couvert, échéance ou événement ;
+- les garanties numériques, de conservation, d'ordre et de reprise ;
+- le comportement lorsqu'une capacité optionnelle est absente.
+
+Des opérations telles que `snapshot`, `validate`, `propose`, `commit` et `next_deadline` expriment les rôles possibles. Elles ne doivent pas devenir cinq méthodes obligatoires pour une fonction pure. Une bibliothèque de calcul géométrique autonome peut simplement prendre des données et retourner un résultat.
+
+Une même interface peut être implémentée par un calcul simple, un moteur détaillé ou un adaptateur vers un moteur existant. Une variation qui change la signification des unités, des erreurs ou de l'autorité constitue une nouvelle version de contrat, même si les noms des fonctions restent identiques.
+
+## 4. Composer explicitement les dépendances
+
+L'application possède un manifeste de composition. Voici un exemple de données de conception, à stabiliser dans F00/F01 :
+
+```yaml
+composition_version: 1
+time_profile: colony-local-v1
+capabilities:
+  resource_store:
+    provider: simple-stock-v1
+    required: true
+  water_transport:
+    provider: network-flow-v1
+    required: true
+  observed_events:
+    provider: local-observation-v1
+    required: false
+    absence_policy: disabled
+  social_relations:
+    provider: relation-events-v1
+    required: false
+    absence_policy: disabled
+rules:
+  observed-shortage-v1:
+    enabled_if_all: [observed_events, social_relations]
+    input: observation.shortage
+    output: relation.change_proposal
+couplings:
+  - from: network-flow-v1
+    to: simple-stock-v1
+  - from: network-flow-v1
+    to: local-observation-v1
+    enabled_if_all: [observed_events]
+  - from: local-observation-v1
+    to: observed-shortage-v1
+    enabled_if_all: [observed_events, social_relations]
+  - from: observed-shortage-v1
+    to: relation-events-v1
+    enabled_if_all: [observed_events, social_relations]
+```
+
+Dans cet exemple conceptuel, `enabled_if_all` active une règle ou une connexion seulement lorsque toutes les capacités nommées sont actives. Sans relations, la conversion sociale et ses connexions sont omises ; sans observations, aucune réaction à une pénurie observée n’est supposée.
+
+Le chargement vérifie versions, unités, champs possédés, contrats requis et éventuels cycles. Deux fournisseurs ne peuvent pas revendiquer simultanément le même stock ou la même position. Une dépendance optionnelle reste conditionnelle : les relations peuvent évoluer sans position spatiale ; la connaissance d'un événement peut provenir d'une liste explicite de témoins plutôt que d'une simulation visuelle.
+
+Une capacité manquante au démarrage et un composant qui tombe en erreur pendant une simulation sont deux situations différentes. La première peut avoir une politique de remplacement prévue. La seconde doit empêcher la validation des mutations incomplètes ; elle ne permet pas de convertir silencieusement le calcul en réussite simplifiée.
+
+| Mode déclaré | Signification | Condition de validité |
+| --- | --- | --- |
+| Désactivé | Aucun effet de cette famille | Le jeu accepte explicitement cette absence |
+| Inerte | L'état existe, sans évolution autonome | Les consommateurs savent que l'état est figé |
+| Simple | Un modèle réduit fournit le contrat | Ses hypothèses et limites sont enregistrées |
+| Détaillé | Un modèle plus fin fournit le contrat | Les données et budgets nécessaires existent |
+| Indisponible | Le fournisseur attendu ne fonctionne pas | Erreur ou reprise contrôlée, pas un mode de jeu implicite |
+
+Le manifeste et ses changements sont sauvegardés. La difficulté, les hypothèses du monde ou la granularité ne doivent pas varier discrètement avec la vitesse de l'ordinateur.
+
+## 5. Organiser le temps et les interactions
+
+F01 fournit des instants, des durées, un ordre causal et un ordonnanceur facultatif. Il ne prescrit pas que tous les modules travaillent à la même cadence. Un moteur social peut recevoir trois événements par journée simulée ; un solveur de contact doit parfois avancer par intervalles courts ; une transformation longue peut calculer directement sa prochaine interruption.
+
+Le quantum de 1/120 s est une hypothèse de profil local, pas la plus petite durée de toutes les simulations. Chaque couplage précise les instants d'échange et les erreurs temporelles admissibles. Les solveurs peuvent effectuer des sous-pas ; les applications nécessitant d'autres échelles choisissent une représentation temporelle adaptée. Les conversions entre calendrier, temps de simulation et temps propre d'un mobile restent explicites.
+
+Un intervalle ne peut être franchi si une échéance pertinente impose de s'arrêter avant sa fin : épuisement d'une réserve, arrivée d'une commande, changement de règle ou rupture détectée. Un calcul analytique qui avance d'une journée doit donc annoncer les seuils qu'il sait détecter et ceux qu'il ne représente pas.
+
+Les boucles de dépendance sont traitées selon leur nature :
+
+| Boucle | Traitement |
+| --- | --- |
+| Réaction après un fait | Événement à un instant causal postérieur ou phase suivante définie |
+| Valeurs simultanément dépendantes | Solveur de couplage explicite, tolérance et limite d'itérations |
+| Événements sans délai qui se relancent | Règle de terminaison et borne ; diagnostic si dépassée |
+| Calculs indépendants | Exécution éventuellement parallèle, restitution dans un ordre défini |
+
+Un bus d'événements transporte des informations. Il ne résout ni la simultanéité, ni les conflits de propriété, ni les transactions. Les règles de couplage possèdent leur propre version et leurs tests.
+
+## 6. Faire une mutation cohérente
+
+Une commande porte au minimum un identifiant, son origine identifiable lorsqu'elle est nécessaire au profil, sa date logique, ses cibles, ses paramètres et les révisions attendues des états lus. Le propriétaire vérifie les préconditions avant tout engagement. Le résultat est soit un refus structuré, soit une mutation validée et les événements qui en découlent.
+
+Pour une opération touchant plusieurs propriétaires, le coordinateur local prépare un ensemble de changements sans les exposer, vérifie les contraintes communes, puis les valide à une frontière unique. Les réservations ont une identité, un propriétaire et une expiration ; les répétitions d'une même commande ne consomment pas deux fois les mêmes ressources. La préparation propose les réservations ; leur effet métier n'est publié qu'à l'engagement. Si la préparation échoue, ses propositions et verrous internes sont abandonnés sans disponibilité fantôme. Les réservations d'une activité déjà engagée sont libérées seulement selon le contrat d'annulation de cette activité.
+
+Le journal de commande, l'état validé et les événements à diffuser doivent correspondre à la même validation. Une **boîte de sortie** durable peut conserver les événements encore à livrer ; chaque destinataire déduplique leur identifiant. Cela vise une seule application des effets, sans prétendre qu'un transport délivre physiquement chaque message exactement une fois. SQLite est un candidat de stockage transactionnel pour ce regroupement local [S1], sans devenir une dépendance obligatoire des familles.
+
+Cette stratégie n'implique pas que toute dynamique continue soit une grosse transaction de base de données. Le solveur peut travailler en mémoire sur une copie de travail et produire un point validé. Le stockage persistant intervient aux frontières prévues par le profil de reprise.
+
+## 7. Exemple : panne d'une pompe et confiance
+
+Une colonie possède un réservoir, une pompe, un réseau d'eau, des habitants et une institution responsable de l'entretien. Le même montage peut représenter un village avec une roue hydraulique et un conseil local.
+
+1. Une commande d'entretien ou un événement d'usure change l'état de la pompe auprès de son propriétaire. F05 reçoit l'événement confirmé et recalcule les transferts possibles.
+2. Le réseau demande les débits au propriétaire des stocks. Il conserve les quantités transférées et comptabilise explicitement pertes et rejets ; un manque d'énergie peut limiter le débit si le couplage énergétique est actif.
+3. Le calcul détermine l'échéance d'épuisement ou de rationnement. F01 arrête l'avancement à cette échéance. F06 annule ou suspend les travaux qui ne peuvent plus obtenir leur eau, en respectant les matières déjà transformées.
+4. F08 produit des observations pour les personnes ou groupes concernés. Une panne ne devient pas automatiquement un fait connu de toute la société.
+5. Une règle de jeu raccordée à F10 interprète l'observation : le responsable était-il connu ? Une promesse existait-elle ? Une réparation a-t-elle été annoncée ? Le moteur relationnel applique un changement contextualisé, daté et explicable.
+6. F11 peut déclencher une procédure de remplacement ou de réaffectation si les normes du scénario le prévoient. F09 propose des actions, qui repassent par les commandes validées.
+
+Sans F10/F11, l'eau et les travaux continuent de fonctionner. Sans F05 détaillé, un fournisseur simple peut offrir une capacité journalière assortie d'un contrat différent sur les délais. Une mesure de pénurie ne doit pas produire directement une perte universelle de « bonheur » imposée par le noyau.
+
+```mermaid
+sequenceDiagram
+    participant C as Coordinateur
+    participant R as Réseau et stocks
+    participant I as Information
+    participant S as Relations
+    C->>R: Préparer intervalle jusqu'à échéance
+    R-->>C: Propositions et épuisement détecté
+    C->>R: Valider à l'instant commun
+    R-->>I: Événement identifié de pénurie
+    I-->>S: Observations avec portée et provenance
+    S-->>C: Proposition de conséquence sociale
+    C->>S: Valider selon les règles actives
+```
+
+## 8. Remplacer un composant sans arrêter le développement du jeu
+
+La migration porte sur une capacité à la fois. Les fonctionnalités non concernées continuent à utiliser leurs fournisseurs actuels. Aucun chantier n'attend que l'ensemble des familles atteigne sa version finale.
+
+| Étape | Travail | Condition pour avancer |
+| --- | --- | --- |
+| M1 — Délimiter | Inventorier états, règles, événements, unités et effets du composant existant | Aucun champ faisant autorité ni effet externe oublié |
+| M2 — Encapsuler | Placer l'existant derrière le port choisi | Même comportement observable sur les scénarios de référence |
+| M3 — Préparer | Écrire export, import et migrations ; identifier les données manquantes | Migration répétable ; rapport de pertes ou incompatibilités |
+| M4 — Comparer | Exécuter le nouveau fournisseur sur une copie, sans effet réel | Différences expliquées selon le contrat numérique |
+| M5 — Basculer | Geler à une frontière cohérente, sauvegarder, changer de propriétaire | Validation des invariants et capacité de retour |
+| M6 — Consolider | Garder les anciennes sauvegardes et retirer progressivement l'adaptateur | Période de recette et matrice de compatibilité terminées |
+
+Le mode de comparaison en parallèle reçoit les mêmes commandes et données d'entrée, mais ne publie aucun événement de jeu, ne débite aucune ressource réelle et ne livre aucune commande externe. Les écarts ne sont pas tous des défauts : une correction peut être légitime si elle est justifiée et acceptée. Une trajectoire flottante n'a pas nécessairement une égalité bit à bit ; le profil de conformité fixe la comparaison.
+
+Le point de reprise comprend l'état, les versions de définition, les identifiants stables, les horloges, l'ordre des événements en attente, les réservations, les intentions en cours et les états des flux pseudo-aléatoires. Copier seulement les positions visibles laisse de côté une partie de la simulation.
+
+Un retour après échec restaure ce point avant de reprendre l'ancien fournisseur. Une reprise ne doit pas rejouer des effets externes déjà livrés ; la boîte de sortie et les accusés de traitement font partie du contrôle. Si la transformation de données est irréversible, on revient à la sauvegarde antérieure, pas à une conversion inverse inventée.
+
+## 9. Application au Vaisseau et au Germe
+
+Pour **Le Vaisseau**, la première frontière concerne les repères, cellules, interfaces et objets ; les systèmes de vol et de contact peuvent suivre séparément. Les calculs de gravitation, d'accélération du repère, de rotation et d'appui doivent conserver leur distinction. Le temps propre et le temps inertiel restent deux grandeurs explicitement reliées. Un habitat posé sur un astre ne doit pas hériter du traitement d'un référentiel en chute libre. Les fonctions existantes et leurs tests fournissent des cas de comparaison, sans imposer au noyau les catalogues, budgets, orientations de vaisseau ou classes d'interface graphique.
+
+Pour **Le Germe**, un caisson de 6 m devient un assemblage nommé qui peut exposer ses cellules et interfaces. Si l'ancienne sauvegarde ne contient pas la disposition des canalisations, une migration ne peut pas prétendre l'avoir retrouvée. Elle doit conserver une représentation abstraite compatible ou appliquer un aménagement conventionnel identifié, daté et validé par les règles du produit. Le zoom ne régénère pas l'assemblage.
+
+Un jeu médiéval sert de seconde épreuve : cellule, mur, réserve, travail, personne et relation gardent le même sens contractuel, tandis que leurs données de définition changent. Une simulation sociale sans carte sert de troisième épreuve à l'indépendance des familles.
+
+## 10. Recette d'une application prête à migrer
+
+La recette minimale vérifie le fonctionnement sans fenêtre ni GPU ; la reprise au milieu d'un travail ; le refus d'une commande périmée ; la répétition d'un événement ; l'absence explicite d'une famille optionnelle ; la panne d'un fournisseur avant validation ; une boucle de couplage non convergente ; et la comparaison de deux cadences d'affichage pour une même simulation.
+
+Le critère final est concret : **un composant peut être remplacé derrière son contrat, avec des différences explicables et sans second propriétaire des faits**. Prévoir cette frontière dès le premier prototype coûte moins que convertir plus tard des classes du jeu qui mélangent rendu, règles, calculs et sauvegarde.
+
+## Source technique
+
+- **S1 — SQLite, transactions :** [SQLite Is Transactional](https://www.sqlite.org/transactional.html), consulté le 26 décembre 2026. Cette source documente les garanties du stockage ; les frontières de mutation et la boîte de sortie ci-dessus sont des choix d'architecture proposés pour le projet.

@@ -1,2 +1,104 @@
-# noyau-universel
-A generic system for game and simulation.
+# Noyau Universel Indépendant
+
+**Une bibliothèque de composants autonomes et composables pour construire des jeux et des simulations cohérents, utilisable sur CPU et indépendante de leur univers, de leur interface et de leur langage d’implémentation.**
+
+Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
+
+**État au 26 décembre 2026 : cadrage documentaire initial.** Ce dépôt contient le README, l’arbre des familles, leurs plans et les règles d’intégration. Les interfaces décrites sont des contrats proposés ; aucun moteur, paquet installable, benchmark Chromebook ou portage n’est encore livré. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue les documents disponibles des travaux à réaliser.
+
+## Finalité
+
+Le même composant doit pouvoir servir à plusieurs applications : un habitat spatial en 2155, un atelier médiéval, une simulation de relations sans carte, une économie abstraite ou une société composée de groupes. Chaque application choisit ses modèles, ses paramètres, ses conventions de jeu et ses composants actifs.
+
+Le noyau est indépendant du Vaisseau et du Germe. Il doit, à terme, **remplacer progressivement leurs composants concernés**, en conservant les propriétés utiles et vérifiées. Ces jeux sont des clients et des terrains d’épreuve. Ils ne définissent pas l’architecture générale. Leurs mécanismes existants pourront être réemployés après examen des frontières, des tests et des droits de réutilisation ; leurs catalogues et règles d’univers restent chez eux.
+
+Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une collection de contenus d’époque, une interface unique ou un nouveau bac à sable « génération procédurale et jeu » ne sont pas des prérequis. La génération procédurale est elle-même une famille de composants qui produit des propositions validées par les autres familles.
+
+## Contraintes de départ
+
+- **GPU non requis.** La simulation, les tests et au moins un parcours de consultation doivent fonctionner sans accélération graphique. Le Chromebook, avec Linux ARM64 comme première cible de développement envisagée, guide les budgets ; ses capacités exactes restent à mesurer.
+- **Usage hors navigateur.** Une bibliothèque importable et une exécution sans interface sont prioritaires. Terminal, application native et client web sont des adaptateurs possibles.
+- **Fonctionnement local et hors ligne.** Aucun service distant, compte, serveur, LLM ou inférence payante n’est nécessaire au noyau.
+- **Composition facultative.** Un moteur relationnel fonctionne sans physique ; une physique fonctionne sans institutions ; un modèle de société peut manipuler des cohortes sans instancier chaque habitant.
+- **Temps explicite.** Une durée, une date logique, un calendrier, une fréquence de calcul et une fréquence d’affichage sont des notions distinctes.
+- **Une autorité par fait.** Les masses, stocks, droits, relations, positions et événements ont des propriétaires identifiés. Les autres composants soumettent des commandes ou lisent des projections.
+- **Coût borné et mesurable.** Structures parcimonieuses, échéances, zones actives, calculs par lots et limites déclarées précèdent les optimisations matérielles.
+- **Portabilité par contrats.** Les données, unités, erreurs et profils de reproductibilité sont spécifiés indépendamment des classes Python ou Nim.
+
+## Lire les documents
+
+| Besoin | Document |
+| --- | --- |
+| Comprendre toutes les familles et leurs sous-familles | [Arbre des familles](docs/ARBRE_DES_FAMILLES.md) |
+| Comprendre ce qu’est une brique et comment elle expose ses services | [Architecture et contrats](docs/ARCHITECTURE_ET_CONTRATS.md) |
+| Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
+| Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
+| Construire dès maintenant un jeu qui recevra les futurs moteurs | [Intégration progressive](docs/INTEGRATION_PROGRESSIVE.md) |
+| Préparer Python, Nim, les autres langages et les dépendances | [Portabilité et dépendances](docs/PORTABILITE_ET_DEPENDANCES.md) |
+| Savoir quoi développer et dans quel ordre | [Plan d’avancement](docs/PLAN_AVANCEMENT.md) |
+| Mesurer la justesse, l’autonomie et le coût sur CPU | [Validation et performance](docs/VALIDATION_ET_PERFORMANCE.md) |
+| Reprendre le Vaisseau et le Germe sans imposer leur architecture | [Réemploi et migration](docs/REEMPLOI_ET_MIGRATION.md) |
+| Ajouter concrètement une nouvelle brique | [Marche à suivre](docs/CONTRIBUER_UNE_BRIQUE.md) et [fiche type](docs/templates/FICHE_BRIQUE.md) |
+| Distinguer décisions, hypothèses et points ouverts | [Décisions](docs/DECISIONS.md) et [sources](docs/SOURCES.md) |
+
+Le [catalogue JSON](catalogue/familles.json) inventorie les mêmes familles pour les outils. Il décrit le plan documentaire ; ce n’est pas encore un manifeste exécutable de plugins.
+
+## Les 18 familles
+
+Les familles sont des frontières de responsabilité, pas une obligation de créer dix-huit processus, bibliothèques binaires ou objets géants.
+
+| ID | Famille | Primitive utile la plus fine |
+| --- | --- | --- |
+| F00 | [Contrats et données communes](docs/families/F00-contrats.md) | Identifiant, quantité typée, valeur de version, commande ou événement |
+| F01 | [Temps et exécution](docs/families/F01-temps.md) | Instant dans une horloge et transition ordonnée |
+| F02 | [Espaces et topologies](docs/families/F02-espaces.md) | Position, cellule adressable, interface ou arc de passage |
+| F03 | [Matière, objets et assemblages](docs/families/F03-matiere.md) | Portion de matière ou objet identifiable avec propriétés choisies |
+| F04 | [Dynamique, champs et contacts](docs/families/F04-dynamique.md) | Échantillon de champ, état dynamique ou contrainte de contact |
+| F05 | [Réseaux et transport](docs/families/F05-reseaux.md) | Port, connexion et transfert d’une quantité |
+| F06 | [Processus, travail et transformation](docs/families/F06-processus.md) | Transition avec conditions et effets ; travail et réservations selon les capacités |
+| F07 | [Vivant et écologie](docs/families/F07-vivant.md) | Variable fonctionnelle et transition d’un organisme ou d’une population |
+| F08 | [Information, perception et mémoire](docs/families/F08-information.md) | Observation ou assertion attribuée à une source et un détenteur |
+| F09 | [Agents et décisions](docs/families/F09-agents.md) | État de décision produisant une intention bornée |
+| F10 | [Relations et interactions](docs/families/F10-relations.md) | Lien contextualisé entre acteurs et événement qui le modifie |
+| F11 | [Société, institutions et démographie](docs/families/F11-societe.md) | Appartenance, position, règle ou cohorte |
+| F12 | [Économie et échanges](docs/families/F12-economie.md) | Droit sur une ressource, engagement ou écriture de compte |
+| F13 | [Génération et construction procédurale](docs/families/F13-generation.md) | Règle ou opérateur produisant un candidat sous contraintes |
+| F14 | [Échelles et niveaux de résolution](docs/families/F14-resolution.md) | Unité de représentation avec contrat de conservation et de perte |
+| F15 | [Persistance et évolution des formats](docs/families/F15-persistance.md) | Enregistrement versionné ou frontière de reprise cohérente |
+| F16 | [Présentation et adaptateurs](docs/families/F16-presentation.md) | Projection de lecture ou traduction d’une commande |
+| F17 | [Validation et observabilité](docs/families/F17-validation.md) | Assertion, cas de conformité, mesure ou trace causale |
+
+Chaque fiche détaille le minimum nécessaire, les extensions optionnelles, les interactions internes et externes, les coûts, les limites et les lots de développement. « Plus fine » signifie *plus petite unité pertinente pour le contrat*, jamais atome universel de toute simulation.
+
+## Trois choix structurants
+
+### Un socle réduit, des moteurs indépendants
+
+Les types de F00 permettent d’échanger sans imposer un stockage commun. F01 fournit un ordonnanceur utilisable, mais un moteur peut recevoir ses dates d’une application hôte conforme au même contrat. La composition choisit les services et relie leurs ports ; elle ne cache pas toutes les dépendances dans une variable globale `world`.
+
+Une relation n’exige ni coordonnées ni masse. Un objet inerte n’exige ni citoyen ni système politique. Lorsqu’on les combine, un effet passe par une règle explicite : une pénurie observée peut modifier une confiance ; cette règle appartient au profil choisi et ne s’active pas implicitement.
+
+### Des granularités différentes, des échanges cohérents
+
+Le **pas de grille de 0,5 m** est le premier profil spatial à essayer, avec 1 m comme comparaison. Les objets et conduites peuvent être plus petits et occuper plusieurs cellules. Les caissons de 6 m deviennent des assemblages ou des patrons ; leur définition ne force pas l’allocation de milliers d’objets-cellules.
+
+Le **quantum logique de 1/120 s** est un profil temporel initial à éprouver, pas une boucle globale ni une précision maximale. Les intégrateurs peuvent employer des sous-pas ; les échanges nécessitant une datation plus fine doivent choisir une horloge compatible. Les décisions sociales, récoltes et travaux se calculent à leurs échéances. Une simulation peut avancer de plusieurs jours sans parcourir tous les tics intermédiaires, lorsqu’elle dispose d’un modèle autorisant cette avance.
+
+L’affichage interpole des états déjà validés. Une baisse de cadence graphique ne change pas les lois de la simulation. Les durées de fabrication raccourcies sont des conventions de jeu paramétrées, distinctes de la vitesse d’affichage du temps.
+
+### Une trajectoire de portage progressive
+
+La proposition de départ est une **référence Python avec bibliothèque standard**, adaptée à la lisibilité et aux essais locaux. Des boucles coûteuses pourront être portées en Nim ou dans un autre langage après mesure, sans imposer ce langage à toutes les familles. Une interface native par lots et un format d’échange documenté permettront plusieurs implémentations.
+
+Aucune dépendance externe n’est installée à ce stade. NumPy, un solveur, SQLite, Qt/PySide, SDL, SimPy, un moteur graphique ou un standard de cosimulation sont des options à examiner selon les besoins, jamais des obligations globales. La licence du projet et celles d’éventuels réemplois devront être décidées/vérifiées avant leur distribution.
+
+## Ordre de réalisation
+
+1. Stabiliser un petit contrat commun et une première exécution temporelle sauvegardable.
+2. Construire la cellule, l’interface et l’objet minimal ; en parallèle, prouver qu’un petit moteur relationnel fonctionne sans espace.
+3. Ajouter gravité/appuis, stocks/transferts et travail interrompable, avec tests d’unités et de conservation.
+4. Relier des familles par des profils explicites : atelier, laboratoire, relations abstraites, société agrégée.
+5. Prouver la reprise, les changements de résolution et le coût CPU ; établir une seconde implémentation d’un contrat réduit.
+6. Migrer une fonction à la fois dans les jeux clients, après comparaison et avec retour possible au dernier état compatible.
+
+Les lots précis, dépendances et critères de passage sont dans le [plan d’avancement](docs/PLAN_AVANCEMENT.md). L’extension de l’arbre ne doit jamais retarder la livraison d’une brique utile et autonome.

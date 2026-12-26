@@ -1,0 +1,79 @@
+# F17 — Validation, conformité et observabilité
+
+**Statut : proposition d'outillage et plan.** F17 accompagne le développement des composants. Ce n'est pas une dépendance d'exécution obligatoire de chaque jeu. Aucun résultat de performance ou test moteur n'est revendiqué par cette fiche.
+
+## 1. Responsabilité et sous-familles
+
+- **Conformité de contrat** : unités, domaines, erreurs, capacités et propriété des états.
+- **Vérification d'invariants** : conservation, causalité, unicité et intégrité des références.
+- **Scénarios et vecteurs** : entrées connues, transitions attendues et cas limites.
+- **Relecture et comparaison** : reprise, différences entre fournisseurs et profils numériques.
+- **Injection de fautes** : interruptions, événements répétés, erreurs de dépendance et données invalides.
+- **Mesures de coût** : durées, mémoire, taille des files, activité et charge de présentation.
+- **Traçabilité** : versions, environnement, protocole, résultats et limites.
+- **Inspection** : diagnostics locaux, explication d'une décision et suivi des couplages.
+
+Une assertion légère peut être intégrée à un module pour protéger un invariant. Le harnais, les visualisations et les campagnes restent dans l'outillage. Installer un composant ne doit pas obliger à installer tous ses outils d'analyse.
+
+## 2. Primitive et données
+
+La primitive est **un cas de conformité : entrées et préconditions identifiées, comportement attendu et règle de comparaison**. Le résultat est un constat lié à une version et un environnement, pas une appréciation générale de qualité.
+
+| Élément | Nécessaire | Optionnel |
+| --- | --- | --- |
+| Cas | Identifiant, objectif, entrées et versions | Catégorie, graine, jeu de données généré |
+| Oracle | Invariant, valeur attendue ou règle indépendante | Solution analytique, référence extérieure |
+| Comparaison | Profil E/N/S et critères avant exécution | Analyse de sensibilité |
+| Exécution | Fournisseur, configuration et résultat | Trace complète ou diagnostic réduit |
+| Mesure | Grandeur, unité, protocole et échantillons | Visualisation et budget cible |
+| Reçu | Artefacts, environnement et limites connues | Historique de comparaison entre versions |
+
+La référence n'est pas automatiquement la première implémentation. Comparer deux programmes qui reproduisent la même erreur ne suffit pas. Les invariants indépendants, petits cas calculables et tests de transformation complètent les comparaisons entre versions.
+
+## 3. Autorité et neutralité
+
+F17 possède les cas, mesures et diagnostics. Il observe des compositions isolées ou des vues explicitement autorisées. Une sonde ne consomme pas le flux aléatoire du monde, ne vide pas une file métier et ne transforme pas une lecture en commande.
+
+Les outils de faute peuvent modifier une instance d'essai, jamais une partie originale par défaut. Un résultat comprend les commandes injectées et le point de départ. Le rapport distingue échec, refus attendu, test non exécuté et résultat inconclusif. Une condition non testée ne devient pas vraie parce que la suite existante est verte.
+
+## 4. Contrat, temps et profils
+
+Les opérations conceptuelles sont `exécuter_cas`, `vérifier_invariants`, `comparer_traces`, `rejouer`, `injecter_faute`, `mesurer` et `produire_reçu`. Les sources observées sont des snapshots, événements, commandes et métriques, avec leurs versions.
+
+Les trois profils du [guide de portabilité](../PORTABILITE_ET_DEPENDANCES.md) définissent la comparaison : **E**, exact discret ; **N**, numérique à tolérances ; **S**, statistique. Les tolérances et critères statistiques sont choisis avant d'observer les résultats, avec une justification. Le profil N examine les événements aux seuils, pas seulement une erreur finale de position. Le profil S n'autorise pas une consommation doublée ou une identité perdue.
+
+Les mesures de temps réel sont distinctes des dates simulées. Une campagne compare notamment avance directe et avance interrompue, reprise avant une échéance, plusieurs cadences de présentation et ordre de soumission défini. Elle ne réclame une invariance au découpage des pas que lorsque le contrat du modèle la garantit ; sinon, elle mesure l'erreur attendue.
+
+## 5. Couplages et autonomie
+
+| Famille | Recette prioritaire | Condition |
+| --- | --- | --- |
+| F00 / F01 | Versions, unités, ordre, annulations et horizons | Contrats et erreurs documentés |
+| F03–F06 | Bilans, réservations, interruption et transformation | Sources, puits et pertes explicites |
+| F07 / F11 / F14 | Effectifs et changements d'échelle | Population comptée une fois ; identités protégées |
+| F08–F10 | Portée des observations et causalité des relations | Aucun effet fondé sur une information non reçue dans le profil |
+| F12 / F15 | Écritures, engagements, reprise et déduplication | Une seule application des effets acceptés |
+| F16 | Neutralité du rendu et refus d'une vue périmée | Simulation comparable sans interface |
+
+F17 peut tester un opérateur pur sans installer aucune autre famille. Un composant peut être vérifié par le harnais de l'application hôte au moyen des mêmes vecteurs. Le format des cas doit permettre une deuxième implémentation dans un autre langage.
+
+## 6. Mesures CPU et limites des conclusions
+
+La campagne sépare initialisation, calcul, sauvegarde et rendu. Elle consigne architecture, versions, configuration et taille des états. Les métriques utiles comprennent durée totale, médiane, percentile élevé lorsque l'échantillon le justifie, maximum de mémoire et longueur des files. Les mesures sur une station de travail sont distinctes des mesures sur Chromebook ARM64.
+
+Le jeu d'essai doit comprendre densité et creux, périodes calmes et pics d'activité, réseau local et réseau fortement connecté. Un seul exemple favorable ne définit pas la capacité générale de la bibliothèque. Aucune population maximale ni cadence garantie sur Chromebook n'est annoncée avant mesure.
+
+Les traces sont filtrées et bornées. L'instrumentation détaillée peut coûter cher : son surcoût est mesuré et le mode utilisé est déclaré. Réduire les traces ne doit pas modifier l'ordre des événements ou les résultats. Les récits synthétiques, données fictives et artefacts réels restent identifiés distinctement.
+
+Une validation de cohérence ludique n'établit pas le réalisme scientifique d'un matériau, d'un comportement social ou d'un organisme. Une telle prétention nécessiterait des données et une validation adaptées au domaine, hors du simple succès des tests logiciels.
+
+## 7. Plan de développement
+
+| Lot | Livrable | Dépendances | Critères de passage |
+| --- | --- | --- | --- |
+| **F17.1** | Format de cas et vérificateurs de contrats | F00 | Succès et refus attendus distingués ; résultat ancré dans une version |
+| **F17.2** | Invariants, relecture et tests de faute | F17.1 ; premiers composants F01/F03 ou équivalents | Aucun effet répété à la reprise ; défauts volontairement injectés effectivement détectés |
+| **F17.3** | Conformité multilangage E/N/S | F17.2 ; second fournisseur choisi | Vecteurs communs ; différences explicables ; seuils testés |
+| **F17.4** | Campagnes CPU et reçus reproductibles | F17.2 ; scénarios composés | Environnements séparés, protocole complet, artefacts vérifiables et aucune extrapolation sans données |
+
+L'acceptation d'une famille comprend un cas autonome, un couplage utile et un cas de dépendance absente. La matrice s'élargit pour résoudre des risques concrets, sans multiplier des tests qui ne font que recopier l'implémentation.

@@ -1,0 +1,107 @@
+# Plan d’avancement et critères de passage
+
+**Version documentaire 0.1 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées.
+
+## État présent
+
+| Livrable | État |
+| --- | --- |
+| README, arbre de 18 familles, contrats et guides | Rédigés dans ce lot documentaire |
+| Plans de chaque famille, couplages et critères | Décrits ; à éprouver par les premières implémentations |
+| Moteurs, paquets installables et API stables | À développer |
+| Tests de conformité exécutables et benchmarks | À développer ; aucun succès de simulation revendiqué ici |
+| Mesure sur le Chromebook de Quentin | Non réalisée |
+| Migration du Germe ou du Vaisseau | Non réalisée ; versions existantes préservées |
+| Choix de licence de distribution | À décider avant distribution/réemploi de code concerné |
+
+Le dépôt conserve les décisions de conception. Les statuts d’implémentation seront accompagnés d’une version, de scénarios et de preuves lors de chaque livraison ; la présence d’une fiche ne signifie pas que son module existe.
+
+## 1. Une construction par petites preuves
+
+Le premier objectif est une brique utilisable avec un exemple autonome et des limites claires. On n’attend pas la définition complète de tous les mondes avant de livrer une cellule, un stock ou un lien.
+
+Deux chemins doivent démarrer tôt : **espace/objet** et **relations sans espace**. Le second évite que les conventions du Vaisseau deviennent involontairement les fondations de tout le projet. Le temps et les données de base constituent leur frontière commune, sans imposer le même ordonnanceur interne.
+
+L’implémentation de référence proposée est Python avec bibliothèque standard. Chaque lot laisse une sortie utilisable : données, contrat, exemple, essais pertinents et documentation d’emploi. Les optimisations et le deuxième langage arrivent sur des capacités délimitées, après mesure.
+
+## 2. Livraisons transversales
+
+Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des fiches désignent les travaux concrets. Un objectif peut commencer avant que toutes les extensions des familles concernées soient achevées.
+
+| Lot | Résultat concret | Entrées minimales | Critère de passage |
+| --- | --- | --- | --- |
+| **C00 — Cadrage** | Documents, arbre et règles de contribution | Mandat actuel | Navigation cohérente, toutes les familles ont un plan, limites et états explicites |
+| **C01 — Socle exécutable réduit** | Identités, quantités, commande validée, horloge et reprise d’un processus simple | F00.1–2, F01.1–2, tranche minimale F15.1/F17.1 | Lancer sans fenêtre ni réseau ; rejouer sans double effet ; refus sans mutation |
+| **C02 — Cellules et assemblage minimal** | Pièce, interfaces partagées, petit objet et assemblage statique | C01 seulement pour l’exécution temporalisée ; F02.1–2, F03.1–3, F16.1 | Même primitive dans atelier et habitat ; aucune masse de cloison doublée ; objets sous-cellule |
+| **C03 — Relations autonomes** | Liens dirigés/contextuels, événements et observations simples | F00, dates F01 ; F08.1–2, F10.1–2 ; reprise F15 minimale ou fournisseur hôte conforme | Exemple sans coordonnées, matière, physique ni UI ; réception différée et reprise conservées |
+| **C04 — Dynamique locale** | Champ, repère, appui et mouvement borné | F04.1–3 et tranche d’appui F04.4, fournisseurs de forme/masse ; C02 comme scène | Habitat posé, chute libre, poussée et rotation distingués ; domaine et erreur annoncés |
+| **C05 — Travail et ressources** | Stock, transfert, travail interrompable et produit | F03, F05.1–3, F06.1–4, transactions C01 | Réservation unique, bilan, interruption, panne et reprise sans création de matière |
+| **C06 — Compositions sociales et vivantes** | Agent simple, groupe/institution, besoin et échange abstrait | Sous-ensembles F07–F12, C03 ; C05 seulement si logistique matérielle active | Société sans carte ; droits distincts des opinions ; effectifs et comptes uniques |
+| **C07 — Génération réalisable** | Patron matériel et patron social validés puis réalisés | F13.1–3, capacités cibles disponibles | Candidat distinct de réalisation ; coût borné ; impossible distinct d’inexploré |
+| **C08 — Résolutions contrôlées** | Agrégation/raffinement dans un domaine borné | F14, F15 ; au moins deux modèles établis du domaine | Bilans, identités protégées, engagements et erreurs vérifiés ; caméra neutre |
+| **C09 — Intégration et portage progressifs** | Un contrat repris dans un jeu client, puis un calcul porté si justifié | Contrat concerné validé, F15/F17 ; mesure avant optimisation | Comparaison, migration, retour documenté ; conformité du second langage |
+
+**C02 et C03 sont parallélisables.** C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
+
+## 3. Plan de chaque famille
+
+Chaque lien conduit au tableau de lots, avec livrable, dépendances et critères. Les priorités suivantes portent sur la première tranche utile, pas sur l’achèvement de toute la famille.
+
+| Famille | Première tranche utile | Extension suivante | Point de convergence |
+| --- | --- | --- | --- |
+| [F00](families/F00-contrats.md) | Identités, quantités, erreurs, capacités | Formats, flux de simulation et second langage | Tous les ports ; dépendance de contrat limitée |
+| [F01](families/F01-temps.md) | Dates, événements et annulation | Horizons, horloges multiples, budget | Tous les mécanismes temporalisés |
+| [F02](families/F02-espaces.md) | Position, cellule, interface | Index, occupation, parcours et repères | Matière, dynamique, réseaux et rendu |
+| [F03](families/F03-matiere.md) | Lot, objet, propriétés, stock | Assemblages et cycle de vie | Réseaux, travail, économie |
+| [F04](families/F04-dynamique.md) | Champs, repères et appuis | Intégration, contacts, extensions spécialisées | Espace, matière et événement temporel |
+| [F05](families/F05-reseaux.md) | Ports, connexions, transfert | Lois spécialisées, incidents et allocation | Stocks, travail, exposition |
+| [F06](families/F06-processus.md) | Étape, réservations, progression | Processus composés, interruption et récupération | Décisions, matières et engagements |
+| [F07](families/F07-vivant.md) | Besoin, réserve et apport confirmé | Expositions, cycle de vie et écologie | Ressources, agents et démographie |
+| [F08](families/F08-information.md) | Assertion, observation et réception | Croyances, mémoire, transmission et savoirs | Relations, décisions et institutions |
+| [F09](families/F09-agents.md) | Politique simple et intention | Plans, coopération et apprentissage optionnel | Information et exécution d’actions |
+| [F10](families/F10-relations.md) | Lien dirigé/contextuel et événement | Évolution, engagements et structures | Information, agents et collectifs |
+| [F11](families/F11-societe.md) | Groupe, rôle, règle et appartenance | Institutions, culture et cohortes | Relations, ressources et décision collective |
+| [F12](families/F12-economie.md) | Droit sur ressource et échange | Comptes, obligations, prix et logistique | Matière, institutions et travail |
+| [F13](families/F13-generation.md) | Opérateurs et candidats | Patrons, réalisation et détail différé | Plusieurs familles, sans dépendance d’univers |
+| [F14](families/F14-resolution.md) | Contrat de représentation | Agrégation puis raffinement limité | Domaines de conservation de chaque moteur |
+| [F15](families/F15-persistance.md) | Export/import et reprise cohérente | Journal, migrations et stockage | Toutes les briques avec état qui participent à une reprise |
+| [F16](families/F16-presentation.md) | Console et projections de lecture | Rendu logiciel, animation, autres clients | Commandes et instantanés ; aucune autorité métier |
+| [F17](families/F17-validation.md) | Invariants et cas de conformité | Rejeu, mesure, comparaison multilangage | Admission de chaque capacité |
+
+Les tableaux détaillés sont la référence des lots F. Si une dépendance n’exige qu’un contrat ou une tranche minimale, il faut la nommer, plutôt qu’attendre toute une famille.
+
+## 4. Correspondance avec l’ancien plan spatial N01–N09
+
+L’élargissement du projet conserve l’objectif des étapes proposées précédemment tout en séparant les responsabilités.
+
+| Étape antérieure | Répartition dans le nouveau plan |
+| --- | --- |
+| N01 — Cellules, coordonnées, surfaces, repères | F02, types F00, description des surfaces F03 |
+| N02 — Horloges, ordonnanceur, événements | F01 et protocoles de commande F00 |
+| N03 — Objets, matériaux, volumes, assemblages | F03 ; volumes/occupation F02 |
+| N04 — Gravité, forces, appuis, mouvements | F04 ; accès et navigation F02 |
+| N05 — Réseaux, fluides, énergie, chaleur | F05 avec stocks F03 et modèles de transformation F06 |
+| N06 — Construction procédurale et transformation | F13 pour proposer ; F06 pour réaliser ; F03 pour posséder le résultat |
+| N07 — Agents et interactions physiques | F09, F06, F07, F02/F04 selon les capacités activées |
+| N08 — Rendu et animation génériques | F16, clients séparés |
+| N09 — Migration progressive | F15, F17 et guide d’intégration |
+
+Les relations, institutions, savoirs et échanges obtiennent leurs propres filières. Ils ne deviennent pas des sous-options d’un moteur spatial.
+
+## 5. Recette d’un lot
+
+Un lot est prêt lorsqu’un autre développeur peut comprendre et utiliser sa capacité sans lire toute l’implémentation. Il comporte : contrat et exemple autonome ; unités et limites ; entrées invalides et erreurs ; tests correspondant à un risque réel ; sauvegarde/reprise si état durable ; preuve d’absence d’import de familles inutiles ; version des données et sources reprises.
+
+Pour une fonction pure sans effets, il est inutile de construire une transaction ou une infrastructure de sauvegarde. Pour une transaction de stock, un simple exemple qui ne manque jamais de ressources ne suffit pas. L’effort de validation doit suivre les risques du contrat.
+
+Les performances sont comparées à une base identifiée, sur une machine identifiée. Aucun lot n’est déclaré « Chromebook validé » depuis un serveur distant. Les résultats incluent la fidélité réellement utilisée, la mémoire et les latences, pas seulement une moyenne favorable.
+
+## 6. Priorités et décisions encore ouvertes
+
+**À traiter avant la première implémentation :** version Python minimale compatible avec l’environnement cible ; convention exacte d’IDs et de temps ; profil numérique des quantités ; licence de distribution ; premier format de sauvegarde. Ces choix peuvent être tranchés dans de petites décisions de dépôt, sans réécrire l’arbre.
+
+**À traiter après les premières mesures :** taille des chunks, grille 0,5 m ou 1 m par profil, budgets et cadences, représentation dense ou parcimonieuse par domaine, besoin réel de Nim, NumPy ou d’un solveur spécialisé, bibliothèque graphique native facultative.
+
+**À différer tant qu’aucun besoin concret ne le demande :** serveur distribué, ABI exhaustive, moteur graphique GPU, éditeur universel, portage de toutes les familles, modélisation détaillée de tous les domaines scientifiques.
+
+La prochaine tranche de production proposée est **C01**, accompagnée d’un premier échantillon de **C02** et **C03** afin d’éprouver immédiatement les contrats sur deux usages différents.

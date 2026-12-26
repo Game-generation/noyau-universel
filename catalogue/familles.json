@@ -1,0 +1,397 @@
+{
+  "schema_version": "0.1",
+  "kind": "documentation_catalogue",
+  "date": "2026-12-26",
+  "project": "Noyau Universel Indépendant",
+  "scope": "Arbre complet du cadrage initial, extensible ; pas de manifeste de plugins exécutables.",
+  "families": [
+    {
+      "id": "F00",
+      "title": "Contrats, identités et quantités",
+      "group": "Socle commun",
+      "document": "docs/families/F00-contrats.md",
+      "status": "specified_not_implemented",
+      "primitive": "Valeur typée, identifiant ou transition décrite",
+      "subfamilies": [
+        "Identités et références",
+        "Quantités, unités et conversions",
+        "Schémas, versions et capacités",
+        "Commandes, effets et événements",
+        "Politiques numériques et erreurs",
+        "Aléatoire reproductible de simulation"
+      ],
+      "contract_dependencies": [],
+      "temporal_contract": "none",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F01",
+      "title": "Temps, événements et exécution",
+      "group": "Socle commun",
+      "document": "docs/families/F01-temps.md",
+      "status": "specified_not_implemented",
+      "primitive": "Instant dans une horloge et événement ordonné",
+      "subfamilies": [
+        "Horloges, instants et durées",
+        "Calendriers et conversions",
+        "Échéances, annulations et réveils",
+        "Causalité et simultanéité",
+        "Intégration et horizons de validité",
+        "Budget CPU, pause et avance",
+        "Reprise temporelle"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "defines temporal contract",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F02",
+      "title": "Espaces et topologies",
+      "group": "Milieux matériels",
+      "document": "docs/families/F02-espaces.md",
+      "status": "specified_not_implemented",
+      "primitive": "Position, cellule, interface ou arc de passage",
+      "subfamilies": [
+        "Coordonnées et repères",
+        "Grilles et stockage parcimonieux",
+        "Interfaces orientées et frontières",
+        "Occupations et emprises",
+        "Graphes de lieux et connectivité",
+        "Requêtes spatiales, chemins et accessibilité"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F03",
+      "title": "Matière, objets et assemblages",
+      "group": "Milieux matériels",
+      "document": "docs/families/F03-matiere.md",
+      "status": "specified_not_implemented",
+      "primitive": "Portion de matière ou objet identifiable",
+      "subfamilies": [
+        "Propriétés et matériaux",
+        "Lots, stocks et contenants",
+        "Objets, composants et capacités",
+        "Surfaces et parties fonctionnelles",
+        "Assemblages, montages et préfabriqués",
+        "Usure, état, réparation et cycle de vie"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F04",
+      "title": "Dynamique, champs et contacts",
+      "group": "Milieux matériels",
+      "document": "docs/families/F04-dynamique.md",
+      "status": "specified_not_implemented",
+      "primitive": "État cinématique, échantillon de champ ou contrainte",
+      "subfamilies": [
+        "Cinématique et pose",
+        "Champs et gravitation",
+        "Référentiels accélérés et rotation",
+        "Forces, couples et intégration",
+        "Corps, formes et contacts",
+        "Appuis et contraintes",
+        "Extensions orbitales et relativistes facultatives"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F05",
+      "title": "Réseaux, flux et transport",
+      "group": "Milieux matériels",
+      "document": "docs/families/F05-reseaux.md",
+      "status": "specified_not_implemented",
+      "primitive": "Port, connexion et transfert",
+      "subfamilies": [
+        "Nœuds, ports et arêtes",
+        "Réserves, capacités et quantités en transit",
+        "Lois de transport et allocation",
+        "Fluides et atmosphères simplifiés",
+        "Énergie, chaleur et signaux",
+        "Transport de biens et latences",
+        "Pannes, pertes et changements de topologie"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F06",
+      "title": "Processus, travail et transformation",
+      "group": "Activités et vivant",
+      "document": "docs/families/F06-processus.md",
+      "status": "specified_not_implemented",
+      "primitive": "Transition avec préconditions et effets ; progression et réservations selon les capacités activées",
+      "subfamilies": [
+        "Actions et capacités",
+        "Recettes et préconditions",
+        "Travail, machines et exécutants",
+        "Réservations et ressources",
+        "Étapes, assemblage et production",
+        "Interruption, reprise et récupération",
+        "Plans de processus"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F07",
+      "title": "Vivant et écologie",
+      "group": "Activités et vivant",
+      "document": "docs/families/F07-vivant.md",
+      "status": "specified_not_implemented",
+      "primitive": "Variable fonctionnelle ou transition de vivant",
+      "subfamilies": [
+        "Besoins et réserves",
+        "Fonctions et compartiments",
+        "Expositions et effets",
+        "Cycles de vie et reproduction",
+        "Populations biologiques et cohortes",
+        "Interactions écologiques",
+        "Paramètres et domaines des modèles"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F08",
+      "title": "Information, perception et mémoire",
+      "group": "Information et décision",
+      "document": "docs/families/F08-information.md",
+      "status": "specified_not_implemented",
+      "primitive": "Observation ou assertion attribuée",
+      "subfamilies": [
+        "Faits observables et capteurs",
+        "Messages, canaux et propagation",
+        "Assertions, provenance et corroboration",
+        "Croyances et incertitude",
+        "Mémoire et oubli",
+        "Savoirs, apprentissage et transmission",
+        "Vues locales et visibilité"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F09",
+      "title": "Agents et décisions",
+      "group": "Information et décision",
+      "document": "docs/families/F09-agents.md",
+      "status": "specified_not_implemented",
+      "primitive": "Décision produisant une intention",
+      "subfamilies": [
+        "Objectifs et préférences",
+        "Politiques et sélection",
+        "Intentions et commandes",
+        "Plans et coordination",
+        "Rôles, allocation et coopération",
+        "Apprentissage de politiques optionnel",
+        "Contrôleurs humains ou automatiques"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F10",
+      "title": "Relations et interactions",
+      "group": "Relations et collectifs",
+      "document": "docs/families/F10-relations.md",
+      "status": "specified_not_implemented",
+      "primitive": "Lien dirigé, contextualisé et temporalisé",
+      "subfamilies": [
+        "Acteurs et liens",
+        "Dimensions de relation",
+        "Interactions et attribution",
+        "Engagements interpersonnels",
+        "Évolution, seuils et mémoire relationnelle",
+        "Structure de groupes de relations",
+        "Projection et explication des liens"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F11",
+      "title": "Société, institutions et démographie",
+      "group": "Relations et collectifs",
+      "document": "docs/families/F11-societe.md",
+      "status": "specified_not_implemented",
+      "primitive": "Appartenance, mandat, norme ou cohorte",
+      "subfamilies": [
+        "Groupes et appartenances",
+        "Rôles, positions et mandats",
+        "Normes, droits et obligations",
+        "Décisions et institutions",
+        "Pratiques, culture et transmission",
+        "Cohortes et démographie",
+        "Événements collectifs et histoire"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F12",
+      "title": "Économie et échanges",
+      "group": "Relations et collectifs",
+      "document": "docs/families/F12-economie.md",
+      "status": "specified_not_implemented",
+      "primitive": "Droit sur une ressource, engagement ou écriture",
+      "subfamilies": [
+        "Ressources, propriété et garde",
+        "Disponibilité et réservation économique",
+        "Échanges, troc et transferts",
+        "Comptes, monnaies et dettes",
+        "Contrats et obligations économiques",
+        "Prix, allocation et marchés optionnels",
+        "Livraison et logistique économique"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F13",
+      "title": "Génération et construction procédurale",
+      "group": "Composition et échelles",
+      "document": "docs/families/F13-generation.md",
+      "status": "specified_not_implemented",
+      "primitive": "Opérateur produisant un candidat sous contraintes",
+      "subfamilies": [
+        "Paramétrage et choix reproductibles",
+        "Patrons et assemblages",
+        "Opérateurs et transformations",
+        "Contraintes dures et objectifs souples",
+        "Recherche et budgets",
+        "Réalisation et chantier",
+        "Provenance et génération différée"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F14",
+      "title": "Échelles et niveaux de résolution",
+      "group": "Composition et échelles",
+      "document": "docs/families/F14-resolution.md",
+      "status": "specified_not_implemented",
+      "primitive": "Représentation avec contrat de conservation et de perte",
+      "subfamilies": [
+        "Partitions et niveaux",
+        "Agrégation et projections",
+        "Raffinement et matérialisation",
+        "Conservation, identité et engagements",
+        "Politiques de détail",
+        "Erreurs et pertes de représentation"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F15",
+      "title": "Persistance et évolution des formats",
+      "group": "Intégration et outillage",
+      "document": "docs/families/F15-persistance.md",
+      "status": "specified_not_implemented",
+      "primitive": "Enregistrement versionné ou frontière de reprise",
+      "subfamilies": [
+        "Exports de données et schémas",
+        "Snapshots et journal",
+        "Cohérence et reprise",
+        "Migrations et compatibilité",
+        "Historique et provenance",
+        "Adaptateurs de stockage"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F16",
+      "title": "Présentation et adaptateurs",
+      "group": "Intégration et outillage",
+      "document": "docs/families/F16-presentation.md",
+      "status": "specified_not_implemented",
+      "primitive": "Projection de lecture ou traduction de commande",
+      "subfamilies": [
+        "Console et inspection",
+        "Projections 2D et 3D",
+        "Rendu logiciel et animation",
+        "Interactions et commandes",
+        "Adaptateurs natifs et clients web",
+        "Accessibilité et dégradation visuelle"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    },
+    {
+      "id": "F17",
+      "title": "Validation et observabilité",
+      "group": "Intégration et outillage",
+      "document": "docs/families/F17-validation.md",
+      "status": "specified_not_implemented",
+      "primitive": "Cas de conformité, invariant, mesure ou trace",
+      "subfamilies": [
+        "Contrats et invariants",
+        "Cas analytiques et scènes",
+        "Rejeu et comparaison",
+        "Conformité multilangage",
+        "Mesures CPU, mémoire et coût",
+        "Diagnostics et traces causales",
+        "Qualité et statut des preuves"
+      ],
+      "contract_dependencies": [
+        "F00"
+      ],
+      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
+      "runtime_import_dependencies": "not fixed; capability ports first"
+    }
+  ]
+}

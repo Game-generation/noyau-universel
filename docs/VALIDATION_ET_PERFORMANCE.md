@@ -1,0 +1,78 @@
+# Validation, performances et admission des composants
+
+**Statut : protocole à implémenter.** Aucun nombre de cellules, de citoyens ou d’images par seconde n’est garanti sur Chromebook par ce document. Voir [F17](families/F17-validation.md) et [portabilité](PORTABILITE_ET_DEPENDANCES.md).
+
+## 1. Trois questions de validation
+
+Un composant doit répondre à trois questions distinctes : respecte-t-il son modèle ? S’intègre-t-il sans violer les contrats d’autres composants ? Son coût convient-il au contexte visé ? Un test de sauvegarde ne valide pas une loi physique ; une bonne cadence d’affichage ne valide pas les bilans de ressources.
+
+La référence de correction est explicitée pour chaque cas : résultat analytique, invariant, modèle indépendant, comportement conservé d’un ancien jeu ou critère statistique. L’ancien moteur ne devient pas un oracle de vérité universel. Une différence peut corriger un défaut ; elle doit alors être documentée et soumise au critère pertinent.
+
+## 2. Scènes communes
+
+| Scène | Capacités sollicitées | Propriétés recherchées |
+| --- | --- | --- |
+| S01 — Pièce sous accélération | Espace, matière, repère, champ et appui | Orientation du poids apparent ; support ; domaine du modèle |
+| S02 — Habitat posé et chute libre | Champs et conversions de repère | Réaction de sol conservée ; annulation commune dans le repère en chute libre ; marées si modèle actif |
+| S03 — Laboratoire avec porte et conduite | Assemblages, passages, réseau et tâches | Interface unique ; débit/accès invalidés à l’ouverture ; bilan de matière |
+| S04 — Atelier médiéval | Même géométrie, matériaux et processus | Pas de dépendance à catalogue SF ; travail interrompu ; produit réellement construit |
+| S05 — Relations sans carte | Identités, dates, observations et liens | Aucun import physique ; liens dirigés ; connaissance retardée ; reprise |
+| S06 — Société agrégée | Groupes, institutions, cohortes et échanges | Pas d’obligation de corps individuels ; un seul registre d’effectifs ; norme distincte de paiement |
+| S07 — Patron puis réalisation | Génération et capacités cibles | Budget borné ; échec sans objets fantômes ; plan distinct de construction |
+| S08 — Migration d’un service | Ancien fournisseur, nouveau fournisseur, reprise | Comparaison sans effets dupliqués ; transfert d’autorité ; sauvegarde restaurable |
+
+Ces scènes sont petites et paramétrables. Elles constituent un jeu de conformité, pas un nouveau produit de simulation à développer avant les composants.
+
+## 3. Invariants et essais ciblés
+
+| Risque | Épreuve significative |
+| --- | --- |
+| Double dépense | Deux travaux demandent la même quantité limitée ; un seul engagement valide ou partage explicite |
+| Effet dupliqué | Même commande/reçu livré deux fois, avec sauvegarde entre les livraisons |
+| Temps dépendant du dessin | Même journal de commandes avec rendu absent, lent, rapide et irrégulier |
+| Lecture causale | Multiplier les consultations sans changer la trajectoire ni les tirages de simulation |
+| Avance trop longue | Un contact ou une pénurie survient avant la cible ; toutes les propositions couplées s’arrêtent à la frontière |
+| Arrondi causal | Deux dates proches non commutatives deviennent ambiguës ; refus, affinement ou politique annoncée |
+| Perte de stock au raffinement | Somme des enfants et quantités en transit comparées au parent ; sources/pertes explicites |
+| Individus réinventés | Rencontrer une identité, agréger puis détailler ; identité, engagements et faits protégés conservés |
+| Monde omniscient | Un fait privé ne modifie pas les décisions d’un acteur non informé |
+| Dépendance cachée | Import et exemple autonome avec seulement les capacités requises et fournisseurs minimaux |
+| Panne de module | Erreur avant engagement sans état partiel ; indisponibilité distincte de mode simple |
+| Transformation mécanique | Changement de masse sur corps actif refusé ou traité par politique conservatrice déclarée |
+| Reprise incomplète | Arrêt pendant tâche, réserve ou message en transit ; reprise sans oubli ni double effet |
+
+Les tests doivent inclure les frontières et cas négatifs du contrat, pas seulement répéter l’implémentation. Une simple valeur calculée une fois ne remplace pas un test de conservation sur un parcours composé.
+
+## 4. Profils de conformité
+
+**E — Exact discret** : comparer états canoniques, identifiants, ordre, réservations et effets. Même entrée, modèles et versions doivent produire la même sortie dans la matrice annoncée.
+
+**N — Numérique tolérant** : déclarer tolérances absolues/relatives, domaine d’entrée, erreurs de conservation et événements aux seuils. Comparer plusieurs pas pertinents lorsqu’une incertitude sur l’intégration le justifie. Ne pas accepter une position finale proche si les collisions ou conséquences diffèrent illicitement.
+
+**S — Statistique** : préciser la grandeur étudiée, les échantillons, le critère choisi à l’avance et les limites. Une variation statistiquement acceptable ne permet pas de modifier des identités déjà déterminées ou de perdre des stocks exacts.
+
+Le passage Python/Nim réutilise les mêmes entrées et vecteurs de conformité. Les optimisations sont comparées avec les options de compilation, types, tolérances et versions. Les garanties ne dépassent jamais les configurations effectivement vérifiées.
+
+## 5. Protocole Chromebook
+
+Le premier relevé renseigne modèle de processeur, architecture, mémoire disponible, environnement Linux, interpréteur, compilateur éventuel, mode d’alimentation et définition de l’affichage utilisé. Les résultats de la machine de développement sont publiés séparément.
+
+Mesurer séparément : démarrage/import, lecture des définitions, construction d’un état, avance sans rendu, pics d’activité, sauvegarde/reprise, projections et dessin. Mesurer durée médiane, percentile élevé défini, mémoire maximale, tailles de files/caches, nombre de composants actifs et retard accumulé. Les seuils de confort sont fixés après la première mesure de référence, puis conservés pour évaluer les évolutions ; ils ne sont pas ajustés rétrospectivement pour faire passer un lot.
+
+Faire varier une dimension à la fois : grille 1 m/0,5 m à scène physique identique ; monde dense/creux ; liens rares/denses ; réseau au repos/actif ; événements clairsemés/simultanés ; petit/grand historique. Le nombre théorique de cellules adressables ne doit pas être confondu avec le nombre réellement alloué.
+
+Le protocole vérifie l’exécution sans contexte graphique et sans réseau. Il ne prétend pas désactiver le compositeur de ChromeOS : la contrainte du composant est de ne pas dépendre d’un GPU de calcul ou d’une accélération de dessin pour son usage minimal.
+
+## 6. Optimiser après avoir identifié le coût
+
+L’ordre proposé est : réduire le travail inutile ; améliorer les index et la représentation ; traiter par lots ; séparer le froid et l’actif ; ajuster les modèles de résolution explicitement ; porter une boucle mesurée ; paralléliser les tâches indépendantes. Les gains sont rapportés avec leurs effets sur mémoire, précision et maintenance.
+
+Une optimisation qui change le modèle est une nouvelle configuration, pas une accélération transparente. Les résultats avec agrégation de population ne sont pas comparés à un modèle individuel comme s’il s’agissait du même calcul.
+
+## 7. Preuves et intégration à l’outillage
+
+Chaque livraison conserve la version du code, les paramètres, entrées, graines/états pertinents, environnement, commandes réellement exécutées, résultats et limites. Les rapports distinguent proposé, exécuté, réussi, échoué et non testé. Les preuves historiques du Vaisseau et du Germe restent des preuves de ces instantanés ; elles ne certifient pas le nouveau noyau.
+
+Un adaptateur **Omnitest** pourra ultérieurement lancer les commandes de conformité et de mesure. Le format de sortie et les codes de retour seront documentés ; le noyau ne dépendra pas d’Omnitest pour être importé. Aucun serveur ni campagne payante ne sont requis par ce plan.
+
+Un lot est admis lorsque son usage autonome, ses garanties et ses limites sont démontrés. Il n’est pas nécessaire d’ajouter une campagne exhaustive à une modification documentaire ; pour le présent lot, la vérification porte sur les liens, l’inventaire, la cohérence des plans et la publication des documents.

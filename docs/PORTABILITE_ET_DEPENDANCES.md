@@ -1,0 +1,166 @@
+# Portabilité, dépendances et exécution sur CPU
+
+**Statut :** stratégie proposée, 26 décembre 2026. Aucune performance sur le Chromebook de Quentin n'est encore établie par ce document. Les technologies citées sont des options documentées ; leur présence dans cette liste ne signifie pas qu'elles sont déjà installées ou imposées au projet.
+
+## 1. La contrainte de départ
+
+Le noyau et les composants de simulation doivent s'exécuter sur CPU, sans GPU de calcul et sans contexte graphique. La cible prioritaire est un environnement Linux utilisable sur Chromebook ARM64. Les capacités et restrictions du modèle exact restent à mesurer. Le fonctionnement hors ligne et une interface de commande locale constituent la voie de base ; un navigateur peut être un client, sans devenir le lieu obligatoire de la simulation.
+
+Il faut distinguer la simulation, le dessin et l'environnement de bureau. Un composant peut ne demander aucun GPU alors que le compositeur du système utilise le circuit graphique intégré pour afficher une fenêtre. L'exigence contrôlable du projet est l'absence de dépendance à une accélération GPU pour ses calculs et la disponibilité d'une présentation modeste adaptée au CPU.
+
+Cette contrainte favorise les états creux, les événements, les caches invalidés explicitement et les populations agrégées lorsque le contrat le permet. Elle ne justifie pas une baisse silencieuse de la précision ou une modification des règles selon la charge de la machine.
+
+## 2. Séparer quatre formes de portabilité
+
+| Forme | Engagement visé | Ce qu'elle ne garantit pas seule |
+| --- | --- | --- |
+| Portabilité du modèle | Les unités, états, règles et invariants sont décrits indépendamment du langage | Un programme compilable dans tous les langages |
+| Portabilité des données | Une sauvegarde et des vecteurs d'essai sont lisibles par plusieurs implémentations | Une reprise si un consommateur ignore des capacités nécessaires |
+| Portabilité de l'interface | Un fournisseur compatible peut remplacer un autre | Une compatibilité binaire entre processeurs différents |
+| Portabilité du comportement | Les résultats respectent un profil de conformité annoncé | L'identité bit à bit de tout calcul flottant |
+
+La première livraison doit investir dans les deux premières formes et dans de petites interfaces. Une implémentation dans un autre langage pourra alors être traduite et vérifiée morceau par morceau. Générer automatiquement une deuxième version de tout le moteur avant d'en avoir stabilisé les contrats créerait deux bases mouvantes à maintenir.
+
+## 3. Python comme référence, Nim sur les besoins mesurés
+
+**Hypothèse de travail :** commencer par des composants de référence en Python et leur bibliothèque standard. Le choix sert la lisibilité et la rapidité de vérification. Il ne prétend pas que Python atteindra tous les volumes souhaités. Le moteur de référence doit rester sans interface graphique, sans dépendance de modèle IA et sans import des applications clientes.
+
+Nim peut ensuite fournir certains composants ou certaines boucles coûteuses. Son compilateur sait produire du C, compilé par l'outil de la plateforme [S1], et son manuel documente les mécanismes d'import/export vers C [S2]. Cela ouvre une voie d'interopérabilité ; cela ne dispense pas de choisir le compilateur, les options, le mode de gestion mémoire et les plateformes réellement testées.
+
+L'ordre proposé est : profiler un scénario représentatif, déterminer le calcul dominant, stabiliser son contrat, conserver une référence lisible, porter ce calcul, puis comparer coût et résultats. Le gagnant peut être une meilleure structure de données en Python. Une traduction est acceptée pour un bénéfice mesuré et un coût de maintenance raisonnable.
+
+Les API publiques évitent de dépendre d'un héritage complexe Python, de pointeurs internes Nim, d'une boucle d'événements graphique ou d'une représentation de données spécifique à un fournisseur. Les deux langages peuvent néanmoins utiliser des représentations internes différentes.
+
+## 4. Types et conventions à fixer avant le portage
+
+Les contrats F00 décrivent explicitement les largeurs et plages des entiers échangés, le signe, les unités, les règles d'arrondi et le traitement des dépassements. Un entier Python arbitrairement grand n'autorise pas une valeur hors de la plage du contrat. Un entier natif dont la largeur dépend de l'architecture n'est pas un format d'échange.
+
+Les identifiants sont opaques et stables. Leur format ne dépend ni d'une adresse mémoire ni d'un numéro d'index dans une liste affichée. Les quantités exactes, par exemple un nombre d'objets ou une monnaie à subdivision fixée, peuvent être représentées par des entiers bornés avec une échelle explicite. Une quantité continue précise son domaine, son unité et sa tolérance.
+
+Le temps logique utilise une représentation définie par le profil : compteur d'unités exactes, fraction rationnelle ou autre encodage spécifié. Une durée de 1/120 s est représentable comme choix de profil, sans devenir une limite universelle de résolution. On ne déduit pas la durée simulée du nombre d'images affichées.
+
+Pour les collections, le contrat précise quand l'ordre est significatif. Il impose un ordre stable pour les effets qui peuvent se concurrencer : événements simultanés, demandes sur un stock insuffisant, réductions numériques. Une table associative ne doit pas décider accidentellement du bénéficiaire d'une ressource.
+
+## 5. Trois profils de reproductibilité
+
+| Profil | Applications typiques | Critère de conformité |
+| --- | --- | --- |
+| **E — Exact discret** | Identités, compteurs, réservations, ordre d'événements, règles discrètes | Même état canonique et même suite d'effets observables pour les mêmes entrées et versions |
+| **N — Numérique tolérant** | Trajectoires, diffusion, débits ou bilans approchés | Erreurs absolues/relatives, conservation et seuils acceptés, explicitement définis par scénario |
+| **S — Statistique** | Certains modèles agrégés de population ou distributions procédurales | Critères statistiques et invariants définis à l'avance, sur un protocole reproductible |
+
+Un composant annonce son profil et les conditions qui le rendent applicable. Une application peut combiner les trois, mais doit déclarer comment elle transforme un résultat numérique en événement discret. Une petite erreur de trajectoire près d'un seuil de collision peut changer la suite des événements : une simple tolérance sur la position finale ne suffit donc pas à valider ce couplage.
+
+Le profil E ne se réduit pas à enregistrer une graine. Il faut aussi fixer les données de définition, les versions de règle, les règles d'égalité, l'ordre des opérations et les frontières de concurrence. Pour les nombres pseudo-aléatoires destinés au jeu, utiliser un générateur établi, versionné, avec des flux séparés par domaine et un état sauvegardable. Les vecteurs de conformité doivent couvrir les sorties consommées par chaque contrat. Cette exigence de reproductibilité n'attribue aucune propriété cryptographique au générateur.
+
+Le profil N ne promet pas l'égalité bit à bit entre toutes les architectures ou bibliothèques mathématiques. Les options de compilation qui modifient les opérations flottantes doivent être déclarées ; une optimisation ne devient pas transparente parce qu'elle porte le même nom de fonction. Le profil S n'autorise pas à remplacer une identité persistante par une personne réinventée à chaque zoom.
+
+## 6. Échanges de données lisibles d'abord
+
+JSON UTF-8 est un premier candidat pour les définitions, snapshots modestes et vecteurs de conformité. La RFC 8259 donne les règles du format et signale les limites d'interopérabilité des nombres ; notamment, `NaN` et les infinis ne sont pas des nombres JSON, et la plage entière communément exacte est limitée par les lecteurs utilisant le binaire64 [S3].
+
+Le profil d'échange du projet doit donc imposer :
+
+- les identifiants et grands entiers encodés en chaînes décimales si leur plage dépasse l'interopérabilité choisie ;
+- les durées exactes accompagnées de leur échelle, ou d'un numérateur et dénominateur définis ;
+- les unités et repères présents dans le schéma, pas devinés depuis un nom de champ ;
+- le rejet des valeurs non finies et des clés répétées ;
+- la distinction entre champ absent, valeur nulle, valeur inconnue et zéro ;
+- les limites de taille, profondeur, quantité d'éléments et longueur des chaînes ;
+- une version d'enveloppe, de schéma et de modèle pour chaque contenu persistant.
+
+Le module JSON de Python accepte certains écarts par défaut, dont les nombres non finis et les noms répétés ; le codec du projet devra appliquer son profil strict explicitement [S4]. Sérialiser des objets Python arbitraires ne fournit pas un format de sauvegarde multilangage.
+
+Un exemple de donnée temporelle serait `{"ticks":"9007199254740993","ticks_per_second":"120"}` : les chaînes conservent les entiers sans supposer la précision du lecteur. Cet exemple illustre une règle d'encodage, pas un schéma final. Les matrices volumineuses pourront employer plus tard un format binaire documenté ; leur ajout exige d'abord une mesure du coût réel de JSON et une description de leur ordre, type, alignement et boutisme.
+
+L'évolution des schémas distingue ajouts optionnels, changement de sens et rupture. Les lecteurs refusent les capacités indispensables inconnues. Ils peuvent préserver des extensions opaques seulement si leur contrat garantit qu'elles ne compromettent pas les calculs qu'ils poursuivent.
+
+## 7. Trois chemins d'interopérabilité
+
+### A. Bibliothèque appelée dans le même langage
+
+C'est le premier chemin : fonctions et composants Python, contrats simples, imports limités à leurs dépendances effectives. La console, le rendu et les applications construisent la composition. Les tests de conformité restent accessibles sans installer une interface graphique.
+
+### B. Interface native C par lots
+
+Une interface C future permettra de relier Python, Nim et d'autres clients. Python dispose de `ctypes` pour appeler des bibliothèques partagées et représenter des types compatibles C [S5]. Le choix final entre ce mécanisme et une autre liaison dépendra des besoins constatés.
+
+Le contrat binaire devra fixer les points suivants avant publication :
+
+| Sujet | Règle à documenter |
+| --- | --- |
+| Version | Numéro d'ABI, taille des structures, capacités négociées |
+| Données | Types de largeur fixe, disposition et alignement documentés |
+| Mémoire | Qui alloue, qui libère, durée de validité et mutabilité des buffers |
+| Identités | Handles opaques avec détection des références périmées |
+| Erreurs | Codes et détail récupérable ; aucune exception ne traverse la frontière |
+| Concurrence | Réentrance, fil propriétaire, autorisations de lecture et mutation |
+| Transfert | Lots de cellules, liens ou événements ; éviter un appel natif par attribut |
+| Ressources | Fermeture explicite et reprise après échec de création partielle |
+
+Les objets gérés par un ramasse-miettes ne traversent pas directement cette frontière. Un pointeur « sans copie » n'est permis que si sa durée de vie, sa stabilité et les accès concurrents sont maîtrisés. Les callbacks sont limités aux besoins démontrés ; ils compliquent la réentrance et la gestion des erreurs.
+
+Une ABI C commune ne produit pas un binaire universel. Chaque plateforme nécessite une construction compatible avec son architecture et son système ; la matrice de distribution doit distinguer Linux ARM64, Linux x86-64 et les autres cibles effectivement validées.
+
+### C. Processus séparé et protocole local
+
+Un protocole local JSONL peut servir aux outils, à l'isolement ou à un client dans un autre langage. Il doit annoncer sa version, borner la taille des messages, identifier commandes et réponses et gérer annulation, arrêt, reprise et saturation. Il n'est pas approprié pour envoyer chaque cellule plusieurs dizaines de fois par seconde sans mesurer ce coût.
+
+Ce mode est une option d'adaptation, pas une obligation de serveur. WebAssembly ou une exécution dans le navigateur restent des ports ultérieurs possibles. Ils ne doivent pas dicter aujourd'hui les types de sauvegarde ni bloquer la console native.
+
+## 8. Dépendances par couche
+
+| Couche | Proposition initiale | Dépendances supplémentaires possibles | Condition d'adoption |
+| --- | --- | --- | --- |
+| Contrats et premières familles | Python et bibliothèque standard | Aucune par défaut | Exemples autonomes et imports séparés |
+| Tests initiaux | Outils de test standard | Outil spécialisé si besoin concret | Gain démontré, pas une obligation pour utiliser le moteur |
+| Persistance | Export/import indépendant | SQLite via adaptateur | Profil de reprise et transactions définis |
+| Optimisation | Référence CPU scalaire | Nim et chaîne C pour les modules retenus | Profilage, conformité et construction ARM64 |
+| Présentation | Terminal et export de vues | Qt/PySide en rendu logiciel, client web optionnel | Installation et charge vérifiées sur machine cible |
+| Algorithmes spécialisés | Contrats et implémentations minimales | Bibliothèque numérique ou solveur ciblé | Besoin, licence, taille, coût et absence de GPU obligatoire vérifiés |
+| IA de décision | Règles et fonctions locales | Adaptateur ML ou LLM optionnel | Aucun besoin pour charger ou faire progresser le monde |
+
+SQLite est un candidat intéressant parce que son format de fichier est portable entre architectures et qu'il fournit des transactions [S6, S7]. Un fichier en cours d'utilisation ne doit cependant pas être copié arbitrairement comme s'il s'agissait nécessairement d'un instantané cohérent ; l'adaptateur devra définir la procédure de sauvegarde.
+
+Qt documente une voie de dessin raster sur CPU, notamment `QRasterWindow` [S8]. Cela justifie d'examiner cette option, sans garantir la disponibilité de paquets PySide adaptés au Chromebook ni une cadence d'affichage donnée. L'adaptateur Qt ne doit pas être importé par F00 à F15.
+
+Chaque dépendance adoptée fait l'objet d'une fiche : rôle, version ou plage compatible, plateformes testées, licence, alternative, coût d'installation et justification. Les dépendances de développement et les options graphiques restent séparées de l'installation minimale. Aucun moteur graphique, modèle IA, service distant ou accélérateur matériel ne devient un prérequis implicite.
+
+## 9. Mesurer ce qui compte sur le Chromebook
+
+Le premier profil matériel sera une mesure, pas une supposition. Il indiquera processeur, architecture, mémoire disponible, système Linux, versions d'interpréteur ou de compilateur, mode d'alimentation et processus concurrents pertinents. Les résultats d'une machine de développement plus puissante ne seront pas présentés comme une validation de cette cible.
+
+La campagne distingue import à froid, chargement, avancement sans affichage, sauvegarde et présentation. Elle mesure durée totale, distribution du coût des étapes, maximum de mémoire, nombre d'objets ou de liens actifs, longueur des files et fréquence des dépassements. Une horloge monotone de mesure, comme `perf_counter_ns` en Python, sert à chronométrer l'exécution [S9] ; elle ne décide jamais de l'histoire simulée.
+
+Les jeux d'essai couvrent un petit monde dense, un grand monde creux, une population sociale sans géométrie, un réseau fortement connecté et un épisode de forte activité. Les budgets et seuils de confort sont fixés après la première campagne sur le matériel cible. On rapporte médiane et percentile élevé, par exemple p95, avec le protocole et le nombre d'observations ; aucun nombre de citoyens « garanti » ne précède cette mesure.
+
+Pour maîtriser le coût : ne calculer que les zones actives, demander aux processus leur prochaine échéance, borner les files et caches, regrouper les accès aux données, conserver les résultats dérivés tant que leurs entrées n'ont pas changé. Un dépassement ralentit ou suspend proprement l'avancement ; il ne supprime pas des événements ni des stocks.
+
+Le parallélisme vient après la correction du parcours scalaire. Les travaux indépendants peuvent être distribués, mais la validation des effets suit un ordre déterminé. Les optimisations SIMD restent optionnelles et possèdent une voie CPU générale. Les performances ne doivent pas dépendre d'un seul jeu d'instructions.
+
+## 10. Plan de mise en œuvre de la portabilité
+
+| Lot | Livraison | Critère d'acceptation |
+| --- | --- | --- |
+| P1 — Contrats | Types, unités, erreurs, profils E/N/S et enveloppes de données | Un lecteur peut implémenter un consommateur sans lire les classes internes |
+| P2 — Référence | Premiers composants Python et vecteurs de conformité | Exécution hors ligne sans fenêtre, GPU ni famille inutile |
+| P3 — Matériel | Campagne reproductible sur Linux ARM64 et machine de développement | Mesures distinctes, environnement décrit et limites publiées |
+| P4 — Deuxième langage | Un composant Nim choisi après profilage | Entrées communes, sorties conformes et gains documentés |
+| P5 — Liaison native | ABI minimale par lots et client d'essai | Propriété mémoire, erreurs et répétitions validées |
+| P6 — Distribution | Paquets minimaux et options indépendantes | Installation et sauvegardes testées sur la matrice annoncée |
+
+Il n'est pas nécessaire d'attendre P6 pour développer un jeu. Dès P2, l'application peut utiliser les contrats et une référence simple. Le remplacement ultérieur suit le guide d'intégration progressive ; l'application n'a pas à réécrire ses règles pour profiter d'un calcul porté en Nim.
+
+## Sources techniques primaires
+
+Sources consultées le 26 décembre 2026. Elles documentent des possibilités techniques ; les choix de conception et les critères de recette restent ceux proposés dans ce document.
+
+- **S1 — Nim :** [Compiler User Guide](https://nim-lang.org/docs/nimc.html), compilation C et chaîne native.
+- **S2 — Nim :** [Manual, Foreign Function Interface](https://nim-lang.org/docs/manual.html#foreign-function-interface), contrats avec C et pragmas d'export.
+- **S3 — IETF :** [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html), format JSON et interopérabilité des nombres.
+- **S4 — Python :** [JSON, conformité et interopérabilité](https://docs.python.org/3/library/json.html#standard-compliance-and-interoperability).
+- **S5 — Python :** [ctypes](https://docs.python.org/3/library/ctypes.html), appels vers bibliothèques partagées.
+- **S6 — SQLite :** [Single-file Cross-platform Database](https://www.sqlite.org/onefile.html).
+- **S7 — SQLite :** [SQLite Is Transactional](https://www.sqlite.org/transactional.html).
+- **S8 — Qt :** [QRasterWindow](https://doc.qt.io/qt-6/qrasterwindow.html), rendu raster sur CPU.
+- **S9 — Python :** [time.perf_counter_ns](https://docs.python.org/3/library/time.html#time.perf_counter_ns), mesure de durée d'exécution.
