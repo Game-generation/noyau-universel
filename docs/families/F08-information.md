@@ -1,6 +1,8 @@
 # F08 — Information, perception et mémoire
 
-**Statut : proposition de conception et plan de développement.** Cette famille définit des mécanismes explicites de circulation et d'interprétation de l'information ; elle n'impose pas de modèle psychologique universel ni de moteur de langage.
+**Statut : tranches assertion et livraison C03b implémentées, API expérimentale ; extensions proposées.** Cette famille définit des mécanismes explicites de circulation et d'interprétation de l'information ; elle n'impose pas de modèle psychologique universel ni de moteur de langage.
+
+[C03b](../C03B_AVIS_DIFFERES.md), version `0.1.0a15`, fournit `noyau.information` et `noyau.information_delivery`. Les assertions, leurs avis adressés et le registre de réceptions restent distincts. Trois instants dans une même horloge délimitent le premier profil : fait rapporté ≤ émission ≤ réception. La vue reçue n’expose aucun avis en transit ; la sauvegarde complète est une vue d’hôte. Les effets sont facultatifs, versionnés et publiés avec la réception. Aucun moteur de perception, arbitrage de vérité, oubli ou réseau de communication n’est ajouté.
 
 ## 1. Responsabilité et sous-familles
 
@@ -83,7 +85,7 @@ Les résumés agrégés d'une population peuvent conserver une distribution de c
 | **F08.4** | Mémoire, rétention et rappel borné | F08.3 ; port F15 facultatif | Oubli reproductible ; provenance du résumé ; limites mémoire observables |
 | **F08.5** | Adaptateurs de perception et de transmission | Ports F02/F06/F09/F10/F11 selon exemple | Exécution autonome inchangée ; erreur claire si le profil exige un port manquant |
 
-**Convergence progressive avec les relations.** C03a valide un lien statique de F10.1 sans F08. L’étape C03b ajoute une assertion et un avis à réception différée ; elle n’exige ni perception physique, ni moteur de croyance, ni institution complète. Son scénario sépare la date du fait, l’émission et la réception, recharge un message en transit et répète sa livraison sans appliquer deux fois l’effet promis. Une réception ne modifie un lien que si une règle relationnelle déclarée la prend en compte.
+**Convergence progressive avec les relations.** C03a valide un lien statique de F10.1 sans F08. La livraison [C03b](../C03B_AVIS_DIFFERES.md) ajoute une assertion et un avis à réception différée ; elle n’exige ni perception physique, ni moteur de croyance, ni institution complète. Son scénario sépare la date du fait, l’émission et la réception, recharge un message en transit et répète sa livraison sans appliquer deux fois l’effet promis. Une réception ne modifie un lien que si une règle relationnelle déclarée la prend en compte.
 
 La diffusion d’une information ne suit pas le bilan d’un transfert matériel : l’émetteur peut conserver ce qu’il sait après réception par le destinataire. Ce sont deux invariants de domaine distincts, même si les deux opérations réutilisent une enveloppe datée ou un protocole de résultat. Le noyau commun ne doit pas les confondre.
 

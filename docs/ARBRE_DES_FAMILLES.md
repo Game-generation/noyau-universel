@@ -1,6 +1,6 @@
 # Arbre des familles de briques
 
-**Version documentaire 0.7 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
+**Version documentaire 0.8 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
 
 ## Comment lire l’arbre
 
@@ -11,6 +11,8 @@ La structure ci-dessous et le [catalogue JSON](../catalogue/familles.json) dési
 La tranche [C04a](C04A_MECANIQUE_ELEMENTAIRE.md) fournit maintenant une partie de F04 : état de masse/vitesse, forces, impulsions et accélérations uniformes, intégration bornée. [C04b](C04B_APPUI_ET_DEPLACEMENT.md) y ajoute un appui horizontal infini explicitement déclaré et le raccord au déplacement contrôlé, avec adaptateur graphique facultatif. Contacts généraux, appuis finis et rotations restent des capacités distinctes ; la présence de leurs noms ne vaut pas implémentation.
 
 [C05a](C05A_STOCKS_ET_TRANSFERTS.md) ajoute les réserves à capacité et les transferts locaux exacts, au croisement de F03 et du transport discret F05. Le réseau de conduites, les conversions de F06 et les réservations temporelles ne sont pas nécessaires à cette brique et restent des capacités distinctes.
+
+Le chantier **C04c — Déplacements prescrits dans le temps** est prévu après C03b dans le [plan d’avancement](PLAN_AVANCEMENT.md). Il donnera des règles de progression en coordonnées et temps pour des mobiles entiers ; il appartient à la cinématique F04 et au temps F01. Les contrôles spatiaux F02/C02d et les demandeurs F06/F09 se raccordent selon le profil. Cette entrée est un plan, pas une nouvelle capacité déjà livrée.
 
 ## Arbre détaillé
 
@@ -89,6 +91,8 @@ La tranche [C04a](C04A_MECANIQUE_ELEMENTAIRE.md) fournit maintenant une partie d
   - Cinématique et pose.
 
   - Translations prescrites et rencontres continues C02d.
+
+  - Déplacements datés et profils de locomotion C04c, prévus après C03b.
 
   - Champs et gravitation.
 
@@ -365,6 +369,7 @@ Ces granularités ne doivent pas être confondues. Un bloc de 6 × 3 × 2 m peut
 | Porte | F02 possède la connectivité ; F03 la construction ; F04 les contraintes ; F11 les droits si le profil les active |
 | Forme et placement | F16 porte l’apparence ; F02 interroge des volumes d’occupation explicitement fournis ; le profil choisit quels recouvrements bloquent ; les droits et ressources restent chez leurs propriétaires |
 | Mouvement et interaction | F04 vérifie le trajet prescrit ; F03/F06 configurent les effets provoqués ou acceptés ; C02d prépare déplacement coordonné, remplacement ou pénétration sans imposer de loi matérielle |
+| Déplacement daté | F04 calcule une trajectoire selon une règle et F01 fournit les dates ; F02 contrôle l’espace si activé ; F06 suit l’activité et F09 choisit éventuellement la destination ; une seule autorité publie la pose |
 | Transformation et identité | Le remplacement C02d exige des substituts et une provenance ; F03, F06 et les autres propriétaires doivent fournir séparément matière, contenance, dommage ou ressources concernés |
 | Travail | F09 choisit une intention ; F06 exécute le procédé ; le propriétaire de stock réserve et consomme |
 | Relation et connaissance | F10 détient le lien du modèle ; F08 détient ce qu’un acteur en sait ou en croit |
@@ -381,3 +386,7 @@ Les univers, styles graphiques, noms, catalogues d’objets, arbres technologiqu
 Une simulation de météorologie avancée, de chimie détaillée, de médecine ou de navigation spécialisée peut fournir une nouvelle capacité dans une famille existante ou justifier une extension distincte. La présente taxonomie ne promet pas leur implémentation. L’examen d’une nouvelle famille exige une responsabilité autonome, au moins deux contextes utiles et des interfaces dont les limites sont testables.
 
 L’exécution distribuée, le multijoueur et le rendu GPU restent des extensions possibles. Le premier chemin utile est local, CPU, importable et inspectable sans navigateur.
+
+## Information reçue et influence explicite — C03b
+
+[C03b](C03B_AVIS_DIFFERES.md) implémente une tranche de F08.1–2 : assertions attribuées, avis adressés, réception datée et reprise. Son adaptateur relationnel implémente une tranche de F10.2. La file F01 et le propriétaire C01 sont réutilisés ; un avis n’est pas une commande dont la révision serait anticipée. La réception construit cette commande à l’arrivée, puis publie les états concernés ensemble. F08 reste utilisable sans F10, espace, mécanique, agent ou interface. Perception, croyance, réputation, oubli et institutions restent des capacités distinctes.

@@ -4,6 +4,8 @@
 
 [C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) livre une première convergence entre capacités, règle et effets : une demande de translation peut déplacer une cible, la remplacer explicitement ou la pénétrer. Les changements géométriques sont préparés ensemble ; tout refus laisse l'état courant intact. Le protocole est local, sans travail écoulé, énergie consommée ni reprise durable. Fragmentation, contenance, dommage et processus biologiques peuvent réutiliser cette séparation des responsabilités, avec leurs propres états et contrats.
 
+**Déplacement prévu après C03b.** Le futur lot C04c fournit les règles de progression en coordonnées/temps. F06 peut suivre ce déplacement comme une activité avec demande, attente, interruption et résultat, sans refaire le calcul de trajectoire. Cette composition est facultative : le premier mobile daté doit aussi répondre directement à l’hôte. Voir le [plan C04c](../PLAN_AVANCEMENT.md).
+
 ## 1. Rôle et frontières
 
 F06 porte le contrat d'une **action réalisable** : conditions, moyens, durée ou travail, ressources, effets et issues. Elle suit son exécution. F09 peut décider d'entreprendre l'action ; un joueur ou un script peut aussi la commander directement. F03 détient les stocks matériels ; F05 fournit les flux nécessaires ; F11 peut contrôler un droit ; F12 peut régler un paiement. F06 coordonne ces contributions selon une recette explicite.
@@ -97,6 +99,7 @@ Les fournisseurs doivent pouvoir être remplacés à un point sûr : aucune éta
 | --- | --- | --- | --- |
 | **F06.1 — Capacités et transitions** | Schémas d'action, états et résultats ; exécution pure | F00 | Précondition échouée sans effet ; capacités manquantes nommées ; application idempotente |
 | **F06.2 — Activités et temps** | Progression, rendez-vous, pause et reprise | F06.1 ; F01 | Même résultat avec découpage temporel équivalent ; pause ne produit rien ; calendrier distinct de la durée de recette |
+| **F06.2a — Raccord au déplacement C04c (prévu)** | Suivi d’une consigne, attente, pause/reprise et résultat d’arrivée | Port d’exécution C04c et dates F01 ; F09 facultatif | Acceptation distincte d’arrivée ; pause sans chemin parcouru ; changement de consigne sans double exécution ; aucune seconde pose chez F06 |
 | **F06.3 — Réservations et effets coordonnés** | Stocks, outils et emplacements réservés ; publication atomique | F06.2 ; port transactionnel de ressources (F03.2 ou hôte) ; port spatial uniquement pour les tâches situées | Deux tâches ne dépensent pas le même stock ; annulation conserve consommations et déchets ; conflit de révision sans effet partiel |
 | **F06.4 — Plans et alimentation variable** | Étapes, dépendances, service réseau et interruption | F06.3 ; F05 si activé | Machine suspendue en panne ; reprise correcte ; parallélisme sans double utilisation d'outil ; boucle instantanée détectée |
 | **F06.5 — Recettes réutilisables et migration** | Atelier médiéval, maintenance SF, service abstrait et transfert d'activité | F06.1–4 ; F15 pour reprise persistante | Même contrat utilisé dans les trois contextes ; sauvegarde au milieu d'une étape ; changement de fournisseur sans duplication de produit |

@@ -1,10 +1,12 @@
 # F15 — Persistance, versions et reprise
 
-**Statut : proposition de conception et plan.** F15 permet de conserver et restaurer une composition sans imposer un stockage unique aux familles. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [l'intégration](../INTEGRATION_PROGRESSIVE.md) et [les formats portables](../PORTABILITE_ET_DEPENDANCES.md).
+**Statut : codec et reprises bornées C01/C03b disponibles ; migrations et stockage durable à développer.** F15 permet de conserver et restaurer une composition sans imposer un stockage unique aux familles. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [l'intégration](../INTEGRATION_PROGRESSIVE.md) et [les formats portables](../PORTABILITE_ET_DEPENDANCES.md).
 
 **Tranches disponibles :** codec JSON exact borné et export/import versionné d’une file d’échéances dans [C01a](../C01A_FONDATIONS.md), puis état et reçus de commandes d’un propriétaire dans [C01b](../C01B_COMMANDES.md). [C01c](../C01C_LIVRAISON_ET_REPRISE.md) ajoute un point de reprise commun, y compris entre traitement et acquittement, avec contrôles des correspondances entre file et résultats. Cela couvre des parties de F15.1–2 ; la composition de plusieurs propriétaires métier, un journal durable, les migrations et la résistance aux interruptions de stockage restent à développer.
 
 **C01e sépare les caches d’exécution du format sauvegardé :** les index et fragments immuables sont reconstruits en isolation depuis les données importées, et publiés seulement après validation exhaustive de l’ensemble. Les schémas restent en version 1, les exports sont des copies fraîches et les budgets incluent toujours le futur acquittement. Voir [le rapport](../C01E_EXECUTION_ET_BUDGETS.md).
+
+[C03b](../C03B_AVIS_DIFFERES.md) ajoute une reprise cohérente des avis en transit, de leurs réceptions et de l’effet facultatif. Les liens entre la file, l’inbox et les reçus sont vérifiés sans rappeler la règle d’effet. Réception et acquittement sont ici une publication commune. Cet instantané sérialisable ne constitue pas un stockage durable ; le format et les limites sont décrits dans le guide.
 
 ## 1. Responsabilité et sous-familles
 

@@ -14,7 +14,9 @@ F09 transforme une vue limitée de la situation en intentions et propositions d'
 - **Apprentissage** : adaptation de paramètres ou acquisition d'une compétence selon une règle déclarée.
 - **Contrôle extérieur** : commande du joueur, décision scriptée, conseiller externe et reprise par une politique locale.
 
-F09 ne simule ni les forces d'un déplacement, ni la fabrication d'un objet, ni les relations entre personnes. Elle demande ces opérations à F02/F04, F06 ou F10. Une capacité annoncée est une possibilité à vérifier au moment de l'action ; elle n'est pas une garantie que l'environnement restera identique.
+F09 ne simule ni les forces d'un déplacement, ni la fabrication d'un objet, ni les relations entre personnes. Elle demande ces opérations à F04 pour l’exécution du déplacement, F02 pour les requêtes spatiales, F06 pour les processus ou F10 pour les relations. Une capacité annoncée est une possibilité à vérifier au moment de l'action ; elle n'est pas une garantie que l'environnement restera identique.
+
+**Locomotion après C03b.** Le chantier prévu C04c permet à un individu ou tout autre mobile de suivre une règle de déplacement dans le temps. Il ne demande pas d’agent F09 : joueur, script et automate pourront utiliser la même consigne. F09 peut choisir une destination ou changer d’intention ; le fournisseur C04c reste responsable du mouvement réalisé. Une intention « arriver » n’est pas un avis d’arrivée. Voir le [plan et ses étapes](../PLAN_AVANCEMENT.md).
 
 ## 2. Granularité minimale
 
@@ -78,6 +80,7 @@ Les premières politiques seront petites, déterministes et inspectables. Leur r
 | --- | --- | --- | --- |
 | **F09.1** | Agent minimal, automate, vue et proposition | F00, port temporel F01 pour les réveils | Fonctionnement sans monde spatial ; commande refusée sans effet ; réveils reproductibles |
 | **F09.2** | Intentions persistantes et exécution asynchrone | F09.1, port de processus F06 facultatif | Acceptation distincte d'achèvement ; reprise d'une tâche ; interruption et résultat tardif correctement traités |
+| **F09.2a — Raccord à C04c (prévu)** | Demande de destination, suivi d’arrivée ou d’arrêt, changement d’intention | F09.1–2 ; port C04c ; F02 seulement pour le choix de parcours activé | Mobile exécutable sans agent ; refus et arrivée distincts ; notification tardive d’un ancien trajet sans effet sur la nouvelle intention |
 | **F09.3** | Allocation de tâches et réservations | F09.2, registre de ressources choisi | Deux agents ne consomment pas la même réservation ; abandon libère selon la politique ; absence de famine démontrée pour l'arbitre choisi |
 | **F09.4** | Choix par utilité et planification bornée | F09.1–3 selon politique | Budget respecté ; égalités arbitrées explicitement ; dégradation vers une décision valide |
 | **F09.5** | Remplacement de contrôleur et adaptateurs externes | F09.2, contrat de migration F15 | Ancien contrôleur invalidé ; panne d'extension supportée ; comportement local exécutable hors ligne |

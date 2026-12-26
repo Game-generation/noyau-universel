@@ -8,6 +8,8 @@
 
 [C04b](../C04B_APPUI_ET_DEPLACEMENT.md) compose C04a et C02d : un corps par opération, obstacles immobiles, appui horizontal infini explicite, au plus deux segments jusqu’au contact puis tangentiel. Il prépare vitesse, occupation et réaction normale avant publication ; l’adaptateur graphique facultatif ajoute la scène au même engagement local. Repos validé, invalidations et réveil sont explicites. Une plateforme finie, un rebond, un frottement ou une collision multibody ne sont pas déduits de ce premier appui.
 
+**C04c — Déplacements prescrits dans le temps est prévu après C03b.** Ce chantier ajoute des jeux de règles coordonnées/temps pour un individu ou un autre mobile, sans masse, force, agent ou affichage obligatoires. Il complète F04.A par une consigne datée, une progression calculable entre changements et des interruptions explicites. Les étapes du [plan commun](../PLAN_AVANCEMENT.md) restent à développer ; C02d, C04a et C04b conservent leurs contrats actuels.
+
 ## 1. Rôle et frontières
 
 F04 calcule comment les forces, les impulsions, les champs et les contraintes font évoluer un état mécanique. Elle peut être utilisée pour une pierre qui tombe, une porte articulée, un véhicule ou un intérieur soumis à une accélération. Le calcul d'une accélération locale peut être utilisé seul, sans solveur complet de corps rigides.
@@ -20,6 +22,7 @@ Le choix de modèle est explicite : trajectoire prescrite, point matériel, corp
 
 - **F04.A — Cinématique** : pose ; vitesse ; accélération ; orientation ; trajectoire prescrite ; contraintes de validité.
 - **F04.A1 — Trajet linéaire livré par C02d** : translation de volumes entiers ; rencontres continues ; contrôle des positions finales publiées ; budget et domaine explicites. Les mouvements courbes, rotations et changements de forme continus suivent leurs propres contrats.
+- **F04.A2 — Déplacement daté prévu par C04c** : règle et version ; départ et destination ; vitesse ou durée explicite ; progression analytique ; attente, pause et reprise ; raccord facultatif au contrôle C02d. La sélection autonome de destination appartient à F09 et la recherche de parcours à F02.
 - **F04.B — Champs** : champ uniforme ; gravitation centrale ; champs composés ; échantillonnage spatial ; domaines et frontières.
 - **F04.C — Référentiels accélérés** : accélération de l'origine ; rotation ; vitesse angulaire ; accélération angulaire ; effets inertiels ; transformations cohérentes.
 - **F04.D — Forces et impulsions** : force appliquée ; point d'application ; couple ; impulsion ; modèle d'actionneur ; réaction et source d'énergie éventuelle.
@@ -105,10 +108,21 @@ Un profil choisit les itérations, tolérances, limites et ordre de résolution.
 | Lot | Livrable | Dépendances | Critères d'acceptation |
 | --- | --- | --- | --- |
 | **F04.1 — Champs et cinématique** | Vecteurs dimensionnés, poses datées, champs uniformes et centraux simples | F00 ; repères F02 ou fournisseur équivalent | Champ et changement de repère cohérents ; erreurs hors domaine explicites ; aucun affichage requis |
+| **F04.1a — Locomotion prescrite (C04c, après C03b)** | Segment daté, profils configurables, parcours fournis et cycle d’exécution par tranches | Contrat de dates/durées F01 ; coordonnées dans un repère déclaré ; port de trajet C02d si activé | Pas de dépassement ; attente/pause sans progression ; lecture sans effet ; reprise sans saut ; pose et progression cohérentes ; aucune masse ni IA obligatoire |
 | **F04.2 — Référentiels et intégration** | Accélération de repère, rotation, points matériels et sous-pas | F04.1 ; F01 | Chute libre versus habitat posé ; rotation avec vitesse relative non nulle ; convergence temporelle mesurée |
 | **F04.3 — Corps et contraintes simples** | Masse, inertie, forces, couples et fixations | F04.2 ; F03 ou données explicites | Force sans couple, couple sans translation, rotation normalisée ; bilan de travail et dissipation annoncés |
 | **F04.4 — Contacts et appuis** | Premières formes, contacts, frottement et sommeil | F04.3 ; port de requêtes spatiales, fourni par F02 ou l'hôte | Chute sur un plan, repos stable à tolérance, glissement configuré, réveil sur support changé ; aucun passage de paroi dans le domaine testé |
 | **F04.5 — Extensions et migration** | Adaptateurs Vaisseau/Germe ; sélection d'un premier modèle spécialisé | F04.1–4 et contrats de migration | Scènes SF et médiévales ; comparaison aux preuves historiques ; divergences expliquées ; aucune équivalence globale revendiquée sans test |
+
+### Convention à établir pour C04c
+
+Un mobile garde son identité et sa taille entière. Le profil de déplacement fournit une règle partagée et ses paramètres ; une instance conserve seulement sa consigne, son état de progression et les références utiles. L’interface d’entrée distingue destination à vitesse donnée, déplacement vectoriel pendant une durée et éventuelles étapes d’attente. Les premiers profils privilégient des segments linéaires ; accélération prescrite, rotations et locomotion liée au terrain viendront seulement avec leurs preuves.
+
+Le calcul pur fournit une position datée et une prochaine limite de validité. Pour une vitesse constante dans un repère inchangé, la progression peut se calculer directement depuis l’origine datée, sans accumuler un petit déplacement à chaque image. Un changement de règle, de vitesse ou de consigne établit une nouvelle origine cohérente au temps effectivement atteint. Une pause conserve la position atteinte ; le temps passé en pause ne devient pas du chemin parcouru lors de la reprise.
+
+Le contrat devra préciser les bornes numériques, la métrique, la conversion secondes/tics et la politique d’arrondi de l’arrivée. Aucune cadence d’animation ni grille de construction ne fixe ce contrat. Les consultations sont pures ; l’exécuteur choisi publie ensemble la pose et l’état du déplacement. Si le jeu possède déjà la pose, l’adaptateur soumet une proposition à ce propriétaire plutôt que créer une autorité concurrente.
+
+Le contrôle d’occupation reste facultatif, mais obligatoire pour un profil qui le déclare. Dans ce cas, le calcul analytique ne permet pas de sauter un obstacle : chaque portion avancée doit être vérifiée par C02d ou un fournisseur conforme, avec ses budgets. Fatigue, coût énergétique, permissions, recherche de chemin et évitement entre mobiles ne sont pas déduits d’une vitesse ; ils se branchent ultérieurement par des règles et propriétaires explicites.
 
 ## 9. Références et limites
 

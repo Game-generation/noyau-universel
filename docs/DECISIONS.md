@@ -193,3 +193,15 @@ Un lot contient au plus 128 transferts évalués dans l’ordre. À chaque étap
 Le plan est local et lié à son instantané. Une proposition n’est ni une réservation de stock ni un reçu durable ; conserver l’ancien instantané ne permet pas de publier un plan ancien sur un nouveau propriétaire. Des transferts qui s’annulent conservent leur description mais ne créent pas un événement temporel implicite. Réservation, débit, conversion, consommation et reprise attendent des contrats propres.
 
 Relier un coût à une force exige ensuite un propriétaire composé ou un protocole d’engagement commun. Débiter le stock puis déplacer l’objet par deux engagements indépendants ne fournit pas cette garantie. Les [contrat et exemples C05a](C05A_STOCKS_ET_TRANSFERTS.md) distinguent cette frontière.
+
+## Réception d’une information et effet choisi — C03b
+
+Le 26 décembre 2026, C03b reprend la convergence autonome entre information et relations. Une assertion porte une source déclarée, un contexte, un contenu et la date rapportée ; elle ne certifie pas un fait. Une même identité d’assertion garde une définition constante dans les avis conservés localement. Un avis ajoute émetteur, destinataire, émission, réception prévue et identité de livraison. Plusieurs avis peuvent transporter la même assertion ; ils ne deviennent pas automatiquement une seule influence.
+
+La composition temporelle programme des avis et construit la commande de réception à leur arrivée sur la révision courante. Elle ne modifie pas la convention C01c des commandes déjà formulées. Une opération prépare et publie ensemble la réception, les données affectées, le reçu et l’acquittement. Un effet explicitement refusé laisse les données précédentes mais conserve l’avis reçu ; une exception ou un dépassement de budget bloque tout changement. Le modèle sans ordonnanceur reste utilisable par un hôte qui garantit lui-même la date de réception.
+
+La règle relationnelle fournie filtre un type et un contexte d’assertion, puis applique un delta rationnel à une dimension déjà connue d’un lien choisi. Ni valeur inconnue initialisée à zéro, ni création de lien, ni saturation ne sont implicites. Les paramètres font partie du manifeste ; les fonctions restent du code de confiance fourni par l’hôte. Les [contrat, exemples et limites](C03B_AVIS_DIFFERES.md) séparent cette garantie d’une théorie de croyance ou de réputation.
+
+## Ordre demandé pour les règles de déplacement — C04c
+
+Quentin demande ensuite des jeux de règles de déplacement en coordonnées et temps pour des individus ou d’autres objets, **après C03b**, sans accélérer ce chantier au détriment de l’ordre. Le [plan](PLAN_AVANCEMENT.md) réserve C04c à la cinématique F04.A et au contrat temporel F01. Un trajet fourni, une vitesse ou une durée, des attentes et des interruptions précèdent la recherche de chemin ou la foule. Le choix de destination F09, l’activité F06, le contrôle C02d et la présentation sont des couplages facultatifs. L’ordre de réalisation n’impose aucune dépendance au module d’information. La position reste sous une autorité unique ; la grille de placement de 0,5 m ne dicte pas la résolution du mouvement.

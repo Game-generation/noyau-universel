@@ -10,7 +10,9 @@
 
 **C01c exerce une composition minimale** : reprise entre effet et acquittement, refus conservé, contrôles croisés des instantanés, absence de saut temporel, relectures sans exécution et limites du document commun. Voir [le contrat exercé](../C01C_LIVRAISON_ET_REPRISE.md). Ces essais étendent F17.2 ; ils ne constituent ni une campagne de durabilité disque ni un benchmark Chromebook.
 
-**C01d–e étendent les preuves :** critique indépendante, oracle de parcours, référence C01d figée, comparaison des résultats/diagnostics/sauvegardes et mesures CPU/mémoire séparées. La suite atteint 194 tests. Le banc historique 0/8/32/128 concerne l’hôte x86-64 ; aucune qualification Chromebook. Voir [C01e](../C01E_EXECUTION_ET_BUDGETS.md).
+**C01d–e étendent les preuves :** critique indépendante, oracle de parcours, référence C01d figée, comparaison des résultats/diagnostics/sauvegardes et mesures CPU/mémoire séparées. La livraison historique C01e comptait 194 tests. Le banc historique 0/8/32/128 concerne l’hôte x86-64 ; aucune qualification Chromebook. Voir [C01e](../C01E_EXECUTION_ET_BUDGETS.md).
+
+Les tranches [C04a](../C04A_MECANIQUE_ELEMENTAIRE.md), [C04b](../C04B_APPUI_ET_DEPLACEMENT.md) et [C05a](../C05A_STOCKS_ET_TRANSFERTS.md) ajoutent calcul mécanique, appui et bilans de stocks. [C03b](../C03B_AVIS_DIFFERES.md) vérifie ensuite les dates distinctes, l’absence de révélation anticipée, les refus/erreurs d’effet, les contrôles croisés de reprise et les budgets composés. Les [12 vecteurs C03b](../../tests/fixtures/c03b-vectors.json) sont comparés à un oracle indépendant. Le [reçu courant](../../receipts/c03b-2026-12-26.json) donne le compte exécuté de la suite complète ; les reçus précédents restent des preuves de leurs versions.
 
 ## 1. Responsabilité et sous-familles
 

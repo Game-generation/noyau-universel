@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.15",
+  "schema_version": "0.16",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -241,7 +241,15 @@
           "docs/C04A_MECANIQUE_ELEMENTAIRE.md",
           "docs/C04B_APPUI_ET_DEPLACEMENT.md"
         ]
-      }
+      },
+      "planned_extensions": [
+        {
+          "increment": "C04c",
+          "status": "planned_not_implemented",
+          "priority": "after C03b",
+          "scope": "Déplacements prescrits en coordonnées/temps, parcours fourni, attente et interruption ; contrôle spatial et agent facultatifs."
+        }
+      ]
     },
     {
       "id": "F05",
@@ -353,7 +361,7 @@
       "title": "Information, perception et mémoire",
       "group": "Information et décision",
       "document": "docs/families/F08-information.md",
-      "status": "specified_not_implemented",
+      "status": "partially_implemented_experimental",
       "primitive": "Observation ou assertion attribuée",
       "subfamilies": [
         "Faits observables et capteurs",
@@ -368,7 +376,24 @@
         "F00"
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
-      "runtime_import_dependencies": "not fixed; capability ports first"
+      "runtime_import_dependencies": [
+        "C03b information: F00 codec/contracts, C01 commands and temporal values",
+        "C03b delivery: C01 queue/owner and information; no spatial, relational or graphical imports"
+      ],
+      "implementation": {
+        "increments": [
+          "C03b"
+        ],
+        "version": "0.1.0a15",
+        "paths": [
+          "noyau/information.py",
+          "noyau/information_delivery.py"
+        ],
+        "scope": "Assertions attribuées, avis adressés avec trois dates, inbox bornée, réception et effet facultatif publiés avec leur acquittement, reprise et déduplication locale. Pas de perception, arbitrage de vérité, réseau, oubli, diffusion collective ou registre global.",
+        "contracts": [
+          "docs/C03B_AVIS_DIFFERES.md"
+        ]
+      }
     },
     {
       "id": "F09",
@@ -413,19 +438,33 @@
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
       "runtime_import_dependencies": [
-        "F00 contracts, exact rationals and codec only"
+        "C03a: F00 contracts, exact rationals and codec only",
+        "C03b optional effect: information, relations and C01 commands"
       ],
       "implementation": {
         "increments": [
-          "C03a"
+          "C03a",
+          "C03b"
         ],
-        "version": "0.1.0a6",
+        "version": "0.1.0a15",
         "paths": [
-          "noyau/relations.py"
+          "noyau/relations.py",
+          "noyau/information_relations.py"
         ],
-        "scope": "Liens dirigés, typés et contextualisés ; multigraphe statique immuable, échelles rationnelles versionnées, quatre états de dimension, requêtes indexées et échange v1. Aucun temps, agent, droit, notification ou évolution implicite.",
+        "scope": "Liens dirigés, typés et contextualisés ; multigraphe statique immuable, échelles rationnelles versionnées, quatre états de dimension, requêtes indexées et échange v1. Aucun temps, agent, droit, notification ou évolution implicite. C03b fournit séparément un delta exact sur dimension connue d’un lien explicitement choisi, avec refus sans création ou saturation et réception conservée.",
         "contracts": [
-          "docs/C03A_LIENS_CONTEXTUALISES.md"
+          "docs/C03A_LIENS_CONTEXTUALISES.md",
+          "docs/C03B_AVIS_DIFFERES.md"
+        ]
+      },
+      "dependencies_by_increment": {
+        "C03a": [
+          "F00"
+        ],
+        "C03b": [
+          "F00",
+          "F01",
+          "F08"
         ]
       }
     },
@@ -542,23 +581,26 @@
           "C01b",
           "C01c",
           "C01d",
-          "C01e"
+          "C01e",
+          "C03b"
         ],
-        "version": "0.1.0a5",
+        "version": "0.1.0a15",
         "paths": [
           "noyau/codec.py",
           "noyau/temporal.py",
           "noyau/commands.py",
           "noyau/delivery.py",
-          "noyau/_wire.py"
+          "noyau/_wire.py",
+          "noyau/information_delivery.py"
         ],
-        "scope": "JSON strict borné ; instantanés individuels et point de reprise file/propriétaire, y compris après traitement avant acquittement. Migration, compactage, stockage durable et plusieurs propriétaires métier restent futurs. C01d contrôle les révisions compatibles avec la rétention complète ; schémas filaires v1 conservés. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré.",
+        "scope": "JSON strict borné ; instantanés individuels et point de reprise file/propriétaire, y compris après traitement avant acquittement. Migration, compactage, stockage durable et plusieurs propriétaires métier restent futurs. C01d contrôle les révisions compatibles avec la rétention complète ; schémas filaires v1 conservés. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03b ajoute un point de reprise cohérent de notices en transit et de réceptions avec contrôle des liens croisés, sans réexécution des effets.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
           "docs/C01C_LIVRAISON_ET_REPRISE.md",
           "docs/C01D_CORRECTIONS_ET_INSPECTION.md",
-          "docs/C01E_EXECUTION_ET_BUDGETS.md"
+          "docs/C01E_EXECUTION_ET_BUDGETS.md",
+          "docs/C03B_AVIS_DIFFERES.md"
         ]
       }
     },
@@ -656,9 +698,13 @@
           "C02b",
           "C10a",
           "C02c",
-          "C02d"
+          "C02d",
+          "C04a",
+          "C04b",
+          "C05a",
+          "C03b"
         ],
-        "version": "0.1.0a11",
+        "version": "0.1.0a15",
         "paths": [
           "tests/",
           ".github/workflows/ci.yml",
@@ -668,9 +714,17 @@
           "benchmarks/c02c_occupancy.py",
           "tests/fixtures/c02c-vectors.json",
           "benchmarks/c02d_interactions.py",
-          "tests/fixtures/c02d-vectors.json"
+          "tests/fixtures/c02d-vectors.json",
+          "benchmarks/c04a_mechanics.py",
+          "tests/fixtures/c04a-vectors.json",
+          "benchmarks/c04b_mechanics.py",
+          "tests/fixtures/c04b-vectors.json",
+          "benchmarks/c05a_stocks.py",
+          "tests/fixtures/c05a-vectors.json",
+          "benchmarks/c03b_information.py",
+          "tests/fixtures/c03b-vectors.json"
         ],
-        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook. C02c ajoute un oracle exhaustif rationnel sur plusieurs tailles de blocs, neuf vecteurs de conformité, des compteurs de stockage/travail et les refus atomiques de l’atelier. Les images par seconde sur Chromebook restent non mesurées. C02d vérifie les trajets par oracle de temps critiques, les capacités et formules par objet, les remplacements, les plans périmés et les refus multiobjet ; mesure de préparation et allocations Python sur hôte partagé, sans qualification Chromebook.",
+        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook. C02c ajoute un oracle exhaustif rationnel sur plusieurs tailles de blocs, neuf vecteurs de conformité, des compteurs de stockage/travail et les refus atomiques de l’atelier. Les images par seconde sur Chromebook restent non mesurées. C02d vérifie les trajets par oracle de temps critiques, les capacités et formules par objet, les remplacements, les plans périmés et les refus multiobjet ; mesure de préparation et allocations Python sur hôte partagé, sans qualification Chromebook. C04a/b, C05a et C03b ajoutent mécanique bornée, appui, stocks exacts et information reçue : oracles, vecteurs, refus atomiques, reprises et coûts mesurés séparément.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
@@ -682,7 +736,11 @@
           "docs/C02B_NOMENCLATURE_STATIQUE.md",
           "docs/C10A_BRIQUES_GRAPHIQUES.md",
           "docs/C02C_OCCUPATION_SPATIALE.md",
-          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md"
+          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
+          "docs/C04A_MECANIQUE_ELEMENTAIRE.md",
+          "docs/C04B_APPUI_ET_DEPLACEMENT.md",
+          "docs/C05A_STOCKS_ET_TRANSFERTS.md",
+          "docs/C03B_AVIS_DIFFERES.md"
         ]
       }
     }

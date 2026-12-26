@@ -1,0 +1,73 @@
+{
+  "increment": "C03b",
+  "date": "2026-12-26",
+  "version": "0.1.0a15",
+  "base_commit": "9437aef03a5cfd1223a3a8db2ff03e8d0eab938b",
+  "base_tree": "f1b4d515ec2d7c12224b4739a0d32434f3773e09",
+  "branch": "codex/c03b-avis-differes",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "gpu_required": false
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "exit_code": 0,
+    "count": 662,
+    "seconds_reported": 75.149,
+    "wall_seconds": 77.3492203479982,
+    "log": "receipts/c03b-tests-2026-12-26.txt",
+    "new_information_tests": 29,
+    "new_delivery_tests": 32,
+    "new_relation_effect_tests": 19,
+    "new_vector_tests": 3,
+    "handwritten_vectors": 12
+  },
+  "documentation": "receipts/c03b-docs-2026-12-26.json",
+  "package": "receipts/c03b-package-2026-12-26.json",
+  "costs": "receipts/c03b-costs-2026-12-26.json",
+  "native_local_run": false,
+  "native_limit": "No local display or Xvfb. Existing graphics-native CI remains required; no new window controls. Information has no spatial/graphics dependency.",
+  "source_sha256": {
+    "noyau/__init__.py": "81e32ddf70caeeecc18edff99e2faf1c07c59bcd5d0fe83022bbfaaf284f1862",
+    "noyau/information.py": "74486ae48f98ceb8290a3d73f311467f5a4e071735783e80cf3bf25700e89cd1",
+    "noyau/information_delivery.py": "da9e696a09f3a483d7c69d860177ad37358c82947e9c9eaeae88d6944738ca79",
+    "noyau/information_relations.py": "017a2f6ed3a132a039a9bcd833921e1d540a3cfab9accb3c7f18759de99b4109",
+    "tests/test_information.py": "222444e7e51b30d901c23742c14747aba7b1baf2cb193cd2b5512811768e0917",
+    "tests/test_information_delivery.py": "b91f41bb96ed5b7a226d79373604a83bca94e31bbc93f9a4c2821dd62888d04f",
+    "tests/test_information_relations.py": "cf71a4272c053944156caa09d062ff890d24996c9a68a74f3870768ea586cf7f",
+    "tests/test_information_vectors.py": "1563704621a9c7f5179a4e1a8c31db3dd750cef76beef5854d3b1e7b86ad18b8",
+    "tests/fixtures/c03b-vectors.json": "7bd1a0fd5aae7a9a453efc8d4b255fa71e4f479964debde92cc88672d43579eb",
+    "benchmarks/c03b_information.py": "d161ae3e645c77b3c553e2d37c871af3852af08a06dd85159b29b42ab77e067e",
+    "scripts/check_c03b_distribution.py": "4a9695683b88b9ac783cff90d8722a3b7d451a07bb7987f4841265e2d3158506",
+    "scripts/check_c05_distribution.py": "f02297806e6889f1dc2bc542a099be88d6aa3c3b2232c8e9ec31f8dcf6744216",
+    "scripts/check_c04_distribution.py": "a1d04a1fc693f5dda7a2b97e5239d2f751231af97f4aff94acc072ab260a6784",
+    "scripts/check_doc_examples.py": "746d278a8b3fa0bad6e36c0ef64f61a3268e167b9bfdb74c8f41eda1b67f708d"
+  },
+  "scope": [
+    "attributed assertions and notices with distinct fact/emission/reception dates",
+    "one bounded recipient inbox, optional versioned reception rule",
+    "notice reception command constructed at arrival, no predicted or rewritten revision",
+    "common publication of received information, optional effect, receipt and queue acknowledgement",
+    "effect refusal retains reception with unchanged domain data; errors leave both components unchanged",
+    "exact duplicate recovery and local assertion identity consistency, including transit/cancelled notices",
+    "full checkpoint cross-link validation without re-executing reception effects",
+    "optional exact delta on a known dimension of an explicit existing relation"
+  ],
+  "limits": [
+    "reported assertions are not authenticated world truth",
+    "one clock and one recipient per composition; no inter-clock conversion or multi-owner commit",
+    "no automatic broadcast, expiry, deleted-recipient handling, retry, forgetting, belief revision or durable storage",
+    "received view is not a security boundary against host code that owns the full checkpoint",
+    "trusted callbacks identified/versioned/parameterized but not serialized or proven pure",
+    "writes and restore still traverse history and copy JSON state; measured cost grows with retained notices",
+    "CPU measurements are bounded shared-x86_64 observations; Chromebook/ARM64 and a second language are not qualified"
+  ],
+  "next_requested_increment": {
+    "id": "C04c",
+    "status": "planned_not_implemented",
+    "priority": "after verified C03b delivery",
+    "purpose": "prescribed movement rule sets in coordinates/time, then paths, waiting, interruption and optional C02d admission"
+  }
+}
