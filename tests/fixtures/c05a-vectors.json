@@ -1,0 +1,73 @@
+{
+  "profile": "integer-stock-transfer/v1",
+  "description": "Handwritten exact-count examples. This fixture layout is not a persistence format.",
+  "kinds": [["water-ml/v1", "mL"], ["oil-ml/v1", "mL"]],
+  "cases": [
+    {
+      "name": "single-transfer",
+      "bins": [["a", "water-ml/v1", 10, 10], ["b", "water-ml/v1", 0, 5]],
+      "transfers": [["a", "b", 3]],
+      "expected": {"accepted": true, "reason": "allowed", "failed_at": null, "quantities": {"a": 7, "b": 3}, "changed": ["a", "b"]}
+    },
+    {
+      "name": "receive-then-forward",
+      "bins": [["a", "water-ml/v1", 10, 10], ["b", "water-ml/v1", 0, 5], ["c", "water-ml/v1", 0, 10]],
+      "transfers": [["a", "b", 5], ["b", "c", 5]],
+      "expected": {"accepted": true, "reason": "allowed", "failed_at": null, "quantities": {"a": 5, "b": 0, "c": 5}, "changed": ["a", "c"]}
+    },
+    {
+      "name": "cannot-forward-before-receipt",
+      "bins": [["a", "water-ml/v1", 10, 10], ["b", "water-ml/v1", 0, 5], ["c", "water-ml/v1", 0, 10]],
+      "transfers": [["b", "c", 5], ["a", "b", 5]],
+      "expected": {"accepted": false, "reason": "insufficient_stock", "failed_at": 0, "quantities": {"a": 10, "b": 0, "c": 0}, "changed": []}
+    },
+    {
+      "name": "late-capacity-refusal",
+      "bins": [["a", "water-ml/v1", 10, 10], ["b", "water-ml/v1", 0, 5]],
+      "transfers": [["a", "b", 4], ["a", "b", 2]],
+      "expected": {"accepted": false, "reason": "capacity_exceeded", "failed_at": 1, "quantities": {"a": 10, "b": 0}, "changed": []}
+    },
+    {
+      "name": "late-insufficiency-refusal",
+      "bins": [["a", "water-ml/v1", 10, 10], ["b", "water-ml/v1", 0, 5], ["c", "water-ml/v1", 0, 10]],
+      "transfers": [["a", "c", 8], ["a", "b", 3]],
+      "expected": {"accepted": false, "reason": "insufficient_stock", "failed_at": 1, "quantities": {"a": 10, "b": 0, "c": 0}, "changed": []}
+    },
+    {
+      "name": "equal-unit-label-is-not-resource-identity",
+      "bins": [["a", "water-ml/v1", 10, 10], ["b", "oil-ml/v1", 0, 10]],
+      "transfers": [["a", "b", 1]],
+      "expected": {"accepted": false, "reason": "resource_mismatch", "failed_at": 0, "quantities": {"a": 10, "b": 0}, "changed": []}
+    },
+    {
+      "name": "unknown-source",
+      "bins": [["a", "water-ml/v1", 10, 10]],
+      "transfers": [["missing", "a", 1]],
+      "expected": {"accepted": false, "reason": "unknown_source", "failed_at": 0, "quantities": {"a": 10}, "changed": []}
+    },
+    {
+      "name": "unknown-target",
+      "bins": [["a", "water-ml/v1", 10, 10]],
+      "transfers": [["a", "missing", 1]],
+      "expected": {"accepted": false, "reason": "unknown_target", "failed_at": 0, "quantities": {"a": 10}, "changed": []}
+    },
+    {
+      "name": "same-bin-refusal",
+      "bins": [["a", "water-ml/v1", 10, 10]],
+      "transfers": [["a", "a", 1]],
+      "expected": {"accepted": false, "reason": "same_bin", "failed_at": 0, "quantities": {"a": 10}, "changed": []}
+    },
+    {
+      "name": "solvent-cycle-is-net-noop",
+      "bins": [["a", "water-ml/v1", 10, 10], ["b", "water-ml/v1", 0, 5]],
+      "transfers": [["a", "b", 5], ["b", "a", 5]],
+      "expected": {"accepted": true, "reason": "allowed", "failed_at": null, "quantities": {"a": 10, "b": 0}, "changed": []}
+    },
+    {
+      "name": "empty-batch",
+      "bins": [["a", "water-ml/v1", 10, 10]],
+      "transfers": [],
+      "expected": {"accepted": true, "reason": "allowed", "failed_at": null, "quantities": {"a": 10}, "changed": []}
+    }
+  ]
+}

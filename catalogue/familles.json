@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.14",
+  "schema_version": "0.15",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -154,22 +154,26 @@
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
       "runtime_import_dependencies": [
         "C02b: F00 contracts, quantities and codec",
-        "C02d profiles: occupancy, motion and stdlib"
+        "C02d profiles: occupancy, motion and stdlib",
+        "C05a stocks: stdlib only"
       ],
       "implementation": {
         "increments": [
           "C02b",
-          "C02d"
+          "C02d",
+          "C05a"
         ],
-        "version": "0.1.0a11",
+        "version": "0.1.0a14",
         "paths": [
           "noyau/assemblies.py",
-          "noyau/interactions.py"
+          "noyau/interactions.py",
+          "noyau/stocks.py"
         ],
-        "scope": "Nomenclature immuable d’instances déclarées, propriétés additives, composition exclusive sans cycles et références de vues. Bilan pur exact sur l’union des sélections, contributions manquantes explicites et formats v1 bornés. Aucun stock, fabrication, placement, droit ni transaction ajouté. C02d ajoute les profils individuels : capacités émises, réponses acceptées et paramètres facultatifs, sans modifier la nomenclature ni ses quantités.",
+        "scope": "Nomenclature immuable d’instances déclarées, propriétés additives, composition exclusive sans cycles et références de vues. Bilan pur exact sur l’union des sélections, contributions manquantes explicites et formats v1 bornés. Aucun stock, fabrication, placement, droit ni transaction ajouté. C02d ajoute les profils individuels : capacités émises, réponses acceptées et paramètres facultatifs, sans modifier la nomenclature ni ses quantités. C05a : stocks entiers exacts, capacités et transferts locaux conservatifs ; aucun débit, réservation ou conversion.",
         "contracts": [
           "docs/C02B_NOMENCLATURE_STATIQUE.md",
-          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md"
+          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
+          "docs/C05A_STOCKS_ET_TRANSFERTS.md"
         ]
       },
       "dependencies_by_increment": {
@@ -179,7 +183,8 @@
         "C02d": [
           "F02",
           "F04"
-        ]
+        ],
+        "C05a": []
       }
     },
     {
@@ -243,7 +248,7 @@
       "title": "Réseaux, flux et transport",
       "group": "Milieux matériels",
       "document": "docs/families/F05-reseaux.md",
-      "status": "specified_not_implemented",
+      "status": "partially_implemented_experimental",
       "primitive": "Port, connexion et transfert",
       "subfamilies": [
         "Nœuds, ports et arêtes",
@@ -258,7 +263,25 @@
         "F00"
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
-      "runtime_import_dependencies": "not fixed; capability ports first"
+      "runtime_import_dependencies": [
+        "C05a stocks: stdlib only"
+      ],
+      "dependencies_by_increment": {
+        "C05a": []
+      },
+      "implementation": {
+        "increments": [
+          "C05a"
+        ],
+        "version": "0.1.0a14",
+        "paths": [
+          "noyau/stocks.py"
+        ],
+        "contracts": [
+          "docs/C05A_STOCKS_ET_TRANSFERTS.md"
+        ],
+        "scope": "Transfert discret local conservatif entre contenants connus, sous un propriétaire unique ; pas de réseau, connexion, débit, délai, pertes ou conversion."
+      }
     },
     {
       "id": "F06",

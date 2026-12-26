@@ -210,3 +210,11 @@ Le portage conserve l’ordre du modèle `semi-implicit-euler/v1`, les bornes, l
 Le modèle `horizontal-support/block/v1` impose une condition de bord infinie Z+, au plus deux translations et une réaction normale sans rebond. Le portage conserve les fractions du pas, l’ordre effectif des segments, les refus et le budget partagé. Les [vecteurs C04b](../tests/fixtures/c04b-vectors.json) préparent cette conformité. Les différences de flottants près d’un seuil doivent être traitées explicitement, en particulier lors de l’arrondi de l’atterrissage et de la recomposition des boîtes graphiques.
 
 Les plans scellés sont locaux à un processus et à leurs instantanés ; ils ne sont pas des messages sérialisables. Une reprise ou une liaison native devra porter les valeurs pertinentes et reconstruire leur validation, sans sérialiser une adresse mémoire ou une fonction Python.
+
+## Stocks et transferts exacts C05a
+
+`noyau.stocks` dépend uniquement de la bibliothèque standard. Les quantités et capacités sont des entiers exacts du profil ; aucune quantité flottante, booléenne ou conversion d’unité n’est admise implicitement. L’identité de ressource décide la compatibilité des transferts, pas son seul libellé d’unité.
+
+Chaque contenant est borné à `2**63 - 1` unités ; la somme dérivée d’au plus 10 000 contenants est bornée à `MAX_QUANTITY * MAX_BINS`. Un port doit représenter aussi ce total sans débordement (entier suffisamment large ou représentation décimale explicite). Un consommateur qui utilise le nombre JSON binaire64 ne peut pas lire arbitrairement ces entiers sans perte. Les [vecteurs C05a](../tests/fixtures/c05a-vectors.json) préparent une conformité exacte ; ils ne constituent pas un format de sauvegarde du registre ou des plans.
+
+Les contenants et les définitions immuables se partagent entre instantanés ; les dictionnaires de références restent copiés lors d’une publication qui change les quantités. Le contrat porte sur les entrées, l’ordre des transferts, les refus et les bilans, sans imposer cette représentation Python à un autre langage.

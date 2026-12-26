@@ -1,0 +1,109 @@
+{
+  "increment": "C05a",
+  "generated_at_utc": "2026-12-26T05:49:30.039231+00:00",
+  "source_sha256": {
+    "noyau/stocks.py": "4f520a204f72a32925ae6a9688c90dd30b88f83eb2e369b7a7bce87d480e0f01",
+    "benchmarks/c05a_stocks.py": "cb9434777ac78ad8e57679318acf83a43cb4f676f9b5141b37ebd482c2e1eca0"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "shared_host": true,
+    "chromebook_measured": false,
+    "gpu_used": false
+  },
+  "bins": 1000,
+  "resource": "counted-resource/v1",
+  "unit": "unit",
+  "work_counts": {
+    "one_unit_transfer": {
+      "changed_bin_values": 2,
+      "changed_ids": [
+        "bin-00000",
+        "bin-00001"
+      ],
+      "unchanged_bin_values_reused": 998,
+      "resource_definition_mapping_shared": true,
+      "total_cache_mapping_shared": true,
+      "bin_reference_mapping_copied": true,
+      "source_snapshot_preserved": true,
+      "revision_increment": 1
+    },
+    "aggregate_oracle_outside_timing": {
+      "before_sum": 10980,
+      "after_sum": 10980,
+      "cached_before": 10980,
+      "cached_after": 10980,
+      "conserved_exactly": true
+    },
+    "late_refusal": {
+      "requested_transfers": 3,
+      "failed_at_zero_based": 2,
+      "reason": "insufficient_stock",
+      "result": null,
+      "published_changes": 0,
+      "source_snapshot_preserved": true
+    },
+    "valid_cycle": {
+      "transfers_preserved": 2,
+      "net_changes": 0,
+      "same_snapshot_reused": true,
+      "same_revision": true
+    }
+  },
+  "timing": {
+    "operation": "prepare one unit from bin-00000 to bin-00001, including Transfer validation",
+    "rounds": 5,
+    "operations_per_round": 1000,
+    "aggregation": "median of per-round mean durations, not median of individual latencies",
+    "elapsed_time": {
+      "clock": "time.perf_counter",
+      "seconds_per_operation": [
+        8.672867200220935e-05,
+        8.409587800269946e-05,
+        8.662139299849514e-05,
+        0.00010399422199407127,
+        0.00010771047900198028
+      ],
+      "median_seconds": 8.672867200220935e-05,
+      "min_seconds": 8.409587800269946e-05,
+      "max_seconds": 0.00010771047900198028
+    },
+    "process_cpu_time": {
+      "clock": "time.process_time",
+      "seconds_per_operation": [
+        8.6719622e-05,
+        8.392464e-05,
+        8.543845799999999e-05,
+        0.00010398539899999992,
+        0.00010770043600000001
+      ],
+      "median_seconds": 8.6719622e-05,
+      "min_seconds": 8.392464e-05,
+      "max_seconds": 0.00010770043600000001
+    },
+    "gc_enabled_during_measurement": true,
+    "source_construction_included": false,
+    "aggregate_oracle_included": false,
+    "commit_included": false,
+    "rendering_or_persistence_included": false,
+    "tracemalloc_enabled_during_timing": false
+  },
+  "python_allocation": {
+    "scope": "one preparation with complete returned plan retained; immutable source already exists",
+    "retained_increment_bytes": 27520,
+    "peak_increment_bytes": 48192,
+    "separate_from_timing": true,
+    "process_rss_or_native_memory": false
+  },
+  "limits": [
+    "One same-resource one-unit transfer between two bins; not a network, manufacturing or contention simulation.",
+    "Unchanged StockBin values and conserved totals are shared, but the bin-reference dictionary is copied with cost depending on all bins.",
+    "Every timed preparation reuses the same immutable source; construction, sum-oracle checks, commit, rendering and persistence are excluded.",
+    "Medians aggregate round means, not individual latency percentiles; no frame rate or throughput guarantee follows.",
+    "Elapsed wall time and process CPU time are separate observations on this shared x86_64 host; ARM64 and Chromebook were not measured.",
+    "Tracemalloc observes Python allocations with sources preexisting; no RSS or complete native-memory measurement is claimed.",
+    "Local prepared plans do not provide durable replay prevention, reservations or transactions across distinct owners."
+  ]
+}

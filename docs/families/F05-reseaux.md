@@ -1,6 +1,8 @@
 # F05 — Réseaux, transport et échanges de grandeurs
 
-**Statut : spécification proposée, 26 décembre 2026.** Cette famille relie des capacités de production, de stockage, de consommation et de transport. Elle propose une structure commune et plusieurs lois spécialisées ; elle n'assimile pas eau, chaleur, électricité et information à une unique grandeur interchangeable.
+**Statut : transfert local discret C05a disponible ; réseaux, flux et équipements encore proposés, 26 décembre 2026.** Cette famille relie des capacités de production, de stockage, de consommation et de transport. Elle propose une structure commune et plusieurs lois spécialisées ; elle n'assimile pas eau, chaleur, électricité et information à une unique grandeur interchangeable.
+
+[C05a](../C05A_STOCKS_ET_TRANSFERTS.md) fournit une première primitive locale réutilisable : transfert exact entre contenants d’une même ressource, capacités et publication commune sous un propriétaire. Cette capacité n’implémente pas encore les ports, la connectivité, le temps de parcours, le débit ou les pertes du réseau décrit ci-dessous. Elle fonctionne sans carte, tuyau affiché ni ordonnanceur.
 
 ## 1. Rôle et frontières
 

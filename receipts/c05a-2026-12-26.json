@@ -1,0 +1,50 @@
+{
+  "increment": "C05a",
+  "date": "2026-12-26",
+  "version": "0.1.0a14",
+  "base_commit": "48533ecd53aded029818c1445f4122b9a8c5a1d0",
+  "base_tree": "c19b26d510c84bd1347f1f162e4f21d923e6d744",
+  "branch": "codex/c05a-stocks-et-transferts",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "gpu_required": false
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "count": 579,
+    "new_stock_tests": 30,
+    "seconds_reported": 48.559,
+    "exit_code": 0,
+    "log": "receipts/c05a-tests-2026-12-26.txt"
+  },
+  "documentation": "receipts/c05a-docs-2026-12-26.json",
+  "package": "receipts/c05a-package-2026-12-26.json",
+  "costs": "receipts/c05a-costs-2026-12-26.json",
+  "native_local_run": false,
+  "native_limit": "No DISPLAY or Xvfb on local host. Existing Tk CI remains required; no new window controls. Stocks import no GUI.",
+  "source_sha256": {
+    "noyau/stocks.py": "4f520a204f72a32925ae6a9688c90dd30b88f83eb2e369b7a7bce87d480e0f01",
+    "tests/test_stocks.py": "081adf6274641bbb00c2eb9ca84cff15e4e0c9a7e385f17b656d527d299bdcb3",
+    "tests/fixtures/c05a-vectors.json": "bd57d21149778ddfb2bb56afc69eb5626312d1d35bd6ebbd6925c9d69c4724d0",
+    "benchmarks/c05a_stocks.py": "cb9434777ac78ad8e57679318acf83a43cb4f676f9b5141b37ebd482c2e1eca0",
+    "scripts/check_c05_distribution.py": "f02297806e6889f1dc2bc542a099be88d6aa3c3b2232c8e9ec31f8dcf6744216",
+    "scripts/check_c04_distribution.py": "a1d04a1fc693f5dda7a2b97e5239d2f751231af97f4aff94acc072ab260a6784",
+    "scripts/check_doc_examples.py": "746d278a8b3fa0bad6e36c0ef64f61a3268e167b9bfdb74c8f41eda1b67f708d"
+  },
+  "scope": [
+    "integer quantities and explicit capacity for each typed bin",
+    "up to 128 ordered transfers under one immutable owner",
+    "per-resource exact conservation and shared cached totals",
+    "late refusal has no published prefix",
+    "stale local plans rejected, unchanged bins reused"
+  ],
+  "limits": [
+    "unit names are explicit indivisible-count labels, no conversions or physical tank properties inferred",
+    "initial state declared by host, not a production recipe",
+    "no reservation, consumption, elapsed time or network transport",
+    "no durable replay or multi-owner commit protocol",
+    "reference dictionaries still copied; no ARM64 qualification"
+  ]
+}

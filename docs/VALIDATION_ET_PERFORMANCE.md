@@ -107,6 +107,16 @@ Le chronométrage distingue durée murale et temps CPU, cinq séries de cent pr�
 
 Les [exemples et liens](../receipts/c04b-docs-2026-12-26.json), le [paquet isolé](../receipts/c04b-package-2026-12-26.json) et le [reçu courant](../receipts/c04b-2026-12-26.json) fixent l’état validé. La CI native conserve le parcours existant ; l’adaptateur mécanique est exercé sans fenêtre dans la suite Python et les exemples. Aucune commande de gravité n’est ajoutée à l’atelier Tk dans ce lot.
 
+## Stocks conservatifs C05a
+
+Les [tests C05a](../tests/test_stocks.py) comprennent onze [vecteurs manuscrits](../tests/fixtures/c05a-vectors.json), des bilans indépendants calculés sur les préfixes des lots, les limites entières, les refus tardifs et la conservation séparée des ressources. La suite distingue un total nul connu d’une ressource inconnue, un lot vide d’un transfert nul invalide, et un cycle admissible d’un dépassement temporaire de capacité.
+
+Le [banc C05a](../benchmarks/c05a_stocks.py) et son [relevé](../receipts/c05a-costs-2026-12-26.json) mesurent un registre de 1 000 bacs. Un transfert change deux valeurs et réutilise les 998 autres ; les définitions et totaux conservés sont partagés. Une somme indépendante vérifie le cache hors chronométrage. Le dictionnaire des références aux bacs reste copié, donc aucune complexité totale constante n’est revendiquée.
+
+Les cinq séries de mille préparations partent du même état déjà construit. Elles distinguent temps mural et CPU du processus ; une passe séparée relève les allocations Python avec le plan conservé. Construction, publication, oracle, rendu et persistance sont exclus. Les nombres décrivent l’hôte partagé et ne qualifient pas un débit Chromebook. Un lot refusé à la troisième demande et un cycle sans changement final complètent les comptes de comportement.
+
+Le [reçu](../receipts/c05a-2026-12-26.json), les [exemples et liens vérifiés](../receipts/c05a-docs-2026-12-26.json) et le [paquet isolé](../receipts/c05a-package-2026-12-26.json) conservent les preuves de livraison. L’import du stock ne charge aucune autre famille, y compris la mécanique désormais disponible dans le même paquet.
+
 ## 7. Preuves et intégration à l’outillage
 
 Chaque livraison conserve la version du code, les paramètres, entrées, graines/états pertinents, environnement, commandes réellement exécutées, résultats et limites. Les rapports distinguent proposé, exécuté, réussi, échoué et non testé. Les preuves historiques du Vaisseau et du Germe restent des preuves de ces instantanés ; elles ne certifient pas le nouveau noyau.
