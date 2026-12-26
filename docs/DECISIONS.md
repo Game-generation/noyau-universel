@@ -214,7 +214,7 @@ Après la livraison et la vérification de C03b, C04c.1 fournit le calcul pur qu
 
 La progression se recalcule depuis les extrémités et la date de départ. Elle ne dépend pas des lectures précédentes. Les points sont exacts, dans le même repère, la même dimension et la même unité ; les conversions sont explicites. Un segment nul de durée positive représente une attente. Une durée nulle ne déplace pas un point. Une fraction intermédiaire hors du profil numérique est refusée, sans arrondi de position implicite.
 
-Le plan n’est pas propriétaire d’une pose et ne commande aucun mouvement. Son export conserve les entrées et la règle ; la fin est recalculée à l’import. Cette définition portable n’est pas une reprise d’action engagée. Les parcours C04c.2 complètent ensuite ce calcul ; l’exécution et ses interruptions C04c.3, puis l’admission du trajet C04c.4 restent distinctes et à développer. Voir le [contrat et les exemples C04c.1](C04C1_DEPLACEMENTS_DATES.md).
+Le plan n’est pas propriétaire d’une pose et ne commande aucun mouvement. Son export conserve les entrées et la règle ; la fin est recalculée à l’import. Cette définition portable n’est pas une reprise d’action engagée. Les parcours C04c.2 et l’exécution interruptible C04c.3 complètent maintenant ce calcul dans des modules distincts ; l’admission du trajet C04c.4 reste à développer. Voir le [contrat et les exemples C04c.1](C04C1_DEPLACEMENTS_DATES.md).
 
 ## Parcours utiles et conservation facultative — C04c.2
 
@@ -224,4 +224,16 @@ C04c.2 applique cette convention à une capacité bornée : `MoveTo`, `WaitFor` 
 
 Le parcours n’a ni identifiant d’action, journal, propriétaire de pose ou sauvegarde automatique. Son export facultatif conserve les entrées ; les segments, bornes, échantillons et budget de l’hôte ne sont pas sauvegardés. L’admission en mémoire et l’export JSON global ont des budgets distincts : refuser l’export d’une grande définition n’annule pas son usage courant. La validation de chaque petit segment C04c.1 reste inchangée.
 
-Ce choix n’enlève pas de garanties aux API C01/C03b existantes : leurs reçus et points de reprise restent ceux de leurs contrats. Il évite de les imposer aux calculs qui n’en ont pas besoin. L’exécution interruptible C04c.3 choisira son état minimal et ses garanties de conservation avant le raccord spatial C04c.4. Voir le [guide C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) et [F15](families/F15-persistance.md).
+Ce choix n’enlève pas de garanties aux API C01/C03b existantes : leurs reçus et points de reprise restent ceux de leurs contrats. Il évite de les imposer aux calculs qui n’en ont pas besoin. L’exécution interruptible C04c.3 prolonge ce choix avec un état courant minimal et un export séparé, avant le raccord spatial C04c.4. Voir le [guide C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) et [F15](families/F15-persistance.md).
+
+## Exécution locale, temps consommé et conservation choisie — C04c.3
+
+Le contrôleur C04c.3 publie ensemble position, date courante, mode et progression. Un parcours en marche ou suspendu conserve sa définition initiale et le temps déjà consommé. La pause fige ce temps, y compris au milieu d’une attente ; la reprise réutilise les segments et l’index. Ce choix évite de reconstruire le trajet à chaque interruption et distingue la date du monde de l’avancement de la consigne.
+
+Une grande avance conserve la date réelle d’arrivée, même si la date courante demandée est ultérieure. L’arrivée libère le parcours et garde la position finale ; l’arrêt abandonne la consigne depuis la position atteinte. Aucun historique de déplacements, d’identités de commandes ou de reçus n’est imposé pour obtenir ce comportement.
+
+La préparation d’une commande datée calcule l’avance et sa transition avant publication. Un refus tardif n’en engage aucune partie. Le plan est lié à une instance et à son état source ; il est refusé après une autre mutation. Réengager exactement le même plan est sans effet seulement tant que son résultat est encore courant. La révision attendue facultative protège une décision extérieure devenue ancienne. Ce contrat local, à appels sérialisés par l’hôte, n’est pas une déduplication de requêtes réseau ni une transaction avec une scène ou un stock séparé.
+
+L’exécution fonctionne sans export. L’adaptateur facultatif conserve les faits courants et la définition du parcours actif, puis reconstruit les valeurs dérivées à la reprise. La nouvelle instance ne réutilise aucun plan préparé auparavant. Si le jeu abandonne volontairement l’intention, il peut conserver position et date et créer un contrôleur `idle`, sans réintroduire les ressources ou engagements déjà conservés ailleurs. Ce choix met en œuvre la simplification demandée sans imposer le propriétaire complet C01 à cette brique.
+
+L’autorité de position doit être choisie lors de l’intégration : contrôleur autoritaire et présentation dérivée, ou maintien de l’autorité existante avec un raccord de publication explicite. L’atelier graphique n’est pas migré par ce lot. Le contrôle des portions parcourues C04c.4 reste distinct ; aucune force, permission, collision ou recherche de chemin n’est déduite de l’exécution. Voir le [guide C04c.3](C04C3_EXECUTION_ET_INTERRUPTION.md).

@@ -1,0 +1,101 @@
+{
+  "increment": "C04c.3",
+  "date": "2026-12-26",
+  "version": "0.1.0a18",
+  "base_commit": "be6abe929064fefc731ca7e38d274acf8031129f",
+  "base_tree": "5c15ff75673d8fd4c864879743cb9edb7a7c32bf",
+  "branch": "codex/c04c3-execution-et-interruptions",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "gpu_required": false
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "exit_code": 0,
+    "count": 779,
+    "seconds_reported": 58.108,
+    "wall_seconds": 59.15952676600136,
+    "log": "receipts/c04c3-tests-2026-12-26.txt",
+    "new_execution_tests": 31,
+    "new_optional_state_tests": 21,
+    "new_vector_tests": 5,
+    "handwritten_timelines": 19,
+    "handwritten_operations": 110,
+    "independent_generated_profiles": 72
+  },
+  "documentation": "receipts/c04c3-docs-2026-12-26.json",
+  "package": "receipts/c04c3-package-2026-12-26.json",
+  "costs": "receipts/c04c3-costs-2026-12-26.json",
+  "package_source_verification": {
+    "wheel": "noyau_universel-0.1.0a18-py3-none-any.whl",
+    "bytes": 141127,
+    "sha256": "77c4d8dfdff8ce6f8396c9c76ba7d95ca761867804eea5169c8411f428e695da",
+    "all_python_modules_byte_equal": true,
+    "python_module_count": 30,
+    "readme_metadata_equal": true,
+    "runtime_dependencies": []
+  },
+  "native_local_run": false,
+  "native_limit": "No local display or Xvfb. The existing graphics-native CI remains required; no new window controls. Route execution has no graphics dependency.",
+  "source_sha256": {
+    "noyau/__init__.py": "7020bce8102f76c10991746cde1fb6f3c0c5d746c46fe43689a9f0c7c5af54b6",
+    "noyau/route_execution.py": "297cfffe1637afa4acfa47fe866f7e3749c2e63601f194c79cb609b8a4ee8b0c",
+    "noyau/route_execution_state.py": "e5e79bc20b46e32e281ae63a9e86c8a7a495ed642e8593362942fdef0ac0c6a2",
+    "noyau/routes.py": "d8ff742d00238d7a0988890454b8a40dd666dd979c7898f712f8625f6226d740",
+    "noyau/locomotion.py": "dd56efc97630171230fdcc09081dee5e3996d69ded4e2d87fcbab5c16ac7569f",
+    "tests/test_route_execution.py": "51fb5297c8f9e125ace348debccc3bafcec0abaec1b90f4fd2c1671d69e6bf55",
+    "tests/test_route_execution_state.py": "ffa201c7b4a88fe4523d94a964d4072a84c0a0ea6182c2b374f191f06166c6f5",
+    "tests/test_route_execution_vectors.py": "b0b6b378d9b095a94f2e4339dbd298adfa947245a5da96f9f6bda3387deaf483",
+    "tests/fixtures/c04c3-vectors.json": "59f2f4521882b44fcbe4146ad475ddb66a5989039f20b25e99d6ac9f91111259",
+    "benchmarks/c04c3_execution.py": "45c16490dfd745b5712d30ed1f64863e13288e69bed284f841820fb30760333f",
+    "scripts/check_c04c3_distribution.py": "81b754073e592dab256ba7db1c85ba5d7dfa9d56fe3c978c2897e42f28594100",
+    "scripts/check_doc_examples.py": "746d278a8b3fa0bad6e36c0ef64f61a3268e167b9bfdb74c8f41eda1b67f708d"
+  },
+  "scope": [
+    "one optional in-memory owner of current position, monotone simulation time and consumed route time",
+    "start, advance, pause, resume, stop and replace; movement and planned waits share interruption semantics",
+    "same immutable route and time index reused after pause; actual arrival timestamp retained even on a later observation",
+    "dated operations prepare projected progress and transition before one snapshot publication and at most one revision increment",
+    "late refusal preserves previous time, position, mode and revision; same-date no-ops reuse the snapshot",
+    "local prepared plans bind to controller identity and exact source snapshot; immediate repeat is neutral while the result remains current",
+    "effective speed rules agree with the complete controller clock, including epoch and quantum",
+    "passive current-state reads; no command history, automatic export or repeated reconstruction of route segments",
+    "stop and arrival release the current route; current arrived state retains only position and actual arrival facts",
+    "separate optional versioned current-state exchange; route inputs rebuilt and cross-validated under the host budget in a fresh local instance"
+  ],
+  "limits": [
+    "no obstacle admission, pathfinding, simultaneous-mobile arbitration, force integration, resource consumption or new graphics controls",
+    "a local prepared publication is not a transaction with an independent scene, activity or stock owner; the host serializes calls",
+    "immediate local-plan repetition is not transport deduplication or an anti-replay log; restored instances reject old plans",
+    "route construction retains the existing segment validation costs; preparation is outside the C04c.3 timing windows and measured separately in C04c.2",
+    "an exact interior position outside the portable rational profile is refused without rounding; direct sampling of a valid endpoint may succeed",
+    "optional checkpoint validation establishes current consistency, not authenticity or proof of a discarded history",
+    "runtime admission and codec budgets are distinct; a usable in-memory route need not fit a complete export",
+    "a paused checkpoint near the time limit is valid even if resume would overflow; rejected resume leaves it unchanged",
+    "external callers can retain old snapshots and plans, including their routes; stopping releases only the current controller references",
+    "costs concern three prescribed routes on a shared x86_64 host; timer overhead is included, with no Chromebook/ARM64, frame-rate, population or second-language qualification"
+  ],
+  "conservation_decision": {
+    "runtime": "current facts only; no mandatory full command owner, journal, position history, storage service or automatic global export",
+    "optional_export": "full clock, current date/revision/mode/position, active route definition and consumed time, or actual arrival date; derived samples, indexes, plans and host budget omitted",
+    "position_only_restart": "the host may explicitly abandon the old intention and create an idle controller from position, now and clock; this is not continuation of the old route",
+    "boundary": "external effects and commitments retained by the game remain its responsibility; existing C01/C03b contracts are unchanged"
+  },
+  "ordered_followups": [
+    {
+      "id": "C04c.4",
+      "status": "planned_not_implemented",
+      "purpose": "optional C02d admission of portions actually traversed, with one authoritative position and coherent publication"
+    }
+  ],
+  "validation_summary": {
+    "full_suite": 779,
+    "added_tests": 57,
+    "isolated_wheel_cases": 19,
+    "executed_document_examples": 28,
+    "relative_document_links_checked": 522,
+    "family_documents_checked": 18
+  }
+}

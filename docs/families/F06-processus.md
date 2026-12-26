@@ -4,7 +4,7 @@
 
 [C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) livre une première convergence entre capacités, règle et effets : une demande de translation peut déplacer une cible, la remplacer explicitement ou la pénétrer. Les changements géométriques sont préparés ensemble ; tout refus laisse l'état courant intact. Le protocole est local, sans travail écoulé, énergie consommée ni reprise durable. Fragmentation, contenance, dommage et processus biologiques peuvent réutiliser cette séparation des responsabilités, avec leurs propres états et contrats.
 
-**Déplacement après C03b.** Les premières tranches C04c.1–2 fournissent segments et parcours datés avec attentes planifiées ; l’exécution interruptible reste C04c.3. F06 peut suivre ce déplacement comme une activité avec demande, attente, interruption et résultat, sans refaire le calcul de trajectoire. Cette composition est facultative : le premier mobile daté doit aussi répondre directement à l’hôte. Voir le [plan C04c](../PLAN_AVANCEMENT.md).
+**Déplacement après C03b.** C04c.1–2 fournissent segments et parcours datés avec attentes planifiées ; [C04c.3](../C04C3_EXECUTION_ET_INTERRUPTION.md) ajoute l’exécution interruptible. F06 peut suivre ce déplacement comme une activité avec demande, attente, interruption et résultat, sans refaire le calcul de trajectoire. Ce raccord reste à développer et demeure facultatif : le mobile daté répond déjà directement à l’hôte. Voir le [plan C04c](../PLAN_AVANCEMENT.md).
 
 ## 1. Rôle et frontières
 
@@ -112,4 +112,4 @@ Les durées, rendements, risques et facteurs de productivité sont des paramètr
 
 Critère transversal d’autonomie : exercer les ports requis avec un fournisseur minimal de test, sans import du moteur de domaine facultatif correspondant.
 
-[C04c.1](../C04C1_DEPLACEMENTS_DATES.md) fournit le calcul pur du segment daté et [C04c.2](../C04C2_PARCOURS_ET_ATTENTES.md) celui du parcours avec attentes. Son statut `arrived` est une lecture du plan, pas la preuve qu’une activité a déplacé l’objet. La progression engagée, les interruptions et la publication avec les autres ressources restent les responsabilités prévues en C04c.3 et F06.
+[C04c.1](../C04C1_DEPLACEMENTS_DATES.md) fournit le calcul pur du segment daté et [C04c.2](../C04C2_PARCOURS_ET_ATTENTES.md) celui du parcours avec attentes. Leur statut `arrived` est une lecture du plan. [C04c.3](../C04C3_EXECUTION_ET_INTERRUPTION.md) engage séparément la progression et les interruptions ; son état arrivé porte la date effective d’arrivée. La publication commune avec une activité ou d’autres ressources reste à composer : un plan local C04c.3 ne constitue pas une transaction multipropriétaire.

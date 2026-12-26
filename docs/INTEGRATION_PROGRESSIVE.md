@@ -261,14 +261,36 @@ Une règle `DurationRule` s’utilise avec les tics logiques de l’hôte. Une r
 
 Choisir ensuite une frontière de publication adaptée : la position calculée est une proposition à l’instant demandé. Si l’environnement exige des contrôles d’occupation, il faut vérifier le trajet entre l’état réellement engagé et la proposition, avec les versions et budgets du fournisseur retenu. Interroger seulement la destination ne suffit pas à vérifier un passage. C04c.1 n’effectue pas encore ce raccord et ne fournit pas un reçu d’exécution.
 
-Un changement de consigne repartira de l’état réellement atteint à son instant déclaré. Une interruption, un obstacle découvert ou une ressource manquante ne doit pas laisser publier plus tard une ancienne proposition. C04c.2 fournit maintenant le calcul du parcours ; les commandes de pause/reprise et l’admission du trajet restent C04c.3–4. Le jeu peut conserver son exécuteur pendant qu’il remplace uniquement le calcul de segment.
+Un changement de consigne repart de l’état réellement atteint à son instant déclaré. Une interruption, un obstacle découvert ou une ressource manquante ne doit pas laisser publier plus tard une ancienne proposition. C04c.2 fournit le calcul du parcours et C04c.3 son contrôleur interruptible ; l’admission du trajet reste C04c.4. Le jeu peut conserver son exécuteur pendant qu’il remplace uniquement le calcul de segment.
 
 ## Introduire un parcours sans imposer sa sauvegarde — C04c.2
 
-Le jeu fournit une suite de destinations et d’attentes à `noyau.routes`, avec une règle commune et des réglages par étape si nécessaire. Il peut comparer les positions prévues à son système existant, puis réutiliser ce calcul derrière le même propriétaire de pose. Une consultation ne publie aucune position et ne contrôle pas les obstacles ; ces raccords restent C04c.3–4. Le [guide C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) fournit les exemples exécutables.
+Le jeu fournit une suite de destinations et d’attentes à `noyau.routes`, avec une règle commune et des réglages par étape si nécessaire. Il peut comparer les positions prévues à son système existant, puis réutiliser ce calcul derrière le même propriétaire de pose. Une consultation ne publie aucune position et ne contrôle pas les obstacles. C04c.3 propose maintenant une exécution facultative ; le raccord spatial reste C04c.4. Le [guide C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) fournit les exemples exécutables.
 
 Choisir ensuite ce que le jeu veut conserver. Un déplacement décoratif peut rester temporaire. Un itinéraire prévu peut être recalculé depuis une destination et une politique connues. Un parcours dont la définition doit rester identique peut être exporté par ses seules entrées ; ses segments et index temporels sont reconstruits. Aucun de ces choix ne demande de sauvegarder les positions de toutes les images ou un journal de toutes les consultations.
 
 Cette simplification ne modifie pas rétroactivement les conséquences déjà conservées. Si le départ a consommé une ressource ou retenu une réservation, la reprise choisit explicitement de poursuivre, d’annuler ou de reconstruire l’action en cohérence avec cet état. La bibliothèque n’impose pas une politique unique à tous les jeux ; l’application précise ce qu’elle veut retrouver et les pertes qu’elle accepte. Les garanties des composants C01/C03b restent inchangées lorsqu’ils sont utilisés.
 
 La capacité de mémoire et celle d’export sont distinctes : `max_steps` limite le parcours admis par l’hôte ; le codec borne une définition exportée. Un refus d’export n’a aucun effet sur le parcours en mémoire. Les petits enregistrements des segments C04c.1 restent validés à leur construction ; le coût de cette validation est distinct d’une sauvegarde automatique.
+
+## Introduire une exécution interruptible — C04c.3
+
+[`RouteExecution`](C04C3_EXECUTION_ET_INTERRUPTION.md) fournit maintenant le cycle d’exécution d’un parcours en espace non contrôlé : démarrage, avance, pause, reprise, arrêt et remplacement de consigne. Il ne faut pas l’ajouter à côté d’un autre propriétaire de position en laissant les deux avancer le même objet.
+
+| Situation du jeu | Intégration utile | Condition de publication |
+| --- | --- | --- |
+| Nouveau mobile sans propriétaire existant | Le contrôleur tient sa position, sa date et sa progression | Présentation et autres vues lisent `state` et en dérivent leurs données |
+| Jeu qui possède déjà une pose cohérente | Garder cette autorité et adopter d’abord le calcul pur C04c.1–2 | Le jeu continue de publier la position selon son contrat existant |
+| Migration du propriétaire vers C04c.3 | Transférer l’autorité, ou construire un adaptateur commun pour les états réellement couplés | Une seule validation rend le nouvel état autoritaire visible ; deux engagements successifs ne suffisent pas |
+
+Le premier raccord concret peut rester petit : associer l’identifiant du mobile chez l’hôte à un contrôleur, lui fournir les étapes et la règle choisies, puis appeler `advance` aux dates décidées par la simulation. Un adaptateur de rendu lit la position publiée et la convertit dans le repère visuel. Il ne déclenche pas d’avance depuis une simple lecture, et l’interpolation d’image ne devient pas une nouvelle position du monde.
+
+L’application peut préparer une commande avec `prepare_*`, inspecter `plan.before` et `plan.after`, puis l’engager si la décision reste valable. Une commande datée prépare l’avance et sa transition ensemble ; une validation tardive refusée ne publie pas l’avance seule. `expected_revision` protège une décision extérieure issue d’une lecture plus ancienne. Une autre mutation invalide le plan ; il faut alors décider à nouveau depuis l’état courant. L’hôte sérialise les appels. La répétition du même plan reste sans effet uniquement tant que son résultat est encore courant ; ce mécanisme ne remplace pas un protocole réseau.
+
+Un remplacement part de la position atteinte à sa date déclarée. Une pause conserve le parcours et le temps déjà consommé, y compris pendant une attente ; la reprise réutilise ces données. La scène peut continuer à se dessiner pendant ce temps sans faire progresser le parcours. La date d’arrivée reste distincte d’une consultation plus tardive du contrôleur.
+
+La reprise est un choix de l’hôte. S’il abandonne la consigne à la fermeture du jeu, position et date suffisent pour créer un contrôleur `idle`, avec l’horloge correspondante. S’il veut poursuivre exactement l’exécution locale, l’adaptateur séparé exporte le parcours actif et le temps consommé. La restauration crée une nouvelle instance : les plans préparés avant elle doivent être abandonnés. Ces deux politiques conservent leurs effets et engagements externes selon les règles de l’application ; elles ne restaurent pas une scène ou un stock par elles-mêmes.
+
+Le critère de passage de cette intégration est observable : une lecture graphique laisse l’état intact ; une pause ne consomme aucun temps du parcours ; un remplacement utilise la position atteinte ; une préparation périmée ne déplace rien ; un choix explicite de reprise retrouve soit l’exécution, soit une position sans intention. Ces scénarios se vérifient sans GPU. Aucun adaptateur C04c.3 pour l’atelier existant n’est livré dans ce lot.
+
+Le prochain raccord, C04c.4, devra contrôler les portions parcourues, y compris entre deux dates éloignées, avant publication. Le contrôleur actuel ne convient pas à lui seul à un profil qui exige l’évitement des obstacles, des réservations de passage ou des effets intermédiaires consommant une ressource.

@@ -10,7 +10,7 @@ Une règle et deux points définissent une proposition de mouvement. La consulta
 
 Les dimensions de l’objet et la grille de construction de 0,5 m ne découpent pas ce segment. Le plan ne consulte ni l’occupation ni les forces. L’hôte reste responsable de la pose autoritaire, des événements susceptibles de changer le trajet et des contrôles de passage qu’il active. Un échantillon marqué `arrived` décrit le plan à la date demandée ; il n’est pas un reçu d’exécution d’une action.
 
-[C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) compose désormais ces segments avec des attentes. Les étapes C04c.3–4 du [plan commun](PLAN_AVANCEMENT.md) ajouteront exécution interruptible et admission du trajet. C04c.1 se limite au calcul du segment et à l’échange de sa définition.
+[C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) compose désormais ces segments avec des attentes ; [C04c.3](C04C3_EXECUTION_ET_INTERRUPTION.md) fournit leur exécution interruptible facultative. L’admission du trajet reste C04c.4 dans le [plan commun](PLAN_AVANCEMENT.md). C04c.1 se limite au calcul du segment et à l’échange de sa définition.
 
 ## 2. Deux règles pratiques
 
@@ -186,7 +186,7 @@ Les règles et le plan ont chacun un schéma fermé de version 1 : `noyau.locomo
 
 Le plan exporte uniquement `origin`, `destination`, `start` et `rule`, avec son schéma et sa version. L’import recalcule `duration`, `finish` et les différences utiles : aucune seconde valeur de fin ne peut contredire les entrées. `MoveSample` est une vue dérivée sans format de sauvegarde propre.
 
-Cet aller-retour conserve la définition d’un calcul. Il ne prouve pas qu’un mobile a réellement parcouru ce trajet, n’exporte pas une progression engagée dans le monde et ne fournit pas une reprise d’action après interruption. Ces responsabilités appartiennent aux futures étapes d’exécution.
+Cet aller-retour conserve la définition d’un calcul. Il ne prouve pas qu’un mobile a réellement parcouru ce trajet, n’exporte pas une progression engagée dans le monde et ne fournit pas une reprise d’action après interruption. La progression engagée et sa reprise locale relèvent désormais de [C04c.3](C04C3_EXECUTION_ET_INTERRUPTION.md) et de son adaptateur facultatif ; elles restent distinctes de cet échange de définition.
 
 ### Exemple autonome : échange du plan et recalcul de l’arrivée
 
@@ -228,4 +228,4 @@ Les positions se calculent depuis l’origine datée, sans boucle sur les tics p
 
 La construction conserve les extrémités, la règle et des différences dérivées ; elle n’alloue aucune cellule traversée. Une consultation calcule seulement les deux ou trois coordonnées concernées. Les validations, l’arithmétique exacte, l’export et la reconstruction des valeurs ont néanmoins un coût : aucune cadence Chromebook ou qualification ARM64 n’est déduite de ce profil fonctionnel.
 
-Le contrôle des obstacles doit vérifier les portions réellement parcourues, y compris entre deux dates consultées. Le [contrat C02d](C02D_INTERACTIONS_ET_MOUVEMENT.md) constitue un fournisseur possible ; son raccord à ces coordonnées exactes, à ses mètres flottants et à la publication de la pose reste C04c.4. Les parcours fournis et attentes planifiées sont disponibles dans [C04c.2](C04C2_PARCOURS_ET_ATTENTES.md). Pauses commandées, réservations, recherche de chemin, foule et couplage aux forces gardent leurs propres étapes et critères.
+Le contrôle des obstacles doit vérifier les portions réellement parcourues, y compris entre deux dates consultées. Le [contrat C02d](C02D_INTERACTIONS_ET_MOUVEMENT.md) constitue un fournisseur possible ; son raccord à ces coordonnées exactes, à ses mètres flottants et à la publication de la pose reste C04c.4. Les parcours fournis et attentes planifiées sont disponibles dans [C04c.2](C04C2_PARCOURS_ET_ATTENTES.md), puis les pauses commandées et changements de consigne dans [C04c.3](C04C3_EXECUTION_ET_INTERRUPTION.md). Réservations, recherche de chemin, foule et couplage aux forces gardent leurs propres étapes et critères.

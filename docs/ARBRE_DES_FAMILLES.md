@@ -1,6 +1,6 @@
 # Arbre des familles de briques
 
-**Version documentaire 0.10 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
+**Version documentaire 0.11 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
 
 ## Comment lire l’arbre
 
@@ -12,7 +12,7 @@ La tranche [C04a](C04A_MECANIQUE_ELEMENTAIRE.md) fournit maintenant une partie d
 
 [C05a](C05A_STOCKS_ET_TRANSFERTS.md) ajoute les réserves à capacité et les transferts locaux exacts, au croisement de F03 et du transport discret F05. Le réseau de conduites, les conversions de F06 et les réservations temporelles ne sont pas nécessaires à cette brique et restent des capacités distinctes.
 
-Le chantier **C04c — Déplacements prescrits dans le temps** suit C03b : [C04c.1](C04C1_DEPLACEMENTS_DATES.md) fournit le segment daté et [C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) les parcours avec attentes. Ces calculs appartiennent à la cinématique F04 et au temps F01. Exécution, interruptions et contrôle du trajet restent C04c.3–4 dans le [plan](PLAN_AVANCEMENT.md). F02/C02d et les demandeurs F06/F09 se raccordent selon le profil, sans être nécessaires au calcul pur. La conservation est choisie par le jeu : entrées exportables si utiles, caches reconstruits et aucun journal imposé au parcours.
+Le chantier **C04c — Déplacements prescrits dans le temps** suit C03b : [C04c.1](C04C1_DEPLACEMENTS_DATES.md) fournit le segment daté, [C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) les parcours avec attentes et [C04c.3](C04C3_EXECUTION_ET_INTERRUPTION.md) leur exécution interruptible. Ces capacités appartiennent à la cinématique F04 et au temps F01. Le contrôleur facultatif possède une position, une date et un temps de parcours consommé ; pause et reprise réutilisent le même parcours. Le contrôle du trajet reste C04c.4 dans le [plan](PLAN_AVANCEMENT.md). F02/C02d et les demandeurs F06/F09 se raccordent selon le profil. La conservation est choisie par le jeu : exécution en mémoire, seule position conservée ou export de reprise local ; aucun journal imposé et caches reconstruits.
 
 ## Arbre détaillé
 
@@ -92,7 +92,7 @@ Le chantier **C04c — Déplacements prescrits dans le temps** suit C03b : [C04c
 
   - Translations prescrites et rencontres continues C02d.
 
-  - Segments et parcours datés C04c.1–2 livrés : durée ou vitesse maximale, étapes fournies et attentes ; exécution et admission C04c.3–4 à développer.
+  - Segments, parcours et exécution C04c.1–3 livrés : durée ou vitesse maximale, étapes fournies, attentes et interruptions ; position unique et reprise facultative. Admission spatiale C04c.4 à développer.
 
   - Champs et gravitation.
 
