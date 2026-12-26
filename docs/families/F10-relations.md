@@ -1,6 +1,9 @@
 # F10 — Relations et interactions
 
-**Statut : proposition de conception et plan de développement.** Cette famille ne propose pas une théorie universelle des relations humaines. Elle fournit des représentations et mécanismes configurables, testables séparément des autres domaines.
+**Statut : première tranche statique C03a implémentée, API expérimentale ; extensions proposées.** Cette famille ne propose pas une théorie universelle des relations humaines. Elle fournit des représentations et mécanismes configurables, testables séparément des autres domaines.
+
+
+La [livraison C03a](../C03A_LIENS_CONTEXTUALISES.md) fournit `noyau.relations` : liens dirigés/contextualisés, échelles exactes et index immuable. Elle distingue lien absent, dimension non déclarée, valeur inconnue et zéro connu ; elle admet plusieurs liens identifiés entre les mêmes participants. Les 27 tests et vecteurs portables vérifient son autonomie sans espace, horloge ou agent. L’existence datée, les interactions, l’évolution et les engagements décrits ci-dessous restent futurs.
 
 ## 1. Responsabilité et arbre des sous-familles
 

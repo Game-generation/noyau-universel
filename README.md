@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : fondations expérimentales C01a à C01e.** Le cadrage couvre 18 familles ; le code fournit des identités, origines déclarées, quantités exactes, horloges, échéances, commandes et résultats conservés. Une composition facultative relie une file à un propriétaire d’état, avec reprise entre traitement et acquittement. Après les corrections de C01d, C01e réutilise les données validées en mémoire et leurs contributions aux budgets de sauvegarde. Les 194 tests comprennent une comparaison avec la référence C01d figée. L’API Python `0.1.0a5` reste révisable. Les mesures CPU et mémoire documentent le gain et son coût en cache sur l’hôte x86-64 ; le Chromebook reste à mesurer. Les moteurs de domaine, les applications et le portage restent à développer. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue les tranches livrées des contrats proposés.
+**État au 26 décembre 2026 : socle C01a–e et première brique relationnelle C03a.** Le cadrage couvre 18 familles. Le code fournit des identités, origines déclarées, quantités exactes, horloges, échéances, commandes et résultats conservés, puis des liens dirigés et contextualisés utilisables sans carte ni horloge. Les 221 tests incluent la comparaison à C01d figé et les quatre états de lecture relationnelle. L’API Python `0.1.0a6` reste révisable. Les mesures CPU et mémoire de C01e concernent l’hôte x86-64 ; le Chromebook reste à mesurer. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue chaque tranche livrée des capacités encore proposées.
 
 ## Finalité
 
@@ -39,6 +39,7 @@ Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une c
 | Relier échéance, résultat et acquittement avec une reprise commune | [API C01c](docs/C01C_LIVRAISON_ET_REPRISE.md) |
 | Comprendre les corrections de la critique et inspecter le prochain travail | [C01d : corrections, inspection et suite](docs/C01D_CORRECTIONS_ET_INSPECTION.md) |
 | Comprendre le coût d’exécution, les budgets exacts et le compromis mémoire | [C01e : exécution et budgets](docs/C01E_EXECUTION_ET_BUDGETS.md) |
+| Décrire et consulter des liens sans carte ni horloge | [C03a : liens contextualisés](docs/C03A_LIENS_CONTEXTUALISES.md) |
 | Distinguer origines, effets, frontières du modèle et historique | [Causalité et provenance](docs/CAUSALITE_ET_PROVENANCE.md) |
 | Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
@@ -60,7 +61,7 @@ Depuis la racine du dépôt, avec **Python 3.12 ou ultérieur**, les tests s’e
 python3 -m unittest discover -s tests -v
 ```
 
-Les modules s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal`, `noyau.codec`, `noyau.commands` et `noyau.delivery`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md), [C01b](docs/C01B_COMMANDES.md) et [C01c](docs/C01C_LIVRAISON_ET_REPRISE.md).
+Les modules s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal`, `noyau.codec`, `noyau.commands`, `noyau.delivery` et `noyau.relations`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md), [C01b](docs/C01B_COMMANDES.md) et [C01c](docs/C01C_LIVRAISON_ET_REPRISE.md).
 
 La file temporelle prépare et confirme des **livraisons d’échéances**. Elle n’exécute aucun callback et ne garantit pas encore l’engagement atomique d’effets chez plusieurs propriétaires. Cette frontière évite de confondre une date distribuée avec une action réellement accomplie.
 
@@ -71,6 +72,8 @@ C01c ajoute une composition qui possède ses copies de la file et du propriétai
 C01d fournit `query_progress(target=None)` pour lire la prochaine identité, sa date, sa phase, son rang et un éventuel blocage de protocole, sans exécuter de règle métier. Les types de valeurs canoniques sont exigés aux frontières : une sous-classe Python ne crée pas implicitement une nouvelle identité portable. Le [compte rendu de la critique](docs/C01D_CORRECTIONS_ET_INSPECTION.md) précise les corrections, les limites conservées et le banc de coût reproductible.
 
 C01e conserve en mémoire les commandes et reçus validés, avec des fragments immuables pour contrôler les budgets sans reconvertir le passé. Les exports publics restent des copies fraîches et les imports gardent leur validation complète. Les schémas restent en version 1. Cette optimisation réduit le travail CPU au prix de mémoire supplémentaire ; les parcours et copies de références restent liés à la taille de l’historique. Le [rapport C01e](docs/C01E_EXECUTION_ET_BUDGETS.md) fournit le protocole, les mesures et leurs limites.
+
+C03a fournit un index immuable de liens dirigés, typés et contextualisés. Les dimensions utilisent des échelles rationnelles définies par l’application ; lien absent, dimension non déclarée, valeur inconnue et valeur connue zéro restent distincts. Plusieurs liens identifiés peuvent relier les mêmes participants. Aucun lien inverse, avis reçu, droit ou changement temporel n’est inventé. Le [contrat et l’exemple autonome C03a](docs/C03A_LIENS_CONTEXTUALISES.md) précisent les formats, limites et ports d’intégration futurs.
 
 ## Les 18 familles
 
@@ -124,7 +127,7 @@ L’exécution et les tests n’ont aucune dépendance externe. La construction 
 ## Ordre de réalisation
 
 1. Maintenir les garanties du socle C01a–e ; mesurer les coûts résiduels et le compromis mémoire sur les profils clients, avec comparaison à la référence.
-2. Construire séparément adresses/interfaces, nomenclature statique puis occupation ; en parallèle, éprouver un lien dirigé/contextuel sans espace ni ordonnanceur, avant la notification différée.
+2. Construire séparément adresses/interfaces, nomenclature statique puis occupation ; conserver l’autonomie de C03a avant de composer une notification différée.
 3. Ajouter gravité/appuis, stocks/transferts et travail interrompable, avec tests d’unités et de conservation.
 4. Relier des familles par des profils explicites : atelier, laboratoire, relations abstraites, société agrégée.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; établir une seconde implémentation d’un contrat réduit.
