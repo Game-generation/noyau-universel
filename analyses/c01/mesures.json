@@ -1,0 +1,418 @@
+{
+  "python": "CPython 3.12.16",
+  "machine": "x86_64",
+  "systeme": "Linux",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "echantillons_par_point": 11,
+  "long_saut_tics": 1000000000000,
+  "resultats": [
+    {
+      "historique": 0,
+      "octets_avant": 994,
+      "mur_ns": {
+        "reprise_dict": {
+          "mediane": 1739333,
+          "p90": 2188688
+        },
+        "planification": {
+          "mediane": 2490204,
+          "p90": 3061279
+        },
+        "traitement": {
+          "mediane": 5484373,
+          "p90": 7070230
+        },
+        "acquittement": {
+          "mediane": 3360060,
+          "p90": 4772431
+        },
+        "cycle": {
+          "mediane": 11330341,
+          "p90": 13473583
+        },
+        "lecture": {
+          "mediane": 10655,
+          "p90": 13110
+        },
+        "avance_1": {
+          "mediane": 3686945,
+          "p90": 4870095
+        },
+        "avance_10e12": {
+          "mediane": 3864457,
+          "p90": 4313592
+        },
+        "export_json": {
+          "mediane": 669781,
+          "p90": 1079757
+        }
+      },
+      "cycle_cpu_ns": {
+        "mediane": 11338512,
+        "p90": 13482877
+      },
+      "cycle_allocations_pic_octets": 90040,
+      "cycle_appels": {
+        "ScheduledRecord.to_wire": 18,
+        "AcceptedReceipt.to_wire": 9,
+        "Command.from_wire": 8,
+        "dumps": 47,
+        "loads": 62
+      },
+      "cycle_mur_brut_ns": [
+        8953446,
+        9513614,
+        15803139,
+        10241601,
+        12636825,
+        13473583,
+        12694301,
+        10262533,
+        11833677,
+        11330341,
+        10745277
+      ],
+      "construction_cumulee_mur_ns_une_passe": 0
+    },
+    {
+      "historique": 8,
+      "octets_avant": 10999,
+      "mur_ns": {
+        "reprise_dict": {
+          "mediane": 22030011,
+          "p90": 29817753
+        },
+        "planification": {
+          "mediane": 21017843,
+          "p90": 23593004
+        },
+        "traitement": {
+          "mediane": 39230392,
+          "p90": 49805882
+        },
+        "acquittement": {
+          "mediane": 21123550,
+          "p90": 30405612
+        },
+        "cycle": {
+          "mediane": 83474221,
+          "p90": 108598504
+        },
+        "lecture": {
+          "mediane": 23434,
+          "p90": 38407
+        },
+        "avance_1": {
+          "mediane": 25909361,
+          "p90": 31274347
+        },
+        "avance_10e12": {
+          "mediane": 23051063,
+          "p90": 26878054
+        },
+        "export_json": {
+          "mediane": 4400871,
+          "p90": 5552895
+        }
+      },
+      "cycle_cpu_ns": {
+        "mediane": 83515627,
+        "p90": 103836767
+      },
+      "cycle_allocations_pic_octets": 254813,
+      "cycle_appels": {
+        "ScheduledRecord.to_wire": 178,
+        "AcceptedReceipt.to_wire": 121,
+        "Command.from_wire": 80,
+        "dumps": 215,
+        "loads": 478
+      },
+      "cycle_mur_brut_ns": [
+        103822745,
+        77854713,
+        51160968,
+        57776785,
+        82469139,
+        108598504,
+        109266724,
+        90301693,
+        88037774,
+        76142706,
+        83474221
+      ],
+      "construction_cumulee_mur_ns_une_passe": 355635317
+    },
+    {
+      "historique": 16,
+      "octets_avant": 21057,
+      "mur_ns": {
+        "reprise_dict": {
+          "mediane": 38887825,
+          "p90": 64806676
+        },
+        "planification": {
+          "mediane": 36234440,
+          "p90": 57913974
+        },
+        "traitement": {
+          "mediane": 64561342,
+          "p90": 81729303
+        },
+        "acquittement": {
+          "mediane": 39426942,
+          "p90": 46429371
+        },
+        "cycle": {
+          "mediane": 135711983,
+          "p90": 171897491
+        },
+        "lecture": {
+          "mediane": 28201,
+          "p90": 37055
+        },
+        "avance_1": {
+          "mediane": 38663432,
+          "p90": 44879679
+        },
+        "avance_10e12": {
+          "mediane": 40121711,
+          "p90": 46642947
+        },
+        "export_json": {
+          "mediane": 6543504,
+          "p90": 8888348
+        }
+      },
+      "cycle_cpu_ns": {
+        "mediane": 135538236,
+        "p90": 171887629
+      },
+      "cycle_allocations_pic_octets": 398668,
+      "cycle_appels": {
+        "ScheduledRecord.to_wire": 338,
+        "AcceptedReceipt.to_wire": 233,
+        "Command.from_wire": 152,
+        "dumps": 383,
+        "loads": 894
+      },
+      "cycle_mur_brut_ns": [
+        128852797,
+        126845502,
+        171897491,
+        154826752,
+        135711983,
+        143988687,
+        135528642,
+        134133488,
+        167449179,
+        233978284,
+        132228340
+      ],
+      "construction_cumulee_mur_ns_une_passe": 1231078694
+    },
+    {
+      "historique": 32,
+      "octets_avant": 41185,
+      "mur_ns": {
+        "reprise_dict": {
+          "mediane": 77324304,
+          "p90": 84671160
+        },
+        "planification": {
+          "mediane": 72216958,
+          "p90": 88562441
+        },
+        "traitement": {
+          "mediane": 119340255,
+          "p90": 165464584
+        },
+        "acquittement": {
+          "mediane": 73041879,
+          "p90": 101342129
+        },
+        "cycle": {
+          "mediane": 274647723,
+          "p90": 344335930
+        },
+        "lecture": {
+          "mediane": 37896,
+          "p90": 42743
+        },
+        "avance_1": {
+          "mediane": 79723991,
+          "p90": 123960695
+        },
+        "avance_10e12": {
+          "mediane": 72456993,
+          "p90": 88187571
+        },
+        "export_json": {
+          "mediane": 12853542,
+          "p90": 22268738
+        }
+      },
+      "cycle_cpu_ns": {
+        "mediane": 274615259,
+        "p90": 344317144
+      },
+      "cycle_allocations_pic_octets": 728055,
+      "cycle_appels": {
+        "ScheduledRecord.to_wire": 658,
+        "AcceptedReceipt.to_wire": 457,
+        "Command.from_wire": 296,
+        "dumps": 719,
+        "loads": 1726
+      },
+      "cycle_mur_brut_ns": [
+        464645077,
+        281083263,
+        274647723,
+        306982298,
+        240226273,
+        241340144,
+        230954614,
+        279622500,
+        344335930,
+        237921718,
+        239714431
+      ],
+      "construction_cumulee_mur_ns_une_passe": 4582809931
+    },
+    {
+      "historique": 64,
+      "octets_avant": 81442,
+      "mur_ns": {
+        "reprise_dict": {
+          "mediane": 158737488,
+          "p90": 234946915
+        },
+        "planification": {
+          "mediane": 146913803,
+          "p90": 190805225
+        },
+        "traitement": {
+          "mediane": 211867317,
+          "p90": 430196370
+        },
+        "acquittement": {
+          "mediane": 132990953,
+          "p90": 190366250
+        },
+        "cycle": {
+          "mediane": 506919934,
+          "p90": 806733096
+        },
+        "lecture": {
+          "mediane": 39899,
+          "p90": 48132
+        },
+        "avance_1": {
+          "mediane": 156492115,
+          "p90": 201305536
+        },
+        "avance_10e12": {
+          "mediane": 149295400,
+          "p90": 157293430
+        },
+        "export_json": {
+          "mediane": 25852741,
+          "p90": 33334271
+        }
+      },
+      "cycle_cpu_ns": {
+        "mediane": 506892025,
+        "p90": 790090082
+      },
+      "cycle_allocations_pic_octets": 1373776,
+      "cycle_appels": {
+        "ScheduledRecord.to_wire": 1298,
+        "AcceptedReceipt.to_wire": 905,
+        "Command.from_wire": 584,
+        "dumps": 1391,
+        "loads": 3390
+      },
+      "cycle_mur_brut_ns": [
+        522830263,
+        506919934,
+        451599396,
+        806733096,
+        812035880,
+        605307863,
+        459478101,
+        459744790,
+        559442881,
+        458333104,
+        493629304
+      ],
+      "construction_cumulee_mur_ns_une_passe": 19207332840
+    },
+    {
+      "historique": 128,
+      "octets_avant": 162158,
+      "mur_ns": {
+        "reprise_dict": {
+          "mediane": 339565942,
+          "p90": 370991043
+        },
+        "planification": {
+          "mediane": 308818465,
+          "p90": 469134045
+        },
+        "traitement": {
+          "mediane": 542780855,
+          "p90": 663070849
+        },
+        "acquittement": {
+          "mediane": 328525202,
+          "p90": 453296720
+        },
+        "cycle": {
+          "mediane": 1201005284,
+          "p90": 1472372074
+        },
+        "lecture": {
+          "mediane": 55392,
+          "p90": 143803
+        },
+        "avance_1": {
+          "mediane": 330273173,
+          "p90": 377879123
+        },
+        "avance_10e12": {
+          "mediane": 302254104,
+          "p90": 393680794
+        },
+        "export_json": {
+          "mediane": 54152346,
+          "p90": 64756449
+        }
+      },
+      "cycle_cpu_ns": {
+        "mediane": 1188749566,
+        "p90": 1472303768
+      },
+      "cycle_allocations_pic_octets": 2615730,
+      "cycle_appels": {
+        "ScheduledRecord.to_wire": 2578,
+        "AcceptedReceipt.to_wire": 1801,
+        "Command.from_wire": 1160,
+        "dumps": 2735,
+        "loads": 6718
+      },
+      "cycle_mur_brut_ns": [
+        1608241906,
+        1312246364,
+        1472372074,
+        1275435334,
+        1087115206,
+        1125068935,
+        996379953,
+        1395308928,
+        1201005284,
+        1006240315,
+        870421796
+      ],
+      "construction_cumulee_mur_ns_une_passe": 75992196587
+    }
+  ]
+}

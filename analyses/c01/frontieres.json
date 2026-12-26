@@ -1,0 +1,59 @@
+{
+  "revisions_sur_copies_modifiees": {
+    "revision_obtenue": "4",
+    "revision_modifiee": "3",
+    "import_file_seule": "ok",
+    "import_composition": "ok",
+    "import_vide_revision_max": "ok",
+    "premier_ajout": "integer_range"
+  },
+  "meme_tic": {
+    "rang_meme_phase_apres_acquittement": 1,
+    "vue_identique_apres_ajout": true,
+    "frontiere": 5,
+    "resultat_en_cours": false,
+    "avance_au_meme_tic": "pending_delivery",
+    "encore_a_traiter": "b"
+  },
+  "conflit": [
+    {
+      "places": 2,
+      "deuxieme": "stale_revision",
+      "etat_intact": true,
+      "annulation": "cancelled",
+      "nouvelle_intention": "capacity_exceeded",
+      "compteur_final": 1
+    },
+    {
+      "places": 3,
+      "deuxieme": "stale_revision",
+      "etat_intact": true,
+      "annulation": "cancelled",
+      "nouvelle_intention": "ok",
+      "compteur_final": 2
+    }
+  ],
+  "horloges_incompatibles_declarees_par_hote": {
+    "meme_instant_echange": true,
+    "secondes_source": "1",
+    "secondes_autre_definition": "120"
+  },
+  "addition_bornee": {
+    "unite_simple_a_gauche": "integer_range",
+    "valeur_en_unite_double_a_gauche": "9223372036854775807"
+  },
+  "noeuds": {
+    "plafond": 65536,
+    "apres_acquittement_0_a_3": [
+      126,
+      282,
+      438,
+      594
+    ],
+    "avant_acquittement_1_a_3": [
+      286,
+      442,
+      598
+    ]
+  }
+}

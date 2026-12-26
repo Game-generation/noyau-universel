@@ -1,0 +1,14 @@
+{
+  "prefixes_identiques_aux_parcours_reels": [
+    1,
+    2,
+    3
+  ],
+  "longueur_prefixe_synthetique_charge": 418,
+  "compteur_apres_cycle_reel": 419,
+  "noeuds_apres_419": 65490,
+  "octets_apres_419": 530273,
+  "plafond_entrees": "1024",
+  "admission_420": "json_nodes",
+  "etat_intact_apres_tentative": true
+}

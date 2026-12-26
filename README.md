@@ -37,6 +37,7 @@ Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une c
 | Utiliser les premières fondations et connaître leurs limites exactes | [API C01a](docs/C01A_FONDATIONS.md) |
 | Exécuter une commande sans double effet chez un propriétaire d’état | [API C01b](docs/C01B_COMMANDES.md) |
 | Relier échéance, résultat et acquittement avec une reprise commune | [API C01c](docs/C01C_LIVRAISON_ET_REPRISE.md) |
+| Examiner les limites de C01, les coûts mesurés et les choix pour la suite | [Analyses et critique du 26 décembre 2026](analyses/c01/README.md) |
 | Distinguer origines, effets, frontières du modèle et historique | [Causalité et provenance](docs/CAUSALITE_ET_PROVENANCE.md) |
 | Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
