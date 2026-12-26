@@ -1,0 +1,2628 @@
+{
+  "schema": "noyau.c04c3_vectors",
+  "version": 1,
+  "notes": [
+    "Handwritten operation timelines and expected snapshots, independent of production code.",
+    "Rationals use reduced p/q strings; integer ticks and revisions use decimal strings.",
+    "Saved snapshots in these tests are optional; no runtime journal is assumed."
+  ],
+  "cases": [
+    {
+      "id": "pause_move_resume_and_real_arrival",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "10",
+      "operations": [
+        {
+          "op": "start",
+          "at": "10",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "6/1",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "6"
+          },
+          "expected": {
+            "now": "10",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "10",
+            "route_duration": "6"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "12",
+          "expected": {
+            "now": "12",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "2",
+            "elapsed": "2",
+            "progress": "1/3",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "10",
+            "route_duration": "6"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "13",
+          "expected": {
+            "now": "13",
+            "position": [
+              "3/1",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "3",
+            "elapsed": "3",
+            "progress": "1/2",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "10",
+            "route_duration": "6"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "100",
+          "expected": {
+            "now": "100",
+            "position": [
+              "3/1",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "4",
+            "elapsed": "3",
+            "progress": "1/2",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "10",
+            "route_duration": "6"
+          }
+        },
+        {
+          "op": "resume",
+          "at": "100",
+          "expected": {
+            "now": "100",
+            "position": [
+              "3/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "5",
+            "elapsed": "3",
+            "progress": "1/2",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "10",
+            "route_duration": "6"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "102",
+          "expected": {
+            "now": "102",
+            "position": [
+              "5/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "6",
+            "elapsed": "5",
+            "progress": "5/6",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "10",
+            "route_duration": "6"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "110",
+          "expected": {
+            "now": "110",
+            "position": [
+              "6/1",
+              "0/1"
+            ],
+            "mode": "arrived",
+            "revision": "7",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "103",
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "stop",
+          "at": "110",
+          "expected": {
+            "now": "110",
+            "position": [
+              "6/1",
+              "0/1"
+            ],
+            "mode": "arrived",
+            "revision": "7",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "103",
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "pause",
+          "at": "111",
+          "expected": {
+            "now": "111",
+            "position": [
+              "6/1",
+              "0/1"
+            ],
+            "mode": "arrived",
+            "revision": "8",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "103",
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "resume",
+          "at": "111",
+          "expected": {
+            "now": "111",
+            "position": [
+              "6/1",
+              "0/1"
+            ],
+            "mode": "arrived",
+            "revision": "8",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "103",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "pause_inside_a_planned_wait",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "0",
+      "operations": [
+        {
+          "op": "start",
+          "at": "0",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "4/1",
+                "0/1"
+              ],
+              "rule": null
+            },
+            {
+              "kind": "wait",
+              "ticks": "6"
+            },
+            {
+              "kind": "move",
+              "destination": [
+                "4/1",
+                "4/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "4"
+          },
+          "expected": {
+            "now": "0",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "14"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "6",
+          "expected": {
+            "now": "6",
+            "position": [
+              "4/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "2",
+            "elapsed": "6",
+            "progress": "3/7",
+            "phase": "waiting",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "14"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "7",
+          "expected": {
+            "now": "7",
+            "position": [
+              "4/1",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "3",
+            "elapsed": "7",
+            "progress": "1/2",
+            "phase": "waiting",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "14"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "20",
+          "expected": {
+            "now": "20",
+            "position": [
+              "4/1",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "4",
+            "elapsed": "7",
+            "progress": "1/2",
+            "phase": "waiting",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "14"
+          }
+        },
+        {
+          "op": "resume",
+          "at": "22",
+          "expected": {
+            "now": "22",
+            "position": [
+              "4/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "5",
+            "elapsed": "7",
+            "progress": "1/2",
+            "phase": "waiting",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "14"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "25",
+          "expected": {
+            "now": "25",
+            "position": [
+              "4/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "6",
+            "elapsed": "10",
+            "progress": "5/7",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "14"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "28",
+          "expected": {
+            "now": "28",
+            "position": [
+              "4/1",
+              "3/1"
+            ],
+            "mode": "running",
+            "revision": "7",
+            "elapsed": "13",
+            "progress": "13/14",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "14"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "40",
+          "expected": {
+            "now": "40",
+            "position": [
+              "4/1",
+              "4/1"
+            ],
+            "mode": "arrived",
+            "revision": "8",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "29",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "multiple_pauses_preserve_consumed_time",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "0",
+      "operations": [
+        {
+          "op": "start",
+          "at": "0",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "10/1",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "5"
+          },
+          "expected": {
+            "now": "0",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "5"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "1",
+          "expected": {
+            "now": "1",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "2",
+            "elapsed": "1",
+            "progress": "1/5",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "5"
+          }
+        },
+        {
+          "op": "resume",
+          "at": "3",
+          "expected": {
+            "now": "3",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "3",
+            "elapsed": "1",
+            "progress": "1/5",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "5"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "5",
+          "expected": {
+            "now": "5",
+            "position": [
+              "6/1",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "4",
+            "elapsed": "3",
+            "progress": "3/5",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "5"
+          }
+        },
+        {
+          "op": "resume",
+          "at": "8",
+          "expected": {
+            "now": "8",
+            "position": [
+              "6/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "5",
+            "elapsed": "3",
+            "progress": "3/5",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "5"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "10",
+          "expected": {
+            "now": "10",
+            "position": [
+              "10/1",
+              "0/1"
+            ],
+            "mode": "arrived",
+            "revision": "6",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "10",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "future_replacement_uses_reached_position",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "10",
+      "operations": [
+        {
+          "op": "start",
+          "at": "10",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "10/1",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "10"
+          },
+          "expected": {
+            "now": "10",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "10",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "replace",
+          "at": "14",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "4/1",
+                "8/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "4"
+          },
+          "expected": {
+            "now": "14",
+            "position": [
+              "4/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "2",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "14",
+            "route_duration": "4"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "16",
+          "expected": {
+            "now": "16",
+            "position": [
+              "4/1",
+              "4/1"
+            ],
+            "mode": "running",
+            "revision": "3",
+            "elapsed": "2",
+            "progress": "1/2",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "14",
+            "route_duration": "4"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "30",
+          "expected": {
+            "now": "30",
+            "position": [
+              "4/1",
+              "8/1"
+            ],
+            "mode": "arrived",
+            "revision": "4",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "18",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "replacement_preserves_pause",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "0",
+      "operations": [
+        {
+          "op": "start",
+          "at": "0",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "10/1",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "10"
+          },
+          "expected": {
+            "now": "0",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "3",
+          "expected": {
+            "now": "3",
+            "position": [
+              "3/1",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "2",
+            "elapsed": "3",
+            "progress": "3/10",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "replace",
+          "at": "10",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "3/1",
+                "8/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "4"
+          },
+          "expected": {
+            "now": "10",
+            "position": [
+              "3/1",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "3",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "10",
+            "route_duration": "4"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "20",
+          "expected": {
+            "now": "20",
+            "position": [
+              "3/1",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "4",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "10",
+            "route_duration": "4"
+          }
+        },
+        {
+          "op": "resume",
+          "at": "21",
+          "expected": {
+            "now": "21",
+            "position": [
+              "3/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "5",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "10",
+            "route_duration": "4"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "23",
+          "expected": {
+            "now": "23",
+            "position": [
+              "3/1",
+              "4/1"
+            ],
+            "mode": "running",
+            "revision": "6",
+            "elapsed": "2",
+            "progress": "1/2",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "10",
+            "route_duration": "4"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "30",
+          "expected": {
+            "now": "30",
+            "position": [
+              "3/1",
+              "8/1"
+            ],
+            "mode": "arrived",
+            "revision": "7",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "25",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop_releases_old_route_then_start_again",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "0",
+      "operations": [
+        {
+          "op": "start",
+          "at": "0",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "6/1",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "6"
+          },
+          "expected": {
+            "now": "0",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "6"
+          }
+        },
+        {
+          "op": "stop",
+          "at": "2",
+          "expected": {
+            "now": "2",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "stopped",
+            "revision": "2",
+            "elapsed": null,
+            "progress": null,
+            "phase": null,
+            "arrived_at": null,
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "advance",
+          "at": "10",
+          "expected": {
+            "now": "10",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "stopped",
+            "revision": "3",
+            "elapsed": null,
+            "progress": null,
+            "phase": null,
+            "arrived_at": null,
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "resume",
+          "at": "10",
+          "error": "invalid_transition"
+        },
+        {
+          "op": "start",
+          "at": "12",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "2/1",
+                "4/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "4"
+          },
+          "expected": {
+            "now": "12",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "4",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "12",
+            "route_duration": "4"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "16",
+          "expected": {
+            "now": "16",
+            "position": [
+              "2/1",
+              "4/1"
+            ],
+            "mode": "arrived",
+            "revision": "5",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "16",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "arrival_precedes_late_pause_and_stop",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "10",
+      "operations": [
+        {
+          "op": "start",
+          "at": "10",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "2/1",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "2"
+          },
+          "expected": {
+            "now": "10",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "10",
+            "route_duration": "2"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "20",
+          "expected": {
+            "now": "20",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "arrived",
+            "revision": "2",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "12",
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "resume",
+          "at": "25",
+          "expected": {
+            "now": "25",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "arrived",
+            "revision": "3",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "12",
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "stop",
+          "at": "25",
+          "expected": {
+            "now": "25",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "arrived",
+            "revision": "3",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "12",
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "start",
+          "at": "25",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "2/1",
+                "2/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "2"
+          },
+          "expected": {
+            "now": "25",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "4",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "25",
+            "route_duration": "2"
+          }
+        },
+        {
+          "op": "stop",
+          "at": "30",
+          "expected": {
+            "now": "30",
+            "position": [
+              "2/1",
+              "2/1"
+            ],
+            "mode": "arrived",
+            "revision": "5",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "27",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty_and_zero_routes_arrive_even_when_paused",
+      "origin": [
+        "1/1",
+        "2/1"
+      ],
+      "now": "5",
+      "operations": [
+        {
+          "op": "start",
+          "at": "5",
+          "steps": [],
+          "rule": null,
+          "expected": {
+            "now": "5",
+            "position": [
+              "1/1",
+              "2/1"
+            ],
+            "mode": "arrived",
+            "revision": "1",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "5",
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "start",
+          "at": "6",
+          "steps": [
+            {
+              "kind": "wait",
+              "ticks": "0"
+            },
+            {
+              "kind": "move",
+              "destination": [
+                "1/1",
+                "2/1"
+              ],
+              "rule": {
+                "kind": "duration",
+                "ticks": "0"
+              }
+            }
+          ],
+          "rule": null,
+          "expected": {
+            "now": "6",
+            "position": [
+              "1/1",
+              "2/1"
+            ],
+            "mode": "arrived",
+            "revision": "2",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "6",
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "stop",
+          "at": "7",
+          "expected": {
+            "now": "7",
+            "position": [
+              "1/1",
+              "2/1"
+            ],
+            "mode": "arrived",
+            "revision": "3",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "6",
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "replace",
+          "at": "8",
+          "steps": [
+            {
+              "kind": "wait",
+              "ticks": "0"
+            }
+          ],
+          "rule": null,
+          "expected": {
+            "now": "8",
+            "position": [
+              "1/1",
+              "2/1"
+            ],
+            "mode": "arrived",
+            "revision": "4",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "8",
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "start",
+          "at": "9",
+          "steps": [
+            {
+              "kind": "wait",
+              "ticks": "2"
+            }
+          ],
+          "rule": null,
+          "expected": {
+            "now": "9",
+            "position": [
+              "1/1",
+              "2/1"
+            ],
+            "mode": "running",
+            "revision": "5",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "waiting",
+            "arrived_at": null,
+            "route_start": "9",
+            "route_duration": "2"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "9",
+          "expected": {
+            "now": "9",
+            "position": [
+              "1/1",
+              "2/1"
+            ],
+            "mode": "paused",
+            "revision": "6",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "waiting",
+            "arrived_at": null,
+            "route_start": "9",
+            "route_duration": "2"
+          }
+        },
+        {
+          "op": "replace",
+          "at": "9",
+          "steps": [],
+          "rule": null,
+          "expected": {
+            "now": "9",
+            "position": [
+              "1/1",
+              "2/1"
+            ],
+            "mode": "arrived",
+            "revision": "7",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "9",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "zero_steps_at_corner_and_wait_boundaries",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "0",
+      "operations": [
+        {
+          "op": "start",
+          "at": "0",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "0/1",
+                "0/1"
+              ],
+              "rule": {
+                "kind": "duration",
+                "ticks": "0"
+              }
+            },
+            {
+              "kind": "wait",
+              "ticks": "0"
+            },
+            {
+              "kind": "move",
+              "destination": [
+                "4/1",
+                "0/1"
+              ],
+              "rule": null
+            },
+            {
+              "kind": "wait",
+              "ticks": "0"
+            },
+            {
+              "kind": "wait",
+              "ticks": "2"
+            },
+            {
+              "kind": "move",
+              "destination": [
+                "4/1",
+                "4/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "4"
+          },
+          "expected": {
+            "now": "0",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "4",
+          "expected": {
+            "now": "4",
+            "position": [
+              "4/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "2",
+            "elapsed": "4",
+            "progress": "2/5",
+            "phase": "waiting",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "6",
+          "expected": {
+            "now": "6",
+            "position": [
+              "4/1",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "3",
+            "elapsed": "6",
+            "progress": "3/5",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "resume",
+          "at": "10",
+          "expected": {
+            "now": "10",
+            "position": [
+              "4/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "4",
+            "elapsed": "6",
+            "progress": "3/5",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "14",
+          "expected": {
+            "now": "14",
+            "position": [
+              "4/1",
+              "4/1"
+            ],
+            "mode": "arrived",
+            "revision": "5",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "14",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "rejected_start_does_not_publish_its_advance",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "0",
+      "operations": [
+        {
+          "op": "start",
+          "at": "0",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "10/1",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "10"
+          },
+          "expected": {
+            "now": "0",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "start",
+          "at": "5",
+          "error": "already_active",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "2/1",
+                "2/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "2"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "2",
+          "expected": {
+            "now": "2",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "2",
+            "elapsed": "2",
+            "progress": "1/5",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "2",
+          "expected": {
+            "now": "2",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "3",
+            "elapsed": "2",
+            "progress": "1/5",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "start",
+          "at": "8",
+          "error": "already_active",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "2/1",
+                "2/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "late_invalid_replacement_keeps_current_route",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "0",
+      "operations": [
+        {
+          "op": "start",
+          "at": "0",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "10/1",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "10"
+          },
+          "expected": {
+            "now": "0",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "replace",
+          "at": "4",
+          "error": "zero_duration_motion",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "4/1",
+                "4/1"
+              ],
+              "rule": {
+                "kind": "duration",
+                "ticks": "4"
+              }
+            },
+            {
+              "kind": "move",
+              "destination": [
+                "9/1",
+                "9/1"
+              ],
+              "rule": {
+                "kind": "duration",
+                "ticks": "0"
+              }
+            }
+          ],
+          "rule": null
+        },
+        {
+          "op": "advance",
+          "at": "6",
+          "expected": {
+            "now": "6",
+            "position": [
+              "6/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "2",
+            "elapsed": "6",
+            "progress": "3/5",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "replacement_budget_refuses_without_a_prefix",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "0",
+      "operations": [
+        {
+          "op": "start",
+          "at": "0",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "10/1",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "10"
+          },
+          "expected": {
+            "now": "0",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "replace",
+          "at": "4",
+          "error": "route_budget_exceeded",
+          "steps": [
+            {
+              "kind": "wait",
+              "ticks": "1"
+            },
+            {
+              "kind": "move",
+              "destination": [
+                "4/1",
+                "4/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "4"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "5",
+          "expected": {
+            "now": "5",
+            "position": [
+              "5/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "2",
+            "elapsed": "5",
+            "progress": "1/2",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        }
+      ],
+      "max_steps": 1
+    },
+    {
+      "id": "monotonic_dates_revision_and_same_date_noop",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "0",
+      "operations": [
+        {
+          "op": "start",
+          "at": "0",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "10/1",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "10"
+          },
+          "expected": {
+            "now": "0",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "3",
+          "expected": {
+            "now": "3",
+            "position": [
+              "3/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "2",
+            "elapsed": "3",
+            "progress": "3/10",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "2",
+          "error": "time_reversal"
+        },
+        {
+          "op": "pause",
+          "at": "3",
+          "error": "revision_conflict",
+          "expected_revision": 1
+        },
+        {
+          "op": "pause",
+          "at": "3",
+          "expected_revision": 2,
+          "expected": {
+            "now": "3",
+            "position": [
+              "3/1",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "3",
+            "elapsed": "3",
+            "progress": "3/10",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "resume",
+          "at": "3",
+          "expected_revision": 3,
+          "expected": {
+            "now": "3",
+            "position": [
+              "3/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "4",
+            "elapsed": "3",
+            "progress": "3/10",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "3",
+          "expected_revision": 4,
+          "expected": {
+            "now": "3",
+            "position": [
+              "3/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "4",
+            "elapsed": "3",
+            "progress": "3/10",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unrepresentable_pause_and_advance_are_atomic",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "0",
+      "operations": [
+        {
+          "op": "start",
+          "at": "0",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "1/9223372036854775807",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "2"
+          },
+          "expected": {
+            "now": "0",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "2"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "1",
+          "error": "unrepresentable_position"
+        },
+        {
+          "op": "advance",
+          "at": "1",
+          "error": "unrepresentable_position"
+        },
+        {
+          "op": "advance",
+          "at": "2",
+          "expected": {
+            "now": "2",
+            "position": [
+              "1/9223372036854775807",
+              "0/1"
+            ],
+            "mode": "arrived",
+            "revision": "2",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "2",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "paused_near_time_limit_can_stop_but_not_resume",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "9223372036854775801",
+      "operations": [
+        {
+          "op": "start",
+          "at": "9223372036854775801",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "2/1",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "4"
+          },
+          "expected": {
+            "now": "9223372036854775801",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "9223372036854775801",
+            "route_duration": "4"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "9223372036854775802",
+          "expected": {
+            "now": "9223372036854775802",
+            "position": [
+              "1/2",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "2",
+            "elapsed": "1",
+            "progress": "1/4",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "9223372036854775801",
+            "route_duration": "4"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "9223372036854775806",
+          "expected": {
+            "now": "9223372036854775806",
+            "position": [
+              "1/2",
+              "0/1"
+            ],
+            "mode": "paused",
+            "revision": "3",
+            "elapsed": "1",
+            "progress": "1/4",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "9223372036854775801",
+            "route_duration": "4"
+          }
+        },
+        {
+          "op": "resume",
+          "at": "9223372036854775806",
+          "error": "integer_range"
+        },
+        {
+          "op": "stop",
+          "at": "9223372036854775807",
+          "expected": {
+            "now": "9223372036854775807",
+            "position": [
+              "1/2",
+              "0/1"
+            ],
+            "mode": "stopped",
+            "revision": "4",
+            "elapsed": null,
+            "progress": null,
+            "phase": null,
+            "arrived_at": null,
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "arrival_at_last_representable_instant",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "9223372036854775805",
+      "operations": [
+        {
+          "op": "start",
+          "at": "9223372036854775805",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "2/1",
+                "0/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "2"
+          },
+          "expected": {
+            "now": "9223372036854775805",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "9223372036854775805",
+            "route_duration": "2"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "9223372036854775807",
+          "expected": {
+            "now": "9223372036854775807",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "arrived",
+            "revision": "2",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "9223372036854775807",
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "advance",
+          "at": "9223372036854775807",
+          "expected": {
+            "now": "9223372036854775807",
+            "position": [
+              "2/1",
+              "0/1"
+            ],
+            "mode": "arrived",
+            "revision": "2",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "9223372036854775807",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "speed_profile_paused_on_wait_boundary",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "0",
+      "operations": [
+        {
+          "op": "start",
+          "at": "0",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "3/1",
+                "4/1"
+              ],
+              "rule": null
+            },
+            {
+              "kind": "wait",
+              "ticks": "1"
+            },
+            {
+              "kind": "move",
+              "destination": [
+                "6/1",
+                "4/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "speed",
+            "maximum": "2/1"
+          },
+          "expected": {
+            "now": "0",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "9"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "4",
+          "expected": {
+            "now": "4",
+            "position": [
+              "12/5",
+              "16/5"
+            ],
+            "mode": "running",
+            "revision": "2",
+            "elapsed": "4",
+            "progress": "4/9",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "9"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "5",
+          "expected": {
+            "now": "5",
+            "position": [
+              "3/1",
+              "4/1"
+            ],
+            "mode": "paused",
+            "revision": "3",
+            "elapsed": "5",
+            "progress": "5/9",
+            "phase": "waiting",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "9"
+          }
+        },
+        {
+          "op": "resume",
+          "at": "7",
+          "expected": {
+            "now": "7",
+            "position": [
+              "3/1",
+              "4/1"
+            ],
+            "mode": "running",
+            "revision": "4",
+            "elapsed": "5",
+            "progress": "5/9",
+            "phase": "waiting",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "9"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "8",
+          "expected": {
+            "now": "8",
+            "position": [
+              "3/1",
+              "4/1"
+            ],
+            "mode": "running",
+            "revision": "5",
+            "elapsed": "6",
+            "progress": "2/3",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "0",
+            "route_duration": "9"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "11",
+          "expected": {
+            "now": "11",
+            "position": [
+              "6/1",
+              "4/1"
+            ],
+            "mode": "arrived",
+            "revision": "6",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "11",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ],
+      "quantum_seconds": "1/2"
+    },
+    {
+      "id": "logical_3d_route_preserves_wait_after_pause",
+      "origin": [
+        "0/1",
+        "0/1",
+        "0/1"
+      ],
+      "now": "4",
+      "operations": [
+        {
+          "op": "start",
+          "at": "4",
+          "steps": [
+            {
+              "kind": "move",
+              "destination": [
+                "2/1",
+                "4/1",
+                "6/1"
+              ],
+              "rule": null
+            },
+            {
+              "kind": "wait",
+              "ticks": "2"
+            },
+            {
+              "kind": "move",
+              "destination": [
+                "6/1",
+                "4/1",
+                "2/1"
+              ],
+              "rule": null
+            }
+          ],
+          "rule": {
+            "kind": "duration",
+            "ticks": "4"
+          },
+          "expected": {
+            "now": "4",
+            "position": [
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "1",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "4",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "6",
+          "expected": {
+            "now": "6",
+            "position": [
+              "1/1",
+              "2/1",
+              "3/1"
+            ],
+            "mode": "running",
+            "revision": "2",
+            "elapsed": "2",
+            "progress": "1/5",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "4",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "pause",
+          "at": "8",
+          "expected": {
+            "now": "8",
+            "position": [
+              "2/1",
+              "4/1",
+              "6/1"
+            ],
+            "mode": "paused",
+            "revision": "3",
+            "elapsed": "4",
+            "progress": "2/5",
+            "phase": "waiting",
+            "arrived_at": null,
+            "route_start": "4",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "resume",
+          "at": "10",
+          "expected": {
+            "now": "10",
+            "position": [
+              "2/1",
+              "4/1",
+              "6/1"
+            ],
+            "mode": "running",
+            "revision": "4",
+            "elapsed": "4",
+            "progress": "2/5",
+            "phase": "waiting",
+            "arrived_at": null,
+            "route_start": "4",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "12",
+          "expected": {
+            "now": "12",
+            "position": [
+              "2/1",
+              "4/1",
+              "6/1"
+            ],
+            "mode": "running",
+            "revision": "5",
+            "elapsed": "6",
+            "progress": "3/5",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "4",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "14",
+          "expected": {
+            "now": "14",
+            "position": [
+              "4/1",
+              "4/1",
+              "4/1"
+            ],
+            "mode": "running",
+            "revision": "6",
+            "elapsed": "8",
+            "progress": "4/5",
+            "phase": "moving",
+            "arrived_at": null,
+            "route_start": "4",
+            "route_duration": "10"
+          }
+        },
+        {
+          "op": "advance",
+          "at": "18",
+          "expected": {
+            "now": "18",
+            "position": [
+              "6/1",
+              "4/1",
+              "2/1"
+            ],
+            "mode": "arrived",
+            "revision": "7",
+            "elapsed": null,
+            "progress": "1/1",
+            "phase": "arrived",
+            "arrived_at": "16",
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "idle_and_stopped_dates_advance_without_activity",
+      "origin": [
+        "0/1",
+        "0/1"
+      ],
+      "now": "0",
+      "operations": [
+        {
+          "op": "pause",
+          "at": "2",
+          "expected": {
+            "now": "2",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "idle",
+            "revision": "1",
+            "elapsed": null,
+            "progress": null,
+            "phase": null,
+            "arrived_at": null,
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "stop",
+          "at": "2",
+          "expected": {
+            "now": "2",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "idle",
+            "revision": "1",
+            "elapsed": null,
+            "progress": null,
+            "phase": null,
+            "arrived_at": null,
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "resume",
+          "at": "2",
+          "error": "invalid_transition"
+        },
+        {
+          "op": "advance",
+          "at": "5",
+          "expected": {
+            "now": "5",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "idle",
+            "revision": "2",
+            "elapsed": null,
+            "progress": null,
+            "phase": null,
+            "arrived_at": null,
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "replace",
+          "at": "5",
+          "steps": [
+            {
+              "kind": "wait",
+              "ticks": "3"
+            }
+          ],
+          "rule": null,
+          "expected": {
+            "now": "5",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "running",
+            "revision": "3",
+            "elapsed": "0",
+            "progress": "0/1",
+            "phase": "waiting",
+            "arrived_at": null,
+            "route_start": "5",
+            "route_duration": "3"
+          }
+        },
+        {
+          "op": "stop",
+          "at": "6",
+          "expected": {
+            "now": "6",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "stopped",
+            "revision": "4",
+            "elapsed": null,
+            "progress": null,
+            "phase": null,
+            "arrived_at": null,
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "pause",
+          "at": "8",
+          "expected": {
+            "now": "8",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "stopped",
+            "revision": "5",
+            "elapsed": null,
+            "progress": null,
+            "phase": null,
+            "arrived_at": null,
+            "route_start": null,
+            "route_duration": null
+          }
+        },
+        {
+          "op": "stop",
+          "at": "8",
+          "expected": {
+            "now": "8",
+            "position": [
+              "0/1",
+              "0/1"
+            ],
+            "mode": "stopped",
+            "revision": "5",
+            "elapsed": null,
+            "progress": null,
+            "phase": null,
+            "arrived_at": null,
+            "route_start": null,
+            "route_duration": null
+          }
+        }
+      ]
+    }
+  ]
+}

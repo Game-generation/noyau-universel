@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.18",
+  "schema_version": "0.19",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -213,7 +213,8 @@
         "C04a mechanics: stdlib only",
         "C04b mechanics_motion: mechanics, interactions, motion, occupancy and stdlib",
         "C04c.1 locomotion: F00 values, F01 time values, C02a Point and stdlib; no information, physics solver or graphics",
-        "C04c.2 routes: C04c.1 and stdlib; optional explicit definition export, no execution owner or history"
+        "C04c.2 routes: C04c.1 and stdlib; optional explicit definition export, no execution owner or history",
+        "C04c.3 route_execution: C04c.2 and stdlib; optional route_execution_state adapter, no scene, activity, agent or mandatory storage"
       ],
       "dependencies_by_increment": {
         "C02d": [
@@ -231,6 +232,9 @@
         ],
         "C04c.2": [
           "C04c.1"
+        ],
+        "C04c.3": [
+          "C04c.2"
         ]
       },
       "implementation": {
@@ -239,36 +243,39 @@
           "C04a",
           "C04b",
           "C04c.1",
-          "C04c.2"
+          "C04c.2",
+          "C04c.3"
         ],
-        "version": "0.1.0a17",
+        "version": "0.1.0a18",
         "paths": [
           "noyau/motion.py",
           "noyau/mechanics.py",
           "noyau/mechanics_motion.py",
           "noyau/locomotion.py",
-          "noyau/routes.py"
+          "noyau/routes.py",
+          "noyau/route_execution.py"
         ],
-        "scope": "C02d : trajet linéaire contrôlé. C04a : masse/vitesse, forces, impulsions et intégration SI bornée. C04b : appui horizontal infini explicite, réaction normale, deux segments au plus, refus entier, repos et réveil ; un corps par opération. Pas de plateforme finie, frottement, rebond, rotation ou solveur multibody. C04c.1 fournit séparément deux règles de segment daté (durée imposée ou vitesse maximale), interpolation analytique sur points exacts 2D/3D et arrivée au tic admissible ; sans propriétaire de pose, force, obstacle, chemin ou décision implicite. C04c.2 compose des destinations et attentes fournies, règle commune ou par étape, index temporel reconstruit et consultation de la seule étape active. Aucun journal ni export global automatique ; échange de la définition sur demande, avec budget distinct. Exécution interruptible et contrôle spatial restent C04c.3–4.",
+        "scope": "C02d : trajet linéaire contrôlé. C04a : masse/vitesse, forces, impulsions et intégration SI bornée. C04b : appui horizontal infini explicite, réaction normale, deux segments au plus, refus entier, repos et réveil ; un corps par opération. Pas de plateforme finie, frottement, rebond, rotation ou solveur multibody. C04c.1 fournit séparément deux règles de segment daté (durée imposée ou vitesse maximale), interpolation analytique sur points exacts 2D/3D et arrivée au tic admissible ; sans propriétaire de pose, force, obstacle, chemin ou décision implicite. C04c.2 compose des destinations et attentes fournies, règle commune ou par étape, index temporel reconstruit et consultation de la seule étape active. Aucun journal ni export global automatique ; échange de la définition sur demande, avec budget distinct. C04c.3 ajoute un propriétaire facultatif de la position courante, du temps parcouru et de l’arrivée : démarrage, avance, pause, reprise, arrêt et remplacement préparés puis publiés ensemble. Une pause fige aussi les attentes ; la reprise réutilise le parcours. Aucune histoire imposée, aucun calcul lors d’une lecture du snapshot. Contrôle spatial et composition de la pose restent C04c.4.",
         "contracts": [
           "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
           "docs/C04A_MECANIQUE_ELEMENTAIRE.md",
           "docs/C04B_APPUI_ET_DEPLACEMENT.md",
           "docs/C04C1_DEPLACEMENTS_DATES.md",
-          "docs/C04C2_PARCOURS_ET_ATTENTES.md"
+          "docs/C04C2_PARCOURS_ET_ATTENTES.md",
+          "docs/C04C3_EXECUTION_ET_INTERRUPTION.md"
         ]
       },
       "planned_extensions": [
         {
           "increment": "C04c",
           "status": "partially_implemented_experimental",
-          "priority": "after C03b; C04c.1 and C04c.2 delivered; execution C04c.3 next",
+          "priority": "after C03b; C04c.1, C04c.2 and C04c.3 delivered; optional spatial admission C04c.4 next",
           "delivered": [
             "C04c.1",
-            "C04c.2"
+            "C04c.2",
+            "C04c.3"
           ],
           "remaining": [
-            "C04c.3 execution and interruptions",
             "C04c.4 optional spatial admission"
           ],
           "scope": "Règles de coordonnées/temps, puis parcours fourni, attente et interruption ; contrôle spatial et agent facultatifs."
@@ -606,25 +613,28 @@
           "C01c",
           "C01d",
           "C01e",
-          "C03b"
+          "C03b",
+          "C04c.3"
         ],
-        "version": "0.1.0a15",
+        "version": "0.1.0a18",
         "paths": [
           "noyau/codec.py",
           "noyau/temporal.py",
           "noyau/commands.py",
           "noyau/delivery.py",
           "noyau/_wire.py",
-          "noyau/information_delivery.py"
+          "noyau/information_delivery.py",
+          "noyau/route_execution_state.py"
         ],
-        "scope": "JSON strict borné ; instantanés individuels et point de reprise file/propriétaire, y compris après traitement avant acquittement. Migration, compactage, stockage durable et plusieurs propriétaires métier restent futurs. C01d contrôle les révisions compatibles avec la rétention complète ; schémas filaires v1 conservés. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03b ajoute un point de reprise cohérent de notices en transit et de réceptions avec contrôle des liens croisés, sans réexécution des effets.",
+        "scope": "JSON strict borné ; instantanés individuels et point de reprise file/propriétaire, y compris après traitement avant acquittement. Migration, compactage, stockage durable et plusieurs propriétaires métier restent futurs. C01d contrôle les révisions compatibles avec la rétention complète ; schémas filaires v1 conservés. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03b ajoute un point de reprise cohérent de notices en transit et de réceptions avec contrôle des liens croisés, sans réexécution des effets. C04c.3 ajoute un adaptateur facultatif de reprise d’exécution : seulement les faits courants et la définition du parcours actif, validés et reconstruits dans une nouvelle instance. Aucun historique, plan préparé ou stockage automatique ; la reprise depuis la seule position est un redémarrage explicite sans parcours actif.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
           "docs/C01C_LIVRAISON_ET_REPRISE.md",
           "docs/C01D_CORRECTIONS_ET_INSPECTION.md",
           "docs/C01E_EXECUTION_ET_BUDGETS.md",
-          "docs/C03B_AVIS_DIFFERES.md"
+          "docs/C03B_AVIS_DIFFERES.md",
+          "docs/C04C3_EXECUTION_ET_INTERRUPTION.md"
         ]
       },
       "conservation_policy": "Application-selected: temporary values may be discarded, derived values reconstructed and chosen authoritative consequences retained. No automatic requirement for a journal, complete history or game save. A chosen resume profile preserves or explicitly cancels its own commitments."
@@ -729,9 +739,10 @@
           "C05a",
           "C03b",
           "C04c.1",
-          "C04c.2"
+          "C04c.2",
+          "C04c.3"
         ],
-        "version": "0.1.0a17",
+        "version": "0.1.0a18",
         "paths": [
           "tests/",
           ".github/workflows/ci.yml",
@@ -753,9 +764,11 @@
           "benchmarks/c04c1_locomotion.py",
           "tests/fixtures/c04c1-vectors.json",
           "benchmarks/c04c2_routes.py",
-          "tests/fixtures/c04c2-vectors.json"
+          "tests/fixtures/c04c2-vectors.json",
+          "benchmarks/c04c3_execution.py",
+          "tests/fixtures/c04c3-vectors.json"
         ],
-        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook. C02c ajoute un oracle exhaustif rationnel sur plusieurs tailles de blocs, neuf vecteurs de conformité, des compteurs de stockage/travail et les refus atomiques de l’atelier. Les images par seconde sur Chromebook restent non mesurées. C02d vérifie les trajets par oracle de temps critiques, les capacités et formules par objet, les remplacements, les plans périmés et les refus multiobjet ; mesure de préparation et allocations Python sur hôte partagé, sans qualification Chromebook. C04a/b, C05a et C03b ajoutent mécanique bornée, appui, stocks exacts et information reçue : oracles, vecteurs, refus atomiques, reprises et coûts mesurés séparément. C04c.1 vérifie dates, plafond de vitesse, arrivée exacte, échantillonnage indépendant des lectures antérieures et domaine rationnel des positions. C04c.2 vérifie parcours à coins, attentes, bornes temporelles, règles partagées, choix de conservation facultative, budgets distincts et consultations indépendantes de leur ordre ; coût des préparations et de la seule étape consultée mesuré séparément.",
+        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook. C02c ajoute un oracle exhaustif rationnel sur plusieurs tailles de blocs, neuf vecteurs de conformité, des compteurs de stockage/travail et les refus atomiques de l’atelier. Les images par seconde sur Chromebook restent non mesurées. C02d vérifie les trajets par oracle de temps critiques, les capacités et formules par objet, les remplacements, les plans périmés et les refus multiobjet ; mesure de préparation et allocations Python sur hôte partagé, sans qualification Chromebook. C04a/b, C05a et C03b ajoutent mécanique bornée, appui, stocks exacts et information reçue : oracles, vecteurs, refus atomiques, reprises et coûts mesurés séparément. C04c.1 vérifie dates, plafond de vitesse, arrivée exacte, échantillonnage indépendant des lectures antérieures et domaine rationnel des positions. C04c.2 vérifie parcours à coins, attentes, bornes temporelles, règles partagées, choix de conservation facultative, budgets distincts et consultations indépendantes de leur ordre ; coût des préparations et de la seule étape consultée mesuré séparément. C04c.3 confronte les commandes datées à un oracle cumulatif indépendant : pauses dans les mouvements et attentes, arrivée réelle, remplacement, refus sans publication, propositions locales périmées, reprise facultative et absence de journal. Le banc distingue lectures passives, avance active, pause/reprise et export explicite ; les parcours sont préparés hors chronométrage, leur construction étant mesurée séparément en C04c.2.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
@@ -773,7 +786,8 @@
           "docs/C05A_STOCKS_ET_TRANSFERTS.md",
           "docs/C03B_AVIS_DIFFERES.md",
           "docs/C04C1_DEPLACEMENTS_DATES.md",
-          "docs/C04C2_PARCOURS_ET_ATTENTES.md"
+          "docs/C04C2_PARCOURS_ET_ATTENTES.md",
+          "docs/C04C3_EXECUTION_ET_INTERRUPTION.md"
         ]
       }
     }

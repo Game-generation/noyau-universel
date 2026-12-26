@@ -1,6 +1,6 @@
 # F15 — Persistance, versions et reprise
 
-**Statut : codec et reprises bornées C01/C03b disponibles ; export facultatif de parcours C04c.2 ; migrations et stockage durable à développer.** F15 permet de conserver et restaurer une composition sans imposer un stockage unique aux familles. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [l'intégration](../INTEGRATION_PROGRESSIVE.md) et [les formats portables](../PORTABILITE_ET_DEPENDANCES.md).
+**Statut : codec et reprises bornées C01/C03b disponibles ; exports facultatifs de parcours C04c.2 et d’exécution C04c.3 ; migrations et stockage durable à développer.** F15 permet de conserver et restaurer une composition sans imposer un stockage unique aux familles. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [l'intégration](../INTEGRATION_PROGRESSIVE.md) et [les formats portables](../PORTABILITE_ET_DEPENDANCES.md).
 
 **Tranches disponibles :** codec JSON exact borné et export/import versionné d’une file d’échéances dans [C01a](../C01A_FONDATIONS.md), puis état et reçus de commandes d’un propriétaire dans [C01b](../C01B_COMMANDES.md). [C01c](../C01C_LIVRAISON_ET_REPRISE.md) ajoute un point de reprise commun, y compris entre traitement et acquittement, avec contrôles des correspondances entre file et résultats. Cela couvre des parties de F15.1–2 ; la composition de plusieurs propriétaires métier, un journal durable, les migrations et la résistance aux interruptions de stockage restent à développer.
 
@@ -11,6 +11,8 @@
 **La conservation est un choix de l’application.** Un jeu peut simplifier un mécanisme, garder un état seulement en mémoire, reconstruire une donnée ou choisir de l’abandonner à la reprise. La bibliothèque n’impose ni une sauvegarde à chaque brique ni un historique exhaustif. Les faits et engagements retenus doivent rester cohérents avec les effets que le jeu conserve. Cette précision ne retire aucune garantie aux contrats C01/C03b déjà utilisés.
 
 [C04c.2](../C04C2_PARCOURS_ET_ATTENTES.md) applique ce principe : un parcours peut être construit et consulté sans export global automatique. Son format facultatif ne garde que les entrées ; segments, bornes temporelles et échantillons sont reconstruits. Il ne contient ni journal ni progression engagée dans le monde.
+
+[C04c.3](../C04C3_EXECUTION_ET_INTERRUPTION.md) distingue à son tour le contrôleur en mémoire de son adaptateur de reprise. Le jeu peut garder uniquement la position atteinte et sa date, puis recréer un contrôleur sans consigne. Pour reprendre le même parcours, `export_execution` conserve l’état courant nécessaire et `restore_execution` reconstruit les données dérivées. Ni historique de positions ni propriétaire C01 complet ne sont nécessaires à cette exécution.
 
 ## 1. Responsabilité et sous-familles
 
@@ -52,6 +54,14 @@ L'import suit une préparation isolée : lecture bornée, vérification des vers
 
 Les champs inconnus peuvent être conservés comme extensions opaques si le contrat le permet. Si leur sens affecte les conséquences de la simulation, leur ignorance impose un refus. Une ancienne sauvegarde sans conduites ne reçoit pas un passé technique inventé : le jeu conserve son abstraction ou enregistre un aménagement conventionnel.
 
+### Reprise locale d’un parcours en cours — C04c.3
+
+Le schéma `noyau.route_execution`, version 1, conserve l’horloge complète, la date courante, la révision, le mode et la position. Un parcours en marche ou suspendu ajoute sa définition initiale et le temps déjà consommé ; un parcours arrivé conserve sa date réelle d’arrivée. La progression et la phase sont recalculées. Segments préparés, index, plans en attente d’engagement et budget de l’hôte sont exclus du format.
+
+L’import vérifie la cohérence du mode, des dates et du parcours avec la position courante, puis crée une nouvelle instance. Les anciennes préparations locales lui sont étrangères, même si les valeurs chargées sont identiques. Ce contrôle établit un état courant cohérent ; il ne reconstitue pas l’historique abandonné et ne fournit pas de preuve de livraison d’effets externes.
+
+Ce point de reprise concerne un contrôleur, sans stockage durable ni transaction entre propriétaires. Pour conserver également une scène, une consommation de stock ou une activité, l’hôte doit définir leur frontière de reprise commune. Pour abandonner l’intention, il peut créer un état `idle` à la position et à la date retenues ; ce choix ne restaure aucune quantité consommée ailleurs.
+
 ## 4. API conceptuelle et temps
 
 Les opérations proposées sont `exporter_domaine`, `préparer_import`, `valider_import`, `créer_checkpoint`, `lire_journal`, `migrer`, `compacter` et `décrire_compatibilité`. Les migrations sont des transformations contrôlées d'une version identifiée vers une autre. Leur sortie précise les changements et pertes.
@@ -78,7 +88,7 @@ Le premier adaptateur peut manipuler des documents portables ; SQLite reste une 
 
 Les exports se font par domaines ou blocs bornés. Les caches reconstruisibles, échantillons et intentions sans effet conservé peuvent être exclus. Une réservation que la reprise garde doit rester cohérente avec les quantités disponibles ; si le jeu choisit de l’annuler, il reprend un état où cette annulation est explicite. L’abandon d’un calcul ne doit pas effacer une consommation ou une conséquence déjà conservée. Un journal n’est nécessaire que si le profil en a besoin ; son compactage et sa rétention suivent alors un contrat annoncé. Une simulation longue ne doit pas imposer un historique infini en mémoire.
 
-Le budget d’exécution peut être différent du budget d’un export. C04c.2 accepte un parcours borné en mémoire sans sérialiser la définition complète à sa construction. Si son export dépasse le budget JSON, il est refusé sans modifier le parcours courant. Le budget d’étapes reste choisi par l’hôte à l’import, et ne provient pas du fichier.
+Le budget d’exécution peut être différent du budget d’un export. C04c.2 accepte un parcours borné en mémoire sans sérialiser la définition complète à sa construction. Si son export dépasse le budget JSON, il est refusé sans modifier le parcours courant. C04c.3 garde cette séparation : son export facultatif peut échouer sans arrêter le contrôleur, et le module courant n’importe pas automatiquement l’adaptateur de reprise. Le budget d’étapes reste choisi par l’hôte à l’import, et ne provient pas du fichier.
 
 Les données sont limitées en taille et profondeur avant import. Une vérification d'intégrité détecte certaines corruptions ; elle ne prouve pas à elle seule la cohérence métier. Les migrations peuvent être irréversibles : le retour utilise alors l'artefact original conservé. Aucune durée de sauvegarde ni résistance aux interruptions système n'est annoncée sans validation de l'adaptateur concerné.
 

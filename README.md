@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : parcours fournis et attentes disponibles.** C04c.2 compose les segments datés C04c.1 en itinéraires explicites, avec règle commune et réglages par étape. Une position prévue se consulte directement à une date, sans rejouer les étapes passées. Le [guide C04c.2](docs/C04C2_PARCOURS_ET_ATTENTES.md) précise les bornes, attentes et budgets. Le parcours fonctionne en mémoire ; son export est facultatif et conserve uniquement les entrées. Exécution, pause/reprise et contrôle d’obstacles restent les étapes C04c.3–4. Les autres briques restent utilisables séparément. L’API `0.1.0a17` est expérimentale, sans dépendance d’exécution externe ni GPU. La performance Chromebook reste à mesurer.
+**État au 26 décembre 2026 : exécution et interruptions de parcours disponibles.** C04c.3 ajoute démarrage, pause, reprise, arrêt et changement de consigne aux parcours fournis C04c.2. Un état immuable réunit position, date et progression ; sa lecture reste passive. Le [guide C04c.3](docs/C04C3_EXECUTION_ET_INTERRUPTION.md) explique l’autorité de position et les commandes préparées. Le contrôleur fonctionne en mémoire sans journal ; son export de reprise est facultatif, et un jeu peut choisir de ne garder que la position atteinte. Le contrôle des obstacles reste C04c.4. Les autres briques restent utilisables séparément. L’API `0.1.0a18` est expérimentale, sans dépendance d’exécution externe ni GPU. La performance Chromebook reste à mesurer.
 
 ## Finalité
 
@@ -78,6 +78,7 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Recevoir une information à sa date, reprendre le transit et appliquer un effet explicite | [C03b : avis différés](docs/C03B_AVIS_DIFFERES.md) |
 | Donner une durée ou une vitesse maximale à un segment et lire sa position datée | [C04c.1 : déplacements datés](docs/C04C1_DEPLACEMENTS_DATES.md) |
 | Fournir un itinéraire avec attentes, règle commune et export facultatif | [C04c.2 : parcours et attentes](docs/C04C2_PARCOURS_ET_ATTENTES.md) |
+| Exécuter un parcours, l’interrompre et choisir sa reprise | [C04c.3 : exécution et interruption](docs/C04C3_EXECUTION_ET_INTERRUPTION.md) |
 | Distinguer origines, effets, frontières du modèle et historique | [Causalité et provenance](docs/CAUSALITE_ET_PROVENANCE.md) |
 | Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
@@ -133,6 +134,8 @@ C04c.1 ajoute une proposition cinématique analytique : un départ, une destinat
 
 C04c.2 ajoute les étapes `MoveTo` et `WaitFor` et un parcours immuable. Le plan résout les durées, prépare ses segments et cherche directement celui correspondant à la date demandée. Il ne coupe pas les coins, distingue attente et mouvement, et refuse un budget insuffisant sans renvoyer un trajet tronqué. La définition peut être exportée explicitement ; segments calculés, bornes et échantillons sont reconstruits. Il n’y a ni sauvegarde automatique, ni journal, ni nouvelle autorité de pose. Le [guide C04c.2](docs/C04C2_PARCOURS_ET_ATTENTES.md) donne quatre exemples autonomes.
 
+C04c.3 ajoute un contrôleur facultatif pour la position courante. Une pause fige le temps consommé dans le parcours, y compris pendant une attente ; la reprise réutilise le parcours préparé. Un changement de consigne repart de la position atteinte. Les commandes peuvent être préparées puis engagées en un seul état, avec refus des préparations périmées ou étrangères. Ce contrôle local n’impose aucun historique de commandes. À l’arrivée, le parcours est libéré et la date réelle de fin reste disponible. L’export séparé permet de reprendre cette exécution ; conserver seulement la position permet de redémarrer sans l’ancienne intention. Le [guide C04c.3](docs/C04C3_EXECUTION_ET_INTERRUPTION.md) donne quatre exemples autonomes et précise l’intégration à une scène qui possède déjà sa pose.
+
 ## Les 18 familles
 
 Les familles sont des frontières de responsabilité, pas une obligation de créer dix-huit processus, bibliothèques binaires ou objets géants.
@@ -184,8 +187,8 @@ Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bib
 
 ## Ordre de réalisation
 
-1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segment et parcours datés C04c.1–2, stocks C05a et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
-2. Poursuivre **C04c — déplacements prescrits dans le temps** après les segments et parcours C04c.1–2 livrés : exécution et interruptions C04c.3, puis contrôle de trajet C04c.4. F04/F01 portent cette convention ; contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue le calcul disponible des étapes encore à développer.
+1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution C04c.1–3, stocks C05a et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
+2. Poursuivre **C04c — déplacements prescrits dans le temps** par le contrôle de trajet C04c.4, après l’exécution interruptible C04c.3. F04/F01 portent cette convention ; contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue les capacités disponibles des étapes encore à développer.
 3. Poursuivre les capacités délimitées selon les besoins : appuis finis, réponses aux obstacles, réservations, conversions et travail interrompable, avec leurs bilans et une publication commune des coûts et effets.
 4. Relier des familles par des profils explicites : laboratoire, relations abstraites ou société agrégée, avant les composants propres aux jeux clients.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; mesurer sur la cible puis établir une seconde implémentation d’un contrat réduit.
