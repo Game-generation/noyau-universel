@@ -57,6 +57,8 @@ Les exceptions inattendues du validateur deviennent `TransitionError`, code `val
 
 `query()` rend une copie JSON de l’état. `receipt(command_id)` rend le reçu accepté correspondant ou `None`. `revision`, `id` et `model` exposent leurs valeurs sans faire évoluer le propriétaire. Les données JSON des commandes, propositions, résultats et diagnostics sont également copiées à leurs frontières : modifier une vue rendue ne modifie pas l’état conservé.
 
+Depuis [C01d](C01D_CORRECTIONS_ET_INSPECTION.md), `remaining_receipts` indique en lecture seule et en `O(1)` le nombre de places restantes dans le registre des reçus. Ce quota ne garantit pas qu’un futur résultat tiendra dans les autres plafonds. Les identifiants et valeurs imbriquées admis ont leurs types canoniques exacts ; aucune sous-classe locale n’est normalisée silencieusement.
+
 Une seule valeur interne regroupe état, révision et reçus. La publication remplace cet ensemble après tous les contrôles. Une écriture réentrante sur le même propriétaire est refusée par `reentrant_write` ; pendant la préparation, les lectures observent encore l’état précédent. **L’hôte sérialise les appels** : ce mécanisme n’est pas un gestionnaire de concurrence entre threads.
 
 Les fonctions fournies doivent rester pures vis-à-vis de l’extérieur. Un fichier écrit, un message réseau envoyé ou un autre objet modifié pendant une transition ne seraient pas annulés par son échec. La bibliothèque ne peut pas prouver la pureté d’une fonction Python. Aucun effet externe ne bénéficie de l’engagement interne.

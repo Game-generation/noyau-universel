@@ -12,14 +12,8 @@ from fractions import Fraction
 from . import codec
 from .contracts import (
     ContractError, INT64_MAX, Origin, StableId, checked_int,
-    parse_integer, require_fields,
+    parse_integer, require_fields, checked_id as _identity,
 )
-
-
-def _identity(value: object, name: str) -> StableId:
-    if not isinstance(value, StableId):
-        raise ContractError("invalid_id", f"{name} requires a stable identifier")
-    return value
 
 
 def _rational(value: object, name: str, *, positive: bool = False) -> Fraction:
@@ -43,7 +37,7 @@ class Instant:
         checked_int(self.ticks, "ticks", 0)
 
     def compare(self, other: Instant) -> int:
-        if not isinstance(other, Instant) or other.clock_id != self.clock_id:
+        if type(self) is not Instant or type(other) is not Instant or other.clock_id != self.clock_id:
             raise ContractError("clock_mismatch", "Instants require the same clock")
         return (self.ticks > other.ticks) - (self.ticks < other.ticks)
 
@@ -96,7 +90,7 @@ class Clock:
         return Duration(self.id, ticks)
 
     def _check(self, value: Instant | Duration) -> None:
-        if not isinstance(value, (Instant, Duration)) or value.clock_id != self.id:
+        if type(value) not in (Instant, Duration) or value.clock_id != self.id:
             raise ContractError("clock_mismatch", "A conversion between clocks is not defined")
 
     def duration_from_seconds(self, seconds: Fraction | int) -> Duration:
@@ -109,7 +103,7 @@ class Clock:
         return self.duration(ticks.numerator)
 
     def seconds(self, duration: Duration) -> Fraction:
-        if not isinstance(duration, Duration):
+        if type(duration) is not Duration:
             raise ContractError("invalid_duration", "Expected a duration")
         self._check(duration)
         if self.quantum_seconds is None:
@@ -117,14 +111,14 @@ class Clock:
         return _rational(duration.ticks * self.quantum_seconds, "seconds")
 
     def add(self, instant: Instant, duration: Duration) -> Instant:
-        if not isinstance(instant, Instant) or not isinstance(duration, Duration):
+        if type(instant) is not Instant or type(duration) is not Duration:
             raise ContractError("invalid_time", "Expected an instant and a duration")
         self._check(instant)
         self._check(duration)
         return self.instant(instant.ticks + duration.ticks)
 
     def between(self, start: Instant, end: Instant) -> Duration:
-        if not isinstance(start, Instant) or not isinstance(end, Instant):
+        if type(start) is not Instant or type(end) is not Instant:
             raise ContractError("invalid_time", "Expected two instants")
         self._check(start)
         self._check(end)
@@ -170,10 +164,10 @@ class ScheduledItem:
         _identity(id, "item.id")
         _identity(target, "item.target")
         _identity(kind, "item.kind")
-        if not isinstance(at, Instant):
+        if type(at) is not Instant:
             raise ContractError("invalid_time", "Scheduled input requires an instant")
         checked_int(phase, "phase", 0)
-        if not isinstance(origin, Origin):
+        if type(origin) is not Origin:
             raise ContractError("invalid_origin", "Scheduled input requires an origin")
         payload_json = codec.dumps(payload)
         for field, value in (("id", id), ("at", at), ("phase", phase),
@@ -206,7 +200,7 @@ class ScheduledRecord:
     status: str
 
     def __post_init__(self) -> None:
-        if not isinstance(self.item, ScheduledItem):
+        if type(self.item) is not ScheduledItem:
             raise ContractError("invalid_item", "A record requires a scheduled input")
         checked_int(self.rank, "rank", 0)
         if type(self.status) is not str or self.status not in {"pending", "delivered", "cancelled"}:
@@ -240,11 +234,11 @@ class DeliveryBatch:
         checked_int(self.phase, "phase", -1)
         checked_int(self.cursor_rank, "cursor_rank", -1)
         checked_int(self.delivered_at_tick, "delivered_at_tick", 0, 1_000_000)
-        if not isinstance(self.target, Instant) or not isinstance(self.reached, Instant):
+        if type(self.target) is not Instant or type(self.reached) is not Instant:
             raise ContractError("invalid_time", "A batch requires target and reached instants")
         if self.target.clock_id != self.reached.clock_id:
             raise ContractError("clock_mismatch", "A batch belongs to one clock")
-        if type(self.records) is not tuple or any(not isinstance(row, ScheduledRecord) for row in self.records):
+        if type(self.records) is not tuple or any(type(row) is not ScheduledRecord for row in self.records):
             raise ContractError("invalid_batch", "Delivery records must be an immutable tuple")
         if type(self.reason) is not str or self.reason not in {"target_reached", "work_limit", "instant_limit"}:
             raise ContractError("invalid_batch", "Unknown delivery stop reason")
@@ -267,7 +261,7 @@ class EventQueue:
     def __init__(self, id: StableId, clock: Clock, *, max_entries: int = 1024,
                  instant_limit: int = 1024):
         self._id = _identity(id, "queue.id")
-        if not isinstance(clock, Clock):
+        if type(clock) is not Clock:
             raise ContractError("invalid_clock", "Expected a clock definition")
         self._clock = clock
         self._max_entries = checked_int(max_entries, "max_entries", 1, 1_000_000)
@@ -301,10 +295,24 @@ class EventQueue:
         _identity(item_id, "item_id")
         return self._entries.get(item_id)
 
+    def next_record(self) -> ScheduledRecord | None:
+        """Earliest pending immutable record, without encoding or copying history.
+
+        This reference implementation scans retained history in O(H) time and
+        O(1) auxiliary space. A record's payload is copied only if read.
+        """
+        return min((record for record in self._entries.values()
+                    if record.status == "pending"), key=lambda record: record.order,
+                   default=None)
+
+    @property
+    def instant_remaining(self) -> int:
+        """Delivery budget left at ``now``; a later tick starts a fresh budget."""
+        return self._instant_limit - self._delivered_at_tick
+
     def next_boundary(self) -> Instant | None:
-        pending = [record.item.at.ticks for record in self._entries.values()
-                   if record.status == "pending"]
-        return self._clock.instant(min(pending)) if pending else None
+        record = self.next_record()
+        return None if record is None else record.item.at
 
     def _snapshot(self, *, entries: dict | None = None, revision: int | None = None,
                   next_rank: int | None = None, batch: DeliveryBatch | None = None) -> dict:
@@ -339,7 +347,7 @@ class EventQueue:
         codec.dumps(bound)
 
     def schedule(self, item: ScheduledItem) -> int:
-        if not isinstance(item, ScheduledItem):
+        if type(item) is not ScheduledItem:
             raise ContractError("invalid_item", "Expected a scheduled input")
         existing = self._entries.get(item.id)
         if existing is not None:
@@ -376,7 +384,7 @@ class EventQueue:
         return "cancelled"
 
     def preview_until(self, target: Instant, limit: int) -> DeliveryBatch:
-        if not isinstance(target, Instant):
+        if type(target) is not Instant:
             raise ContractError("invalid_time", "Target requires an instant")
         self._clock._check(target)
         if target.ticks < self._now.ticks:
@@ -410,7 +418,7 @@ class EventQueue:
                              self._clock.instant(tick), phase, rank, count, reason)
 
     def commit(self, batch: DeliveryBatch) -> None:
-        if not isinstance(batch, DeliveryBatch) or batch.queue_id != self._id:
+        if type(batch) is not DeliveryBatch or batch.queue_id != self._id:
             raise ContractError("invalid_batch", "Delivery belongs to another queue")
         if batch.revision != self._revision:
             raise ContractError("stale_revision", "Queue changed after the preview")
@@ -487,8 +495,13 @@ class EventQueue:
             queue._entries[item.id] = entry
         if queue._next_rank != len(rows):
             raise ContractError("invalid_state", "Next rank is inconsistent with retained history")
-        if queue._revision < len(rows) + cancelled_count + bool(delivered_count or queue._now.ticks):
-            raise ContractError("invalid_state", "Revision precedes the retained transitions")
+        # Schema v1 retains every scheduled, cancelled and delivered entry.
+        # A nonempty commit delivers >= 1 entry or advances >= 1 integer tick;
+        # repeated previews/commits and duplicate inputs do not add revisions.
+        minimum_revision = len(rows) + cancelled_count + bool(delivered_count or queue._now.ticks)
+        maximum_revision = len(rows) + cancelled_count + delivered_count + queue._now.ticks
+        if not minimum_revision <= queue._revision <= maximum_revision:
+            raise ContractError("invalid_state", "Revision is incompatible with retained transitions")
         if queue._delivered_at_tick != len(delivered_here):
             raise ContractError("invalid_state", "Instant delivery count does not match history")
         cursor = (-1, -1) if not delivered_here else max(

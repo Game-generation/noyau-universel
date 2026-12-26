@@ -1,6 +1,6 @@
 # Plan d’avancement et critères de passage
 
-**Version documentaire 0.4 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées.
+**Version documentaire 0.5 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d et la réduction des premières tranches de C02/C03.
 
 ## État présent
 
@@ -11,10 +11,12 @@
 | Fondations Python C01a | Prototype `0.1.0a1` : valeurs, dates, file et reprise ; voir [périmètre exact](C01A_FONDATIONS.md) |
 | Commandes et propriétaire C01b | Prototype `0.1.0a2` : protocole, refus, résultats acceptés et reprise chez un propriétaire ; voir [périmètre exact](C01B_COMMANDES.md) |
 | Composition file/propriétaire C01c | Prototype `0.1.0a3` : traitement, résultat conservé, acquittement et reprise commune ; voir [périmètre exact](C01C_LIVRAISON_ET_REPRISE.md) |
-| Socle C01 | Périmètre minimal de référence couvert par C01a–c ; API expérimentale, sans coordination de plusieurs propriétaires métier |
+| Correction et inspection C01d | Prototype `0.1.0a4` vérifié : valeurs canoniques, bornes de révision à l’import et lecture de progression ; [contrat et preuves](C01D_CORRECTIONS_ET_INSPECTION.md) |
+| Socle C01 | Périmètre minimal de référence couvert par C01a–d ; API expérimentale, sans coordination de plusieurs propriétaires métier |
 | Moteurs de domaine et API stables | À développer ; les premières briques autonomes pourront éprouver les contrats existants |
-| Tests de conformité exécutables | Cas abstraits de C01a, C01b et C01c ; les autres familles restent à éprouver |
-| Benchmarks et conformité multilangage | Non réalisés |
+| Tests de conformité exécutables | 145 tests locaux C01a–d, dont un oracle de 72 scénarios direct/reprise ; les autres familles restent à éprouver |
+| Mesures CPU | Relevés de la revue et banc borné C01d sur hôte Linux x86-64 partagé ; reconversions croissantes avec l’historique ; aucune qualification ARM64 |
+| Conformité multilangage | Non réalisée |
 | Mesure sur le Chromebook de Quentin | Non réalisée |
 | Migration du Germe ou du Vaisseau | Non réalisée ; versions existantes préservées |
 | Visibilité et licence de réutilisation | Dépôt rendu public par Quentin ; licence non encore choisie |
@@ -39,17 +41,21 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 | **C01a — Premières fondations** | Identités, origines déclarées, quantités exactes, dates, file d’échéances et reprise de cette file | Tranches de F00.1, F01.1–2, F15.1 et F17.1 | Cas abstraits, lectures sans effet, livraisons bornées, refus sans mutation, annulations et ordre conservés à la reprise |
 | **C01b — Commande chez un propriétaire** | Commandes, capacités, refus et reçus acceptés ; publication de l’état et de son reçu ; reprise isolée | C01a : contrats et codec seulement ; tranches F00.2/F15.1/F17.1 | Répétition exacte prioritaire, refus sans mutation, exception isolée, état/révision/reçu cohérents, saturation explicite |
 | **C01c — Livraison et reprise commune** | Une file, un propriétaire, un résultat en cours et une politique d’acquittement explicite | C01a + C01b ; tranche partielle F15.2/F17.2 | Reprise après acceptation ou refus, avant acquittement ; invariants croisés ; aucun progrès temporel fictif |
+| **C01d — Corrections et inspection** | Admission de valeurs canoniques, bornes de révision des reprises et vue de progression sans exécuter de règle métier | C01a–c ; contre-exemples de la revue | Identité locale/filaire cohérente ; révisions hors bornes refusées ; prochaine entrée et blocage observables ; lecture sans effet |
 | **C01 — Socle exécutable réduit** | Identités, quantités, commande validée, horloge et reprise d’un processus simple | F00.1–2, F01.1–2, tranche minimale F15.1/F17.1 | Lancer sans fenêtre ni réseau ; rejouer sans double effet ; refus sans mutation |
-| **C02 — Cellules et assemblage minimal** | Pièce, interfaces partagées, petit objet et assemblage statique | C01 seulement pour l’exécution temporalisée ; F02.1–2, F03.1–3, F16.1 | Même primitive dans atelier et habitat ; aucune masse de cloison doublée ; objets sous-cellule |
-| **C03 — Relations autonomes** | Liens dirigés/contextuels, événements et observations simples | F00, dates F01 ; F08.1–2, F10.1–2 ; reprise F15 minimale ou fournisseur hôte conforme | Exemple sans coordonnées, matière, physique ni UI ; réception différée et reprise conservées |
-| **C04 — Dynamique locale** | Champ, repère, appui et mouvement borné | F04.1–3 et tranche d’appui F04.4, fournisseurs de forme/masse ; C02 comme scène | Habitat posé, chute libre, poussée et rotation distingués ; domaine et erreur annoncés |
+| **C02a — Adresses et interfaces** | Adresse dans un espace, changement de repère, deux vues orientées d’une interface unique | Types F00 ; tranches statiques F02.1–2 | Deux vues retrouvent la même frontière ; transformation aller-retour ; espace inconnu distinct de l’extérieur |
+| **C02b — Nomenclature statique** | Références de pièces uniques, composition et bilan pur | F03.1 et tranche statique F03.3 ; liaison F02 seulement si placement demandé | Une pièce référencée depuis deux faces n’est pas comptée deux fois ; cycle de composition refusé ; bilan sans stock ni ordonnanceur |
+| **C02c — Occupation bornée** | Empreinte sous-cellule et multi-cellule, requête de recouvrement | C02a ; tranche géométrique de F02.3 | Index comparé à une recherche exhaustive ; tolérances et régions inconnues explicites ; aucun droit de construction implicite |
+| **C03a — Lien autonome** | Lien dirigé, type et contexte ; dimension inconnue distincte de zéro | Types F00 et F10.1 | Exemple sans horloge, file, espace, matière ni UI ; A vers B distinct de B vers A ; lecture sans effet |
+| **C03b — Avis différé** | Émission, réception et effet relationnel explicitement séparés | C03a ; tranches assertion/livraison de F08.1–2, tranche F10.2 ; dates F01 et reprise minimale F15 ou fournisseur hôte conforme | Réception différée, répétition et reprise en transit ; aucune révélation avant réception |
+| **C04 — Dynamique locale** | Champ, repère, appui et mouvement borné | F04.1–3 et tranche d’appui F04.4, fournisseurs de forme/masse ; tranches C02 utiles comme scène | Corps soutenu, chute libre, poussée et rotation distingués ; domaine et erreur annoncés |
 | **C05 — Travail et ressources** | Stock, transfert, travail interrompable et produit | F03, F05.1–3, F06.1–4, protocoles C01 ; réservations et coordination métier à établir dans ce lot | Réservation unique, bilan, interruption, panne et reprise sans création de matière |
 | **C06 — Compositions sociales et vivantes** | Agent simple, groupe/institution, besoin et échange abstrait | Sous-ensembles F07–F12, C03 ; C05 seulement si logistique matérielle active | Société sans carte ; droits distincts des opinions ; effectifs et comptes uniques |
 | **C07 — Génération réalisable** | Patron matériel et patron social validés puis réalisés | F13.1–3, capacités cibles disponibles | Candidat distinct de réalisation ; coût borné ; impossible distinct d’inexploré |
 | **C08 — Résolutions contrôlées** | Agrégation/raffinement dans un domaine borné | F14, F15 ; au moins deux modèles établis du domaine | Bilans, identités protégées, engagements et erreurs vérifiés ; caméra neutre |
 | **C09 — Intégration et portage progressifs** | Un contrat repris dans un jeu client, puis un calcul porté si justifié | Contrat concerné validé, F15/F17 ; mesure avant optimisation | Comparaison, migration, retour documenté ; conformité du second langage |
 
-**C02 et C03 sont parallélisables.** C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
+**C02 et C03 sont parallélisables.** Leurs sous-tranches sont des livraisons distinctes : le lien statique de C03a n’attend pas C03b ; l’adresse de C02a n’attend pas la construction. Une projection de lecture F16.1 peut accompagner ces preuves, mais aucune interface graphique n’est requise pour les utiliser. C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
 
 ### Portée exacte des tranches de C01
 
@@ -63,6 +69,27 @@ La lecture distingue la frontière acquittée de la livraison en cours. L’acqu
 
 Ce périmètre couvre le socle de référence C01, sans stabiliser son API ni achever les familles. La coordination transactionnelle de plusieurs propriétaires métier, le compactage de l’historique et la persistance résistante aux interruptions du stockage sont des travaux distincts, à engager selon un besoin concret. Ils ne sont pas des garanties de C01c.
 
+**C01d traite les défauts révélés par la revue.** Les contrôles d’identité doivent empêcher qu’une valeur Python admise perde sa signification après export/import. Les révisions importées doivent rester dans les bornes nécessaires d’un historique complet. Une vue de progression doit montrer la prochaine échéance et les obstacles déjà connus sans exécuter la transition. Ces corrections ne constituent ni un solveur de domaine ni une optimisation du chemin d’écriture complet.
+
+### Passage de la référence à un usage fréquent
+
+La [mesure indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/COUT.md) trouve des reconstructions et encodages répétés du passé, y compris avec une seule échéance active. Ce coût doit être traité avant de présenter la composition comme utilisable dans une boucle fréquente. Une fonction pure de C02a ou C03a peut être développée indépendamment ; elle n’est pas tenue de passer par cette composition.
+
+La prochaine optimisation du socle suivra des critères distincts :
+
+1. Conserver un témoin au comportement identifié et comparer résultats, erreurs et instantanés canoniques après chaque opération, y compris les reprises avant acquittement.
+2. Séparer représentation d’exécution et format de sauvegarde. Réutiliser les valeurs immuables et valider les liens modifiés ; garder la validation intégrale à l’import et dans les comparaisons. Une commande supplémentaire ne devrait plus reconvertir chaque reçu ancien.
+3. Vérifier tout calcul incrémental de budget contre le codec réel : octets UTF-8, nœuds, profondeur, taille des conteneurs, chiffres des compteurs, changement de statut et résultat en attente. L’admission doit encore garantir l’acquittement sous les mêmes plafonds.
+4. Mesurer séparément historique terminé, échéances actives, annulations et taille des contenus avant de choisir un index temporel. Un index de tri seul ne résout pas la reconstruction du passé.
+
+Ce programme est un travail à réaliser, pas un gain déjà livré. Les seuils de latence acceptables seront fixés par le profil client et mesurés sur la cible. Le compactage reste une évolution distincte : il devra définir le sort d’un ancien identifiant et de son reçu ; effacer le passé pour accélérer une mesure ne vaut pas conservation du contrat de rejeu.
+
+### Limites des premières preuves spatiales et relationnelles
+
+C02b calcule la composition d’objets déclarés. Il ne fabrique rien et ne prélève aucun stock. Un magasin local peut suivre en réunissant sous une même autorité les emplacements dont le transfert doit être indivisible. Construire, réserver ou transférer entre plusieurs propriétaires exige ensuite une preuve propre d’engagement et de reprise ; deux appels successifs à un propriétaire ne forment pas une transaction commune.
+
+C03a ne fait circuler aucune information. C03b ajoute seulement l’avis différé nécessaire à sa preuve, avec dates du fait, de l’émission et de la réception. Réputation, institutions, mémoire détaillée et décisions d’agents restent des extensions conditionnelles. La présence d’un lien ne prouve ni que ses participants le connaissent, ni qu’ils ont un droit d’action.
+
 Les adaptations au Vaisseau et au village médiéval de gestion sont des épreuves ultérieures. Une responsabilité ne devient pas prioritaire simplement parce qu’elle facilite une démonstration de l’un de ces jeux.
 
 ## 3. Plan de chaque famille
@@ -74,14 +101,14 @@ Chaque lien conduit au tableau de lots, avec livrable, dépendances et critères
 | [F00](families/F00-contrats.md) | Identités, quantités, erreurs, capacités | Formats, flux de simulation et second langage | Tous les ports ; dépendance de contrat limitée |
 | [F01](families/F01-temps.md) | Dates, événements et annulation | Horizons, horloges multiples, budget | Tous les mécanismes temporalisés |
 | [F02](families/F02-espaces.md) | Position, cellule, interface | Index, occupation, parcours et repères | Matière, dynamique, réseaux et rendu |
-| [F03](families/F03-matiere.md) | Lot, objet, propriétés, stock | Assemblages et cycle de vie | Réseaux, travail, économie |
+| [F03](families/F03-matiere.md) | Définition, quantité, nomenclature statique | Stock local, engagement puis cycle de vie | Réseaux, travail, économie |
 | [F04](families/F04-dynamique.md) | Champs, repères et appuis | Intégration, contacts, extensions spécialisées | Espace, matière et événement temporel |
 | [F05](families/F05-reseaux.md) | Ports, connexions, transfert | Lois spécialisées, incidents et allocation | Stocks, travail, exposition |
 | [F06](families/F06-processus.md) | Étape, réservations, progression | Processus composés, interruption et récupération | Décisions, matières et engagements |
 | [F07](families/F07-vivant.md) | Besoin, réserve et apport confirmé | Expositions, cycle de vie et écologie | Ressources, agents et démographie |
-| [F08](families/F08-information.md) | Assertion, observation et réception | Croyances, mémoire, transmission et savoirs | Relations, décisions et institutions |
+| [F08](families/F08-information.md) | Assertion, provenance et vue filtrée | Message daté, réception, puis croyances et mémoire | Relations, décisions et institutions |
 | [F09](families/F09-agents.md) | Politique simple et intention | Plans, coopération et apprentissage optionnel | Information et exécution d’actions |
-| [F10](families/F10-relations.md) | Lien dirigé/contextuel et événement | Évolution, engagements et structures | Information, agents et collectifs |
+| [F10](families/F10-relations.md) | Lien dirigé/contextuel sans horloge obligatoire | Interaction, évolution, engagements et structures | Information, agents et collectifs |
 | [F11](families/F11-societe.md) | Groupe, rôle, règle et appartenance | Institutions, culture et cohortes | Relations, ressources et décision collective |
 | [F12](families/F12-economie.md) | Droit sur ressource et échange | Comptes, obligations, prix et logistique | Matière, institutions et travail |
 | [F13](families/F13-generation.md) | Opérateurs et candidats | Patrons, réalisation et détail différé | Plusieurs familles, sans dépendance d’univers |
@@ -126,4 +153,4 @@ Les performances sont comparées à une base identifiée, sur une machine identi
 
 **À différer tant qu’aucun besoin concret ne le demande :** serveur distribué, ABI exhaustive, moteur graphique GPU, éditeur universel, portage de toutes les familles, modélisation détaillée de tous les domaines scientifiques.
 
-Les prochaines tranches utiles sont les premières primitives autonomes de **C02 et C03** : espace/interfaces d’une part, liens contextualisés sans carte d’autre part. Elles pourront utiliser seulement les contrats nécessaires ; la composition C01c n’est pas obligatoire pour une fonction pure. Une campagne CPU bornée doit accompagner les premiers usages pour mesurer le coût des copies et de l’historique. Les clients applicatifs viendront selon les capacités disponibles, sans accélérer artificiellement leur priorité.
+C01d est vérifié dans son périmètre. La priorité suivante du socle est de corriger le coût structurel avant un usage fréquent de la composition temporelle. Les premières primitives autonomes de **C02a et C03a** peuvent avancer séparément : espace/interfaces d’une part, liens contextualisés sans carte d’autre part. Elles utiliseront seulement les contrats nécessaires. Les preuves plus larges C02b–c et C03b s’ajoutent après ces capacités élémentaires ; les clients applicatifs viennent selon les capacités disponibles, sans accélérer artificiellement leur priorité.

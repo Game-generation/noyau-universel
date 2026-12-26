@@ -1,0 +1,140 @@
+{
+  "schema": "noyau.history_cost_experiment",
+  "version": 1,
+  "package_version": "0.1.0a3",
+  "python": "3.12.16",
+  "system": "Linux",
+  "machine": "x86_64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "source_sha256": {
+    "__init__.py": "7ecf8aa14a46e7ae21b4cef5d33095d8c2e916ac513a705fde945b7e18bbb07f",
+    "codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+    "commands.py": "257481782faf60d2a5d1a3682e5e19a100484d5879ec0267226755703fc0800a",
+    "contracts.py": "f6d8192e40ed0e0b725f203de16f2371171021e18930b400f50c429df92e4b10",
+    "delivery.py": "9bde9a006b9ed8e4ac13fde72ed4d6bfdacbd4485bca2977ca32da9cf72db9c5",
+    "temporal.py": "3962ae71e1978fedb020d54943482f1a5f71c5818b8b25d5e3a543f634e9485e",
+    "values.py": "f6727f63aa39b79ba289018cff24ebf91a6594b035d49a271e5a7f15b1729c39"
+  },
+  "script_sha256": "56247fd64c74413efd0b5184559421d1fd0ffd5a5b7ed231e1fc0d98efc0fdd7",
+  "samples_per_point": 5,
+  "warmup_cycles": 1,
+  "history_built_through_public_api": true,
+  "maximum_pending_commands": 1,
+  "restore_outside_cycle": true,
+  "profile_and_allocations_outside_timed_runs": true,
+  "host_is_shared": true,
+  "chromebook_measured": false,
+  "results": [
+    {
+      "history": 0,
+      "checkpoint_utf8_bytes": 1007,
+      "cycle_wall_raw_ns": [
+        9722240,
+        7430491,
+        8990979,
+        6371975,
+        6294270
+      ],
+      "cycle_wall_median_ns": 7430491,
+      "cycle_cpu_raw_ns": [
+        9711545,
+        7423697,
+        8979679,
+        6360859,
+        6285746
+      ],
+      "cycle_cpu_median_ns": 7423697,
+      "restore_dict_raw_ns": [
+        1079226,
+        959730,
+        1011366,
+        942364,
+        971698
+      ],
+      "restore_dict_median_ns": 971698,
+      "cycle_calls": {
+        "ScheduledRecord.to_wire": 18,
+        "AcceptedReceipt.to_wire": 9,
+        "Command.from_wire": 8,
+        "loads": 61,
+        "dumps": 47
+      },
+      "cycle_tracemalloc_peak_bytes": 90694,
+      "progress_inspection": null
+    },
+    {
+      "history": 8,
+      "checkpoint_utf8_bytes": 11348,
+      "cycle_wall_raw_ns": [
+        51405909,
+        48385091,
+        56816422,
+        54309926,
+        55106253
+      ],
+      "cycle_wall_median_ns": 54309926,
+      "cycle_cpu_raw_ns": [
+        51397425,
+        48376928,
+        56806549,
+        54301459,
+        55083250
+      ],
+      "cycle_cpu_median_ns": 54301459,
+      "restore_dict_raw_ns": [
+        13272252,
+        12651044,
+        19716434,
+        13112406,
+        14836336
+      ],
+      "restore_dict_median_ns": 13272252,
+      "cycle_calls": {
+        "ScheduledRecord.to_wire": 178,
+        "AcceptedReceipt.to_wire": 121,
+        "Command.from_wire": 80,
+        "loads": 477,
+        "dumps": 215
+      },
+      "cycle_tracemalloc_peak_bytes": 257562,
+      "progress_inspection": null
+    },
+    {
+      "history": 32,
+      "checkpoint_utf8_bytes": 42542,
+      "cycle_wall_raw_ns": [
+        235661380,
+        268847238,
+        277387291,
+        188771470,
+        264518761
+      ],
+      "cycle_wall_median_ns": 264518761,
+      "cycle_cpu_raw_ns": [
+        235633987,
+        268838779,
+        277336240,
+        186401213,
+        264486505
+      ],
+      "cycle_cpu_median_ns": 264486505,
+      "restore_dict_raw_ns": [
+        70364804,
+        66408131,
+        77061449,
+        68220692,
+        99594215
+      ],
+      "restore_dict_median_ns": 70364804,
+      "cycle_calls": {
+        "ScheduledRecord.to_wire": 658,
+        "AcceptedReceipt.to_wire": 457,
+        "Command.from_wire": 296,
+        "loads": 1725,
+        "dumps": 719
+      },
+      "cycle_tracemalloc_peak_bytes": 732037,
+      "progress_inspection": null
+    }
+  ]
+}

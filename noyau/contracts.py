@@ -63,6 +63,8 @@ class StableId:
     Namespace: 1..64 ASCII characters, starts with a lowercase letter.
     Value: 1..128 ASCII characters, starts with a letter or digit.
     The registry or host, not this value type, guarantees non-reassignment.
+    Consumers require this exact value type. A Python subclass is not a new
+    portable identifier kind: the wire format has no field for its class.
     """
 
     namespace: str
@@ -86,6 +88,19 @@ class StableId:
         return cls(record["namespace"], record["value"])
 
 
+def checked_id(value: object, name: str, *, code: str = "invalid_id") -> StableId:
+    """Admit only the canonical ID, without silently erasing a client subtype.
+
+    Dataclass equality includes the Python class; the portable record does
+    not. Allowing a subclass into a key therefore changes its identity after
+    restoration. The optional code preserves the enclosing value's existing
+    diagnostic (for example ``invalid_origin`` for an origin's source).
+    """
+    if type(value) is not StableId:
+        raise ContractError(code, f"{name} requires an exact StableId")
+    return value
+
+
 @dataclass(frozen=True, slots=True)
 class Origin:
     """Declared origin of an input; this is not proof of causal validity.
@@ -103,8 +118,8 @@ class Origin:
             "initial", "input", "event", "boundary"
         }:
             raise ContractError("invalid_origin", "Unknown origin kind")
-        if not isinstance(self.source, StableId) or not isinstance(self.cause, StableId):
-            raise ContractError("invalid_origin", "Origin requires source and cause identities")
+        checked_id(self.source, "origin.source", code="invalid_origin")
+        checked_id(self.cause, "origin.cause", code="invalid_origin")
 
     def to_wire(self) -> dict:
         return {

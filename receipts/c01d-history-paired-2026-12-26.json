@@ -1,0 +1,291 @@
+{
+  "schema": "noyau.alternating_history_check",
+  "version": 1,
+  "purpose": "Bounded follow-up to large timing variation; sequential alternating processes, H=8, three samples each; no simultaneous local experiment launched by this check. Shared-host frequency and competing activity remain uncontrolled.",
+  "runs": [
+    {
+      "label": "baseline",
+      "measurement": {
+        "schema": "noyau.history_cost_experiment",
+        "version": 1,
+        "package_version": "0.1.0a3",
+        "python": "3.12.16",
+        "system": "Linux",
+        "machine": "x86_64",
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "source_sha256": {
+          "__init__.py": "7ecf8aa14a46e7ae21b4cef5d33095d8c2e916ac513a705fde945b7e18bbb07f",
+          "codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+          "commands.py": "257481782faf60d2a5d1a3682e5e19a100484d5879ec0267226755703fc0800a",
+          "contracts.py": "f6d8192e40ed0e0b725f203de16f2371171021e18930b400f50c429df92e4b10",
+          "delivery.py": "9bde9a006b9ed8e4ac13fde72ed4d6bfdacbd4485bca2977ca32da9cf72db9c5",
+          "temporal.py": "3962ae71e1978fedb020d54943482f1a5f71c5818b8b25d5e3a543f634e9485e",
+          "values.py": "f6727f63aa39b79ba289018cff24ebf91a6594b035d49a271e5a7f15b1729c39"
+        },
+        "script_sha256": "56247fd64c74413efd0b5184559421d1fd0ffd5a5b7ed231e1fc0d98efc0fdd7",
+        "samples_per_point": 3,
+        "warmup_cycles": 1,
+        "history_built_through_public_api": true,
+        "maximum_pending_commands": 1,
+        "restore_outside_cycle": true,
+        "profile_and_allocations_outside_timed_runs": true,
+        "host_is_shared": true,
+        "chromebook_measured": false,
+        "results": [
+          {
+            "history": 8,
+            "checkpoint_utf8_bytes": 11348,
+            "cycle_wall_raw_ns": [
+              73110687,
+              73555215,
+              74671796
+            ],
+            "cycle_wall_median_ns": 73555215,
+            "cycle_cpu_raw_ns": [
+              73101053,
+              73546776,
+              74662142
+            ],
+            "cycle_cpu_median_ns": 73546776,
+            "restore_dict_raw_ns": [
+              19792037,
+              20032192,
+              20713971
+            ],
+            "restore_dict_median_ns": 20032192,
+            "cycle_calls": {
+              "ScheduledRecord.to_wire": 178,
+              "AcceptedReceipt.to_wire": 121,
+              "Command.from_wire": 80,
+              "loads": 477,
+              "dumps": 215
+            },
+            "cycle_tracemalloc_peak_bytes": null,
+            "progress_inspection": null
+          }
+        ]
+      }
+    },
+    {
+      "label": "candidate",
+      "measurement": {
+        "schema": "noyau.history_cost_experiment",
+        "version": 1,
+        "package_version": "0.1.0a4",
+        "python": "3.12.16",
+        "system": "Linux",
+        "machine": "x86_64",
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "source_sha256": {
+          "__init__.py": "066e4ab33a61009e01660ac8121cf943dd6de0ef6b18c2f110c0562488876c04",
+          "codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+          "commands.py": "3aa3c2a495d023d5088b63615f64c151c16dda0885140289eb8ed4276d928bfe",
+          "contracts.py": "cd0048314fb037c2242faa62a1f4ab292f4b93a74430782a58f5ebc1455fa3d5",
+          "delivery.py": "cf61a10769b3fe56a353d8b5ab7b3594c1ebef8093aecf5bfa06229f78d17612",
+          "temporal.py": "b025b2fcbba10d22ce66a4b0c7260ac7230a73f8e22b56e75eab266af0bf15bd",
+          "values.py": "fea4dd0a7948b6a907abe32f7788b8410015c266c7e19cebf4ba4b385e8b050c"
+        },
+        "script_sha256": "56247fd64c74413efd0b5184559421d1fd0ffd5a5b7ed231e1fc0d98efc0fdd7",
+        "samples_per_point": 3,
+        "warmup_cycles": 1,
+        "history_built_through_public_api": true,
+        "maximum_pending_commands": 1,
+        "restore_outside_cycle": true,
+        "profile_and_allocations_outside_timed_runs": true,
+        "host_is_shared": true,
+        "chromebook_measured": false,
+        "results": [
+          {
+            "history": 8,
+            "checkpoint_utf8_bytes": 11348,
+            "cycle_wall_raw_ns": [
+              108586257,
+              60641090,
+              88160222
+            ],
+            "cycle_wall_median_ns": 88160222,
+            "cycle_cpu_raw_ns": [
+              108575446,
+              60631431,
+              88148164
+            ],
+            "cycle_cpu_median_ns": 88148164,
+            "restore_dict_raw_ns": [
+              24242908,
+              23574500,
+              18304426
+            ],
+            "restore_dict_median_ns": 23574500,
+            "cycle_calls": {
+              "ScheduledRecord.to_wire": 178,
+              "AcceptedReceipt.to_wire": 121,
+              "Command.from_wire": 80,
+              "loads": 477,
+              "dumps": 215
+            },
+            "cycle_tracemalloc_peak_bytes": null,
+            "progress_inspection": {
+              "one_pending_command": true,
+              "reads_per_sample": 20,
+              "wall_per_read_raw_ns": [
+                450232,
+                333681,
+                374970
+              ],
+              "wall_per_read_median_ns": 374970,
+              "calls_per_read": {
+                "ScheduledRecord.to_wire": 0,
+                "AcceptedReceipt.to_wire": 0,
+                "Command.from_wire": 1,
+                "loads": 1,
+                "dumps": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "baseline",
+      "measurement": {
+        "schema": "noyau.history_cost_experiment",
+        "version": 1,
+        "package_version": "0.1.0a3",
+        "python": "3.12.16",
+        "system": "Linux",
+        "machine": "x86_64",
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "source_sha256": {
+          "__init__.py": "7ecf8aa14a46e7ae21b4cef5d33095d8c2e916ac513a705fde945b7e18bbb07f",
+          "codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+          "commands.py": "257481782faf60d2a5d1a3682e5e19a100484d5879ec0267226755703fc0800a",
+          "contracts.py": "f6d8192e40ed0e0b725f203de16f2371171021e18930b400f50c429df92e4b10",
+          "delivery.py": "9bde9a006b9ed8e4ac13fde72ed4d6bfdacbd4485bca2977ca32da9cf72db9c5",
+          "temporal.py": "3962ae71e1978fedb020d54943482f1a5f71c5818b8b25d5e3a543f634e9485e",
+          "values.py": "f6727f63aa39b79ba289018cff24ebf91a6594b035d49a271e5a7f15b1729c39"
+        },
+        "script_sha256": "56247fd64c74413efd0b5184559421d1fd0ffd5a5b7ed231e1fc0d98efc0fdd7",
+        "samples_per_point": 3,
+        "warmup_cycles": 1,
+        "history_built_through_public_api": true,
+        "maximum_pending_commands": 1,
+        "restore_outside_cycle": true,
+        "profile_and_allocations_outside_timed_runs": true,
+        "host_is_shared": true,
+        "chromebook_measured": false,
+        "results": [
+          {
+            "history": 8,
+            "checkpoint_utf8_bytes": 11348,
+            "cycle_wall_raw_ns": [
+              111283659,
+              67197170,
+              103051763
+            ],
+            "cycle_wall_median_ns": 103051763,
+            "cycle_cpu_raw_ns": [
+              111071589,
+              67187820,
+              103043335
+            ],
+            "cycle_cpu_median_ns": 103043335,
+            "restore_dict_raw_ns": [
+              37901796,
+              14377719,
+              16940849
+            ],
+            "restore_dict_median_ns": 16940849,
+            "cycle_calls": {
+              "ScheduledRecord.to_wire": 178,
+              "AcceptedReceipt.to_wire": 121,
+              "Command.from_wire": 80,
+              "loads": 477,
+              "dumps": 215
+            },
+            "cycle_tracemalloc_peak_bytes": null,
+            "progress_inspection": null
+          }
+        ]
+      }
+    },
+    {
+      "label": "candidate",
+      "measurement": {
+        "schema": "noyau.history_cost_experiment",
+        "version": 1,
+        "package_version": "0.1.0a4",
+        "python": "3.12.16",
+        "system": "Linux",
+        "machine": "x86_64",
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "source_sha256": {
+          "__init__.py": "066e4ab33a61009e01660ac8121cf943dd6de0ef6b18c2f110c0562488876c04",
+          "codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+          "commands.py": "3aa3c2a495d023d5088b63615f64c151c16dda0885140289eb8ed4276d928bfe",
+          "contracts.py": "cd0048314fb037c2242faa62a1f4ab292f4b93a74430782a58f5ebc1455fa3d5",
+          "delivery.py": "cf61a10769b3fe56a353d8b5ab7b3594c1ebef8093aecf5bfa06229f78d17612",
+          "temporal.py": "b025b2fcbba10d22ce66a4b0c7260ac7230a73f8e22b56e75eab266af0bf15bd",
+          "values.py": "fea4dd0a7948b6a907abe32f7788b8410015c266c7e19cebf4ba4b385e8b050c"
+        },
+        "script_sha256": "56247fd64c74413efd0b5184559421d1fd0ffd5a5b7ed231e1fc0d98efc0fdd7",
+        "samples_per_point": 3,
+        "warmup_cycles": 1,
+        "history_built_through_public_api": true,
+        "maximum_pending_commands": 1,
+        "restore_outside_cycle": true,
+        "profile_and_allocations_outside_timed_runs": true,
+        "host_is_shared": true,
+        "chromebook_measured": false,
+        "results": [
+          {
+            "history": 8,
+            "checkpoint_utf8_bytes": 11348,
+            "cycle_wall_raw_ns": [
+              89016286,
+              148213173,
+              75527293
+            ],
+            "cycle_wall_median_ns": 89016286,
+            "cycle_cpu_raw_ns": [
+              89001302,
+              147920099,
+              75519135
+            ],
+            "cycle_cpu_median_ns": 89001302,
+            "restore_dict_raw_ns": [
+              36298715,
+              20156606,
+              28238541
+            ],
+            "restore_dict_median_ns": 28238541,
+            "cycle_calls": {
+              "ScheduledRecord.to_wire": 178,
+              "AcceptedReceipt.to_wire": 121,
+              "Command.from_wire": 80,
+              "loads": 477,
+              "dumps": 215
+            },
+            "cycle_tracemalloc_peak_bytes": null,
+            "progress_inspection": {
+              "one_pending_command": true,
+              "reads_per_sample": 20,
+              "wall_per_read_raw_ns": [
+                152322,
+                137518,
+                130542
+              ],
+              "wall_per_read_median_ns": 137518,
+              "calls_per_read": {
+                "ScheduledRecord.to_wire": 0,
+                "AcceptedReceipt.to_wire": 0,
+                "Command.from_wire": 1,
+                "loads": 1,
+                "dumps": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

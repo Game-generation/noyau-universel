@@ -1,0 +1,142 @@
+Review source: 52cee380d58269473045c601b6d29dbdc03fc411
+BASELINE C01c: expected failures reproduced before patch
+test_owner_conflict (__main__.IdentityTests.test_owner_conflict) ... FAIL
+test_owner_repeat (__main__.IdentityTests.test_owner_repeat) ... FAIL
+test_queue (__main__.IdentityTests.test_queue) ... FAIL
+test_session_restart (__main__.IdentityTests.test_session_restart) ... FAIL
+
+======================================================================
+FAIL: test_owner_conflict (__main__.IdentityTests.test_owner_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/5a2e14b8fb4a/noyau-critique-sources/analyses/c01/identites.py", line 94, in test_owner_conflict
+    self.fail(f"Seconde acceptation pour la même clé, compteur = {subject.query()}")
+AssertionError: Seconde acceptation pour la même clé, compteur = 2
+
+======================================================================
+FAIL: test_owner_repeat (__main__.IdentityTests.test_owner_repeat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/5a2e14b8fb4a/noyau-critique-sources/analyses/c01/identites.py", line 78, in test_owner_repeat
+    result = subject.apply(retry)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5a2e14b8fb4a/noyau-universel-c01c/noyau/commands.py", line 355, in apply
+    raise ContractError("stale_revision", "The owner revision differs from the command precondition")
+noyau.contracts.ContractError: The owner revision differs from the command precondition
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/5a2e14b8fb4a/noyau-critique-sources/analyses/c01/identites.py", line 80, in test_owner_repeat
+    self.fail(f"Répétition exacte classée {error.code}")
+AssertionError: Répétition exacte classée stale_revision
+
+======================================================================
+FAIL: test_queue (__main__.IdentityTests.test_queue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/5a2e14b8fb4a/noyau-critique-sources/analyses/c01/identites.py", line 69, in test_queue
+    self.assertEqual((rank, len(batch.records), restored), (0, 1, "ok"))
+AssertionError: Tuples differ: (1, 2, 'invalid_state') != (0, 1, 'ok')
+
+First differing element 0:
+1
+0
+
+- (1, 2, 'invalid_state')
++ (0, 1, 'ok')
+
+======================================================================
+FAIL: test_session_restart (__main__.IdentityTests.test_session_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/5a2e14b8fb4a/noyau-critique-sources/analyses/c01/identites.py", line 111, in test_session_restart
+    self.assertEqual(direct, resumed)
+AssertionError: 'invalid_state' != ({'namespace': 'audit', 'value': 'a'}, 1)
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.026s
+
+FAILED (failures=4)
+
+C01d: original review scripts executed unchanged
+MODULE identites; exit=0
+test_owner_conflict (__main__.IdentityTests.test_owner_conflict) ... ok
+test_owner_repeat (__main__.IdentityTests.test_owner_repeat) ... ok
+test_queue (__main__.IdentityTests.test_queue) ... ok
+test_session_restart (__main__.IdentityTests.test_session_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
+
+MODULE frontieres; exit=0
+{
+  "revisions_sur_copies_modifiees": {
+    "revision_obtenue": "4",
+    "revision_modifiee": "3",
+    "import_file_seule": "ok",
+    "import_composition": "invalid_state",
+    "import_vide_revision_max": "invalid_state"
+  },
+  "meme_tic": {
+    "rang_meme_phase_apres_acquittement": 1,
+    "vue_identique_apres_ajout": true,
+    "frontiere": 5,
+    "resultat_en_cours": false,
+    "avance_au_meme_tic": "pending_delivery",
+    "encore_a_traiter": "b"
+  },
+  "conflit": [
+    {
+      "places": 2,
+      "deuxieme": "stale_revision",
+      "etat_intact": true,
+      "annulation": "cancelled",
+      "nouvelle_intention": "capacity_exceeded",
+      "compteur_final": 1
+    },
+    {
+      "places": 3,
+      "deuxieme": "stale_revision",
+      "etat_intact": true,
+      "annulation": "cancelled",
+      "nouvelle_intention": "ok",
+      "compteur_final": 2
+    }
+  ],
+  "horloges_incompatibles_declarees_par_hote": {
+    "meme_instant_echange": true,
+    "secondes_source": "1",
+    "secondes_autre_definition": "120"
+  },
+  "addition_bornee": {
+    "unite_simple_a_gauche": "integer_range",
+    "valeur_en_unite_double_a_gauche": "9223372036854775807"
+  },
+  "noeuds": {
+    "plafond": 65536,
+    "apres_acquittement_0_a_3": [
+      126,
+      282,
+      438,
+      594
+    ],
+    "avant_acquittement_1_a_3": [
+      286,
+      442,
+      598
+    ]
+  }
+}
+
+MODULE compositions; exit=0
+test_distinct_writes_share_one_revision (__main__.CompositionTests.test_distinct_writes_share_one_revision) ... ok
+test_same_transport_different_laws (__main__.CompositionTests.test_same_transport_different_laws) ... ok
+test_two_independent_acceptance_points (__main__.CompositionTests.test_two_independent_acceptance_points) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.096s
+
+OK

@@ -1,6 +1,6 @@
 # C01c — Livraison, traitement et reprise commune
 
-**API expérimentale `0.1.0a3` — 26 décembre 2026.** Cette tranche relie une file d’échéances et un propriétaire d’état. Elle conserve explicitement le résultat d’une commande traitée dont la livraison n’est pas encore acquittée. Elle couvre la convergence minimale du socle C01 et contribue aux familles F01, F15 et F17 ; leurs capacités plus larges et la stabilisation de l’API restent à développer.
+**API expérimentale introduite en `0.1.0a3` — 26 décembre 2026.** Cette tranche relie une file d’échéances et un propriétaire d’état. Elle conserve explicitement le résultat d’une commande traitée dont la livraison n’est pas encore acquittée. Elle couvre la convergence minimale du socle C01 et contribue aux familles F01, F15 et F17 ; leurs capacités plus larges et la stabilisation de l’API restent à développer. [C01d](C01D_CORRECTIONS_ET_INSPECTION.md) renforce les valeurs admises, les révisions d’import et l’inspection dans la version `0.1.0a4`.
 
 ## 1. Responsabilité et autonomie
 
@@ -42,6 +42,7 @@ Cette phase permet de sauvegarder après acceptation, puis de reprendre avant ac
 | `cancel(command_id)` | Annuler avant traitement, selon le statut de la file |
 | `advance_to(target)` | Avancer explicitement un intervalle sans échéance à traiter |
 | `query_state()` | Lire l’état, sa révision et les deux informations temporelles pertinentes |
+| `query_progress(target=None)` | Lire la prochaine entrée et un blocage observable, sans copier l’état ni exporter l’historique ; ajouté en C01d |
 | `query_delivery(command_id)` | Lire le résultat conservé, ou `None` si aucun résultat n’existe |
 | `pending_outcome()` | Lire la livraison traitée en attente d’acquittement, ou `None` |
 | `export_state()` / `from_state(snapshot, model)` | Exporter et restaurer l’ensemble cohérent |
@@ -81,6 +82,8 @@ Les erreurs de valeurs, d’identité, de capacité, de révision et de codec re
 ## 6. Lire le temps sans annoncer un progrès fictif
 
 `query_state()` rend une vue Python avec quatre champs : `state`, `owner_revision`, `acknowledged_until` et `pending_outcome`. L’état est une copie JSON ; la frontière acquittée est un `Instant`. Cette vue n’est pas le format de sauvegarde.
+
+Cette frontière ne ferme pas la production au tic concerné. Une nouvelle entrée au même tic et dans une phase non dépassée peut encore être planifiée. Pour connaître le prochain travail et son blocage de protocole, consulter `query_progress` ; ses statuts et limites sont précisés dans [C01d](C01D_CORRECTIONS_ET_INSPECTION.md). Une file momentanément vide n’atteste pas l’accord de tous les producteurs.
 
 Après traitement d’une commande au tic 5, il est possible d’observer : état incluant l’effet, révision un, frontière acquittée au tic zéro et résultat en attente au tic 5. C’est un point de reprise valide du protocole. **Ce n’est pas un état global à étiqueter « tic zéro ».** L’hôte doit tenir compte de la phase en cours, puis acquitter avant de considérer cette frontière comme réglée.
 
@@ -125,8 +128,12 @@ command = Command(
     Origin("input", ident("source"), ident("command-1")),
 )
 session.schedule(command, clock.instant(5))
+progress = session.query_progress(clock.instant(100))
+assert progress["status"] == "ready"
+assert progress["next"]["command_id"] == command.id
 first = session.process_next(clock.instant(100))
 assert first is not None and not first.acknowledged
+assert session.query_progress()["status"] == "awaiting_acknowledgement"
 assert session.query_state()["state"] is True
 assert session.query_state()["acknowledged_until"].ticks == 0
 
@@ -157,6 +164,8 @@ Valider séparément la file et le propriétaire serait insuffisant : une entré
 L’ordre des résultats suit `(tic, phase, rang)`. Les acceptations doivent retrouver les révisions successives du propriétaire ; les refus portent la révision observée à leur place dans cet ordre. Le manifeste fourni doit correspondre au modèle sauvegardé, et son validateur contrôle l’état courant. Aucune transition historique n’est réexécutée lors de l’import.
 
 Ces contrôles établissent une cohérence structurelle. Une origine reste une déclaration ; un manifeste ne prouve pas l’identité du code. L’instantané ne démontre ni l’authenticité des données ni toute l’histoire des états intermédiaires.
+
+C01d vérifie également les bornes nécessaires de révision compatibles avec l’historique complet et les acquittements individuels. Une livraison traitée mais non acquittée ne compte pas encore comme un acquittement. Le schéma reste en version 1 ; les instantanés incohérents sont refusés, sans fusion ni réparation intuitive.
 
 ## 9. Capacité, coût et limites
 

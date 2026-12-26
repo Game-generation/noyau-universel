@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : fondations expérimentales C01a, C01b et C01c.** Le cadrage couvre 18 familles ; le code fournit des identités, origines déclarées, quantités exactes, horloges, échéances, commandes et résultats conservés. Une composition facultative relie maintenant une file à un propriétaire d’état, avec reprise entre traitement et acquittement. L’API Python `0.1.0a3` reste révisable. Les moteurs de domaine, les applications, le portage et les mesures Chromebook restent à développer. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue les tranches effectivement livrées des contrats proposés.
+**État au 26 décembre 2026 : fondations expérimentales C01a à C01d.** Le cadrage couvre 18 familles ; le code fournit des identités, origines déclarées, quantités exactes, horloges, échéances, commandes et résultats conservés. Une composition facultative relie une file à un propriétaire d’état, avec reprise entre traitement et acquittement. C01d répond à la critique indépendante : identités canoniques, contrôles de reprise renforcés et lecture pure de progression. L’API Python `0.1.0a4` reste révisable. Les mutations reconvertissent encore l’historique ; les mesures CPU publiées ne qualifient pas un usage intensif ni le Chromebook. Les moteurs de domaine, les applications et le portage restent à développer. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue les tranches livrées des contrats proposés.
 
 ## Finalité
 
@@ -37,6 +37,7 @@ Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une c
 | Utiliser les premières fondations et connaître leurs limites exactes | [API C01a](docs/C01A_FONDATIONS.md) |
 | Exécuter une commande sans double effet chez un propriétaire d’état | [API C01b](docs/C01B_COMMANDES.md) |
 | Relier échéance, résultat et acquittement avec une reprise commune | [API C01c](docs/C01C_LIVRAISON_ET_REPRISE.md) |
+| Comprendre les corrections de la critique et inspecter le prochain travail | [C01d : corrections, inspection et suite](docs/C01D_CORRECTIONS_ET_INSPECTION.md) |
 | Distinguer origines, effets, frontières du modèle et historique | [Causalité et provenance](docs/CAUSALITE_ET_PROVENANCE.md) |
 | Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
@@ -65,6 +66,8 @@ La file temporelle prépare et confirme des **livraisons d’échéances**. Elle
 Le propriétaire de référence facultatif de C01b publie ensemble son état, sa révision et le reçu d’une commande acceptée. Une répétition exacte retrouve le résultat initial. Ses transitions et invariants sont fournis par le domaine : le noyau n’invente aucune règle métier et n’impose aucune horloge à cette capacité.
 
 C01c ajoute une composition qui possède ses copies de la file et du propriétaire. Elle conserve au plus une livraison traitée en attente d’acquittement, avec son acceptation ou son refus. Une reprise retrouve ce résultat sans réexécuter la transition. La date de la livraison en cours et la frontière déjà acquittée restent distinctes dans les lectures ; une avance sans échéance est explicite. Ce protocole ne constitue ni une transaction entre plusieurs propriétaires métier ni un stockage résistant à un arrêt brutal.
+
+C01d fournit `query_progress(target=None)` pour lire la prochaine identité, sa date, sa phase, son rang et un éventuel blocage de protocole, sans exécuter de règle métier. Les types de valeurs canoniques sont exigés aux frontières : une sous-classe Python ne crée pas implicitement une nouvelle identité portable. Le [compte rendu de la critique](docs/C01D_CORRECTIONS_ET_INSPECTION.md) précise les corrections, les limites conservées et le banc de coût reproductible.
 
 ## Les 18 familles
 
@@ -117,8 +120,8 @@ L’exécution et les tests n’ont aucune dépendance externe. La construction 
 
 ## Ordre de réalisation
 
-1. Stabiliser un petit contrat commun et une première exécution temporelle sauvegardable.
-2. Construire la cellule, l’interface et l’objet minimal ; en parallèle, prouver qu’un petit moteur relationnel fonctionne sans espace.
+1. Consolider le petit contrat commun et l’exécution temporelle sauvegardable ; dissocier exécution et sérialisation avant un usage fréquent, avec comparaison à la référence.
+2. Construire séparément adresses/interfaces, nomenclature statique puis occupation ; en parallèle, éprouver un lien dirigé/contextuel sans espace ni ordonnanceur, avant la notification différée.
 3. Ajouter gravité/appuis, stocks/transferts et travail interrompable, avec tests d’unités et de conservation.
 4. Relier des familles par des profils explicites : atelier, laboratoire, relations abstraites, société agrégée.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; établir une seconde implémentation d’un contrat réduit.
