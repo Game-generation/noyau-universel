@@ -79,6 +79,14 @@ Le [relevé C10a](../receipts/c10a-changes-2026-12-26.json) et son [script](../b
 
 Le [relevé C02c](../receipts/c02c-counts-2026-12-26.json), produit par le [script d’occupation](../benchmarks/c02c_occupancy.py), conserve les comptes de stockage, candidats et tests de paires sur 1 000 occupations espacées. Il vérifie une couverture recalculée et 999 enregistrements partagés après modification locale, ainsi que le stockage d’un grand volume en une seule référence. Les requêtes elles-mêmes restent calculées à la demande ; les compteurs ne sont pas un benchmark de fluidité. Les [vecteurs de conformité](../tests/fixtures/c02c-vectors.json) donnent des entrées/sorties utilisables pour un futur portage, sans créer un format de sauvegarde runtime.
 
+## Trajets et interactions C02d
+
+Le contrôle de translation est comparé à un oracle indépendant qui partitionne les temps critiques, puis évalue les recouvrements sur les intervalles. Il couvre mouvements relatifs, tangences, unions, parois minces et diagonales. Les régressions numériques portent sur l'enveloppe conservatrice et la cohérence de la pose finale arrondie avec C02c.
+
+Les tests d'interaction distinguent capacités émises/acceptées, formule commune/spécialisée, score/stock, remplacement/pénétration, plan courant/périmé. Les contrôles secondaires et finaux partagent le même budget. Un refus tardif doit préserver tous les participants, y compris dans l'adaptateur graphique.
+
+Le [banc C02d](../benchmarks/c02d_interactions.py) produit le [relevé de coût](../receipts/c02d-costs-2026-12-26.json) sur 1 000 objets dont deux changent. Il sépare nombre de tests, couvertures recalculées, objets réutilisés, durée murale de préparation et allocations Python tracées. Les cinq séries de cent préparations partent du même état ; la médiane porte sur les cinq moyennes de séries, pas sur les latences individuelles. `time.perf_counter` ne mesure pas le temps CPU du processus. Construction de scène, rendu, stockage et intégration temporelle sont exclus. La mémoire tracée ne mesure ni le RSS du processus ni les allocations natives. Ces résultats sur hôte partagé ne qualifient pas le Chromebook.
+
 ## 7. Preuves et intégration à l’outillage
 
 Chaque livraison conserve la version du code, les paramètres, entrées, graines/états pertinents, environnement, commandes réellement exécutées, résultats et limites. Les rapports distinguent proposé, exécuté, réussi, échoué et non testé. Les preuves historiques du Vaisseau et du Germe restent des preuves de ces instantanés ; elles ne certifient pas le nouveau noyau.

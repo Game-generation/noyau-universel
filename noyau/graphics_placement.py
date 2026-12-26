@@ -17,7 +17,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 
-from .graphics import GraphicInstance, Scene
+from .graphics import GraphicInstance, Scene, ScenePatch
 from .occupancy import Bounds, OccupancyIndex, Occupant, OverlapPolicy, PlacementDecision
 
 
@@ -30,6 +30,18 @@ class PlacementResult:
     accepted: bool
     instance: GraphicInstance | None
     decision: PlacementDecision | None
+
+
+@dataclass(frozen=True, slots=True, init=False, eq=False)
+class PlacementBatch:
+    """Locally prepared scene/index publication, not a construction policy."""
+
+    source: GraphicPlacement
+    previous_index: OccupancyIndex
+    index: OccupancyIndex
+    scene_patch: ScenePatch
+    _signatures: object
+    _seal: object
 
 
 def _label(value, name):
@@ -62,7 +74,7 @@ class GraphicPlacement:
     subsequent checked edit uses the requested policy for that proposal only.
     """
 
-    __slots__ = ("_scene", "_index", "_policy", "_categories", "_signatures", "_stamp", "_next_id")
+    __slots__ = ("_scene", "_index", "_policy", "_categories", "_signatures", "_stamp", "_next_id", "_batch_seal")
 
     def __init__(self, scene, index, *, policy=OverlapPolicy(), categories=None):
         if type(scene) is not Scene or type(index) is not OccupancyIndex:
@@ -79,6 +91,7 @@ class GraphicPlacement:
         self._signatures = {}
         self._stamp = None
         self._next_id = 1
+        self._batch_seal = object()
         self.synchronize()
 
     @property
@@ -153,6 +166,65 @@ class GraphicPlacement:
             identity = f"placement-{next_id}"
             next_id += 1
         return identity, next_id
+
+    def prepare_batch(self, index, *, upserts=(), removals=()):
+        """Prepare publication of an already checked occupation/graphic batch.
+
+        The caller supplies its policy decision separately (for example C02d).
+        This method checks projection coherence and prepares every allocation;
+        it does not infer a permission from the supplied index. Unchanged
+        visible objects must retain the same occupation. Independent obstacles
+        may be changed by their explicit host interaction plan.
+        """
+        self._ensure_current()
+        if type(index) is not OccupancyIndex:
+            raise TypeError("index must be an OccupancyIndex")
+        settings = ("known_bounds", "frame", "bucket_size", "tolerance", "max_items",
+                    "max_cells_per_item", "max_pair_tests", "max_total_references")
+        if any(getattr(index, key) != getattr(self._index, key) for key in settings):
+            raise ValueError("a placement batch must preserve the occupation profile")
+        patch = self.scene.prepare_patch(upserts=upserts, removals=removals)
+        changed_ids = {item.id for item in patch.upserts}
+        removed = set(patch.removals)
+        for identity in self._signatures.keys() - changed_ids - removed:
+            if index.get(identity) != self._index.get(identity):
+                raise ValueError(f"occupation changed without a graphic edit: {identity!r}")
+        for identity in removed - changed_ids:
+            if _exists(index, identity):
+                raise ValueError(f"removed graphic identity remains occupied: {identity!r}")
+        signatures = dict(self._signatures)
+        for identity in removed:
+            signatures.pop(identity, None)
+        for item in patch.upserts:
+            if item.id not in self._signatures and _exists(self._index, item.id):
+                raise ValueError("a graphic addition cannot adopt an independent occupation identity")
+            boxes = patch._cache[item.id].boxes
+            occupation = self._occupation(item, boxes)
+            if index.get(item.id) != occupation:
+                raise ValueError("graphic_translation_unrepresentable: proposed graphic boxes differ from the checked occupation")
+            signatures[item.id] = self._signature(item)
+        self._ensure_current()
+        batch = object.__new__(PlacementBatch)
+        for name, value in {"source": self, "previous_index": self._index,
+                            "index": index, "scene_patch": patch,
+                            "_signatures": MappingProxyType(signatures),
+                            "_seal": self._batch_seal}.items():
+            object.__setattr__(batch, name, value)
+        return batch
+
+    def commit_batch(self, batch):
+        """Publish a prepared batch after all freshness checks, without callbacks."""
+        self._ensure_current()
+        if type(batch) is not PlacementBatch or getattr(batch, "source", None) is not self or getattr(batch, "_seal", None) is not self._batch_seal:
+            raise ValueError("batch was not prepared by this placement adapter")
+        if batch.previous_index is not self._index:
+            raise StalePlacementError("placement index changed after batch preparation")
+        signatures = dict(batch._signatures)
+        patch = batch.scene_patch
+        stamp = (patch.revision + int(patch.changed), patch.catalogue_revision)
+        self.scene.commit_patch(patch)
+        self._index, self._signatures, self._stamp = batch.index, signatures, stamp
+        return self._index
 
     def place(self, brick, at=(0, 0, 0), *, id=None, turns=0, scale=(1, 1, 1),
               entity_id=None, policy=None):

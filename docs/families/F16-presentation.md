@@ -1,6 +1,6 @@
 # F16 — Présentation, interaction et adaptateurs d'application
 
-**Statut : profil graphique C10a et adaptateur de placement C02c implémentés, API expérimentale ; extensions proposées.** Cette famille rend les états observables et traduit les intentions de l'utilisateur en commandes. Elle ne contient pas les règles du monde. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [le temps](../TEMPS_ET_CAUSALITE.md) et [l'exécution CPU](../PORTABILITE_ET_DEPENDANCES.md).
+**Statut : profil graphique C10a, adaptateurs de placement C02c et d'interaction C02d implémentés, API expérimentale ; extensions proposées.** Cette famille rend les états observables et traduit les intentions de l'utilisateur en commandes. Elle ne contient pas les règles du monde. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [le temps](../TEMPS_ET_CAUSALITE.md) et [l'exécution CPU](../PORTABILITE_ET_DEPENDANCES.md).
 
 ## 1. Responsabilité et sous-familles
 
@@ -35,6 +35,8 @@ Le [profil C10a](../C10A_BRIQUES_GRAPHIQUES.md) donne un catalogue et une façad
 Une pose affichée peut interpoler deux états connus. Elle ne remplace jamais la pose physique utilisée pour une collision ou un test d'accès. Lorsqu’une action métier est demandée depuis une ancienne vue, l’adaptateur transmet la révision attendue si le port concerné l’exige ; le moteur peut refuser l’action si la situation a changé. La sélection seule reste un état de présentation.
 
 Le contrôle optionnel de placement [C02c](../C02C_OCCUPATION_SPATIALE.md) prépare les formes d’occupation candidates avant publication. Le profil de l’atelier choisit explicitement les boîtes graphiques ; un autre client peut fournir une forme métier différente. Les refus gardent la pose précédente. Le contrôle de fraîcheur de l’adaptateur évite de consulter un index ancien après une modification extérieure.
+
+[C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) ajoute des interactions multiobjet. L'adaptateur prépare toutes les instances, l'index et les profils avant publication, au lieu d'enchaîner des mutations individuelles. Les plans deviennent périmés si la scène, le catalogue, l'index ou un profil change. La configuration d'une capacité n'est pas une couleur ou un réglage de caméra ; elle reste une donnée explicite de la composition.
 
 ## 3. Autorité et invariants
 

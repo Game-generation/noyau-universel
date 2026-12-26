@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.11",
+  "schema_version": "0.12",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -115,12 +115,12 @@
           "C02a",
           "C02c"
         ],
-        "version": "0.1.0a10",
+        "version": "0.1.0a11",
         "paths": [
           "noyau/spatial.py",
           "noyau/occupancy.py"
         ],
-        "scope": "C02a : adresses, repères orthogonaux exacts et interfaces déclarées. C02c : volumes entiers en mètres, union de boîtes, domaine connu, index immuable parcimonieux, grands volumes en repli borné, recouvrements et politiques de placement. Pas de navigation, collision continue, réservation temporelle ni droit implicite.",
+        "scope": "C02a : adresses, repères orthogonaux exacts et interfaces déclarées. C02c : volumes entiers en mètres, union de boîtes, domaine connu, index immuable parcimonieux, grands volumes en repli borné, recouvrements et politiques de placement. C02d réutilise cet index pour la translation continue dans F04 ; la requête autorise une tolérance locale explicite. Pas de navigation, réservation temporelle ni droit implicite.",
         "contracts": [
           "docs/C02A_ADRESSES_ET_INTERFACES.md",
           "docs/C02C_OCCUPATION_SPATIALE.md"
@@ -153,19 +153,32 @@
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
       "runtime_import_dependencies": [
-        "F00 contracts, quantities and codec only"
+        "C02b: F00 contracts, quantities and codec",
+        "C02d profiles: occupancy, motion and stdlib"
       ],
       "implementation": {
         "increments": [
-          "C02b"
+          "C02b",
+          "C02d"
         ],
-        "version": "0.1.0a8",
+        "version": "0.1.0a11",
         "paths": [
-          "noyau/assemblies.py"
+          "noyau/assemblies.py",
+          "noyau/interactions.py"
         ],
-        "scope": "Nomenclature immuable d’instances déclarées, propriétés additives, composition exclusive sans cycles et références de vues. Bilan pur exact sur l’union des sélections, contributions manquantes explicites et formats v1 bornés. Aucun stock, fabrication, placement, droit ni transaction ajouté.",
+        "scope": "Nomenclature immuable d’instances déclarées, propriétés additives, composition exclusive sans cycles et références de vues. Bilan pur exact sur l’union des sélections, contributions manquantes explicites et formats v1 bornés. Aucun stock, fabrication, placement, droit ni transaction ajouté. C02d ajoute les profils individuels : capacités émises, réponses acceptées et paramètres facultatifs, sans modifier la nomenclature ni ses quantités.",
         "contracts": [
-          "docs/C02B_NOMENCLATURE_STATIQUE.md"
+          "docs/C02B_NOMENCLATURE_STATIQUE.md",
+          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md"
+        ]
+      },
+      "dependencies_by_increment": {
+        "C02b": [
+          "F00"
+        ],
+        "C02d": [
+          "F02",
+          "F04"
         ]
       }
     },
@@ -174,10 +187,11 @@
       "title": "Dynamique, champs et contacts",
       "group": "Milieux matériels",
       "document": "docs/families/F04-dynamique.md",
-      "status": "specified_not_implemented",
+      "status": "partially_implemented_experimental",
       "primitive": "État cinématique, échantillon de champ ou contrainte",
       "subfamilies": [
         "Cinématique et pose",
+        "Translations prescrites et rencontres continues C02d",
         "Champs et gravitation",
         "Référentiels accélérés et rotation",
         "Forces, couples et intégration",
@@ -189,7 +203,27 @@
         "F00"
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
-      "runtime_import_dependencies": "not fixed; capability ports first"
+      "runtime_import_dependencies": [
+        "C02d motion: occupancy and stdlib only"
+      ],
+      "dependencies_by_increment": {
+        "C02d": [
+          "F02"
+        ]
+      },
+      "implementation": {
+        "increments": [
+          "C02d"
+        ],
+        "version": "0.1.0a11",
+        "paths": [
+          "noyau/motion.py"
+        ],
+        "scope": "Trajet linéaire de volumes entiers, rencontres continues avec budgets, mouvements relatifs, tangences, domaine connu et limites numériques explicites. Aucune force, gravité, impulsion, intégration temporelle ou rotation continue.",
+        "contracts": [
+          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md"
+        ]
+      }
     },
     {
       "id": "F05",
@@ -218,7 +252,7 @@
       "title": "Processus, travail et transformation",
       "group": "Activités et vivant",
       "document": "docs/families/F06-processus.md",
-      "status": "specified_not_implemented",
+      "status": "partially_implemented_experimental",
       "primitive": "Transition avec préconditions et effets ; progression et réservations selon les capacités activées",
       "subfamilies": [
         "Actions et capacités",
@@ -233,7 +267,28 @@
         "F00"
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
-      "runtime_import_dependencies": "not fixed; capability ports first"
+      "runtime_import_dependencies": [
+        "C02d interactions: occupancy, motion and stdlib only"
+      ],
+      "dependencies_by_increment": {
+        "C02d": [
+          "F02",
+          "F04"
+        ]
+      },
+      "implementation": {
+        "increments": [
+          "C02d"
+        ],
+        "version": "0.1.0a11",
+        "paths": [
+          "noyau/interactions.py"
+        ],
+        "scope": "Demande et effets géométriques préparés : capacités par objet, règle effort/résistance remplaçable, déplacement coordonné, remplacement explicite et pénétration. Publication locale par instantané ; aucun stock, travail écoulé, dommage, absorption ou reprise durable implicite.",
+        "contracts": [
+          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md"
+        ]
+      }
     },
     {
       "id": "F07",
@@ -493,30 +548,39 @@
       "runtime_import_dependencies": [
         "C10a model, projection and SVG: stdlib only",
         "C02c placement adapter: graphics and occupancy only",
+        "C02d interaction adapter: graphics placement and interactions",
         "Native workshop: optional tkinter plus the selected placement adapter"
       ],
       "implementation": {
         "increments": [
           "C10a",
-          "C02c"
+          "C02c",
+          "C02d"
         ],
-        "version": "0.1.0a10",
+        "version": "0.1.0a11",
         "paths": [
           "noyau/graphics.py",
           "noyau/graphics_view.py",
           "noyau/graphics_tk.py",
-          "noyau/graphics_placement.py"
+          "noyau/graphics_placement.py",
+          "noyau/graphics_interactions.py"
         ],
-        "scope": "Profil C10a : catalogue, grands volumes sans subdivision en cellules, poses en mètres, dimensions/emprises dérivées, caches par instance et vue, projection oblique, sélection et atelier natif CPU. Lien métier facultatif ; aucune propriété physique implicite. C02c ajoute une composition facultative de placement contrôlé, avec refus sans effet et synchronisation explicite ; l’export SVG reste autonome.",
+        "scope": "Profil C10a : catalogue, grands volumes sans subdivision en cellules, poses en mètres, dimensions/emprises dérivées, caches par instance et vue, projection oblique, sélection et atelier natif CPU. Lien métier facultatif ; aucune propriété physique implicite. C02c ajoute une composition facultative de placement contrôlé, avec refus sans effet et synchronisation explicite ; l’export SVG reste autonome. C02d ajoute un adaptateur de plans multiobjet, des patches de scène préparés et une interface de profils individuels ; le remplacement graphique explicite reste disponible en Python.",
         "contracts": [
           "docs/C10A_BRIQUES_GRAPHIQUES.md",
-          "docs/C02C_OCCUPATION_SPATIALE.md"
+          "docs/C02C_OCCUPATION_SPATIALE.md",
+          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md"
         ]
       },
       "dependencies_by_increment": {
         "C10a": [],
         "C02c_adapter": [
           "F02"
+        ],
+        "C02d_adapter": [
+          "F02",
+          "F04",
+          "F06"
         ]
       }
     },
@@ -552,9 +616,10 @@
           "C02a",
           "C02b",
           "C10a",
-          "C02c"
+          "C02c",
+          "C02d"
         ],
-        "version": "0.1.0a10",
+        "version": "0.1.0a11",
         "paths": [
           "tests/",
           ".github/workflows/ci.yml",
@@ -562,9 +627,11 @@
           "benchmarks/c01e_comparison.py",
           "benchmarks/c10a_changes.py",
           "benchmarks/c02c_occupancy.py",
-          "tests/fixtures/c02c-vectors.json"
+          "tests/fixtures/c02c-vectors.json",
+          "benchmarks/c02d_interactions.py",
+          "tests/fixtures/c02d-vectors.json"
         ],
-        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook. C02c ajoute un oracle exhaustif rationnel sur plusieurs tailles de blocs, neuf vecteurs de conformité, des compteurs de stockage/travail et les refus atomiques de l’atelier. Les images par seconde sur Chromebook restent non mesurées.",
+        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook. C02c ajoute un oracle exhaustif rationnel sur plusieurs tailles de blocs, neuf vecteurs de conformité, des compteurs de stockage/travail et les refus atomiques de l’atelier. Les images par seconde sur Chromebook restent non mesurées. C02d vérifie les trajets par oracle de temps critiques, les capacités et formules par objet, les remplacements, les plans périmés et les refus multiobjet ; mesure de préparation et allocations Python sur hôte partagé, sans qualification Chromebook.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
@@ -575,7 +642,8 @@
           "docs/C02A_ADRESSES_ET_INTERFACES.md",
           "docs/C02B_NOMENCLATURE_STATIQUE.md",
           "docs/C10A_BRIQUES_GRAPHIQUES.md",
-          "docs/C02C_OCCUPATION_SPATIALE.md"
+          "docs/C02C_OCCUPATION_SPATIALE.md",
+          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md"
         ]
       }
     }

@@ -153,3 +153,15 @@ L’occupation est une union bornée de boîtes : une seule représente le grand
 Le registre géométrique conserve les formes déclarées, y compris leurs recouvrements. Une politique de coexistence décide séparément quels recouvrements bloquent une proposition. Domaine inconnu et travail interrompu ne valent jamais disponibilité. Le contact sans pénétration est permis ; le cœur utilise une tolérance nulle par défaut, l’atelier choisit explicitement 1e-9 m.
 
 L’index immuable prépare un candidat complet avant publication ; les enregistrements et couvertures inchangés sont partagés. Les dictionnaires de références peuvent encore être copiés. L’adaptateur graphique valide sa scène candidate avant de publier le nouvel index ; une modification extérieure exige une synchronisation. Cette discipline concerne un hôte mono-thread et ne prétend pas ajouter une transaction distribuée, une réservation de stock ou un droit de construction.
+
+## Interactions configurables par objet — C02d
+
+Quentin demande le 26 décembre 2026 que déplacement, remplacement, pénétration et futurs effets soient prévus comme possibilités activables par objet, avec une formule commune par défaut et des lois spécialisées possibles. Cette demande priorise C02d avant l'avis différé C03b, qui reste indépendant. Les exemples illustrent des combinaisons de capacités ; ils ne deviennent pas des exceptions codées selon l'espèce ou le nom de l'objet.
+
+La convention initiale compare un score d'effort à une résistance dans une échelle nommée. Elle distingue ce que l'acteur provoque et ce que la cible accepte. Chaque réponse peut choisir une règle spécialisée, recevant un contexte immuable ; les capacités, le domaine et les budgets restent contrôlés hors formule. Le score n'est pas consommé par les rencontres. Un stock d'énergie ou une autre conséquence métier doit être explicitement composé.
+
+La translation linéaire est vérifiée sur tout son trajet et sur ses formes finales stockées. Le paramètre normalisé de 0 à 1 n'impose aucune horloge. Les parties sont des volumes d'un objet entier, jamais des processus par cellule. Rotation continue et dynamique d'impulsion restent d'autres capacités.
+
+Le déplacement de cible est une translation coordonnée ; un obstacle secondaire refuse l'ensemble, sans cascade automatique. Le remplacement demande des substituts non vides avec choix explicite d'identité ; la pénétration maintient les deux objets et ne donne qu'une permission par paire pour cette opération. Déformation, dommage, contenance, absorption et bilans matériels peuvent ensuite composer ces primitives et leurs fournisseurs, sans être prétendus déjà simulés.
+
+Les plans locaux préparent un état complet. L'hôte publie seulement depuis le même instantané ; les adaptateurs graphiques vérifient aussi scène, catalogue et index. Cette garantie synchrone ne devient pas une transaction entre propriétaires indépendants, une sauvegarde ou un rejeu durable. Les [contrat et exemples](C02D_INTERACTIONS_ET_MOUVEMENT.md) fixent les limites du lot.

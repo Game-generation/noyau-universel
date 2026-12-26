@@ -1,6 +1,6 @@
 # Plan d’avancement et critères de passage
 
-**Version documentaire 0.11 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
+**Version documentaire 0.12 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
 
 ## État présent
 
@@ -19,8 +19,9 @@
 | Liens contextualisés C03a | Prototype `0.1.0a6` : multigraphe immuable, dimensions rationnelles et quatre états ; [contrat et exemple autonome](C03A_LIENS_CONTEXTUALISES.md) |
 | Profil graphique C10a | Prototype `0.1.0a9` : catalogue, instances, mesures, projection CPU conservée et atelier natif ; [convention et usage](C10A_BRIQUES_GRAPHIQUES.md) |
 | Occupation et placement C02c | Prototype `0.1.0a10` : formes entières, index partagé, recouvrements bornés, domaine connu et contrôle de l’atelier ; [contrat et usage](C02C_OCCUPATION_SPATIALE.md) |
-| Moteurs de domaine et API stables | F02, F03 et F10 disposent de leurs premières tranches statiques ; les évolutions, autres domaines et API stables restent à développer |
-| Tests de conformité exécutables | 375 tests locaux réussis : 323 tests antérieurs conservés et 52 nouveaux tests C02c ; recette native enrichie dans le job CI `graphics-native` ; voir le reçu de chaque livraison |
+| Interactions et mouvement C02d | Prototype `0.1.0a11` : trajet linéaire, capacités par objet, règle commune et effets préparés ensemble ; [contrat et usage](C02D_INTERACTIONS_ET_MOUVEMENT.md) |
+| Moteurs de domaine et API stables | Tranches statiques F02/F03/F10 et première convergence cinématique/actions C02d ; dynamique mécanique, processus durables, autres domaines et API stables restent à développer |
+| Tests de conformité exécutables | Les 375 tests antérieurs sont conservés ; tests de trajet, capacités, atomicité et adaptateur ajoutés en C02d. Résultats exacts dans le [reçu courant](../receipts/c02d-2026-12-26.json), avec recette native dans le job CI `graphics-native` |
 | Mesures CPU | Banc comparatif C01d/C01e, historique 0/8/32/128 sur hôte Linux x86-64 partagé ; temps, appels et allocations séparés ; aucune qualification ARM64 |
 | Conformité multilangage | Non réalisée |
 | Mesure sur le Chromebook de Quentin | Non réalisée |
@@ -34,6 +35,8 @@ Le dépôt conserve les décisions de conception. Les statuts d’implémentatio
 La correction de Quentin après C02b fixe la priorité : conserver les définitions, préciser leurs rôles et livrer des conventions qui permettent de construire et jouer. C10a passe donc avant une nouvelle extension abstraite ; la numérotation des lots ne fixe pas leur priorité.
 
 La convention donne un catalogue, des poses en mètres, une grille de placement de 0,5 m, une vue CPU et des outils. Un objet plus grand reste une instance ; les outils calculent ses dimensions et son emprise. Les valeurs dérivées sont conservées et invalidées selon les changements utiles. Le choix d’un profil visuel tolérant ne modifie pas les invariants de stocks, de quantités ou de reprise des autres familles.
+
+La demande suivante de Quentin priorise C02d : les interactions doivent pouvoir déplacer, remplacer ou pénétrer un objet, avec activation individuelle et formule commune remplaçable. Ce protocole doit recevoir des lois différentes ; les exemples de rocher, porte, matière ou cellule ne deviennent pas des cas particuliers codés dans le noyau. C03b conserve sa place comme chantier indépendant.
 
 Le premier objectif est une brique utilisable avec un exemple autonome et des limites claires. On n’attend pas la définition complète de tous les mondes avant de livrer une cellule, un stock ou un lien.
 
@@ -58,6 +61,7 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 | **C02b — Nomenclature statique** | Références de pièces uniques, composition et bilan pur | F03.1 et tranche statique F03.3 ; liaison F02 seulement si placement demandé | Une pièce référencée depuis deux faces n’est pas comptée deux fois ; cycle de composition refusé ; bilan sans stock ni ordonnanceur |
 | **C10a — Briques graphiques utilisables** | Catalogue par défaut, grand objet unique, mesures, vue oblique CPU et manipulations | Présentation autonome ; lien métier facultatif | Choisir, placer, sélectionner, déplacer, tourner et retirer ; état inchangé sans recalcul/dessin ; modification locale ciblée ; vraie recette native |
 | **C02c — Occupation bornée** | Formes entières, requêtes de recouvrement, règles de coexistence et contrôle de placement | Coordonnées normalisées en mètres dans un repère ; C02a seulement pour les conversions nécessaires ; C10a pour l’adaptateur fourni | Oracle exhaustif ; ouverture préservée ; grands objets sans allocation dense ; inconnu/budget distincts de libre ; refus sans mutation ; aucun droit de construction implicite |
+| **C02d — Interactions et mouvement** | Translation continue, capacités par objet, formule commune, déplacement coordonné, remplacement et pénétration | C02c ; tranche cinématique F04 et actions F06 ; présentation facultative | Paroi traversée détectée, pas de faux contact diagonal, capacités acteur/cible, substitutions explicites, refus sans effet partiel, état périmé refusé, budget global |
 | **C03a — Lien autonome** | Lien dirigé, type et contexte ; dimension inconnue distincte de zéro | Types F00 et F10.1 | Exemple sans horloge, file, espace, matière ni UI ; A vers B distinct de B vers A ; lecture sans effet |
 | **C03b — Avis différé** | Émission, réception et effet relationnel explicitement séparés | C03a ; tranches assertion/livraison de F08.1–2, tranche F10.2 ; dates F01 et reprise minimale F15 ou fournisseur hôte conforme | Réception différée, répétition et reprise en transit ; aucune révélation avant réception |
 | **C04 — Dynamique locale** | Champ, repère, appui et mouvement borné | F04.1–3 et tranche d’appui F04.4, fournisseurs de forme/masse ; tranches C02 utiles comme scène | Corps soutenu, chute libre, poussée et rotation distingués ; domaine et erreur annoncés |
@@ -78,6 +82,7 @@ Une branche et une PR portent une capacité vérifiable, ses tests, son contrat 
 | C02b — Nomenclature statique | `codex/c02b-nomenclature-statique` | Code, contrat et 30 tests livrés ; types F00 seulement |
 | C10a — Convention graphique | `codex/c10a-convention-graphique` | Profil pratique, modèle de présentation, cache de vue et atelier CPU natif |
 | C02c — Occupation spatiale | `codex/c02c-occupation-spatiale` | Index autonome et adaptateur de placement contrôlé ; préservation des grands objets et des vides |
+| C02d — Interactions par objet | `codex/c02d-interactions-objets` | Trajet linéaire, profils, règles remplaçables et publication multiobjet préparée |
 
 **C02 et C03 sont parallélisables.** Leurs sous-tranches sont des livraisons distinctes : le lien statique de C03a n’attend pas C03b ; l’adresse de C02a n’attend pas la construction. Le profil graphique C10a devient une capacité disponible par défaut pour les usages spatiaux. Les autres familles restent utilisables sans interface ; le graphique ne doit pas attendre une horloge ou un moteur relationnel. C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
 
@@ -111,6 +116,8 @@ Les trois premiers critères sont exercés par C01e : références figées, comp
 ### Limites des premières preuves spatiales et relationnelles
 
 C02b calcule la composition d’objets déclarés. Il ne fabrique rien et ne prélève aucun stock. Un magasin local peut suivre en réunissant sous une même autorité les emplacements dont le transfert doit être indivisible. Construire, réserver ou transférer entre plusieurs propriétaires exige ensuite une preuve propre d’engagement et de reprise ; deux appels successifs à un propriétaire ne forment pas une transaction commune.
+
+C02d vérifie les rencontres d'une translation et ses effets géométriques explicitement déclarés. L'effort est un score, pas un stock consommé. La pénétration garde les deux identités ; un remplacement exige des substituts, avec provenance, mais ne migre pas les états des autres propriétaires. Rotation continue, dégâts, contenance, cascades, forces, stocks et reprise durable nécessitent leurs preuves propres. L'extension d'un phénomène reprend le protocole de préparation et publication sans imposer une loi universelle.
 
 C03a ne fait circuler aucune information. C03b ajoute seulement l’avis différé nécessaire à sa preuve, avec dates du fait, de l’émission et de la réception. Réputation, institutions, mémoire détaillée et décisions d’agents restent des extensions conditionnelles. La présence d’un lien ne prouve ni que ses participants le connaissent, ni qu’ils ont un droit d’action.
 
@@ -177,4 +184,4 @@ Les performances sont comparées à une base identifiée, sur une machine identi
 
 **À différer tant qu’aucun besoin concret ne le demande :** serveur distribué, ABI exhaustive, moteur graphique GPU, éditeur universel, portage de toutes les familles, modélisation détaillée de tous les domaines scientifiques.
 
-C01e est vérifié dans son périmètre et traite les reconversions historiques. La prochaine mesure du socle doit couvrir la mémoire, les échéances actives et les contenus du profil client, puis la cible ARM64 ; elle ne bloque pas une fonction autonome sans ordonnanceur. **C02a, C02b et C03a sont disponibles** : adresses et interfaces, nomenclature statique, puis liens contextualisés sans carte. C10a ajoute une première convention graphique utilisable. C02c relie désormais l’occupation au placement. L’avis différé C03b reste une suite autonome ; navigation, réservations, forces et stocks se développent selon leurs contrats propres, sans devenir prérequis du placement graphique.
+C01e est vérifié dans son périmètre et traite les reconversions historiques. La prochaine mesure du socle doit couvrir la mémoire, les échéances actives et les contenus du profil client, puis la cible ARM64 ; elle ne bloque pas une fonction autonome sans ordonnanceur. **C02a, C02b et C03a sont disponibles** : adresses et interfaces, nomenclature statique, puis liens contextualisés sans carte. C10a donne la convention graphique, C02c le placement et C02d les interactions par objet sur trajet linéaire. Les suites spatiales portent sur les besoins concrets de règles et les mesures sur cible, puis l'appui et les forces C04. L’avis différé C03b reste une suite autonome ; réservations, contenance, dommages, transformations matérielles et stocks se développent selon leurs contrats propres.

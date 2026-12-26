@@ -360,9 +360,18 @@ class OccupancyIndex:
         return self._snapshot(entries, buckets, large, self._references - removed_references,
                               self._coverage_computations)
 
-    def query(self, parts, *, frame=None, exclude_id=None, max_pair_tests=None):
+    def query(self, parts, *, frame=None, exclude_id=None, max_pair_tests=None, tolerance=None):
+        """Query with an optional local tolerance, leaving placement policy intact.
+
+        Motion uses zero here for conservative candidate collection before its
+        continuous narrow phase applies the index's actual tolerance. The
+        override never changes the index or the default used by ``check``.
+        """
         parts = _parts(parts)
         self._frame(self.frame if frame is None else frame)
+        selected_tolerance = self.tolerance if tolerance is None else _number(tolerance, "tolerance")
+        if selected_tolerance < 0:
+            raise ValueError("tolerance must be nonnegative")
         if exclude_id is not None:
             exclude_id = _name(exclude_id, "exclude_id")
         budget = self.max_pair_tests if max_pair_tests is None else _limit(
@@ -389,7 +398,7 @@ class OccupancyIndex:
                         exhausted = True
                         break
                     tests += 1
-                    if _overlap(first, second, self.tolerance):
+                    if _overlap(first, second, selected_tolerance):
                         found = True
                         break
                 if found or exhausted:

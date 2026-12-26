@@ -186,3 +186,13 @@ Les coordonnées de présentation sont des flottants finis et les pixels peuvent
 Un portage conserve les bornes, le contact, la tolérance, le domaine connu, l’exclusion de l’objet déplacé, les catégories de coexistence et la distinction résultat complet/incomplet. Les blocs de recherche et les structures de stockage peuvent changer tant que les mêmes requêtes respectent ces règles. Aucun format persistant d’occupation ni second langage n’est livré dans cette tranche.
 
 Les [neuf vecteurs C02c](../tests/fixtures/c02c-vectors.json) sont des entrées/sorties de conformité écrites à la main. Ils préparent le portage des conventions de contact, tolérance, ouverture, hauteur, domaine et espace libre ; leur format de test ne constitue pas un format de sauvegarde du registre.
+
+## Interactions C02d et fournisseurs de règles
+
+`noyau.motion` dépend de l'occupation et de la bibliothèque standard ; `noyau.interactions` ajoute les profils, règles et plans locaux. Aucune horloge, interface graphique, base de données ou bibliothèque scientifique n'est requise. L'adaptateur `noyau.graphics_interactions` compose ces capacités avec les outils graphiques ; l'export SVG reste indépendant.
+
+La première référence calcule les rencontres de translations avec les rapports exacts des flottants d'entrée, localement, puis annonce des bornes de parcours flottantes. Les enveloppes sont conservatrices et la pose finale réellement stockée est vérifiée. Un autre langage peut choisir une technique différente s'il respecte ces conventions et les cas limites ; le profil ne demande pas l'égalité arbitraire de tous les résultats intermédiaires.
+
+Les règles portent une identité/version et une échelle nommée. Une fonction Python ne se sérialise pas en règle portable : un portage fournit son implémentation du même contrat et ses paramètres. Les [vecteurs C02d](../tests/fixtures/c02d-vectors.json) couvrent les effets déclarés ; les tests du trajet donnent les tangences, diagonales et limites numériques. Aucun second langage ni nouveau format de sauvegarde de ces plans n'est livré.
+
+Les limites de paires, cibles et substitutions sont partagées par l'opération. Elles bornent le travail géométrique demandé ; elles ne limitent pas la durée d'une fonction personnalisée arbitraire. Les règles d'application sont du code de confiance, pur par contrat, sans évaluation de texte ni service distant obligatoire.

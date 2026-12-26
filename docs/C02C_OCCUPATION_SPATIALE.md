@@ -74,7 +74,7 @@ Les types sont fournis par [`noyau.occupancy`](../noyau/occupancy.py).
 | `OccupancyIndex(known_bounds, ...)` | Créer un registre borné dans un repère déclaré |
 | `index.with_occupant(occupant)` | Produire le registre avec cet ajout ou remplacement |
 | `index.without(id)` | Produire le registre sans cet occupant |
-| `index.query(parts, frame=None, exclude_id=None, max_pair_tests=None)` | Chercher les recouvrements, en excluant éventuellement l’objet déplacé |
+| `index.query(parts, frame=None, exclude_id=None, max_pair_tests=None, tolerance=None)` | Chercher les recouvrements, en excluant éventuellement l’objet déplacé ; tolérance locale facultative sans changer l'index |
 | `index.check(candidate, policy=OverlapPolicy())` | Décider selon le domaine, la complétude et la politique |
 | `index.get(id)` / `items()` / `stats()` | Lire les occupants immuables et les compteurs du registre |
 
@@ -174,7 +174,7 @@ assert not refused.accepted
 assert scene.revision == before_revision and placement.index is before_index
 ```
 
-L’atelier conserve ses outils de création d’une boîte à dimensions X/Y/Z, de placement, rotation, déplacement et retrait. L’onglet **Règles** affiche la zone connue : X/Y de −8 à 24 m, Z de −4 à 16 m. La case **Autoriser les recouvrements** modifie la politique de l’opération, sans permettre une sortie de cette zone. Les refus d’occupation expliquent la cause et laissent l’objet à sa dernière position admise. La grille assiste le placement ; la politique contrôle le résultat.
+L’atelier conserve ses outils de création d’une boîte à dimensions X/Y/Z, de placement, rotation, déplacement et retrait. L’onglet **Règles** affiche la zone connue : X/Y de −8 à 24 m, Z de −4 à 16 m. La case **Recouvrements à la pose** modifie la politique des créations et rotations, sans permettre une sortie de cette zone. Depuis C02d, les translations emploient leurs capacités et règles d'interaction propres. Les refus expliquent la cause et laissent l’objet à sa dernière position admise. La grille assiste le placement ; la politique contrôle le résultat.
 
 ```bash
 python3 -m noyau.graphics_tk
@@ -188,5 +188,7 @@ La fenêtre utilise Tk lorsqu’il est disponible. L’occupation, les décision
 **Vérification locale : 375 tests réussis, dont 52 nouveaux tests C02c** (27 pour le cœur, 25 pour l’adaptateur). L’oracle exhaustif utilise des intervalles rationnels sur 108 requêtes et trois tailles de blocs. Neuf [vecteurs de conformité](../tests/fixtures/c02c-vectors.json) donnent des cas attendus pour un futur portage. Le [relevé sur 1 000 objets](../receipts/c02c-counts-2026-12-26.json) distingue stockage et travail ; le [reçu de livraison](../receipts/c02c-2026-12-26.json) donne l’environnement et les commandes. Le job `graphics-native` de la [CI](../.github/workflows/ci.yml) exerce la vraie fenêtre, les refus sans effet, la politique et le retrait ; son résultat attaché au commit fait autorité pour la recette native. Aucune cadence Chromebook n’est qualifiée.
 
 Ce lot contrôle les positions proposées. Il ne vérifie pas le volume parcouru entre deux positions : déplacer directement un objet au-delà d’un obstacle n’est pas un trajet validé. La collision continue, les forces, la gravité, les appuis, la navigation et les droits de construction appartiennent à d’autres capacités.
+
+[C02d](C02D_INTERACTIONS_ET_MOUVEMENT.md) fournit désormais le contrôle continu d'une translation linéaire et des interactions configurables par objet. Le contrat C02c reste celui d'une position finale ; l'application choisit explicitement le parcours adapté.
 
 Il ne fournit pas de réservation temporelle, de transaction entre propriétaires métier, de simulation de chaque cellule ni de nouveau format portable de sauvegarde. Les conventions, domaines et tolérances sont exposés pour préparer une autre implémentation sans confondre égalité du dessin, exactitude des valeurs C02a et résultat du contrôle d’occupation.

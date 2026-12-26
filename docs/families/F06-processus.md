@@ -1,6 +1,8 @@
 # F06 — Processus, travail, transformations et capacités d'action
 
-**Statut : spécification proposée, 26 décembre 2026.** Cette famille décrit comment une intention devient une activité vérifiable et comment cette activité transforme un état. Elle peut faire fonctionner un atelier, une réparation, une construction, une livraison ou une démarche institutionnelle. Elle ne contient pas une économie, une intelligence artificielle ou un calendrier obligatoires.
+**Statut : première transition géométrique préparée C02d disponible ; processus de travail encore proposés, 26 décembre 2026.** Cette famille décrit comment une intention devient une activité vérifiable et comment cette activité transforme un état. Elle peut faire fonctionner un atelier, une réparation, une construction, une livraison ou une démarche institutionnelle. Elle ne contient pas une économie, une intelligence artificielle ou un calendrier obligatoires.
+
+[C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) livre une première convergence entre capacités, règle et effets : une demande de translation peut déplacer une cible, la remplacer explicitement ou la pénétrer. Les changements géométriques sont préparés ensemble ; tout refus laisse l'état courant intact. Le protocole est local, sans travail écoulé, énergie consommée ni reprise durable. Fragmentation, contenance, dommage et processus biologiques peuvent réutiliser cette séparation des responsabilités, avec leurs propres états et contrats.
 
 ## 1. Rôle et frontières
 

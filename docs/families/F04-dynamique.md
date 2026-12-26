@@ -1,6 +1,8 @@
 # F04 — Dynamique, champs, contacts et contraintes
 
-**Statut : spécification proposée, 26 décembre 2026.** La famille regroupe des modèles physiques sélectionnables, avec leur domaine de validité. Elle vise une cohérence utile au jeu et à la simulation ; elle ne promet pas un réalisme universel. Le fonctionnement de base utilise le CPU et ne dépend d'aucun moteur graphique.
+**Statut : première tranche de cinématique prescrite C02d disponible ; modèles dynamiques encore proposés, 26 décembre 2026.** La famille regroupe des modèles physiques sélectionnables, avec leur domaine de validité. Elle vise une cohérence utile au jeu et à la simulation ; elle ne promet pas un réalisme universel. Le fonctionnement de base utilise le CPU et ne dépend d'aucun moteur graphique.
+
+[C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) fournit le contrôle continu d'une translation de boîtes et les rencontres associées. Son paramètre de parcours va de 0 à 1 sans horloge imposée. La règle commune d'interaction compare un score d'effort et une résistance ; elle peut être spécialisée. Déplacement coordonné, remplacement et pénétration sont des effets configurables, sans impulsion, gravité ou dommage déduit. Ce profil utilisable ne constitue pas l'intégrateur ni le solveur de contacts décrits plus loin.
 
 ## 1. Rôle et frontières
 
@@ -13,6 +15,7 @@ Le choix de modèle est explicite : trajectoire prescrite, point matériel, corp
 ## 2. Arbre des sous-familles
 
 - **F04.A — Cinématique** : pose ; vitesse ; accélération ; orientation ; trajectoire prescrite ; contraintes de validité.
+- **F04.A1 — Trajet linéaire livré par C02d** : translation de volumes entiers ; rencontres continues ; contrôle des positions finales publiées ; budget et domaine explicites. Les mouvements courbes, rotations et changements de forme continus suivent leurs propres contrats.
 - **F04.B — Champs** : champ uniforme ; gravitation centrale ; champs composés ; échantillonnage spatial ; domaines et frontières.
 - **F04.C — Référentiels accélérés** : accélération de l'origine ; rotation ; vitesse angulaire ; accélération angulaire ; effets inertiels ; transformations cohérentes.
 - **F04.D — Forces et impulsions** : force appliquée ; point d'application ; couple ; impulsion ; modèle d'actionneur ; réaction et source d'énergie éventuelle.

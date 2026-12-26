@@ -119,6 +119,8 @@ La fenêtre propose les onglets **Briques**, **Sélection** et **Vue**. Dans Bri
 
 Depuis C02c, l’atelier ajoute l’onglet **Règles** : zone connue et politique de recouvrement. Un placement géométriquement refusé conserve la scène. L’API `Scene` reste utilisable seule pour la présentation libre ; `Scene.preview_boxes(...)` prépare une géométrie candidate sans modifier ses instances ni ses caches. La composition `GraphicPlacement` est détaillée dans le [guide d’occupation](C02C_OCCUPATION_SPATIALE.md).
 
+Depuis [C02d](C02D_INTERACTIONS_ET_MOUVEMENT.md), l'onglet **Interactions** configure les capacités par objet et les translations contrôlées. `Scene.prepare_patch(...)` et `commit_patch(...)` fournissent une publication préparée de plusieurs instances ; ils ne sont pas eux-mêmes une autorisation métier. `GraphicInteractions` relie le trajet et ses règles à ce patch. Création et rotation restent des contrôles de pose finale ; le remplacement avec substituts explicites est disponible dans la façade Python.
+
 L'adaptateur demande une installation de Python disposant de **Tk** et d'un affichage utilisable. Tk est une dépendance native facultative de cette fenêtre, pas une dépendance de simulation ni un paquet Python à télécharger pour chaque brique. Le modèle et l'export restent utilisables sans ouvrir de fenêtre.
 
 ```bash

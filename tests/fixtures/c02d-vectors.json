@@ -1,0 +1,796 @@
+{
+  "profile": "c02d-interactions/v1",
+  "purpose": "Conformance examples, not a runtime save format. Effort is an unconsumed per-target game score. Linear translations only.",
+  "known_bounds": [
+    [
+      -20,
+      -20,
+      -20
+    ],
+    [
+      20,
+      20,
+      20
+    ]
+  ],
+  "vectors": [
+    {
+      "id": "clear-movement",
+      "objects": [
+        {
+          "id": "actor",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "profile": {
+            "can_displace": true,
+            "can_replace": true,
+            "can_penetrate": true
+          }
+        },
+        {
+          "id": "target",
+          "at": [
+            2,
+            0,
+            0
+          ],
+          "profile": {
+            "displace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "replace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "penetrate": {
+              "enabled": true,
+              "resistance": 2
+            }
+          }
+        }
+      ],
+      "operation": {
+        "actor_id": "actor",
+        "delta": [
+          0,
+          2,
+          0
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "reason": "allowed",
+        "positions": {
+          "actor": [
+            0,
+            2,
+            0
+          ],
+          "target": [
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "block-crossing",
+      "objects": [
+        {
+          "id": "actor",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "profile": {
+            "can_displace": true,
+            "can_replace": true,
+            "can_penetrate": true
+          }
+        },
+        {
+          "id": "target",
+          "at": [
+            2,
+            0,
+            0
+          ],
+          "profile": {
+            "displace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "replace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "penetrate": {
+              "enabled": true,
+              "resistance": 2
+            }
+          }
+        }
+      ],
+      "operation": {
+        "actor_id": "actor",
+        "delta": [
+          4,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "blocked_contact",
+        "positions": {
+          "actor": [
+            0,
+            0,
+            0
+          ],
+          "target": [
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "shared-threshold-fails",
+      "objects": [
+        {
+          "id": "actor",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "profile": {
+            "can_displace": true,
+            "can_replace": true,
+            "can_penetrate": true
+          }
+        },
+        {
+          "id": "target",
+          "at": [
+            2,
+            0,
+            0
+          ],
+          "profile": {
+            "displace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "replace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "penetrate": {
+              "enabled": true,
+              "resistance": 2
+            }
+          }
+        }
+      ],
+      "operation": {
+        "actor_id": "actor",
+        "delta": [
+          3,
+          0,
+          0
+        ],
+        "mode": "penetrate",
+        "effort": 1.5
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "rule_rejected",
+        "positions": {
+          "actor": [
+            0,
+            0,
+            0
+          ],
+          "target": [
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "displace-both",
+      "objects": [
+        {
+          "id": "actor",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "profile": {
+            "can_displace": true,
+            "can_replace": true,
+            "can_penetrate": true
+          }
+        },
+        {
+          "id": "target",
+          "at": [
+            2,
+            0,
+            0
+          ],
+          "profile": {
+            "displace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "replace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "penetrate": {
+              "enabled": true,
+              "resistance": 2
+            }
+          }
+        }
+      ],
+      "operation": {
+        "actor_id": "actor",
+        "delta": [
+          3,
+          0,
+          0
+        ],
+        "mode": "displace",
+        "effort": 2
+      },
+      "expected": {
+        "accepted": true,
+        "reason": "allowed",
+        "positions": {
+          "actor": [
+            3,
+            0,
+            0
+          ],
+          "target": [
+            5,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "penetrate-keeps-identities",
+      "objects": [
+        {
+          "id": "actor",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "profile": {
+            "can_displace": true,
+            "can_replace": true,
+            "can_penetrate": true
+          }
+        },
+        {
+          "id": "target",
+          "at": [
+            2,
+            0,
+            0
+          ],
+          "profile": {
+            "displace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "replace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "penetrate": {
+              "enabled": true,
+              "resistance": 2
+            }
+          }
+        }
+      ],
+      "operation": {
+        "actor_id": "actor",
+        "delta": [
+          2,
+          0,
+          0
+        ],
+        "mode": "penetrate",
+        "effort": 2
+      },
+      "expected": {
+        "accepted": true,
+        "reason": "allowed",
+        "positions": {
+          "actor": [
+            2,
+            0,
+            0
+          ],
+          "target": [
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "explicit-substitute",
+      "objects": [
+        {
+          "id": "actor",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "profile": {
+            "can_displace": true,
+            "can_replace": true,
+            "can_penetrate": true
+          }
+        },
+        {
+          "id": "target",
+          "at": [
+            2,
+            0,
+            0
+          ],
+          "profile": {
+            "displace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "replace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "penetrate": {
+              "enabled": true,
+              "resistance": 2
+            }
+          }
+        }
+      ],
+      "operation": {
+        "actor_id": "actor",
+        "delta": [
+          3,
+          0,
+          0
+        ],
+        "mode": "replace",
+        "effort": 2,
+        "replacements": {
+          "target": [
+            {
+              "id": "substitute",
+              "at": [
+                2,
+                2,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "accepted": true,
+        "reason": "allowed",
+        "positions": {
+          "actor": [
+            3,
+            0,
+            0
+          ],
+          "substitute": [
+            2,
+            2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "no-implicit-substitute",
+      "objects": [
+        {
+          "id": "actor",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "profile": {
+            "can_displace": true,
+            "can_replace": true,
+            "can_penetrate": true
+          }
+        },
+        {
+          "id": "target",
+          "at": [
+            2,
+            0,
+            0
+          ],
+          "profile": {
+            "displace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "replace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "penetrate": {
+              "enabled": true,
+              "resistance": 2
+            }
+          }
+        }
+      ],
+      "operation": {
+        "actor_id": "actor",
+        "delta": [
+          3,
+          0,
+          0
+        ],
+        "mode": "replace",
+        "effort": 2
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "replacement_required",
+        "positions": {
+          "actor": [
+            0,
+            0,
+            0
+          ],
+          "target": [
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "secondary-obstacle",
+      "objects": [
+        {
+          "id": "actor",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "profile": {
+            "can_displace": true,
+            "can_replace": true,
+            "can_penetrate": true
+          }
+        },
+        {
+          "id": "target",
+          "at": [
+            2,
+            0,
+            0
+          ],
+          "profile": {
+            "displace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "replace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "penetrate": {
+              "enabled": true,
+              "resistance": 2
+            }
+          }
+        },
+        {
+          "id": "third",
+          "at": [
+            5,
+            0,
+            0
+          ]
+        }
+      ],
+      "operation": {
+        "actor_id": "actor",
+        "delta": [
+          3,
+          0,
+          0
+        ],
+        "mode": "displace",
+        "effort": 2
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "secondary_contact",
+        "positions": {
+          "actor": [
+            0,
+            0,
+            0
+          ],
+          "target": [
+            2,
+            0,
+            0
+          ],
+          "third": [
+            5,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "unknown-is-not-free",
+      "objects": [
+        {
+          "id": "actor",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "profile": {
+            "can_displace": true,
+            "can_replace": true,
+            "can_penetrate": true
+          }
+        },
+        {
+          "id": "target",
+          "at": [
+            2,
+            0,
+            0
+          ],
+          "profile": {
+            "displace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "replace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "penetrate": {
+              "enabled": true,
+              "resistance": 2
+            }
+          }
+        }
+      ],
+      "operation": {
+        "actor_id": "actor",
+        "delta": [
+          30,
+          0,
+          0
+        ],
+        "mode": "penetrate",
+        "effort": 100
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unknown_region",
+        "positions": {
+          "actor": [
+            0,
+            0,
+            0
+          ],
+          "target": [
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "disabled-target",
+      "objects": [
+        {
+          "id": "actor",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "profile": {
+            "can_displace": true,
+            "can_replace": true,
+            "can_penetrate": true
+          }
+        },
+        {
+          "id": "target",
+          "at": [
+            2,
+            0,
+            0
+          ]
+        }
+      ],
+      "operation": {
+        "actor_id": "actor",
+        "delta": [
+          3,
+          0,
+          0
+        ],
+        "mode": "penetrate",
+        "effort": 100
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "target_capability_disabled",
+        "positions": {
+          "actor": [
+            0,
+            0,
+            0
+          ],
+          "target": [
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "disabled-actor",
+      "objects": [
+        {
+          "id": "actor",
+          "at": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "target",
+          "at": [
+            2,
+            0,
+            0
+          ],
+          "profile": {
+            "displace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "replace": {
+              "enabled": true,
+              "resistance": 2
+            },
+            "penetrate": {
+              "enabled": true,
+              "resistance": 2
+            }
+          }
+        }
+      ],
+      "operation": {
+        "actor_id": "actor",
+        "delta": [
+          3,
+          0,
+          0
+        ],
+        "mode": "penetrate",
+        "effort": 100
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "actor_capability_disabled",
+        "positions": {
+          "actor": [
+            0,
+            0,
+            0
+          ],
+          "target": [
+            2,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "touch-and-retreat",
+      "objects": [
+        {
+          "id": "actor",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "profile": {
+            "can_displace": true,
+            "can_replace": true,
+            "can_penetrate": true
+          }
+        },
+        {
+          "id": "target",
+          "at": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "operation": {
+        "actor_id": "actor",
+        "delta": [
+          -2,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "reason": "allowed",
+        "positions": {
+          "actor": [
+            -2,
+            0,
+            0
+          ],
+          "target": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}
