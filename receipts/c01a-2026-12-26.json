@@ -1,0 +1,304 @@
+{
+  "increment": "C01a",
+  "version": "0.1.0a1",
+  "date": "2026-12-26",
+  "base_commit": "1818e764b42b77a2a05e6b04613ad2707655e3f0",
+  "environment": {
+    "python": "3.12.16",
+    "architecture": "x86_64",
+    "os": "Linux"
+  },
+  "checks": {
+    "unit_tests": {
+      "command": "python -S -m unittest discover -s tests -v",
+      "count": 51,
+      "passed": true,
+      "log": "receipts/c01a-tests-2026-12-26.txt"
+    },
+    "documentation_python_examples": {
+      "count": 2,
+      "passed": true
+    },
+    "runtime_external_imports": [],
+    "relative_links": {
+      "count": 119,
+      "passed": true
+    },
+    "package_build": {
+      "command": "python -m pip wheel --no-build-isolation --no-deps --no-index .",
+      "passed": true,
+      "isolated_import_without_site_packages": true,
+      "runtime_dependencies": [],
+      "build_backend": "setuptools 84.2.1"
+    }
+  },
+  "limits": [
+    "No Chromebook or ARM64 execution",
+    "No second-language implementation",
+    "No domain model or game client changed",
+    "No transaction across owners",
+    "No physical or social model validated"
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "e06a1e460efffc9b9758e27bf46f58983f95b1ffcaac58c5dad381916e2d2221",
+      "git_blob": "ec90f47438d06993df14fa009f07a2f07655372b"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "c876de662f1d7a05dd8f15757b5f72218909efb5e3bfb205eb2d775208400df9",
+      "git_blob": "309336f51bea7953365188e7a0aa2916131cf9e4"
+    },
+    {
+      "path": "README.md",
+      "sha256": "dc8933910b55ebe7fa70ba50f948b6c31f71fd7ba7e57ae134a715113e74d14f",
+      "git_blob": "47d75fc30a7813239157624cb4fb2104a3ec2fac"
+    },
+    {
+      "path": "catalogue/familles.json",
+      "sha256": "af161b7f4fe72349bff7e217eaabbf2af7d7a2a504defd58bcc396cd61a934be",
+      "git_blob": "952ba16534a0e8649f4bd7cba5d1bea59bb5bf9c"
+    },
+    {
+      "path": "docs/ARBRE_DES_FAMILLES.md",
+      "sha256": "36a9caa5fdb0d71b27b96b15d483fc9567875cff96707058d83858d0feb9d506",
+      "git_blob": "09bea48f1aaba542ac3a2c26f5ba2d9ace866951"
+    },
+    {
+      "path": "docs/ARCHITECTURE_ET_CONTRATS.md",
+      "sha256": "3bfaa37c69cf4b3634fcc049640b801ffad4fe8311fcdf489e960e102c2b4c46",
+      "git_blob": "a048334919cec1038c6fb605303d2fa476d9ac5d"
+    },
+    {
+      "path": "docs/C01A_FONDATIONS.md",
+      "sha256": "ac30e255454641cf9c33db1ee9d549c041f3ae3717f32c422ced69d128ac539d",
+      "git_blob": "9dea0a9ddae9fafb94fcddaa0d1a0c7a54cee8da"
+    },
+    {
+      "path": "docs/CAUSALITE_ET_PROVENANCE.md",
+      "sha256": "664a946f4eff399e0b3d05c83e84c5e34170ee2a94040ed0420d105b1682c659",
+      "git_blob": "aaa19c22d09f49eb53b95201f3f2c955853d4bb1"
+    },
+    {
+      "path": "docs/CONTRIBUER_UNE_BRIQUE.md",
+      "sha256": "b310caccdca44c557049460c57857ad4d3ca27bfc80301f99f29f25887ca301d",
+      "git_blob": "9093b599b2785436a0c6e4588ac9a42dae56a380"
+    },
+    {
+      "path": "docs/COUPLAGES_ET_PROFILS.md",
+      "sha256": "530cf2e4afa9d0f5f42ee07fbaded5f8a64f24164b0ae553981fa6c2a06d1ef5",
+      "git_blob": "643bb5764f74db47943620db0e7dabfec2a4ccd5"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "c88963155a174c9f8987d9073422ab84cd2caff6e0c06f66dc33a71c07eb6ca5",
+      "git_blob": "95fe1249873949cc8da14a1843119a3565b54a86"
+    },
+    {
+      "path": "docs/INTEGRATION_PROGRESSIVE.md",
+      "sha256": "41ec1eebe0cdfd3f4bcb44b25bfe2220f7d7a3b25e3832d008f36549908b5de7",
+      "git_blob": "fa920f2334bde11c6ddc81a92dd1144409833e9f"
+    },
+    {
+      "path": "docs/PLAN_AVANCEMENT.md",
+      "sha256": "a527ea747b98377ea4c11830a2c85ee72b229a25fdc8c544f2cb6e0353f2d3ff",
+      "git_blob": "a39e28ab783e1d54c7e18b6bf33c3a59cb0742ab"
+    },
+    {
+      "path": "docs/PORTABILITE_ET_DEPENDANCES.md",
+      "sha256": "3f42f72764c9b2d690f4f348ebef2c805d28b1b26ddefff44120468918fc94f8",
+      "git_blob": "d3a1e2602ade495442f6b7065215da973bd0f911"
+    },
+    {
+      "path": "docs/REEMPLOI_ET_MIGRATION.md",
+      "sha256": "f82845e9166b95429cca5ef6cc9593a95d6fc20fd62b45e5b5efa4b138f4ed23",
+      "git_blob": "2700d52437607ae5cd4de8d46319558c0d3c9562"
+    },
+    {
+      "path": "docs/SOURCES.md",
+      "sha256": "e10fbcac9616d6d5dfcb2b92e505e4dd45e1626f6400dd1f69a195c3133c7a92",
+      "git_blob": "702e44346b92170e3426e66836666ccc19555eeb"
+    },
+    {
+      "path": "docs/TEMPS_ET_CAUSALITE.md",
+      "sha256": "fdaff7cf7cf05f57abce1e910b0905cf1c168ac614ec4447a90f7e96600f8499",
+      "git_blob": "3f969149f09ec7b34a2cc2500b8ded335f106c1b"
+    },
+    {
+      "path": "docs/VALIDATION_ET_PERFORMANCE.md",
+      "sha256": "8719dcebcd8ce6c105c2919371c46825821d3c0c56f27ad5c94b3cd4908f5b8d",
+      "git_blob": "1f6b4ec30bfc1f9f1bd3d88a2a73a291a14cae8a"
+    },
+    {
+      "path": "docs/families/F00-contrats.md",
+      "sha256": "4a6e73c21d6027536f5502270518df0714d5d168665b74e12e47e50849ca0983",
+      "git_blob": "fe455d4f1b725669e419c163bcd00ca450569d43"
+    },
+    {
+      "path": "docs/families/F01-temps.md",
+      "sha256": "0dedecc7f5193aa87f9fb1d6a21978429a5574b6dc065c1feeb253c58d9bde17",
+      "git_blob": "233ae897a0ca6d93f1308634a1d40c1280932f0e"
+    },
+    {
+      "path": "docs/families/F02-espaces.md",
+      "sha256": "83f9482232287e08ab4583b5bc28a51ced661013358a3fc732939450ff1169af",
+      "git_blob": "55de2380630537f76fba818ca0938b5577b27017"
+    },
+    {
+      "path": "docs/families/F03-matiere.md",
+      "sha256": "eafcaf1d886e0e1887d3e91161c70a048cd7f656eb058739b62653f32de2a016",
+      "git_blob": "dff73afc1bf6193bfb3a5ef26fa6a317f3b884ed"
+    },
+    {
+      "path": "docs/families/F04-dynamique.md",
+      "sha256": "ec32a208ac5f6306cc8a81fab8438560daf9174fe41d70c83dc417d13cabbe1f",
+      "git_blob": "126fbd72812efb439d7343eebf0fac0e8bf2d933"
+    },
+    {
+      "path": "docs/families/F05-reseaux.md",
+      "sha256": "e2f5091ab60fcd07fb587b9b9efbae6a2d28ac67e7c52ebe2d88b2d4f0e29576",
+      "git_blob": "c4c7c5ac3860eb64b5e4c7e60dedaccc78fcc2b8"
+    },
+    {
+      "path": "docs/families/F06-processus.md",
+      "sha256": "02d6a6b990da3058b121e608e920c684cb0d2aed320d4019edf122a4babdd7a1",
+      "git_blob": "7db7890e92c24590ae1eedd3481c0199997f6ff0"
+    },
+    {
+      "path": "docs/families/F07-vivant.md",
+      "sha256": "a835d301f7621589e4c71a0af031ea30a4536e22814c198f124a722065637a5a",
+      "git_blob": "d38de314ad49ed5043d73613f58ec8e6fe4159f8"
+    },
+    {
+      "path": "docs/families/F08-information.md",
+      "sha256": "a1a105830f891af888676a7144091716d48a2f19e9063cb1d1430635860e436e",
+      "git_blob": "cacd8385b95c373805aa3f5681ccd31409590dbd"
+    },
+    {
+      "path": "docs/families/F09-agents.md",
+      "sha256": "aa78ef010d27c2664526190160f3bcaee0a83791875fccaa273254a2b2df6214",
+      "git_blob": "3c9b3e7c7c7839a3442fe98dafc925f89edcbb2f"
+    },
+    {
+      "path": "docs/families/F10-relations.md",
+      "sha256": "94aab7531307d4b3e5dc55759b51188f7610d058e92b7b2b1415d00e1086842b",
+      "git_blob": "7c3e84abca4fa9e4f947ca63b3998e3a35af89a1"
+    },
+    {
+      "path": "docs/families/F11-societe.md",
+      "sha256": "fb4936ccee4b381d5b84f050328f4d0085e31fd75e9c2bd87448486fcf761d7f",
+      "git_blob": "414fa7f55f5fef382d239b149b5130410e90ac44"
+    },
+    {
+      "path": "docs/families/F12-economie.md",
+      "sha256": "a20a73232551a1b06f7da8f0b2c589fe7d5b46fbc4fb6a6b1a88e2f95360c71a",
+      "git_blob": "cf34220e9940f6ebfa3963a61c6a39b4b380e826"
+    },
+    {
+      "path": "docs/families/F13-generation.md",
+      "sha256": "58b6b3a4a547c78f516ec352703b359414759a01bd3520f66ad8036fcdd0b0ab",
+      "git_blob": "c1a76f7024907e47d5e6deb846a1923bc3590a1b"
+    },
+    {
+      "path": "docs/families/F14-resolution.md",
+      "sha256": "fd9009b3db06ca6d3c1c2e94f027dfa8c0830ee36a9db114b29d0ba37f6d6cfb",
+      "git_blob": "51957e561125cbf0c659bb96e014a4ea7ffff91e"
+    },
+    {
+      "path": "docs/families/F15-persistance.md",
+      "sha256": "385ebd865387763ecf5aa649c0ee59bc154aaaf74f445acf21941309dd9f18b9",
+      "git_blob": "1b94587919605940f9ca33988f99f37848f20d80"
+    },
+    {
+      "path": "docs/families/F16-presentation.md",
+      "sha256": "574a9d8ab5ba2d0aef48d03049e2144f539b87753fe6758e1228efb35743a62d",
+      "git_blob": "d1e9f238dd9619f5d4d76a39647eb5c0b7ad8a20"
+    },
+    {
+      "path": "docs/families/F17-validation.md",
+      "sha256": "85a6916efaf24b81b1661574373a27b743d864c202bde22038a324b814ca6e4a",
+      "git_blob": "e886e8a42085b3b4afd73372438fb6556ddce502"
+    },
+    {
+      "path": "docs/templates/FICHE_BRIQUE.md",
+      "sha256": "ef2efa422978c44f279a56babb99b6a1620a7b5ef555f81e65e4b0c8025adee9",
+      "git_blob": "5cf17ae3b21d4e1d7b53d406583cfa193210ff3b"
+    },
+    {
+      "path": "noyau/__init__.py",
+      "sha256": "43988c6d41453cc87358e600dd30c4009fc45c4ea2ef3d670e26e942a3d4bee9",
+      "git_blob": "50a85a7d2d1624cdce8726b5117bac511952e8e7"
+    },
+    {
+      "path": "noyau/codec.py",
+      "sha256": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+      "git_blob": "0899ea2e5b87bfc44de10c0dd94027400f76f47a"
+    },
+    {
+      "path": "noyau/contracts.py",
+      "sha256": "f6d8192e40ed0e0b725f203de16f2371171021e18930b400f50c429df92e4b10",
+      "git_blob": "a9495f78f08512babc05bf90eb270a3cec87d0ce"
+    },
+    {
+      "path": "noyau/temporal.py",
+      "sha256": "3962ae71e1978fedb020d54943482f1a5f71c5818b8b25d5e3a543f634e9485e",
+      "git_blob": "361d5d6507e7d3fdc01c15816b16a9abf9485b8f"
+    },
+    {
+      "path": "noyau/values.py",
+      "sha256": "f6727f63aa39b79ba289018cff24ebf91a6594b035d49a271e5a7f15b1729c39",
+      "git_blob": "0ebe6aebc7427aaa7dfa3241b34f714ff4d4b334"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "b6b0178097282625fc3e49155f6d7fc84b8039ab5b6aa20820061469bc2ac36f",
+      "git_blob": "a6e0be2d0cb6f8eb13cf617ad4672f6f91ad016b"
+    },
+    {
+      "path": "receipts/c01a-tests-2026-12-26.txt",
+      "sha256": "bfeaf9f67d4a8168a72f063979cf2e2b41c55c05543bfccf4849eaaa781c99fa",
+      "git_blob": "dc608e3137ede51628bcc7905e1338284d2b1023"
+    },
+    {
+      "path": "receipts/cadrage-2026-12-26.json",
+      "sha256": "49c367c6cc98a5fe14865b1c51369f80c0a2746a0ffcc8b230d78539bd576035",
+      "git_blob": "7db0adf9f3ebd997455ccedf6d3b696e5865d50d"
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "tests/fixtures/c01a-vectors.json",
+      "sha256": "ba3a5867c8694e3645bc927695cde243b1b52b60cb855d188f88064b35e58f1f",
+      "git_blob": "3f1386b938f93a15c6b82ecb12027f730e743da3"
+    },
+    {
+      "path": "tests/test_codec.py",
+      "sha256": "be05e4b00660a6ce272f08c231c0be391c61c17b1a626024756a2f822191ef28",
+      "git_blob": "216916ed168cad145d765f2e747df12970e459fd"
+    },
+    {
+      "path": "tests/test_conformance_vectors.py",
+      "sha256": "38ab546f6df6750bcf0a48c6196cc35c9315ab3c6bc00310bf0d27f8a12fef07",
+      "git_blob": "3a8319fa79a2a4c5271a2195efbb78c1fda604fa"
+    },
+    {
+      "path": "tests/test_contracts.py",
+      "sha256": "941539e5c3af640a6862fb10f8b0301e91b8baf304219d79dca5e4ada0d53762",
+      "git_blob": "a42bfe1a62c2408d2c4b50f2acb394aae8888ee3"
+    },
+    {
+      "path": "tests/test_temporal.py",
+      "sha256": "94b925a5ca4abd41fc33e461e9048fb1942b852e42b1419339a6504680cc01ea",
+      "git_blob": "7fe24cf46e09823bf43097cb1d5178eb2f47bb23"
+    },
+    {
+      "path": "tests/test_values.py",
+      "sha256": "b33e7c067800a168654d5c1cb7b28f846ac93be238089c78070cc5ee4d099c41",
+      "git_blob": "7f8842302d19a41830045aa32fbfacbc0607ec69"
+    }
+  ]
+}

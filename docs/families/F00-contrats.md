@@ -2,6 +2,8 @@
 
 **Statut : conception proposée.** Famille de fondation ; elle décrit les échanges sans imposer un moteur de stockage ou une organisation de toutes les entités. Voir [architecture](../ARCHITECTURE_ET_CONTRATS.md).
 
+**Tranche C01a disponible :** identités opaques, origine déclarée, rationnels bornés, unités linéaires et diagnostics. Voir [l’API exacte](../C01A_FONDATIONS.md). F00.1 est partiel : pas encore de vecteurs, intervalles ou registre de capacités. F00.2 (commandes et résultats métier), F00.3 (dont aléatoire) et F00.4 restent à réaliser.
+
 ## Sous-familles et granularité
 
 - **Identités et références** : identifiant persistant, espace de noms, génération locale, référence typée, période d’existence, alias de présentation.

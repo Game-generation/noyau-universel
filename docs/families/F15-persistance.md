@@ -2,6 +2,8 @@
 
 **Statut : proposition de conception et plan.** F15 permet de conserver et restaurer une composition sans imposer un stockage unique aux familles. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [l'intégration](../INTEGRATION_PROGRESSIVE.md) et [les formats portables](../PORTABILITE_ET_DEPENDANCES.md).
 
+**Tranche C01a disponible :** codec JSON exact borné et export/import versionné d’une file d’échéances. Voir [l’API exacte](../C01A_FONDATIONS.md). Cela couvre une partie de F15.1 ; un point de reprise coordonné de plusieurs propriétaires, un journal durable, les migrations et la résistance aux interruptions de stockage ne sont pas livrés.
+
 ## 1. Responsabilité et sous-familles
 
 - **Export et import** : enveloppes versionnées, données des composants, références et définitions.

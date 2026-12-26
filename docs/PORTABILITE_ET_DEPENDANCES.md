@@ -2,6 +2,8 @@
 
 **Statut :** stratégie proposée, 26 décembre 2026. Aucune performance sur le Chromebook de Quentin n'est encore établie par ce document. Les technologies citées sont des options documentées ; leur présence dans cette liste ne signifie pas qu'elles sont déjà installées ou imposées au projet.
 
+**Choix appliqués dans C01a :** Python 3.12 minimum, bibliothèque standard à l’exécution et pour les tests, valeurs exactes et JSON strict borné. `setuptools>=70.1` est une dépendance de construction facultative du paquet, pas du runtime ; les tests depuis le dépôt ne l’importent pas. Voir [l’API expérimentale](C01A_FONDATIONS.md) pour les formats et les limites effectivement implantés. Aucune compatibilité ARM64 ou Nim n’est certifiée par cette seule implémentation.
+
 ## 1. La contrainte de départ
 
 Le noyau et les composants de simulation doivent s'exécuter sur CPU, sans GPU de calcul et sans contexte graphique. La cible prioritaire est un environnement Linux utilisable sur Chromebook ARM64. Les capacités et restrictions du modèle exact restent à mesurer. Le fonctionnement hors ligne et une interface de commande locale constituent la voie de base ; un navigateur peut être un client, sans devenir le lieu obligatoire de la simulation.
@@ -23,7 +25,7 @@ La première livraison doit investir dans les deux premières formes et dans de 
 
 ## 3. Python comme référence, Nim sur les besoins mesurés
 
-**Hypothèse de travail :** commencer par des composants de référence en Python et leur bibliothèque standard. Le choix sert la lisibilité et la rapidité de vérification. Il ne prétend pas que Python atteindra tous les volumes souhaités. Le moteur de référence doit rester sans interface graphique, sans dépendance de modèle IA et sans import des applications clientes.
+**Choix expérimental pour C01a :** des composants de référence en Python et leur bibliothèque standard. Le choix sert la lisibilité et la rapidité de vérification. Il ne prétend pas que Python atteindra tous les volumes souhaités. Le moteur de référence doit rester sans interface graphique, sans dépendance de modèle IA et sans import des applications clientes.
 
 Nim peut ensuite fournir certains composants ou certaines boucles coûteuses. Son compilateur sait produire du C, compilé par l'outil de la plateforme [S1], et son manuel documente les mécanismes d'import/export vers C [S2]. Cela ouvre une voie d'interopérabilité ; cela ne dispense pas de choisir le compilateur, les options, le mode de gestion mémoire et les plateformes réellement testées.
 

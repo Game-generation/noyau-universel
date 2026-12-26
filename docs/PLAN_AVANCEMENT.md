@@ -1,6 +1,6 @@
 # Plan d’avancement et critères de passage
 
-**Version documentaire 0.1 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées.
+**Version documentaire 0.2 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées.
 
 ## État présent
 
@@ -8,8 +8,10 @@
 | --- | --- |
 | README, arbre de 18 familles, contrats et guides | Rédigés dans ce lot documentaire |
 | Plans de chaque famille, couplages et critères | Décrits ; à éprouver par les premières implémentations |
-| Moteurs, paquets installables et API stables | À développer |
-| Tests de conformité exécutables et benchmarks | À développer ; aucun succès de simulation revendiqué ici |
+| Fondations Python C01a | Prototype `0.1.0a1` : valeurs, dates, file et reprise ; voir [périmètre exact](C01A_FONDATIONS.md) |
+| Moteurs de domaine, commandes métier et API stables | À développer ; C01 reste en cours |
+| Tests de conformité exécutables | Cas abstraits de C01a ; les autres familles restent à éprouver |
+| Benchmarks et conformité multilangage | Non réalisés |
 | Mesure sur le Chromebook de Quentin | Non réalisée |
 | Migration du Germe ou du Vaisseau | Non réalisée ; versions existantes préservées |
 | Choix de licence de distribution | À décider avant distribution/réemploi de code concerné |
@@ -20,7 +22,7 @@ Le dépôt conserve les décisions de conception. Les statuts d’implémentatio
 
 Le premier objectif est une brique utilisable avec un exemple autonome et des limites claires. On n’attend pas la définition complète de tous les mondes avant de livrer une cellule, un stock ou un lien.
 
-Deux chemins doivent démarrer tôt : **espace/objet** et **relations sans espace**. Le second évite que les conventions du Vaisseau deviennent involontairement les fondations de tout le projet. Le temps et les données de base constituent leur frontière commune, sans imposer le même ordonnanceur interne.
+Deux chemins permettront ensuite d’éprouver la généralité : **espace/objet** et **relations sans espace**. Leur démarrage dépendra de la maturité des contrats utiles ; ils ne sont pas imposés au premier incrément. Les cas abstraits vérifient d’abord les responsabilités communes sans importer les conventions d’un jeu. Le temps et les données de base constituent la frontière des futures familles, sans imposer le même ordonnanceur interne.
 
 L’implémentation de référence proposée est Python avec bibliothèque standard. Chaque lot laisse une sortie utilisable : données, contrat, exemple, essais pertinents et documentation d’emploi. Les optimisations et le deuxième langage arrivent sur des capacités délimitées, après mesure.
 
@@ -31,6 +33,7 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 | Lot | Résultat concret | Entrées minimales | Critère de passage |
 | --- | --- | --- | --- |
 | **C00 — Cadrage** | Documents, arbre et règles de contribution | Mandat actuel | Navigation cohérente, toutes les familles ont un plan, limites et états explicites |
+| **C01a — Premières fondations** | Identités, origines déclarées, quantités exactes, dates, file d’échéances et reprise de cette file | Tranches de F00.1, F01.1–2, F15.1 et F17.1 | Cas abstraits, lectures sans effet, livraisons bornées, refus sans mutation, annulations et ordre conservés à la reprise |
 | **C01 — Socle exécutable réduit** | Identités, quantités, commande validée, horloge et reprise d’un processus simple | F00.1–2, F01.1–2, tranche minimale F15.1/F17.1 | Lancer sans fenêtre ni réseau ; rejouer sans double effet ; refus sans mutation |
 | **C02 — Cellules et assemblage minimal** | Pièce, interfaces partagées, petit objet et assemblage statique | C01 seulement pour l’exécution temporalisée ; F02.1–2, F03.1–3, F16.1 | Même primitive dans atelier et habitat ; aucune masse de cloison doublée ; objets sous-cellule |
 | **C03 — Relations autonomes** | Liens dirigés/contextuels, événements et observations simples | F00, dates F01 ; F08.1–2, F10.1–2 ; reprise F15 minimale ou fournisseur hôte conforme | Exemple sans coordonnées, matière, physique ni UI ; réception différée et reprise conservées |
@@ -42,6 +45,14 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 | **C09 — Intégration et portage progressifs** | Un contrat repris dans un jeu client, puis un calcul porté si justifié | Contrat concerné validé, F15/F17 ; mesure avant optimisation | Comparaison, migration, retour documenté ; conformité du second langage |
 
 **C02 et C03 sont parallélisables.** C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
+
+### Portée exacte de C01a et suite de C01
+
+C01a est la première tranche de C01, pas son achèvement. Il ne livre ni commande métier transactionnelle, ni moteur de processus, ni coordinateur multi-propriétaires. Confirmer une livraison dans la file n’atteste pas l’exécution de son effet ailleurs. Les jeux clients ne sont pas modifiés.
+
+La tranche suivante, **C01b**, doit préciser et éprouver le protocole de commande chez un seul propriétaire abstrait : révision attendue, proposition, refus sans mutation, mémorisation du résultat accepté, répétition exacte et conflit d’identifiant, puis reprise de cet ensemble. Les types ne deviennent publics qu’après vérification de leur utilité et de leurs limites. La coordination de plusieurs propriétaires vient ensuite, lorsqu’une composition l’exige.
+
+Les adaptations au Vaisseau et au village médiéval de gestion sont des épreuves ultérieures. Une responsabilité ne devient pas prioritaire simplement parce qu’elle facilite une démonstration de l’un de ces jeux.
 
 ## 3. Plan de chaque famille
 
@@ -98,10 +109,10 @@ Les performances sont comparées à une base identifiée, sur une machine identi
 
 ## 6. Priorités et décisions encore ouvertes
 
-**À traiter avant la première implémentation :** version Python minimale compatible avec l’environnement cible ; convention exacte d’IDs et de temps ; profil numérique des quantités ; licence de distribution ; premier format de sauvegarde. Ces choix peuvent être tranchés dans de petites décisions de dépôt, sans réécrire l’arbre.
+**Choix expérimentaux de C01a :** Python 3.12 minimum, identités à espace de noms, entiers bornés sur 64 bits, quantités rationnelles exactes, horloge logique dont la conversion en secondes est facultative, JSON strict versionné. Ils sont détaillés dans [la fiche C01a](C01A_FONDATIONS.md) ; l’environnement Chromebook reste à vérifier. La licence est à décider avant distribution.
 
 **À traiter après les premières mesures :** taille des chunks, grille 0,5 m ou 1 m par profil, budgets et cadences, représentation dense ou parcimonieuse par domaine, besoin réel de Nim, NumPy ou d’un solveur spécialisé, bibliothèque graphique native facultative.
 
 **À différer tant qu’aucun besoin concret ne le demande :** serveur distribué, ABI exhaustive, moteur graphique GPU, éditeur universel, portage de toutes les familles, modélisation détaillée de tous les domaines scientifiques.
 
-La prochaine tranche de production proposée est **C01**, accompagnée d’un premier échantillon de **C02** et **C03** afin d’éprouver immédiatement les contrats sur deux usages différents.
+La prochaine tranche proposée est **C01b**, dans le périmètre générique décrit ci-dessus. C02, C03 et les clients applicatifs progressent ensuite selon les capacités disponibles et les critères de passage ; aucun composant thématique n’est requis pour terminer les fondations.

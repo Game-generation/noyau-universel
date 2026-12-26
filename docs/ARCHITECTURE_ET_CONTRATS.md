@@ -1,6 +1,6 @@
 # Architecture et contrats communs
 
-**Statut : proposition de conception, 26 décembre 2026.** Les signatures ci-dessous décrivent des obligations, pas une API déjà implémentée. Voir [les décisions](DECISIONS.md) et [l’arbre](ARBRE_DES_FAMILLES.md).
+**Statut : proposition de conception, 26 décembre 2026.** Les signatures ci-dessous décrivent l’architecture visée. L’API expérimentale effectivement implémentée est limitée à [C01a](C01A_FONDATIONS.md). Voir [les décisions](DECISIONS.md) et [l’arbre](ARBRE_DES_FAMILLES.md).
 
 ## 1. L’unité de conception : une responsabilité testable
 
@@ -111,7 +111,9 @@ L’inventaire économique indique la propriété d’un lot ; il n’invente pa
 
 Exemple : construire une porte consomme une planche, du temps et éventuellement un paiement. Un simple échange d’événements successifs pourrait payer deux fois, consommer sans construire, ou construire sans ressource.
 
-Le premier profil exécutable utilisera un **coordinateur dans un seul processus** : il prend une vue cohérente, demande aux propriétaires de préparer leurs changements, vérifie les préconditions de révision et de disponibilité, puis publie l’ensemble accepté à une frontière temporelle. Les événements métier sont visibles après cet engagement. Une validation échouée ne laisse aucun effet partiel. La préparation propose des réservations sans modifier la disponibilité métier ; leur acquisition et le démarrage sont engagés ensemble. D'éventuels verrous internes temporaires sont distincts et libérés en cas d'échec.
+Lorsque plusieurs propriétaires devront engager un effet commun, une tranche ultérieure introduira un **coordinateur dans un seul processus** : il prendra une vue cohérente, demandera aux propriétaires de préparer leurs changements, vérifiera les préconditions de révision et de disponibilité, puis publiera l’ensemble accepté à une frontière temporelle. Les événements métier seront visibles après cet engagement. Une validation échouée ne devra laisser aucun effet partiel. La préparation proposera des réservations sans modifier la disponibilité métier ; leur acquisition et le démarrage seront engagés ensemble. D’éventuels verrous internes temporaires seront distincts et libérés en cas d’échec.
+
+**Ce coordinateur n’appartient pas à C01a.** La première tranche prépare puis confirme uniquement des lots de livraison dans une file d’échéances. Elle ne modifie aucun état externe. Le protocole d’effet accepté chez un propriétaire, puis la coordination entre propriétaires, auront chacun leurs contrats et leurs preuves avant intégration.
 
 Si un solveur découvre une frontière antérieure à la cible commune, le coordinateur retient la première frontière effectivement atteinte. Toute proposition allant au-delà est invalidée ou recalculée depuis la même vue engagée jusqu'à cette date. Aucun état préparé au-delà n'est publié. Une réutilisation partielle n'est admise que si le fournisseur garantit sa validité sur l'intervalle raccourci.
 

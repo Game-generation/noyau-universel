@@ -1,16 +1,16 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
-  "scope": "Arbre complet du cadrage initial, extensible ; pas de manifeste de plugins exécutables.",
+  "scope": "Arbre du cadrage et avancement par tranche ; pas de manifeste de plugins exécutables.",
   "families": [
     {
       "id": "F00",
       "title": "Contrats, identités et quantités",
       "group": "Socle commun",
       "document": "docs/families/F00-contrats.md",
-      "status": "specified_not_implemented",
+      "status": "partially_implemented_experimental",
       "primitive": "Valeur typée, identifiant ou transition décrite",
       "subfamilies": [
         "Identités et références",
@@ -22,14 +22,24 @@
       ],
       "contract_dependencies": [],
       "temporal_contract": "none",
-      "runtime_import_dependencies": "not fixed; capability ports first"
+      "runtime_import_dependencies": "not fixed; capability ports first",
+      "implementation": {
+        "increment": "C01a",
+        "version": "0.1.0a1",
+        "paths": [
+          "noyau/contracts.py",
+          "noyau/values.py"
+        ],
+        "scope": "Identités, origine déclarée, rationnels bornés, unités linéaires ; F00.1 partiel, commandes métier futures.",
+        "contract": "docs/C01A_FONDATIONS.md"
+      }
     },
     {
       "id": "F01",
       "title": "Temps, événements et exécution",
       "group": "Socle commun",
       "document": "docs/families/F01-temps.md",
-      "status": "specified_not_implemented",
+      "status": "partially_implemented_experimental",
       "primitive": "Instant dans une horloge et événement ordonné",
       "subfamilies": [
         "Horloges, instants et durées",
@@ -44,7 +54,16 @@
         "F00"
       ],
       "temporal_contract": "defines temporal contract",
-      "runtime_import_dependencies": "not fixed; capability ports first"
+      "runtime_import_dependencies": "not fixed; capability ports first",
+      "implementation": {
+        "increment": "C01a",
+        "version": "0.1.0a1",
+        "paths": [
+          "noyau/temporal.py"
+        ],
+        "scope": "Dates, durées, file de livraisons, budgets et reprise ; aucun effet métier, solveur ou conversion inter-horloges.",
+        "contract": "docs/C01A_FONDATIONS.md"
+      }
     },
     {
       "id": "F02",
@@ -334,7 +353,7 @@
       "title": "Persistance et évolution des formats",
       "group": "Intégration et outillage",
       "document": "docs/families/F15-persistance.md",
-      "status": "specified_not_implemented",
+      "status": "partially_implemented_experimental",
       "primitive": "Enregistrement versionné ou frontière de reprise",
       "subfamilies": [
         "Exports de données et schémas",
@@ -348,7 +367,17 @@
         "F00"
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
-      "runtime_import_dependencies": "not fixed; capability ports first"
+      "runtime_import_dependencies": "not fixed; capability ports first",
+      "implementation": {
+        "increment": "C01a",
+        "version": "0.1.0a1",
+        "paths": [
+          "noyau/codec.py",
+          "noyau/temporal.py"
+        ],
+        "scope": "JSON exact borné et snapshot de la file ; aucun checkpoint multi-propriétaires ou stockage durable.",
+        "contract": "docs/C01A_FONDATIONS.md"
+      }
     },
     {
       "id": "F16",
@@ -376,7 +405,7 @@
       "title": "Validation et observabilité",
       "group": "Intégration et outillage",
       "document": "docs/families/F17-validation.md",
-      "status": "specified_not_implemented",
+      "status": "partially_implemented_experimental",
       "primitive": "Cas de conformité, invariant, mesure ou trace",
       "subfamilies": [
         "Contrats et invariants",
@@ -391,7 +420,17 @@
         "F00"
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
-      "runtime_import_dependencies": "not fixed; capability ports first"
+      "runtime_import_dependencies": "not fixed; capability ports first",
+      "implementation": {
+        "increment": "C01a",
+        "version": "0.1.0a1",
+        "paths": [
+          "tests/",
+          "tests/fixtures/c01a-vectors.json"
+        ],
+        "scope": "Conformité Python des fondations et vecteurs abstraits ; aucun benchmark matériel ni portage.",
+        "contract": "docs/C01A_FONDATIONS.md"
+      }
     }
   ]
 }
