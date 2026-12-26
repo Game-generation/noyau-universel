@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.6",
+  "schema_version": "0.7",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -266,7 +266,7 @@
       "title": "Relations et interactions",
       "group": "Relations et collectifs",
       "document": "docs/families/F10-relations.md",
-      "status": "specified_not_implemented",
+      "status": "partially_implemented_experimental",
       "primitive": "Lien dirigé et contextualisé ; temps optionnel",
       "subfamilies": [
         "Acteurs et liens",
@@ -281,7 +281,22 @@
         "F00"
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
-      "runtime_import_dependencies": "not fixed; capability ports first"
+      "runtime_import_dependencies": [
+        "F00 contracts, exact rationals and codec only"
+      ],
+      "implementation": {
+        "increments": [
+          "C03a"
+        ],
+        "version": "0.1.0a6",
+        "paths": [
+          "noyau/relations.py"
+        ],
+        "scope": "Liens dirigés, typés et contextualisés ; multigraphe statique immuable, échelles rationnelles versionnées, quatre états de dimension, requêtes indexées et échange v1. Aucun temps, agent, droit, notification ou évolution implicite.",
+        "contracts": [
+          "docs/C03A_LIENS_CONTEXTUALISES.md"
+        ]
+      }
     },
     {
       "id": "F11",
@@ -464,22 +479,24 @@
           "C01b",
           "C01c",
           "C01d",
-          "C01e"
+          "C01e",
+          "C03a"
         ],
-        "version": "0.1.0a5",
+        "version": "0.1.0a6",
         "paths": [
           "tests/",
           ".github/workflows/ci.yml",
           "benchmarks/c01_history.py",
           "benchmarks/c01e_comparison.py"
         ],
-        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré.",
+        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
           "docs/C01C_LIVRAISON_ET_REPRISE.md",
           "docs/C01D_CORRECTIONS_ET_INSPECTION.md",
-          "docs/C01E_EXECUTION_ET_BUDGETS.md"
+          "docs/C01E_EXECUTION_ET_BUDGETS.md",
+          "docs/C03A_LIENS_CONTEXTUALISES.md"
         ]
       }
     }
