@@ -260,10 +260,15 @@ def sweep_parts(index: OccupancyIndex, parts, delta, *, frame=None, exclude_id=N
         tuple(max(a, _outward_endpoint(a, offset, b, lower=False))
               for a, offset, b in zip(start.upper, delta, end.upper)),
     ) for start, end in zip(parts, moved))
+    return _query_exact(index, _exact_parts(parts),
+                        tuple(Fraction(value) for value in delta), envelopes,
+                        frame=frame, exclude_id=exclude_id, budget=budget)
+
+
+def _query_exact(index, exact, relative, envelopes, *, frame, exclude_id, budget):
+    """Shared broad/narrow phase for binary-float and rational route inputs."""
     broad = index.query(envelopes, frame=frame, exclude_id=exclude_id,
                         max_pair_tests=budget, tolerance=0.0)
-    exact = _exact_parts(parts)
-    relative = tuple(Fraction(value) for value in delta)
     tolerance = Fraction(index.tolerance)
     contacts, tests, finished = [], broad.pair_tests, True
     for identity in broad.ids:
@@ -283,6 +288,40 @@ def sweep_parts(index: OccupancyIndex, parts, delta, *, frame=None, exclude_id=N
     return MotionReport(tuple(sorted(contacts, key=lambda contact: (contact.entry, contact.id))),
                         broad.known, complete, reason, index.revision, broad.candidates,
                         tests, broad.bucket_visits, broad.fallback)
+
+
+def _outward(value, *, lower):
+    """Finite directed rounding of an exact metric coordinate."""
+    try:
+        rounded = float(value)
+    except OverflowError:
+        raise ValueError("unrepresentable_geometry: metric bound exceeds float range") from None
+    if not math.isfinite(rounded):
+        raise ValueError("unrepresentable_geometry: nonfinite metric bound")
+    if lower and Fraction(rounded) > value:
+        rounded = math.nextafter(rounded, -math.inf)
+    elif not lower and Fraction(rounded) < value:
+        rounded = math.nextafter(rounded, math.inf)
+    if not math.isfinite(rounded):
+        raise ValueError("unrepresentable_geometry: outward bound exceeds float range")
+    return rounded
+
+
+def _sweep_rational_parts(index, exact, relative, *, frame, exclude_id, budget):
+    """Internal C04c.4 adapter: exact affine path from a reference shape.
+
+    Coordinates and delta are already validated Fraction values. The broad
+    phase uses outward rounded enclosures; the narrow phase is the very same
+    strict overlap kernel as sweep_parts. No rounded translation is chained.
+    """
+    envelopes = tuple(Bounds(
+        tuple(_outward(min(a, a + d), lower=True)
+              for a, d in zip(low, relative)),
+        tuple(_outward(max(b, b + d), lower=False)
+              for b, d in zip(high, relative)),
+    ) for low, high in exact)
+    return _query_exact(index, exact, relative, envelopes, frame=frame,
+                        exclude_id=exclude_id, budget=budget)
 
 
 def sweep_translation(index: OccupancyIndex, occupant_id, delta, *,

@@ -2,7 +2,7 @@
 
 **API expérimentale introduite en `0.1.0a18` — 26 décembre 2026.** Un contrôleur peut maintenant démarrer un parcours fourni, avancer à une date choisie, se mettre en pause, reprendre, s’arrêter ou recevoir une autre consigne. Il publie la position et la progression dans un même état immuable. Le fonctionnement courant ne demande ni journal, ni sauvegarde, ni propriétaire C01 complet.
 
-Le module [`noyau.route_execution`](../noyau/route_execution.py) utilise les étapes et règles de [C04c.2](C04C2_PARCOURS_ET_ATTENTES.md). L’adaptateur [`noyau.route_execution_state`](../noyau/route_execution_state.py) ajoute un export facultatif. Le contrôle des obstacles appartient au prochain lot C04c.4 ; les forces, la recherche de chemin et le rendu restent des capacités séparées.
+Le module [`noyau.route_execution`](../noyau/route_execution.py) utilise les étapes et règles de [C04c.2](C04C2_PARCOURS_ET_ATTENTES.md). L’adaptateur [`noyau.route_execution_state`](../noyau/route_execution_state.py) ajoute un export facultatif. Le contrôle facultatif des obstacles est fourni séparément par [C04c.4](C04C4_ADMISSION_SPATIALE.md) ; les forces, la recherche de chemin et le rendu restent des capacités séparées.
 
 ## 1. Une position autoritaire et trois notions de temps
 
@@ -287,4 +287,6 @@ Si le jeu possède déjà la position autoritaire, il peut continuer d’utilise
 
 L’avance utilise le parcours et ses bornes déjà préparés, sans rejouer les tics ou reconstruire les étapes à chaque reprise. Lire un état ne calcule aucun nouvel échantillon. Un hôte qui conserve d’anciens états ou plans peut maintenir leurs parcours en mémoire : la libération à l’arrivée ou à l’arrêt concerne les références de l’état courant. Le fonctionnement courant n’exporte pas globalement le contrôleur ; la validation locale des petits segments C04c.1 reste celle du lot précédent. Aucun résultat de performance sur Chromebook, ARM64 ou dans un autre langage n’est déduit de ces choix.
 
-**C04c.4 reste la prochaine étape** : contrôler les portions réellement parcourues avec le fournisseur spatial retenu, en conservant l’unique position et une publication cohérente en cas de refus. C04c.3 ne vérifie pas qu’un passage est libre, n’évite pas une foule, ne consomme pas d’énergie et ne branche pas encore ce contrôleur dans l’atelier graphique existant.
+**C04c.4 fournit un adaptateur facultatif** pour contrôler les portions réellement parcourues avec le profil bloquant C02d, en conservant l’unique position et une publication cohérente en cas de refus. C04c.3 ne vérifie pas qu’un passage est libre, n’évite pas une foule, ne consomme pas d’énergie et ne branche pas encore ce contrôleur dans l’atelier graphique existant.
+
+Pour le raccord spatial facultatif, voir [C04c.4](C04C4_ADMISSION_SPATIALE.md). Le contrôleur pur conserve son contrat sans contrôle d'obstacle.

@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : exécution et interruptions de parcours disponibles.** C04c.3 ajoute démarrage, pause, reprise, arrêt et changement de consigne aux parcours fournis C04c.2. Un état immuable réunit position, date et progression ; sa lecture reste passive. Le [guide C04c.3](docs/C04C3_EXECUTION_ET_INTERRUPTION.md) explique l’autorité de position et les commandes préparées. Le contrôleur fonctionne en mémoire sans journal ; son export de reprise est facultatif, et un jeu peut choisir de ne garder que la position atteinte. Le contrôle des obstacles reste C04c.4. Les autres briques restent utilisables séparément. L’API `0.1.0a18` est expérimentale, sans dépendance d’exécution externe ni GPU. La performance Chromebook reste à mesurer.
+**État : contrôle spatial facultatif des parcours disponible (C04c.4).** C04c.3 ajoute démarrage, pause, reprise, arrêt et changement de consigne aux parcours fournis C04c.2. Un état immuable réunit position, date et progression ; sa lecture reste passive. Le [guide C04c.3](docs/C04C3_EXECUTION_ET_INTERRUPTION.md) explique l’autorité de position et les commandes préparées. Le contrôleur fonctionne en mémoire sans journal ; son export de reprise est facultatif, et un jeu peut choisir de ne garder que la position atteinte. Le [profil C04c.4](docs/C04C4_ADMISSION_SPATIALE.md) ajoute la vérification des portions réellement traversées et la publication commune de la pose et de l’occupation. Les autres briques restent utilisables séparément. L’API `0.1.0a19` est expérimentale, sans dépendance d’exécution externe ni GPU. La performance Chromebook reste à mesurer.
 
 ## Finalité
 
@@ -79,6 +79,7 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Donner une durée ou une vitesse maximale à un segment et lire sa position datée | [C04c.1 : déplacements datés](docs/C04C1_DEPLACEMENTS_DATES.md) |
 | Fournir un itinéraire avec attentes, règle commune et export facultatif | [C04c.2 : parcours et attentes](docs/C04C2_PARCOURS_ET_ATTENTES.md) |
 | Exécuter un parcours, l’interrompre et choisir sa reprise | [C04c.3 : exécution et interruption](docs/C04C3_EXECUTION_ET_INTERRUPTION.md) |
+| Vérifier le trajet réellement parcouru, sans couper les coins ni publier un préfixe refusé | [C04c.4 : admission spatiale](docs/C04C4_ADMISSION_SPATIALE.md) |
 | Distinguer origines, effets, frontières du modèle et historique | [Causalité et provenance](docs/CAUSALITE_ET_PROVENANCE.md) |
 | Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
@@ -187,11 +188,15 @@ Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bib
 
 ## Ordre de réalisation
 
-1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution C04c.1–3, stocks C05a et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
-2. Poursuivre **C04c — déplacements prescrits dans le temps** par le contrôle de trajet C04c.4, après l’exécution interruptible C04c.3. F04/F01 portent cette convention ; contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue les capacités disponibles des étapes encore à développer.
+1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
+2. Le profil bloquant **C04c — déplacements prescrits dans le temps** est livré jusqu’à C04c.4. Poursuivre les réservations locales et l’engagement commun du coût et de son effet, après examen des travaux de réseaux indépendants. F04/F01 portent cette convention ; contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue les capacités disponibles des étapes encore à développer.
 3. Poursuivre les capacités délimitées selon les besoins : appuis finis, réponses aux obstacles, réservations, conversions et travail interrompable, avec leurs bilans et une publication commune des coûts et effets.
 4. Relier des familles par des profils explicites : laboratoire, relations abstraites ou société agrégée, avant les composants propres aux jeux clients.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; mesurer sur la cible puis établir une seconde implémentation d’un contrat réduit.
 6. Migrer une fonction à la fois dans les jeux clients, après comparaison et avec retour possible au dernier état compatible.
 
 Les lots précis, dépendances et critères de passage sont dans le [plan d’avancement](docs/PLAN_AVANCEMENT.md). L’extension de l’arbre ne doit jamais retarder la livraison d’une brique utile et autonome.
+
+### C04c.4 — Admission spatiale
+
+Le [profil facultatif de contrôle des parcours](docs/C04C4_ADMISSION_SPATIALE.md) relie les dates à l'occupation : contrôle des portions et des coins, budget partagé, refus intégral, projection de la forme entière depuis une ancre stable. Le contrôleur sans admission reste utilisable seul. Pas de recherche de chemin ni de simulation simultanée de corps.
