@@ -48,11 +48,57 @@ print(json.dumps({"loaded_modules":loaded,"svg_generated":True,"tkinter_loaded":
 }
 
 
+MOTION_CASES = {
+    'independent_support_composition': """
+from noyau.occupancy import Bounds, Occupant, OccupancyIndex
+from noyau.interactions import InteractionWorld
+from noyau.mechanics import BodyState, UniformAcceleration
+from noyau.mechanics_motion import MechanicalWorld, SupportPlane
+index=OccupancyIndex(Bounds((-10,-10,-10),(10,10,10)))
+index=index.with_occupant(Occupant('body',(Bounds.from_size((1,1,1),at=(0,0,1)),)))
+world=MechanicalWorld(InteractionWorld(index),[BodyState('body',2,(2,0,-4))],support=SupportPlane('plane',0))
+plan=world.prepare_step('body',.5,max_step=.5)
+assert plan.accepted and len(plan.segments)==2
+result=world.commit(plan)
+assert result.interactions.index.get('body').parts[0].lower==(1,0,0)
+assert result.body('body').velocity==(2,0,0)
+assert world.interactions.index.get('body').parts[0].lower==(0,0,1)
+loaded=sorted(n for n in sys.modules if n.startswith('noyau.'))
+assert loaded==['noyau.interactions','noyau.mechanics','noyau.mechanics_motion','noyau.motion','noyau.occupancy'],loaded
+assert 'tkinter' not in sys.modules
+print(json.dumps({'loaded_modules':loaded,'two_checked_segments':True,'source_preserved':True}))
+""",
+    'optional_graphic_mechanics': """
+from noyau.graphics import Scene
+from noyau.graphics_placement import GraphicPlacement
+from noyau.graphics_mechanics import GraphicMechanics
+from noyau.mechanics import BodyState
+from noyau.mechanics_motion import SupportPlane
+from noyau.occupancy import Bounds, OccupancyIndex
+scene=Scene();scene.place('block',at=(0,0,1),id='body')
+placement=GraphicPlacement(scene,OccupancyIndex(Bounds((-10,-10,-10),(10,10,10))))
+controller=GraphicMechanics(placement,[BodyState('body',2,(2,0,-4))],support=SupportPlane('plane',0))
+revision=scene.revision
+plan=controller.prepare_step('body',.5,max_step=.5)
+assert plan.accepted and scene.revision==revision
+controller.commit(plan)
+assert scene.get('body').at==(1,0,0) and scene.revision==revision+1
+assert controller.body('body').velocity==(2,0,0)
+assert controller.world.interactions.index is placement.index
+loaded=sorted(n for n in sys.modules if n.startswith('noyau.'))
+assert loaded==['noyau.graphics','noyau.graphics_mechanics','noyau.graphics_placement','noyau.interactions','noyau.mechanics','noyau.mechanics_motion','noyau.motion','noyau.occupancy'],loaded
+assert 'tkinter' not in sys.modules and 'noyau.temporal' not in sys.modules
+print(json.dumps({'loaded_modules':loaded,'common_publication':True,'single_scene_revision':True}))
+""",
+}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('wheel',type=Path)
     parser.add_argument('--version',required=True)
     parser.add_argument('--output',type=Path)
+    parser.add_argument('--include-motion',action='store_true')
     args=parser.parse_args();wheel=args.wheel.resolve(strict=True)
     with zipfile.ZipFile(wheel) as package:
         metadata=[name for name in package.namelist() if name.endswith('.dist-info/METADATA')]
@@ -61,7 +107,7 @@ def main():
         assert f'Version: {args.version}\n' in info
         assert not any(line.startswith('Requires-Dist:') for line in info.splitlines())
     results=[]
-    for name, body in CASES.items():
+    for name, body in (CASES | MOTION_CASES if args.include_motion else CASES).items():
         code='import json,sys\nsys.path.insert(0,'+repr(str(wheel))+')\nimport noyau\nassert noyau.__version__=='+repr(args.version)+'\n'+body
         with tempfile.TemporaryDirectory(prefix='c04-isolated-') as temporary:
             run=subprocess.run([sys.executable,'-I','-S','-B','-c',code],cwd=temporary,

@@ -1,0 +1,79 @@
+{
+  "wheel": "noyau_universel-0.1.0a13-py3-none-any.whl",
+  "version": "0.1.0a13",
+  "size_bytes": 110202,
+  "sha256": "8b89c163294508f2c2f57130ef465c67241c41bb879b91a39135bde63d23414c",
+  "runtime_dependencies": [],
+  "build_command": "python3 -m pip wheel . --no-deps --no-build-isolation --no-index --wheel-dir dist",
+  "cases": [
+    {
+      "case": "independent_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.mechanics"
+      ],
+      "no_position_owner": true,
+      "explicit_sources": 3
+    },
+    {
+      "case": "legacy_interactions_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.interactions",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "legacy_independence": true
+    },
+    {
+      "case": "svg_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_tk",
+        "noyau.graphics_view"
+      ],
+      "svg_generated": true,
+      "tkinter_loaded": false
+    },
+    {
+      "case": "independent_support_composition",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.interactions",
+        "noyau.mechanics",
+        "noyau.mechanics_motion",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "two_checked_segments": true,
+      "source_preserved": true
+    },
+    {
+      "case": "optional_graphic_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_mechanics",
+        "noyau.graphics_placement",
+        "noyau.interactions",
+        "noyau.mechanics",
+        "noyau.mechanics_motion",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "common_publication": true,
+      "single_scene_revision": true
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "increment": "C04b",
+  "generated_at_utc": "2026-12-26T05:43:27.175326+00:00",
+  "source_sha256": {
+    "noyau/mechanics.py": "2576ffd666123dbc5b9576f04b3818caf509fdfb14c3e5c8c8fec22b5fcf2bb2",
+    "noyau/mechanics_motion.py": "18e4716cb982b95c1d054746541b4f86969da4d735f8bc55ed34aba28c9a8fb4",
+    "noyau/interactions.py": "2473b692dddf49510c7bc8673b9e329a8dc6626f171591c836272eeddd0496a6",
+    "noyau/motion.py": "05ea8cc3ad1801aa23807899b6cb9cadfc419bfaa2472f62b0e08a8dad1c1664",
+    "noyau/occupancy.py": "bd345b8e7061b023a3972986d73fe58c7f27ac7636cff703fa5105ebeb210277",
+    "benchmarks/c04b_mechanics.py": "fac9fe3b4197ab3de7a03defff223f8539d1d191a48ffec53bd4ca169909c1d7"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "shared_host": true,
+    "chromebook_measured": false,
+    "gpu_used": false
+  },
+  "objects": 1000,
+  "initial_storage": {
+    "items": 1000,
+    "buckets": 264,
+    "indexed_references": 1003,
+    "large_items": 0,
+    "references": 1003,
+    "revision": 1000,
+    "coverage_computations": 1000,
+    "max_total_references": 250000
+  },
+  "work_counts": {
+    "contact_then_slide": {
+      "segments": 2,
+      "coverage_computations": 2,
+      "unchanged_occupants_reused": 999,
+      "mobile_occupants": 1,
+      "mobile_parts": 1,
+      "mobile_size_metres": [
+        6,
+        3,
+        2
+      ],
+      "final_lower_metres": [
+        4,
+        0,
+        0
+      ],
+      "final_velocity_metres_per_second": [
+        4.0,
+        0.0,
+        0.0
+      ],
+      "support_reaction_newton_seconds": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "support_source": "benchmark-boundary",
+      "index_queries": 4,
+      "pair_tests": 0,
+      "source_snapshot_preserved": true
+    },
+    "validated_supported_rest": {
+      "initial_validation_index_queries": 1,
+      "repetitions": 100,
+      "requested_pair_budget": 0,
+      "repeated_index_queries": 0,
+      "repeated_pair_tests": 0,
+      "repeated_coverage_computations": 0,
+      "same_world_and_index_reused": true,
+      "gravity_still_explicit": true,
+      "reaction_per_step_newton_seconds": [
+        0,
+        0,
+        2
+      ]
+    },
+    "support_removed": {
+      "index_queries": 2,
+      "coverage_computations": 1,
+      "final_lower_metres": [
+        4,
+        0,
+        -0.25
+      ],
+      "final_velocity_metres_per_second": [
+        0,
+        0,
+        -1
+      ],
+      "reaction": null,
+      "source_snapshot_preserved": true
+    }
+  },
+  "timing": {
+    "contact_then_slide": {
+      "rounds": 5,
+      "operations_per_round": 100,
+      "aggregation": "median of per-round mean durations, not median of individual latencies",
+      "elapsed_time": {
+        "clock": "time.perf_counter",
+        "seconds_per_operation": [
+          0.0008078439800010529,
+          0.0009375892000389285,
+          0.0007854303299973253,
+          0.0008308861700061243,
+          0.0008875742300006095
+        ],
+        "median_seconds": 0.0008308861700061243,
+        "min_seconds": 0.0007854303299973253,
+        "max_seconds": 0.0009375892000389285
+      },
+      "process_cpu_time": {
+        "clock": "time.process_time",
+        "seconds_per_operation": [
+          0.0008076754100000005,
+          0.0009375009499999997,
+          0.0007849024799999992,
+          0.0008300334199999993,
+          0.0008875091899999999
+        ],
+        "median_seconds": 0.0008300334199999993,
+        "min_seconds": 0.0007849024799999992,
+        "max_seconds": 0.0009375009499999997
+      },
+      "gc_enabled_during_measurement": true,
+      "source_construction_included": false,
+      "rendering_included": false,
+      "query_instrumentation_included": false,
+      "tracemalloc_enabled_during_timing": false
+    },
+    "validated_supported_rest": {
+      "rounds": 5,
+      "operations_per_round": 100,
+      "aggregation": "median of per-round mean durations, not median of individual latencies",
+      "elapsed_time": {
+        "clock": "time.perf_counter",
+        "seconds_per_operation": [
+          5.9806069984915666e-05,
+          6.305688002612442e-05,
+          6.486824997409713e-05,
+          6.50459199823672e-05,
+          5.790736002381891e-05
+        ],
+        "median_seconds": 6.305688002612442e-05,
+        "min_seconds": 5.790736002381891e-05,
+        "max_seconds": 6.50459199823672e-05
+      },
+      "process_cpu_time": {
+        "clock": "time.process_time",
+        "seconds_per_operation": [
+          5.9720709999999674e-05,
+          6.297734999999972e-05,
+          6.477751999999892e-05,
+          6.496880000000039e-05,
+          5.783591000000144e-05
+        ],
+        "median_seconds": 6.297734999999972e-05,
+        "min_seconds": 5.783591000000144e-05,
+        "max_seconds": 6.496880000000039e-05
+      },
+      "gc_enabled_during_measurement": true,
+      "source_construction_included": false,
+      "rendering_included": false,
+      "query_instrumentation_included": false,
+      "tracemalloc_enabled_during_timing": false
+    }
+  },
+  "python_allocation": {
+    "contact_then_slide": {
+      "scope": "one preparation with the complete returned plan retained; immutable sources already exist",
+      "retained_increment_bytes": 82864,
+      "peak_increment_bytes": 129392,
+      "separate_from_timing": true,
+      "process_rss_or_native_memory": false
+    },
+    "validated_supported_rest": {
+      "scope": "one preparation with the complete returned plan retained; immutable sources already exist",
+      "retained_increment_bytes": 2496,
+      "peak_increment_bytes": 3056,
+      "separate_from_timing": true,
+      "process_rss_or_native_memory": false
+    }
+  },
+  "limits": [
+    "Sparse fixed input: one moving body and separated stationary occupants, not dense contacts or a population simulation.",
+    "Whole-object reuse does not remove copies of dictionaries/references during each moving step.",
+    "Every timed preparation reuses its unchanged source; no scene construction, rendering, disk IO, or long-run history is included.",
+    "Reported medians aggregate round means; they are not latency percentiles or a frame-rate guarantee.",
+    "Elapsed wall time and process CPU time are separate host observations; neither qualifies ARM64 or a Chromebook.",
+    "Tracemalloc observes Python allocations with sources preexisting; it does not measure RSS or all native allocations.",
+    "The resting case is explicitly initialized with zero velocity after the sliding case; no friction or braking law is inferred.",
+    "The support is an explicit infinite plane, not a finite platform, and its reaction does not supply an energy ledger."
+  ]
+}

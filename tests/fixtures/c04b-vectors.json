@@ -1,0 +1,16 @@
+{
+  "model": "horizontal-support/block/v1",
+  "description": "Handwritten SI outcomes for one-body discrete motion and an optional explicit infinite plane. These fixtures are conformance data, not a save format.",
+  "vectors": [
+    {"name":"inertia","at":[0,0,2],"velocity":[2,0,0],"mass":2,"seconds":0.5,"support":null,"expected":{"accepted":true,"reason":"allowed","resting":false,"at":[1,0,2],"velocity":[2,0,0],"reaction":null}},
+    {"name":"gravity-is-explicit","at":[0,0,2],"velocity":[0,0,0],"mass":2,"seconds":0.5,"support":null,"expected":{"accepted":true,"reason":"allowed","resting":false,"at":[0,0,2],"velocity":[0,0,0],"reaction":null}},
+    {"name":"free-fall","at":[0,0,2],"velocity":[0,0,0],"mass":2,"seconds":0.5,"support":null,"accelerations":[{"source":"gravity","vector":[0,0,-4]}],"expected":{"accepted":true,"reason":"allowed","resting":false,"at":[0,0,1],"velocity":[0,0,-2],"reaction":null}},
+    {"name":"end-contact","at":[0,0,0.25],"velocity":[0,0,0],"mass":2,"seconds":0.25,"support":{"source":"ground","height":0},"accelerations":[{"source":"gravity","vector":[0,0,-4]}],"expected":{"accepted":true,"reason":"allowed","resting":true,"at":[0,0,0],"velocity":[0,0,0],"reaction":[0,0,2]}},
+    {"name":"already-supported","at":[0,0,0],"velocity":[0,0,0],"mass":2,"seconds":0.25,"support":{"source":"ground","height":0},"accelerations":[{"source":"gravity","vector":[0,0,-4]}],"expected":{"accepted":true,"reason":"allowed","resting":true,"at":[0,0,0],"velocity":[0,0,0],"reaction":[0,0,2]}},
+    {"name":"contact-and-slide","at":[0,0,2],"velocity":[2,1,-4],"mass":2,"seconds":1,"support":{"source":"ground","height":0},"expected":{"accepted":true,"reason":"allowed","resting":false,"at":[2,1,0],"velocity":[2,1,0],"reaction":[0,0,8]}},
+    {"name":"leave-support","at":[0,0,0],"velocity":[0,0,2],"mass":2,"seconds":0.5,"support":{"source":"ground","height":0},"expected":{"accepted":true,"reason":"allowed","resting":false,"at":[0,0,1],"velocity":[0,0,2],"reaction":null}},
+    {"name":"below-support-refused","at":[0,0,-0.5],"velocity":[0,0,2],"mass":2,"seconds":0.5,"support":{"source":"ground","height":0},"expected":{"accepted":false,"reason":"initial_below_support","resting":false}},
+    {"name":"late-wall-refused","at":[0,0,2],"velocity":[2,0,-4],"mass":2,"seconds":1,"support":{"source":"ground","height":0},"obstacles":[{"id":"wall","at":[2.5,0,0],"size":[0.25,2,0.5]}],"expected":{"accepted":false,"reason":"blocked_contact","resting":false}},
+    {"name":"finite-platform-is-obstacle","at":[0,0,0.25],"velocity":[0,0,-2],"mass":2,"seconds":0.5,"support":null,"obstacles":[{"id":"platform","at":[-2,-2,-0.5],"size":[4,4,0.5]}],"expected":{"accepted":false,"reason":"blocked_contact","resting":false}}
+  ]
+}

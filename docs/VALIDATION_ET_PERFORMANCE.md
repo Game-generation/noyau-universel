@@ -95,6 +95,18 @@ Le [banc autonome](../benchmarks/c04a_mechanics.py) et son [relevé](../receipts
 
 Les [exemples exécutés et liens vérifiés](../receipts/c04a-docs-2026-12-26.json), le [paquet isolé](../receipts/c04a-package-2026-12-26.json) et le [reçu](../receipts/c04a-2026-12-26.json) complètent la recette. Importer la mécanique ne charge aucune autre famille. L’occupation, les interactions et l’export SVG conservent leurs imports indépendants.
 
+## Appui, réveil et publication C04b
+
+Les [tests d’appui](../tests/test_mechanics_motion.py) et leurs [dix vecteurs](../tests/fixtures/c04b-vectors.json) couvrent contact, glissement, refus sur le second segment, budget global, départ sous le plan, arrondis d’atterrissage, retrait d’appui et preuve de repos invalidable. Les [tests du raccord graphique](../tests/test_graphics_mechanics.py) vérifient la publication commune, les états périmés, les échecs de préparation/publication, la concordance des formes, l’indépendance de la caméra et la conservation de la physique d’un objet masqué.
+
+Le [banc C04b](../benchmarks/c04b_mechanics.py) et son [relevé](../receipts/c04b-costs-2026-12-26.json) utilisent 1 000 occupants espacés. Une pièce de 6 × 3 × 2 m reste un seul occupant avec une seule boîte. Le contact puis le glissement effectuent deux recalculs de couverture et réutilisent les 999 autres occupants. Les quatre requêtes d’index n’y examinent aucune paire : ce cas creux ne mesure pas un monde rempli de contacts.
+
+Après validation du repos sur l’instantané, cent répétitions sous la même gravité avec budget géométrique nul ne font ni requête ni recalcul de couverture. La réaction d’appui reste calculée et attribuée. Retirer le support invalide la preuve et réveille le mouvement. L’initialisation séparée du cas au repos ne simule aucun freinage du cas précédent.
+
+Le chronométrage distingue durée murale et temps CPU, cinq séries de cent préparations depuis la même source. Une passe distincte mesure les allocations Python avec le plan retourné retenu ; elle ne mesure pas le RSS. Les copies de dictionnaires subsistent pour les corps mobiles. Ni ces durées ni l’absence de requête au repos ne garantissent une cadence sur le Chromebook.
+
+Les [exemples et liens](../receipts/c04b-docs-2026-12-26.json), le [paquet isolé](../receipts/c04b-package-2026-12-26.json) et le [reçu courant](../receipts/c04b-2026-12-26.json) fixent l’état validé. La CI native conserve le parcours existant ; l’adaptateur mécanique est exercé sans fenêtre dans la suite Python et les exemples. Aucune commande de gravité n’est ajoutée à l’atelier Tk dans ce lot.
+
 ## 7. Preuves et intégration à l’outillage
 
 Chaque livraison conserve la version du code, les paramètres, entrées, graines/états pertinents, environnement, commandes réellement exécutées, résultats et limites. Les rapports distinguent proposé, exécuté, réussi, échoué et non testé. Les preuves historiques du Vaisseau et du Germe restent des preuves de ces instantanés ; elles ne certifient pas le nouveau noyau.

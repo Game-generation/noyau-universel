@@ -2,7 +2,7 @@
 
 **Profil pratique sur CPU, API Python expérimentale.** Cette brique calcule une prochaine vitesse et un déplacement proposé à partir d'une masse, d'une vitesse initiale, d'une durée et de contributions explicitement fournies. Elle permet d'employer le même calcul pour tous les objets auxquels l'application choisit d'appliquer ce modèle.
 
-Le module [`noyau.mechanics`](../noyau/mechanics.py) dépend seulement de la bibliothèque standard. Il fonctionne sans carte, interface graphique, navigateur, ordonnanceur ou moteur d'interactions. Il réalise une première partie de [F04 — Dynamique](families/F04-dynamique.md). Les appuis et les réponses aux collisions constituent le raccord suivant.
+Le module [`noyau.mechanics`](../noyau/mechanics.py) dépend seulement de la bibliothèque standard. Il fonctionne sans carte, interface graphique, navigateur, ordonnanceur ou moteur d'interactions. Il réalise une première partie de [F04 — Dynamique](families/F04-dynamique.md). Le raccord aux translations contrôlées et à un appui plan est fourni séparément par [C04b](C04B_APPUI_ET_DEPLACEMENT.md) ; les réponses générales aux collisions restent à développer.
 
 ## 1. Une propriété mécanique, sans seconde position
 

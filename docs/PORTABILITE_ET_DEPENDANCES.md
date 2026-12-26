@@ -202,3 +202,11 @@ Les limites de paires, cibles et substitutions sont partagées par l'opération.
 `noyau.mechanics` dépend uniquement de la bibliothèque standard. Son profil SI numérique tolérant précise masse, vitesse, force, impulsion, accélération, repère et durée en secondes ; il ne charge ni types rationnels, ordonnanceur, occupation, rendu ni moteur scientifique. Une application peut convertir explicitement ses quantités F00 et ses durées F01 vers ce profil.
 
 Le portage conserve l’ordre du modèle `semi-implicit-euler/v1`, les bornes, le refus des données non finies et des sources répétées, la somme des contributions et la provenance. Il doit comparer les résultats selon les scénarios numériques, sans prétendre une égalité bit à bit universelle. Les [vecteurs C04a](../tests/fixtures/c04a-vectors.json) sont des cas de conformité, pas un format de sauvegarde des états ou des fonctions. Aucun second langage ni distribution PyPI n’est ajouté dans ce lot.
+
+## Appui et déplacement C04b
+
+`noyau.mechanics_motion` compose explicitement `mechanics`, `interactions`, `motion` et `occupancy`. Aucun graphique, ordonnanceur ou moteur de matériau n’est requis. `noyau.graphics_mechanics` est la composition facultative vers la scène et son index ; elle ne charge ni Tk ni le rendu. L’export SVG historique reste indépendant de cette mécanique.
+
+Le modèle `horizontal-support/block/v1` impose une condition de bord infinie Z+, au plus deux translations et une réaction normale sans rebond. Le portage conserve les fractions du pas, l’ordre effectif des segments, les refus et le budget partagé. Les [vecteurs C04b](../tests/fixtures/c04b-vectors.json) préparent cette conformité. Les différences de flottants près d’un seuil doivent être traitées explicitement, en particulier lors de l’arrondi de l’atterrissage et de la recomposition des boîtes graphiques.
+
+Les plans scellés sont locaux à un processus et à leurs instantanés ; ils ne sont pas des messages sérialisables. Une reprise ou une liaison native devra porter les valeurs pertinentes et reconstruire leur validation, sans sérialiser une adresse mémoire ou une fonction Python.
