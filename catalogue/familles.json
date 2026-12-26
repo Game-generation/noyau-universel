@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.8",
+  "schema_version": "0.9",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -128,7 +128,7 @@
       "title": "Matière, objets et assemblages",
       "group": "Milieux matériels",
       "document": "docs/families/F03-matiere.md",
-      "status": "specified_not_implemented",
+      "status": "partially_implemented_experimental",
       "primitive": "Portion de matière ou objet identifiable",
       "subfamilies": [
         "Propriétés et matériaux",
@@ -142,7 +142,22 @@
         "F00"
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
-      "runtime_import_dependencies": "not fixed; capability ports first"
+      "runtime_import_dependencies": [
+        "F00 contracts, quantities and codec only"
+      ],
+      "implementation": {
+        "increments": [
+          "C02b"
+        ],
+        "version": "0.1.0a8",
+        "paths": [
+          "noyau/assemblies.py"
+        ],
+        "scope": "Nomenclature immuable d’instances déclarées, propriétés additives, composition exclusive sans cycles et références de vues. Bilan pur exact sur l’union des sélections, contributions manquantes explicites et formats v1 bornés. Aucun stock, fabrication, placement, droit ni transaction ajouté.",
+        "contracts": [
+          "docs/C02B_NOMENCLATURE_STATIQUE.md"
+        ]
+      }
     },
     {
       "id": "F04",
@@ -496,16 +511,17 @@
           "C01d",
           "C01e",
           "C03a",
-          "C02a"
+          "C02a",
+          "C02b"
         ],
-        "version": "0.1.0a7",
+        "version": "0.1.0a8",
         "paths": [
           "tests/",
           ".github/workflows/ci.yml",
           "benchmarks/c01_history.py",
           "benchmarks/c01e_comparison.py"
         ],
-        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires.",
+        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
@@ -513,7 +529,8 @@
           "docs/C01D_CORRECTIONS_ET_INSPECTION.md",
           "docs/C01E_EXECUTION_ET_BUDGETS.md",
           "docs/C03A_LIENS_CONTEXTUALISES.md",
-          "docs/C02A_ADRESSES_ET_INTERFACES.md"
+          "docs/C02A_ADRESSES_ET_INTERFACES.md",
+          "docs/C02B_NOMENCLATURE_STATIQUE.md"
         ]
       }
     }

@@ -1,6 +1,9 @@
 # F03 — Matière, objets, stocks et assemblages
 
-**Statut : spécification proposée, 26 décembre 2026.** Cette famille fournit des objets configurables et des quantités conservées. Elle ne contient pas un catalogue obligatoire d'équipements, de technologies ou d'époques. Un matériau spécialisé est une configuration justifiée de propriétés et de lois disponibles, pas une nouvelle branche de code portant le nom d'un jeu.
+**Statut : première tranche statique C02b implémentée, API expérimentale ; extensions proposées.** Cette famille fournit des objets configurables et des quantités conservées. Elle ne contient pas un catalogue obligatoire d'équipements, de technologies ou d'époques. Un matériau spécialisé est une configuration justifiée de propriétés et de lois disponibles, pas une nouvelle branche de code portant le nom d'un jeu.
+
+
+La [livraison C02b](../C02B_NOMENCLATURE_STATIQUE.md) fournit `noyau.assemblies` : propriétés additives explicites, instances à origine déclarée, composition exclusive et références de vues. Son bilan exact compte chaque pièce sélectionnée une seule fois et conserve les contributions inconnues. Les 30 tests couvrent notamment cycles, unités, imports et limites ; une chaîne de 1 200 composants est parcourue sans récursion. Stocks, fabrication, montage effectif, placement et transformations de composition restent des capacités distinctes à développer.
 
 ## 1. Rôle et frontières
 
