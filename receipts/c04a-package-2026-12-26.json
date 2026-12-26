@@ -1,0 +1,46 @@
+{
+  "wheel": "noyau_universel-0.1.0a12-py3-none-any.whl",
+  "version": "0.1.0a12",
+  "size_bytes": 101251,
+  "sha256": "631766bb0ed0243d8d2978508b21a5890a7047fd10147e6f1fb90c2799f65f2d",
+  "runtime_dependencies": [],
+  "build_command": "python3 -m pip wheel . --no-deps --no-build-isolation --no-index --wheel-dir dist",
+  "cases": [
+    {
+      "case": "independent_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.mechanics"
+      ],
+      "no_position_owner": true,
+      "explicit_sources": 3
+    },
+    {
+      "case": "legacy_interactions_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.interactions",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "legacy_independence": true
+    },
+    {
+      "case": "svg_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_tk",
+        "noyau.graphics_view"
+      ],
+      "svg_generated": true,
+      "tkinter_loaded": false
+    }
+  ]
+}

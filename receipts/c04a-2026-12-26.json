@@ -1,0 +1,47 @@
+{
+  "increment": "C04a",
+  "date": "2026-12-26",
+  "version": "0.1.0a12",
+  "base_commit": "5469674200c5b250905979600e2dc870a743d820",
+  "base_tree": "df19eed4856f9af434ac8bc7fa419350f63a37a0",
+  "branch": "codex/c04a-mecanique-elementaire",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "gpu_required": false
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "count": 498,
+    "new_mechanical_tests": 30,
+    "seconds_reported": 64.801,
+    "exit_code": 0,
+    "log": "receipts/c04a-tests-2026-12-26.txt"
+  },
+  "documentation": "receipts/c04a-docs-2026-12-26.json",
+  "package": "receipts/c04a-package-2026-12-26.json",
+  "costs": "receipts/c04a-costs-2026-12-26.json",
+  "native_local_run": false,
+  "native_limit": "No DISPLAY or Xvfb on local host. Existing native CI remains required; no new window code in C04a.",
+  "source_sha256": {
+    "noyau/mechanics.py": "2576ffd666123dbc5b9576f04b3818caf509fdfb14c3e5c8c8fec22b5fcf2bb2",
+    "tests/test_mechanics.py": "96f47fbc8abf26631e139a081a448edd5beb3e9c24422864009909f2948316c8",
+    "tests/fixtures/c04a-vectors.json": "2e1c28511ff72b966e7e11d7dd84afbec0d39c72fc22bd9690c71e92930478ab",
+    "benchmarks/c04a_mechanics.py": "97ecf61eb280819645f6d97cb2f7403f2e3fa8eea452ca4f74eb1127609e0986",
+    "scripts/check_c04_distribution.py": "adc8d6f19db383e6639a8b428adf06857f8178de9ce1e597972847a8739b1d2b",
+    "scripts/check_doc_examples.py": "746d278a8b3fa0bad6e36c0ef64f61a3268e167b9bfdb74c8f41eda1b67f708d"
+  },
+  "scope": [
+    "SI mass and velocity without position ownership",
+    "named forces impulses and uniform accelerations",
+    "bounded semi-implicit Euler segment per explicit step",
+    "no implicit gravity or resource consumption"
+  ],
+  "limits": [
+    "no support collision torque or rotation in C04a",
+    "no persisted mechanical wire format",
+    "numeric tolerant profile, no cross-platform bit equality",
+    "no Chromebook or ARM64 performance qualification"
+  ]
+}

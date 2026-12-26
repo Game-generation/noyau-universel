@@ -1,8 +1,10 @@
 # F04 — Dynamique, champs, contacts et contraintes
 
-**Statut : première tranche de cinématique prescrite C02d disponible ; modèles dynamiques encore proposés, 26 décembre 2026.** La famille regroupe des modèles physiques sélectionnables, avec leur domaine de validité. Elle vise une cohérence utile au jeu et à la simulation ; elle ne promet pas un réalisme universel. Le fonctionnement de base utilise le CPU et ne dépend d'aucun moteur graphique.
+**Statut : cinématique prescrite C02d et mécanique élémentaire C04a disponibles ; appuis et modèles avancés encore proposés, 26 décembre 2026.** La famille regroupe des modèles physiques sélectionnables, avec leur domaine de validité. Elle vise une cohérence utile au jeu et à la simulation ; elle ne promet pas un réalisme universel. Le fonctionnement de base utilise le CPU et ne dépend d'aucun moteur graphique.
 
 [C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) fournit le contrôle continu d'une translation de boîtes et les rencontres associées. Son paramètre de parcours va de 0 à 1 sans horloge imposée. La règle commune d'interaction compare un score d'effort et une résistance ; elle peut être spécialisée. Déplacement coordonné, remplacement et pénétration sont des effets configurables, sans impulsion, gravité ou dommage déduit. Ce profil utilisable ne constitue pas l'intégrateur ni le solveur de contacts décrits plus loin.
+
+[C04a](../C04A_MECANIQUE_ELEMENTAIRE.md) livre séparément masse, vitesse, forces et impulsions nommées, accélérations uniformes explicites et intégration Euler semi-implicite bornée. Son résultat est une proposition de vitesse et de déplacement ; aucune pose concurrente, collision, ressource consommée ou gravité automatique n’est créée. Le calcul est autonome, sans dépendance d’exécution à F00/F01/F02. Il couvre une partie de F04.B/D/E ; le plan complet ci-dessous garde ses autres critères.
 
 ## 1. Rôle et frontières
 

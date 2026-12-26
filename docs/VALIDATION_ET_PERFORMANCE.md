@@ -87,6 +87,14 @@ Les tests d'interaction distinguent capacités émises/acceptées, formule commu
 
 Le [banc C02d](../benchmarks/c02d_interactions.py) produit le [relevé de coût](../receipts/c02d-costs-2026-12-26.json) sur 1 000 objets dont deux changent. Il sépare nombre de tests, couvertures recalculées, objets réutilisés, durée murale de préparation et allocations Python tracées. Les cinq séries de cent préparations partent du même état ; la médiane porte sur les cinq moyennes de séries, pas sur les latences individuelles. `time.perf_counter` ne mesure pas le temps CPU du processus. Construction de scène, rendu, stockage et intégration temporelle sont exclus. La mémoire tracée ne mesure ni le RSS du processus ni les allocations natives. Ces résultats sur hôte partagé ne qualifient pas le Chromebook.
 
+## Mécanique élémentaire C04a
+
+Les trente tests de [C04a](../tests/test_mechanics.py) comprennent neuf vecteurs de conformité et des calculs indépendants rationnels. La convergence est vérifiée sous accélération constante : pour une durée totale fixe, diviser le pas par deux divise l’erreur de position du modèle par deux. Cela ne qualifie ni les contacts ni une stabilité universelle pour tous les systèmes mécaniques.
+
+Le [banc autonome](../benchmarks/c04a_mechanics.py) et son [relevé](../receipts/c04a-costs-2026-12-26.json) mesurent un corps avec 0, 1, 16 ou 128 contributions de force. Les horloges de durée murale et de temps CPU du processus sont distinctes. Les moyennes de cinq séries de mille calculs, puis leurs médianes, décrivent cet hôte partagé ; les sources sont construites avant le chronométrage. Une passe séparée relève les allocations Python d’un résultat retenu, sans mesurer le RSS. Géométrie, affichage, sauvegarde et performances Chromebook restent hors mesure.
+
+Les [exemples exécutés et liens vérifiés](../receipts/c04a-docs-2026-12-26.json), le [paquet isolé](../receipts/c04a-package-2026-12-26.json) et le [reçu](../receipts/c04a-2026-12-26.json) complètent la recette. Importer la mécanique ne charge aucune autre famille. L’occupation, les interactions et l’export SVG conservent leurs imports indépendants.
+
 ## 7. Preuves et intégration à l’outillage
 
 Chaque livraison conserve la version du code, les paramètres, entrées, graines/états pertinents, environnement, commandes réellement exécutées, résultats et limites. Les rapports distinguent proposé, exécuté, réussi, échoué et non testé. Les preuves historiques du Vaisseau et du Germe restent des preuves de ces instantanés ; elles ne certifient pas le nouveau noyau.

@@ -165,3 +165,11 @@ La translation linéaire est vérifiée sur tout son trajet et sur ses formes fi
 Le déplacement de cible est une translation coordonnée ; un obstacle secondaire refuse l'ensemble, sans cascade automatique. Le remplacement demande des substituts non vides avec choix explicite d'identité ; la pénétration maintient les deux objets et ne donne qu'une permission par paire pour cette opération. Déformation, dommage, contenance, absorption et bilans matériels peuvent ensuite composer ces primitives et leurs fournisseurs, sans être prétendus déjà simulés.
 
 Les plans locaux préparent un état complet. L'hôte publie seulement depuis le même instantané ; les adaptateurs graphiques vérifient aussi scène, catalogue et index. Cette garantie synchrone ne devient pas une transaction entre propriétaires indépendants, une sauvegarde ou un rejeu durable. Les [contrat et exemples](C02D_INTERACTIONS_ET_MOUVEMENT.md) fixent les limites du lot.
+
+## Mécanique élémentaire et temps fourni — C04a
+
+La suite utile de C02d sépare le calcul mécanique de l’admission du mouvement. `BodyState` contient masse et vitesse, sans deuxième pose : le propriétaire géométrique reste choisi par la composition. Forces, impulsions et accélérations sont des contributions finies, nommées et exprimées dans le même repère. La taille d’une brique ne fournit aucune masse ; un score d’effort ne fournit aucun newton. Une gravité uniforme vient explicitement de l’hôte.
+
+Le modèle `semi-implicit-euler/v1` applique les impulsions, puis les accélérations pendant le pas, puis propose un déplacement à la vitesse finale. Ce segment est le trajet discret du modèle, pas la corde prétendument exacte d’une parabole. La borne par défaut de 1/60 s est un choix de profil, modifiable explicitement jusqu’à 1 s ; aucun minimum de temps, fréquence de dessin ou réveil global n’est imposé. L’hôte traite les discontinuités à leurs frontières et ne fusionne pas arbitrairement plusieurs pas.
+
+Le résultat est pur, sans engagement d’effet ni consommation de ressource. Conserver les sources explique quelles contributions ont été demandées ; vérifier leur énergie, combustible ou contrepartie relève d’une composition ultérieure. Le raccord aux appuis et aux volumes contrôlés est une autre tranche, afin de garder le calcul utilisable seul. Voir le [contrat C04a](C04A_MECANIQUE_ELEMENTAIRE.md).

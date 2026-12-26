@@ -1,0 +1,162 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "processor": "",
+    "target_chromebook_measured": false
+  },
+  "protocol": {
+    "rounds": 5,
+    "repetitions_per_round": 1000,
+    "time_step_seconds": 0.008333333333333333,
+    "source_construction_timed": false,
+    "same_initial_state_each_call": true,
+    "memory_separate_pass": true,
+    "cpu_clock": "time.process_time",
+    "wall_clock": "time.perf_counter",
+    "excludes": [
+      "geometry",
+      "rendering",
+      "persistence",
+      "source construction"
+    ],
+    "limits": [
+      "shared host",
+      "Python allocations only, not RSS",
+      "no target frame-rate or ARM64 claim"
+    ]
+  },
+  "cases": [
+    {
+      "force_sources": 0,
+      "body_instances_requested": 1,
+      "state_reused": true,
+      "wall_seconds_per_step_median_of_round_means": 4.071752900199499e-05,
+      "cpu_seconds_per_step_median_of_round_means": 3.8249114999999946e-05,
+      "wall_round_means": [
+        4.071752900199499e-05,
+        4.48429899988696e-05,
+        4.468950299633434e-05,
+        3.8241276997723616e-05,
+        3.324489800434094e-05
+      ],
+      "cpu_round_means": [
+        3.5906305000000026e-05,
+        5.380573300000002e-05,
+        4.462235100000001e-05,
+        3.8249114999999946e-05,
+        3.325174199999992e-05
+      ],
+      "python_traced_retained_bytes": 496,
+      "python_traced_peak_bytes": 1608
+    },
+    {
+      "force_sources": 1,
+      "body_instances_requested": 1,
+      "state_reused": false,
+      "wall_seconds_per_step_median_of_round_means": 2.9497226001694798e-05,
+      "cpu_seconds_per_step_median_of_round_means": 2.9503975000000016e-05,
+      "wall_round_means": [
+        3.215429500414757e-05,
+        2.6832003000890836e-05,
+        2.9497226001694798e-05,
+        3.47428029999719e-05,
+        2.822978000040166e-05
+      ],
+      "cpu_round_means": [
+        3.2163155e-05,
+        2.6839767999999986e-05,
+        2.9503975000000016e-05,
+        3.4748814999999935e-05,
+        2.823663300000001e-05
+      ],
+      "python_traced_retained_bytes": 624,
+      "python_traced_peak_bytes": 1608
+    },
+    {
+      "force_sources": 16,
+      "body_instances_requested": 1,
+      "state_reused": false,
+      "wall_seconds_per_step_median_of_round_means": 2.505560500139836e-05,
+      "cpu_seconds_per_step_median_of_round_means": 2.503351499999995e-05,
+      "wall_round_means": [
+        2.383463000296615e-05,
+        2.4875219001842196e-05,
+        2.9213635003543457e-05,
+        2.712635899661109e-05,
+        2.505560500139836e-05
+      ],
+      "cpu_round_means": [
+        2.3864677999999917e-05,
+        2.4591355999999952e-05,
+        2.583293199999992e-05,
+        2.6921760000000018e-05,
+        2.503351499999995e-05
+      ],
+      "python_traced_retained_bytes": 672,
+      "python_traced_peak_bytes": 1608
+    },
+    {
+      "force_sources": 128,
+      "body_instances_requested": 1,
+      "state_reused": false,
+      "wall_seconds_per_step_median_of_round_means": 6.762009700469207e-05,
+      "cpu_seconds_per_step_median_of_round_means": 6.763135800000009e-05,
+      "wall_round_means": [
+        7.281592099752743e-05,
+        6.762009700469207e-05,
+        6.483503799972823e-05,
+        6.292273000144633e-05,
+        9.25675329999649e-05
+      ],
+      "cpu_round_means": [
+        7.144755700000005e-05,
+        6.763135800000009e-05,
+        6.482853399999988e-05,
+        6.292973499999998e-05,
+        9.257592000000004e-05
+      ],
+      "python_traced_retained_bytes": 1688,
+      "python_traced_peak_bytes": 10928
+    }
+  ],
+  "constant_acceleration_convergence": [
+    {
+      "steps": 16,
+      "seconds_per_step": 0.0625,
+      "position_z": -2.25,
+      "analytic_z": -2.0,
+      "position_error": -0.25,
+      "velocity_z": -6.0
+    },
+    {
+      "steps": 32,
+      "seconds_per_step": 0.03125,
+      "position_z": -2.125,
+      "analytic_z": -2.0,
+      "position_error": -0.125,
+      "velocity_z": -6.0
+    },
+    {
+      "steps": 64,
+      "seconds_per_step": 0.015625,
+      "position_z": -2.0625,
+      "analytic_z": -2.0,
+      "position_error": -0.0625,
+      "velocity_z": -6.0
+    },
+    {
+      "steps": 128,
+      "seconds_per_step": 0.0078125,
+      "position_z": -2.03125,
+      "analytic_z": -2.0,
+      "position_error": -0.03125,
+      "velocity_z": -6.0
+    }
+  ],
+  "source_sha256": {
+    "noyau/mechanics.py": "2576ffd666123dbc5b9576f04b3818caf509fdfb14c3e5c8c8fec22b5fcf2bb2",
+    "benchmarks/c04a_mechanics.py": "97ecf61eb280819645f6d97cb2f7403f2e3fa8eea452ca4f74eb1127609e0986"
+  }
+}

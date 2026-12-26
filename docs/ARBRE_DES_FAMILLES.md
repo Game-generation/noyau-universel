@@ -1,12 +1,14 @@
 # Arbre des familles de briques
 
-**Version documentaire 0.4 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
+**Version documentaire 0.5 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
 
 ## Comment lire l’arbre
 
 Une famille regroupe des responsabilités. Une sous-famille peut devenir plusieurs fonctions ou modules ; son existence dans le plan n’impose aucune dépendance au démarrage. F00 définit les données d’échange. F01 fournit les contrats temporels et un ordonnanceur possible. F02–F13 portent les mécanismes de domaine ; F14 gère leurs représentations ; F15–F17 servent l’intégration et la preuve.
 
 La structure ci-dessous et le [catalogue JSON](../catalogue/familles.json) désignent les mêmes 18 fiches. Les liens conduisent aux caractéristiques obligatoires/optionnelles, interfaces, interactions, limites et lots détaillés.
+
+La tranche [C04a](C04A_MECANIQUE_ELEMENTAIRE.md) fournit maintenant une partie de F04 : état de masse/vitesse, forces, impulsions et accélérations uniformes, intégration bornée. Les contacts, appuis et rotations détaillés dans l’arbre restent des capacités distinctes ; la présence de leurs noms ne vaut pas implémentation.
 
 ## Arbre détaillé
 
