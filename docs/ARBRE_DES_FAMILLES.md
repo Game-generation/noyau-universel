@@ -1,6 +1,6 @@
 # Arbre des familles de briques
 
-**Version documentaire 0.5 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
+**Version documentaire 0.6 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
 
 ## Comment lire l’arbre
 
@@ -8,7 +8,7 @@ Une famille regroupe des responsabilités. Une sous-famille peut devenir plusieu
 
 La structure ci-dessous et le [catalogue JSON](../catalogue/familles.json) désignent les mêmes 18 fiches. Les liens conduisent aux caractéristiques obligatoires/optionnelles, interfaces, interactions, limites et lots détaillés.
 
-La tranche [C04a](C04A_MECANIQUE_ELEMENTAIRE.md) fournit maintenant une partie de F04 : état de masse/vitesse, forces, impulsions et accélérations uniformes, intégration bornée. Les contacts, appuis et rotations détaillés dans l’arbre restent des capacités distinctes ; la présence de leurs noms ne vaut pas implémentation.
+La tranche [C04a](C04A_MECANIQUE_ELEMENTAIRE.md) fournit maintenant une partie de F04 : état de masse/vitesse, forces, impulsions et accélérations uniformes, intégration bornée. [C04b](C04B_APPUI_ET_DEPLACEMENT.md) y ajoute un appui horizontal infini explicitement déclaré et le raccord au déplacement contrôlé, avec adaptateur graphique facultatif. Contacts généraux, appuis finis et rotations restent des capacités distinctes ; la présence de leurs noms ne vaut pas implémentation.
 
 ## Arbre détaillé
 

@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.13",
+  "schema_version": "0.14",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -205,28 +205,36 @@
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
       "runtime_import_dependencies": [
         "C02d motion: occupancy and stdlib only",
-        "C04a mechanics: stdlib only"
+        "C04a mechanics: stdlib only",
+        "C04b mechanics_motion: mechanics, interactions, motion, occupancy and stdlib"
       ],
       "dependencies_by_increment": {
         "C02d": [
           "F02"
         ],
-        "C04a": []
+        "C04a": [],
+        "C04b": [
+          "C04a",
+          "C02d"
+        ]
       },
       "implementation": {
         "increments": [
           "C02d",
-          "C04a"
+          "C04a",
+          "C04b"
         ],
-        "version": "0.1.0a12",
+        "version": "0.1.0a13",
         "paths": [
           "noyau/motion.py",
-          "noyau/mechanics.py"
+          "noyau/mechanics.py",
+          "noyau/mechanics_motion.py"
         ],
-        "scope": "C02d : trajet linéaire contrôlé. C04a : masse/vitesse, forces et impulsions nommées, accélérations uniformes et intégration SI bornée. Aucune pose supplémentaire, gravité implicite, consommation de ressource, réaction de contact ou rotation.",
+        "scope": "C02d : trajet linéaire contrôlé. C04a : masse/vitesse, forces, impulsions et intégration SI bornée. C04b : appui horizontal infini explicite, réaction normale, deux segments au plus, refus entier, repos et réveil ; un corps par opération. Pas de plateforme finie, frottement, rebond, rotation ou solveur multibody.",
         "contracts": [
           "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
-          "docs/C04A_MECANIQUE_ELEMENTAIRE.md"
+          "docs/C04A_MECANIQUE_ELEMENTAIRE.md",
+          "docs/C04B_APPUI_ET_DEPLACEMENT.md"
         ]
       }
     },
@@ -560,21 +568,24 @@
         "increments": [
           "C10a",
           "C02c",
-          "C02d"
+          "C02d",
+          "C04b"
         ],
-        "version": "0.1.0a11",
+        "version": "0.1.0a13",
         "paths": [
           "noyau/graphics.py",
           "noyau/graphics_view.py",
           "noyau/graphics_tk.py",
           "noyau/graphics_placement.py",
-          "noyau/graphics_interactions.py"
+          "noyau/graphics_interactions.py",
+          "noyau/graphics_mechanics.py"
         ],
-        "scope": "Profil C10a : catalogue, grands volumes sans subdivision en cellules, poses en mètres, dimensions/emprises dérivées, caches par instance et vue, projection oblique, sélection et atelier natif CPU. Lien métier facultatif ; aucune propriété physique implicite. C02c ajoute une composition facultative de placement contrôlé, avec refus sans effet et synchronisation explicite ; l’export SVG reste autonome. C02d ajoute un adaptateur de plans multiobjet, des patches de scène préparés et une interface de profils individuels ; le remplacement graphique explicite reste disponible en Python.",
+        "scope": "Profil C10a : catalogue, grands volumes sans subdivision en cellules, poses en mètres, dimensions/emprises dérivées, caches par instance et vue, projection oblique, sélection et atelier natif CPU. Lien métier facultatif ; aucune propriété physique implicite. C02c ajoute une composition facultative de placement contrôlé, avec refus sans effet et synchronisation explicite ; l’export SVG reste autonome. C02d ajoute un adaptateur de plans multiobjet, des patches de scène préparés et une interface de profils individuels ; le remplacement graphique explicite reste disponible en Python. C04b : adaptateur facultatif préparant pose, occupation et vitesse ensemble ; aucune boucle physique liée au dessin.",
         "contracts": [
           "docs/C10A_BRIQUES_GRAPHIQUES.md",
           "docs/C02C_OCCUPATION_SPATIALE.md",
-          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md"
+          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
+          "docs/C04B_APPUI_ET_DEPLACEMENT.md"
         ]
       },
       "dependencies_by_increment": {

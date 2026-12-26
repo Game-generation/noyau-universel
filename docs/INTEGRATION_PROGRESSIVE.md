@@ -227,3 +227,11 @@ Le critère final est concret : **un composant peut être remplacé derrière so
 Le point d’adaptation suivant est l’admission du trajet. L’hôte doit préparer ensemble la position candidate et la vitesse candidate, puis publier seulement si les contrôles requis aboutissent. Il ne met pas à jour la vitesse avant de découvrir que le volume ne peut pas se déplacer. C02d fournit un contrôle de segment linéaire ; les appuis et réactions demandent leur modèle propre. Une durée refusée n’est pas annoncée accomplie. Les règles de ressources doivent être composées avant toute affirmation de consommation ou de conservation énergétique.
 
 L’affichage lit les états publiés. Afficher moins souvent ne réduit pas le nombre de pas mécaniques et dessiner plus souvent ne crée aucune force. Le pas de placement de 0,5 m reste indépendant des déplacements continus calculés, et un grand objet conserve son identité unique.
+
+## Raccord disponible : l’appui et la publication commune C04b
+
+Le [profil C04b](C04B_APPUI_ET_DEPLACEMENT.md) fournit cette première composition pour des volumes entiers. `MechanicalWorld` possède les vitesses et son instantané d’occupation ; `GraphicMechanics` choisit la scène comme source des poses et prépare sa projection commune avec les états mécaniques. L’hôte choisit l’un de ces parcours et évite de laisser deux contrôleurs écrire simultanément le même objet.
+
+Un pas accepté ne signifie pas que tous les autres corps ont avancé. Cette API traite un corps avec les autres occupations figées ; un calendrier ou un solveur simultané relève d’une orchestration ultérieure. Le champ et les impulsions sont fournis pour chaque intervalle. Une impulsion livrée deux fois est demandée deux fois : les identités d’événement et la reprise durable restent chez l’hôte.
+
+Le résultat `resting` peut aider l’hôte à interrompre les demandes tant que leurs entrées pertinentes restent inchangées. Ce n’est pas un abonnement automatique aux forces, au plan ou aux mouvements de voisins. La caméra ne participe pas à cette décision. Un objet masqué dans la scène conserve sa mécanique, et une modification de masse reste une déclaration de l’hôte qui nécessite sa propre politique de transfert matériel.

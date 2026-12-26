@@ -1,0 +1,53 @@
+{
+  "increment": "C04b",
+  "date": "2026-12-26",
+  "version": "0.1.0a13",
+  "base_commit": "d4c58b9c6932514294e2a7ed01bfb6d0c72678eb",
+  "base_tree": "0bbea70bb626cbe2c839729223ee15087925961d",
+  "branch": "codex/c04b-appui-et-deplacement",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "gpu_required": false
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "count": 549,
+    "new_support_tests": 33,
+    "new_graphic_adapter_tests": 18,
+    "seconds_reported": 66.692,
+    "exit_code": 0,
+    "log": "receipts/c04b-tests-2026-12-26.txt"
+  },
+  "documentation": "receipts/c04b-docs-2026-12-26.json",
+  "package": "receipts/c04b-package-2026-12-26.json",
+  "costs": "receipts/c04b-costs-2026-12-26.json",
+  "native_local_run": false,
+  "native_limit": "No DISPLAY or Xvfb on local host. Existing Tk CI remains required; no new window controls. The optional graphic mechanical API is covered headlessly.",
+  "source_sha256": {
+    "noyau/mechanics.py": "2576ffd666123dbc5b9576f04b3818caf509fdfb14c3e5c8c8fec22b5fcf2bb2",
+    "noyau/mechanics_motion.py": "18e4716cb982b95c1d054746541b4f86969da4d735f8bc55ed34aba28c9a8fb4",
+    "noyau/graphics_mechanics.py": "49c9ff040e216e297e81d8be1e53cc2c20cd578c115fc385174af4f011ad93ac",
+    "tests/test_mechanics_motion.py": "91a447bcd1ddda53eaa18e1d1ba6c953784af8ace394aa3d0ab964820de5f3ac",
+    "tests/test_graphics_mechanics.py": "95df3b258444d90e85368754deadc5bbdfa513d3e490e2436c9680341dec078c",
+    "tests/fixtures/c04b-vectors.json": "a8ca863ddf59c8311379bf172dfcb0e60f37eb095c06c814510a9a5004a4e654",
+    "benchmarks/c04b_mechanics.py": "fac9fe3b4197ab3de7a03defff223f8539d1d191a48ffec53bd4ca169909c1d7",
+    "scripts/check_c04_distribution.py": "a1d04a1fc693f5dda7a2b97e5239d2f751231af97f4aff94acc072ab260a6784",
+    "scripts/check_doc_examples.py": "746d278a8b3fa0bad6e36c0ef64f61a3268e167b9bfdb74c8f41eda1b67f708d"
+  },
+  "scope": [
+    "explicit infinite horizontal support boundary",
+    "one body per step, all other occupants treated as stationary",
+    "up to two checked segments with shared budget",
+    "normal reaction, stable rest clearance and explicit invalidation",
+    "optional scene/index/velocity common publication"
+  ],
+  "limits": [
+    "no finite support edges, friction, bounce, rotation or simultaneous body solver",
+    "ordinary blocking obstacle refuses the whole step",
+    "no persisted plans, timeline or resource/energy balance",
+    "graphic floating geometry must agree exactly or refuse",
+    "copying reference dictionaries remains; no ARM64 qualification"
+  ]
+}

@@ -1,10 +1,12 @@
 # F04 — Dynamique, champs, contacts et contraintes
 
-**Statut : cinématique prescrite C02d et mécanique élémentaire C04a disponibles ; appuis et modèles avancés encore proposés, 26 décembre 2026.** La famille regroupe des modèles physiques sélectionnables, avec leur domaine de validité. Elle vise une cohérence utile au jeu et à la simulation ; elle ne promet pas un réalisme universel. Le fonctionnement de base utilise le CPU et ne dépend d'aucun moteur graphique.
+**Statut : cinématique C02d, mécanique élémentaire C04a et appui plan C04b disponibles ; contacts généraux et modèles avancés encore proposés, 26 décembre 2026.** La famille regroupe des modèles physiques sélectionnables, avec leur domaine de validité. Elle vise une cohérence utile au jeu et à la simulation ; elle ne promet pas un réalisme universel. Le fonctionnement de base utilise le CPU et ne dépend d'aucun moteur graphique.
 
 [C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) fournit le contrôle continu d'une translation de boîtes et les rencontres associées. Son paramètre de parcours va de 0 à 1 sans horloge imposée. La règle commune d'interaction compare un score d'effort et une résistance ; elle peut être spécialisée. Déplacement coordonné, remplacement et pénétration sont des effets configurables, sans impulsion, gravité ou dommage déduit. Ce profil utilisable ne constitue pas l'intégrateur ni le solveur de contacts décrits plus loin.
 
 [C04a](../C04A_MECANIQUE_ELEMENTAIRE.md) livre séparément masse, vitesse, forces et impulsions nommées, accélérations uniformes explicites et intégration Euler semi-implicite bornée. Son résultat est une proposition de vitesse et de déplacement ; aucune pose concurrente, collision, ressource consommée ou gravité automatique n’est créée. Le calcul est autonome, sans dépendance d’exécution à F00/F01/F02. Il couvre une partie de F04.B/D/E ; le plan complet ci-dessous garde ses autres critères.
+
+[C04b](../C04B_APPUI_ET_DEPLACEMENT.md) compose C04a et C02d : un corps par opération, obstacles immobiles, appui horizontal infini explicite, au plus deux segments jusqu’au contact puis tangentiel. Il prépare vitesse, occupation et réaction normale avant publication ; l’adaptateur graphique facultatif ajoute la scène au même engagement local. Repos validé, invalidations et réveil sont explicites. Une plateforme finie, un rebond, un frottement ou une collision multibody ne sont pas déduits de ce premier appui.
 
 ## 1. Rôle et frontières
 
@@ -23,6 +25,7 @@ Le choix de modèle est explicite : trajectoire prescrite, point matériel, corp
 - **F04.D — Forces et impulsions** : force appliquée ; point d'application ; couple ; impulsion ; modèle d'actionneur ; réaction et source d'énergie éventuelle.
 - **F04.E — Corps et intégration** : point matériel ; corps rigide ; masse et inertie ; intégrateur ; estimation d'erreur ; sous-pas ; mise en sommeil.
 - **F04.F — Contacts et appuis** : candidats de collision ; distance ou pénétration ; normale ; réaction ; frottement ; restitution ; maintien d'un appui.
+- **F04.F1 — Appui plan livré par C04b** : condition de bord infinie déclarée ; contact et glissement sans frottement ; réaction normale explicite ; refus intégral devant les autres obstacles ; preuve de repos réutilisable sur le même instantané.
 - **F04.G — Contraintes et liaisons** : fixation ; articulation ; liaison déformable simplifiée ; limite ; rupture déclarée ; résolution des contraintes.
 - **F04.H — Extensions spécialisées** : orbites ; propulsion ; mécanique relativiste limitée ; déformation ; modèles fluides détaillés. Chaque extension est facultative et annonce ses hypothèses.
 

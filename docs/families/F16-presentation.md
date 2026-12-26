@@ -86,3 +86,9 @@ C10a conserve la géométrie dérivée par instance et les polygones projetés p
 | **F16.4** | Adaptateurs hôtes et relecture | F16.3 ; F15/F17 selon usage | Console et client graphique utilisent les mêmes contrats ; moteur autonome sans client |
 
 La première recette est un petit catalogue générique de formes plaçables, dont un volume de 6 × 3 × 2 m conservé en une seule instance. Une pièce médiévale, un caisson de colonie et un réseau relationnel restent des épreuves d’intégration ultérieures. L'objectif est une lecture et une interaction utiles sur CPU, sans imposer la même représentation visuelle à chaque famille.
+
+## Raccord mécanique disponible en C04b
+
+La façade facultative `GraphicMechanics` relie les objets entiers du catalogue à leurs masses et vitesses explicites. Elle prépare la scène, l’occupation et l’état mécanique, puis les publie ensemble. Une représentation graphique qui ne peut pas reproduire exactement la géométrie contrôlée est refusée, sans translation supplémentaire ni déplacement vers la grille.
+
+La caméra, le zoom et la visibilité restent indépendants des forces. Les valeurs inchangées et les projections conservées restent réutilisables. Le [guide C04b](../C04B_APPUI_ET_DEPLACEMENT.md) fournit un exemple Python ; la façade ne nécessite aucune fenêtre et n’ajoute pas de boucle d’animation imposée.

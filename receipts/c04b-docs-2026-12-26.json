@@ -1,0 +1,59 @@
+{
+  "examples": [
+    {
+      "document": "docs/C04A_MECANIQUE_ELEMENTAIRE.md",
+      "example": 1,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C04A_MECANIQUE_ELEMENTAIRE.md",
+      "example": 2,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C04A_MECANIQUE_ELEMENTAIRE.md",
+      "example": 3,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C04A_MECANIQUE_ELEMENTAIRE.md",
+      "example": 4,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C04B_APPUI_ET_DEPLACEMENT.md",
+      "example": 1,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C04B_APPUI_ET_DEPLACEMENT.md",
+      "example": 2,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C04B_APPUI_ET_DEPLACEMENT.md",
+      "example": 3,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C04B_APPUI_ET_DEPLACEMENT.md",
+      "example": 4,
+      "executed": true,
+      "stdout": ""
+    }
+  ],
+  "executed_python_examples": 8,
+  "relative_link_targets_checked": 341,
+  "family_documents_checked": 18,
+  "catalogue_implementation_paths_checked": true,
+  "limits": [
+    "external links and in-page anchors are not fetched by this script"
+  ]
+}
