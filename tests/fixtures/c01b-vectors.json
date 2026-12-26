@@ -1,0 +1,33 @@
+{
+  "schema": "noyau.conformance.c01b",
+  "version": 1,
+  "description": "Abstract test model only: an integer state in [0,10], add an integer payload, reject a result outside that interval. No public domain component is defined.",
+  "wire_command": {
+    "schema": "noyau.command",
+    "version": 1,
+    "id": {"namespace": "vector", "value": "large"},
+    "target": {"namespace": "vector", "value": "owner"},
+    "capability": {"namespace": "vector", "value": "add"},
+    "capability_version": "1",
+    "expected_revision": "9007199254740993",
+    "payload": {"flag": true, "amount": "-1"},
+    "origin": {
+      "kind": "input",
+      "source": {"namespace": "vector", "value": "source"},
+      "cause": {"namespace": "vector", "value": "large"}
+    }
+  },
+  "expected_canonical_command": "{\"capability\":{\"namespace\":\"vector\",\"value\":\"add\"},\"capability_version\":\"1\",\"expected_revision\":\"9007199254740993\",\"id\":{\"namespace\":\"vector\",\"value\":\"large\"},\"origin\":{\"cause\":{\"namespace\":\"vector\",\"value\":\"large\"},\"kind\":\"input\",\"source\":{\"namespace\":\"vector\",\"value\":\"source\"}},\"payload\":{\"amount\":\"-1\",\"flag\":true},\"schema\":\"noyau.command\",\"target\":{\"namespace\":\"vector\",\"value\":\"owner\"},\"version\":1}",
+  "initial_state": 0,
+  "max_receipts": "2",
+  "steps": [
+    {"id":"a", "revision":"0", "payload":3, "accepted_result":3, "receipt_revision":"1", "state":3, "owner_revision":"1", "transition_calls":1},
+    {"id":"b", "revision":"0", "payload":1, "error":"stale_revision", "state":3, "owner_revision":"1", "transition_calls":1},
+    {"id":"b", "revision":"1", "payload":8, "rejected":"outside_range", "state":3, "owner_revision":"1", "transition_calls":2, "resume_after":true},
+    {"id":"b", "revision":"1", "payload":2, "accepted_result":5, "receipt_revision":"2", "state":5, "owner_revision":"2", "transition_calls":3, "resume_after":true},
+    {"id":"a", "revision":"0", "payload":3, "accepted_result":3, "receipt_revision":"1", "state":5, "owner_revision":"2", "transition_calls":3},
+    {"id":"a", "revision":"2", "payload":3, "error":"id_conflict", "state":5, "owner_revision":"2", "transition_calls":3},
+    {"id":"c", "revision":"2", "payload":1, "error":"capacity_exceeded", "state":5, "owner_revision":"2", "transition_calls":3},
+    {"id":"b", "revision":"1", "payload":2, "accepted_result":5, "receipt_revision":"2", "state":5, "owner_revision":"2", "transition_calls":3}
+  ]
+}

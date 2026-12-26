@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : premières fondations expérimentales C01a.** Le cadrage couvre 18 familles ; le code se limite aux identités, origines déclarées, quantités exactes, horloges, échéances et formats de reprise. L’API Python `0.1.0a1` reste révisable. Les moteurs de domaine, les applications, le portage et les mesures Chromebook restent à développer. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue les tranches effectivement livrées des contrats proposés.
+**État au 26 décembre 2026 : fondations expérimentales C01a et C01b.** Le cadrage couvre 18 familles ; le code fournit des identités, origines déclarées, quantités exactes, horloges, échéances, ainsi qu’un protocole de commande et de reprise chez un propriétaire d’état. L’API Python `0.1.0a2` reste révisable. Les moteurs de domaine, les applications, le portage et les mesures Chromebook restent à développer. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue les tranches effectivement livrées des contrats proposés.
 
 ## Finalité
 
@@ -35,6 +35,7 @@ Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une c
 | Comprendre toutes les familles et leurs sous-familles | [Arbre des familles](docs/ARBRE_DES_FAMILLES.md) |
 | Comprendre ce qu’est une brique et comment elle expose ses services | [Architecture et contrats](docs/ARCHITECTURE_ET_CONTRATS.md) |
 | Utiliser les premières fondations et connaître leurs limites exactes | [API C01a](docs/C01A_FONDATIONS.md) |
+| Exécuter une commande sans double effet chez un propriétaire d’état | [API C01b](docs/C01B_COMMANDES.md) |
 | Distinguer origines, effets, frontières du modèle et historique | [Causalité et provenance](docs/CAUSALITE_ET_PROVENANCE.md) |
 | Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
@@ -56,9 +57,11 @@ Depuis la racine du dépôt, avec **Python 3.12 ou ultérieur**, les tests s’e
 python3 -m unittest discover -s tests -v
 ```
 
-Les modules s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal` et `noyau.codec`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md).
+Les modules s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal`, `noyau.codec` et `noyau.commands`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md) et [C01b](docs/C01B_COMMANDES.md).
 
 La file temporelle prépare et confirme des **livraisons d’échéances**. Elle n’exécute aucun callback et ne garantit pas encore l’engagement atomique d’effets chez plusieurs propriétaires. Cette frontière évite de confondre une date distribuée avec une action réellement accomplie.
+
+Le propriétaire de référence facultatif de C01b publie ensemble son état, sa révision et le reçu d’une commande acceptée. Une répétition exacte retrouve le résultat initial. Ses transitions et invariants sont fournis par le domaine : le noyau n’invente aucune règle métier et n’impose aucune horloge à cette capacité. Le point de reprise commun avec la file reste à construire.
 
 ## Les 18 familles
 
@@ -107,7 +110,7 @@ L’affichage interpole des états déjà validés. Une baisse de cadence graphi
 
 La première référence utilise **Python 3.12 et sa bibliothèque standard**, pour la lisibilité et les essais locaux. Des boucles coûteuses pourront être portées en Nim ou dans un autre langage après mesure, sans imposer ce langage à toutes les familles. Une interface native par lots et un format d’échange documenté permettront plusieurs implémentations.
 
-L’exécution et les tests n’ont aucune dépendance externe. La construction facultative d’un paquet utilise `setuptools` ; elle reste distincte de l’utilisation depuis le dépôt. NumPy, un solveur, SQLite, Qt/PySide, SDL, SimPy, un moteur graphique ou un standard de cosimulation sont des options à examiner selon les besoins, jamais des obligations globales. La licence du projet et celles d’éventuels réemplois devront être décidées/vérifiées avant leur distribution.
+L’exécution et les tests n’ont aucune dépendance externe. La construction facultative d’un paquet utilise `setuptools` ; elle reste distincte de l’utilisation depuis le dépôt. NumPy, un solveur, SQLite, Qt/PySide, SDL, SimPy, un moteur graphique ou un standard de cosimulation sont des options à examiner selon les besoins, jamais des obligations globales. Le dépôt a été rendu public par Quentin ; la licence de réutilisation reste à choisir et les droits des éventuels réemplois restent à vérifier.
 
 ## Ordre de réalisation
 

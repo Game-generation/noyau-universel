@@ -4,6 +4,8 @@
 
 **Tranche C01a disponible :** tests standard `unittest` des fondations, cas abstraits de reprise et entrées invalides ; voir [périmètre et vérification](../C01A_FONDATIONS.md). Le harnais multilangage, les scènes composées et les campagnes Chromebook restent futurs. Les tests ne sont pas une dépendance d’exécution du paquet `noyau`.
 
+**C01b complète cette tranche** par des cas de commandes chez un propriétaire : répétition exacte, refus, isolation, reprise, modèles incompatibles et rétention bornée. Voir [le contrat exercé](../C01B_COMMANDES.md). Ces preuves restent attachées au protocole ; elles ne valident aucun modèle physique ou social.
+
 ## 1. Responsabilité et sous-familles
 
 - **Conformité de contrat** : unités, domaines, erreurs, capacités et propriété des états.

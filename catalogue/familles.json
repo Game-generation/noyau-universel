@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2",
+  "schema_version": "0.3",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -24,14 +24,21 @@
       "temporal_contract": "none",
       "runtime_import_dependencies": "not fixed; capability ports first",
       "implementation": {
-        "increment": "C01a",
-        "version": "0.1.0a1",
+        "increments": [
+          "C01a",
+          "C01b"
+        ],
+        "version": "0.1.0a2",
         "paths": [
           "noyau/contracts.py",
-          "noyau/values.py"
+          "noyau/values.py",
+          "noyau/commands.py"
         ],
-        "scope": "Identités, origine déclarée, rationnels bornés, unités linéaires ; F00.1 partiel, commandes métier futures.",
-        "contract": "docs/C01A_FONDATIONS.md"
+        "scope": "Identités, origine, rationnels bornés, unités linéaires ; commandes, capacités et reçus chez un propriétaire facultatif. F00 reste partiel ; aucune négociation générale ni transaction multipropriétaire.",
+        "contracts": [
+          "docs/C01A_FONDATIONS.md",
+          "docs/C01B_COMMANDES.md"
+        ]
       }
     },
     {
@@ -369,14 +376,21 @@
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
       "runtime_import_dependencies": "not fixed; capability ports first",
       "implementation": {
-        "increment": "C01a",
-        "version": "0.1.0a1",
+        "increments": [
+          "C01a",
+          "C01b"
+        ],
+        "version": "0.1.0a2",
         "paths": [
           "noyau/codec.py",
-          "noyau/temporal.py"
+          "noyau/temporal.py",
+          "noyau/commands.py"
         ],
-        "scope": "JSON exact borné et snapshot de la file ; aucun checkpoint multi-propriétaires ou stockage durable.",
-        "contract": "docs/C01A_FONDATIONS.md"
+        "scope": "JSON strict borné ; instantanés individuels de la file et du propriétaire. Reprise commune, migration, compactage et stockage durable futurs.",
+        "contracts": [
+          "docs/C01A_FONDATIONS.md",
+          "docs/C01B_COMMANDES.md"
+        ]
       }
     },
     {
@@ -422,14 +436,20 @@
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
       "runtime_import_dependencies": "not fixed; capability ports first",
       "implementation": {
-        "increment": "C01a",
-        "version": "0.1.0a1",
+        "increments": [
+          "C01a",
+          "C01b"
+        ],
+        "version": "0.1.0a2",
         "paths": [
           "tests/",
-          "tests/fixtures/c01a-vectors.json"
+          ".github/workflows/ci.yml"
         ],
-        "scope": "Conformité Python des fondations et vecteurs abstraits ; aucun benchmark matériel ni portage.",
-        "contract": "docs/C01A_FONDATIONS.md"
+        "scope": "Tests de conformité abstraits des fondations, commandes, reçus et reprise. Aucun modèle physique ou social, benchmark Chromebook ni portage validé.",
+        "contracts": [
+          "docs/C01A_FONDATIONS.md",
+          "docs/C01B_COMMANDES.md"
+        ]
       }
     }
   ]
