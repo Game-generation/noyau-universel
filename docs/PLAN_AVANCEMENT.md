@@ -1,6 +1,6 @@
 # Plan d’avancement et critères de passage
 
-**Version documentaire 0.8 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
+**Version documentaire 0.9 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
 
 ## État présent
 
@@ -15,9 +15,10 @@
 | Exécution et budgets C01e | Prototype `0.1.0a5` vérifié : copies privées par partage immuable, index de reçus, budgets composés exacts et comparaison à C01d ; [preuves et compromis mémoire](C01E_EXECUTION_ET_BUDGETS.md) |
 | Socle C01 | Périmètre minimal de référence couvert par C01a–e ; API expérimentale, sans coordination de plusieurs propriétaires métier |
 | Adresses et interfaces C02a | Prototype `0.1.0a7` : lieux/cellules, repères orthogonaux exacts, grille facultative et vues d’interface ; [contrat et exemples](C02A_ADRESSES_ET_INTERFACES.md) |
+| Nomenclature statique C02b | Prototype `0.1.0a8` : instances, composition exclusive, vues multiples et bilan exact/incomplet ; [contrat et exemple](C02B_NOMENCLATURE_STATIQUE.md) |
 | Liens contextualisés C03a | Prototype `0.1.0a6` : multigraphe immuable, dimensions rationnelles et quatre états ; [contrat et exemple autonome](C03A_LIENS_CONTEXTUALISES.md) |
-| Moteurs de domaine et API stables | F02 et F10 disposent de leurs premières tranches statiques ; les évolutions, autres domaines et API stables restent à développer |
-| Tests de conformité exécutables | 253 tests locaux : 194 conservés de C01a–e, 27 pour C03a et 32 pour C02a ; oracles de filtres et transformations, bornes, reprise et autonomie d’import |
+| Moteurs de domaine et API stables | F02, F03 et F10 disposent de leurs premières tranches statiques ; les évolutions, autres domaines et API stables restent à développer |
+| Tests de conformité exécutables | 283 tests locaux : 194 conservés de C01a–e, 27 pour C03a, 32 pour C02a et 30 pour C02b ; résultats attendus indépendants, comptage unique, bornes, reprise et autonomie d’import |
 | Mesures CPU | Banc comparatif C01d/C01e, historique 0/8/32/128 sur hôte Linux x86-64 partagé ; temps, appels et allocations séparés ; aucune qualification ARM64 |
 | Conformité multilangage | Non réalisée |
 | Mesure sur le Chromebook de Quentin | Non réalisée |
@@ -67,7 +68,7 @@ Une branche et une PR portent une capacité vérifiable, ses tests, son contrat 
 | --- | --- | --- |
 | C03a — Liens contextualisés | `codex/c03a-liens-contextualises` | Code, contrat et 27 tests livrés ; types F00 seulement |
 | C02a — Adresses et interfaces | `codex/c02a-adresses-interfaces` | Code, contrat et 32 tests livrés ; types F00 seulement |
-| C02b — Nomenclature statique | `codex/c02b-nomenclature-statique` | Chantier indépendant, non inclus dans C03a |
+| C02b — Nomenclature statique | `codex/c02b-nomenclature-statique` | Code, contrat et 30 tests livrés ; types F00 seulement |
 
 **C02 et C03 sont parallélisables.** Leurs sous-tranches sont des livraisons distinctes : le lien statique de C03a n’attend pas C03b ; l’adresse de C02a n’attend pas la construction. Une projection de lecture F16.1 peut accompagner ces preuves, mais aucune interface graphique n’est requise pour les utiliser. C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
 

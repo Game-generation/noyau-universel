@@ -1,0 +1,1544 @@
+{
+  "schema": "noyau.c02b_vectors",
+  "version": 1,
+  "cases": [
+    {
+      "name": "two-views-one-instance",
+      "manual_derivation": "Union {frame, panel, support}: 1 + 2 + 500/1000 = 7/2 kg.",
+      "catalogue": {
+        "schema": "noyau.nomenclature",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "views-proof"
+        },
+        "properties": [
+          {
+            "schema": "noyau.additive_property",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "mass"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "mass-dimension"
+            },
+            "definition_version": "1",
+            "allow_negative": false
+          }
+        ],
+        "components": [
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "frame"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [
+              {
+                "schema": "noyau.component_contribution",
+                "version": 1,
+                "property_id": {
+                  "namespace": "c02b-vector",
+                  "value": "mass"
+                },
+                "quantity": {
+                  "schema": "noyau.quantity",
+                  "version": 1,
+                  "value": {
+                    "numerator": "1",
+                    "denominator": "1"
+                  },
+                  "unit": {
+                    "schema": "noyau.unit",
+                    "version": 1,
+                    "id": {
+                      "namespace": "c02b-vector",
+                      "value": "kg"
+                    },
+                    "dimension": {
+                      "namespace": "c02b-vector",
+                      "value": "mass-dimension"
+                    },
+                    "scale": {
+                      "numerator": "1",
+                      "denominator": "1"
+                    }
+                  }
+                }
+              }
+            ],
+            "children": [
+              {
+                "namespace": "c02b-vector",
+                "value": "support"
+              },
+              {
+                "namespace": "c02b-vector",
+                "value": "panel"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "panel"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [
+              {
+                "schema": "noyau.component_contribution",
+                "version": 1,
+                "property_id": {
+                  "namespace": "c02b-vector",
+                  "value": "mass"
+                },
+                "quantity": {
+                  "schema": "noyau.quantity",
+                  "version": 1,
+                  "value": {
+                    "numerator": "2",
+                    "denominator": "1"
+                  },
+                  "unit": {
+                    "schema": "noyau.unit",
+                    "version": 1,
+                    "id": {
+                      "namespace": "c02b-vector",
+                      "value": "kg"
+                    },
+                    "dimension": {
+                      "namespace": "c02b-vector",
+                      "value": "mass-dimension"
+                    },
+                    "scale": {
+                      "numerator": "1",
+                      "denominator": "1"
+                    }
+                  }
+                }
+              }
+            ],
+            "children": []
+          },
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "support"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [
+              {
+                "schema": "noyau.component_contribution",
+                "version": 1,
+                "property_id": {
+                  "namespace": "c02b-vector",
+                  "value": "mass"
+                },
+                "quantity": {
+                  "schema": "noyau.quantity",
+                  "version": 1,
+                  "value": {
+                    "numerator": "500",
+                    "denominator": "1"
+                  },
+                  "unit": {
+                    "schema": "noyau.unit",
+                    "version": 1,
+                    "id": {
+                      "namespace": "c02b-vector",
+                      "value": "g"
+                    },
+                    "dimension": {
+                      "namespace": "c02b-vector",
+                      "value": "mass-dimension"
+                    },
+                    "scale": {
+                      "numerator": "1",
+                      "denominator": "1000"
+                    }
+                  }
+                }
+              }
+            ],
+            "children": []
+          }
+        ],
+        "views": [
+          {
+            "schema": "noyau.component_view",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "front"
+            },
+            "component_id": {
+              "namespace": "c02b-vector",
+              "value": "panel"
+            }
+          },
+          {
+            "schema": "noyau.component_view",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "back"
+            },
+            "component_id": {
+              "namespace": "c02b-vector",
+              "value": "panel"
+            }
+          }
+        ]
+      },
+      "roots": [
+        {
+          "namespace": "c02b-vector",
+          "value": "panel"
+        },
+        {
+          "namespace": "c02b-vector",
+          "value": "panel"
+        },
+        {
+          "namespace": "c02b-vector",
+          "value": "frame"
+        },
+        {
+          "namespace": "c02b-vector",
+          "value": "frame"
+        }
+      ],
+      "property_id": {
+        "namespace": "c02b-vector",
+        "value": "mass"
+      },
+      "output_unit": {
+        "schema": "noyau.unit",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "kg"
+        },
+        "dimension": {
+          "namespace": "c02b-vector",
+          "value": "mass-dimension"
+        },
+        "scale": {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      },
+      "expected": {
+        "known_total": {
+          "schema": "noyau.quantity",
+          "version": 1,
+          "value": {
+            "numerator": "7",
+            "denominator": "2"
+          },
+          "unit": {
+            "schema": "noyau.unit",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "kg"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "mass-dimension"
+            },
+            "scale": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          }
+        },
+        "total": {
+          "schema": "noyau.quantity",
+          "version": 1,
+          "value": {
+            "numerator": "7",
+            "denominator": "2"
+          },
+          "unit": {
+            "schema": "noyau.unit",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "kg"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "mass-dimension"
+            },
+            "scale": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          }
+        },
+        "complete": true,
+        "roots": [
+          {
+            "namespace": "c02b-vector",
+            "value": "frame"
+          },
+          {
+            "namespace": "c02b-vector",
+            "value": "panel"
+          }
+        ],
+        "component_ids": [
+          {
+            "namespace": "c02b-vector",
+            "value": "frame"
+          },
+          {
+            "namespace": "c02b-vector",
+            "value": "panel"
+          },
+          {
+            "namespace": "c02b-vector",
+            "value": "support"
+          }
+        ],
+        "missing_ids": []
+      }
+    },
+    {
+      "name": "missing-is-not-zero",
+      "manual_derivation": "Known sum 0 + 2 = 2 kg; group and unknown omit their own mass, so total is null.",
+      "catalogue": {
+        "schema": "noyau.nomenclature",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "partial-proof"
+        },
+        "properties": [
+          {
+            "schema": "noyau.additive_property",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "mass"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "mass-dimension"
+            },
+            "definition_version": "1",
+            "allow_negative": false
+          }
+        ],
+        "components": [
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "group"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [],
+            "children": [
+              {
+                "namespace": "c02b-vector",
+                "value": "unknown"
+              },
+              {
+                "namespace": "c02b-vector",
+                "value": "zero"
+              },
+              {
+                "namespace": "c02b-vector",
+                "value": "known"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "unknown"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [],
+            "children": []
+          },
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "zero"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [
+              {
+                "schema": "noyau.component_contribution",
+                "version": 1,
+                "property_id": {
+                  "namespace": "c02b-vector",
+                  "value": "mass"
+                },
+                "quantity": {
+                  "schema": "noyau.quantity",
+                  "version": 1,
+                  "value": {
+                    "numerator": "0",
+                    "denominator": "1"
+                  },
+                  "unit": {
+                    "schema": "noyau.unit",
+                    "version": 1,
+                    "id": {
+                      "namespace": "c02b-vector",
+                      "value": "kg"
+                    },
+                    "dimension": {
+                      "namespace": "c02b-vector",
+                      "value": "mass-dimension"
+                    },
+                    "scale": {
+                      "numerator": "1",
+                      "denominator": "1"
+                    }
+                  }
+                }
+              }
+            ],
+            "children": []
+          },
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "known"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [
+              {
+                "schema": "noyau.component_contribution",
+                "version": 1,
+                "property_id": {
+                  "namespace": "c02b-vector",
+                  "value": "mass"
+                },
+                "quantity": {
+                  "schema": "noyau.quantity",
+                  "version": 1,
+                  "value": {
+                    "numerator": "2",
+                    "denominator": "1"
+                  },
+                  "unit": {
+                    "schema": "noyau.unit",
+                    "version": 1,
+                    "id": {
+                      "namespace": "c02b-vector",
+                      "value": "kg"
+                    },
+                    "dimension": {
+                      "namespace": "c02b-vector",
+                      "value": "mass-dimension"
+                    },
+                    "scale": {
+                      "numerator": "1",
+                      "denominator": "1"
+                    }
+                  }
+                }
+              }
+            ],
+            "children": []
+          }
+        ],
+        "views": []
+      },
+      "roots": [
+        {
+          "namespace": "c02b-vector",
+          "value": "group"
+        }
+      ],
+      "property_id": {
+        "namespace": "c02b-vector",
+        "value": "mass"
+      },
+      "output_unit": {
+        "schema": "noyau.unit",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "kg"
+        },
+        "dimension": {
+          "namespace": "c02b-vector",
+          "value": "mass-dimension"
+        },
+        "scale": {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      },
+      "expected": {
+        "known_total": {
+          "schema": "noyau.quantity",
+          "version": 1,
+          "value": {
+            "numerator": "2",
+            "denominator": "1"
+          },
+          "unit": {
+            "schema": "noyau.unit",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "kg"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "mass-dimension"
+            },
+            "scale": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          }
+        },
+        "total": null,
+        "complete": false,
+        "roots": [
+          {
+            "namespace": "c02b-vector",
+            "value": "group"
+          }
+        ],
+        "component_ids": [
+          {
+            "namespace": "c02b-vector",
+            "value": "group"
+          },
+          {
+            "namespace": "c02b-vector",
+            "value": "known"
+          },
+          {
+            "namespace": "c02b-vector",
+            "value": "unknown"
+          },
+          {
+            "namespace": "c02b-vector",
+            "value": "zero"
+          }
+        ],
+        "missing_ids": [
+          {
+            "namespace": "c02b-vector",
+            "value": "group"
+          },
+          {
+            "namespace": "c02b-vector",
+            "value": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "name": "exact-intermediate-cancellation",
+      "manual_derivation": "2 * 9223372036854775807 - 9223372036854775807 = 9223372036854775807 u; only the final rational is bounded.",
+      "catalogue": {
+        "schema": "noyau.nomenclature",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "cancellation-proof"
+        },
+        "properties": [
+          {
+            "schema": "noyau.additive_property",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "signed-amount"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "declared-dimension"
+            },
+            "definition_version": "1",
+            "allow_negative": true
+          }
+        ],
+        "components": [
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "a"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [
+              {
+                "schema": "noyau.component_contribution",
+                "version": 1,
+                "property_id": {
+                  "namespace": "c02b-vector",
+                  "value": "signed-amount"
+                },
+                "quantity": {
+                  "schema": "noyau.quantity",
+                  "version": 1,
+                  "value": {
+                    "numerator": "9223372036854775807",
+                    "denominator": "1"
+                  },
+                  "unit": {
+                    "schema": "noyau.unit",
+                    "version": 1,
+                    "id": {
+                      "namespace": "c02b-vector",
+                      "value": "double-u"
+                    },
+                    "dimension": {
+                      "namespace": "c02b-vector",
+                      "value": "declared-dimension"
+                    },
+                    "scale": {
+                      "numerator": "2",
+                      "denominator": "1"
+                    }
+                  }
+                }
+              }
+            ],
+            "children": []
+          },
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "b"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [
+              {
+                "schema": "noyau.component_contribution",
+                "version": 1,
+                "property_id": {
+                  "namespace": "c02b-vector",
+                  "value": "signed-amount"
+                },
+                "quantity": {
+                  "schema": "noyau.quantity",
+                  "version": 1,
+                  "value": {
+                    "numerator": "-9223372036854775807",
+                    "denominator": "1"
+                  },
+                  "unit": {
+                    "schema": "noyau.unit",
+                    "version": 1,
+                    "id": {
+                      "namespace": "c02b-vector",
+                      "value": "u"
+                    },
+                    "dimension": {
+                      "namespace": "c02b-vector",
+                      "value": "declared-dimension"
+                    },
+                    "scale": {
+                      "numerator": "1",
+                      "denominator": "1"
+                    }
+                  }
+                }
+              }
+            ],
+            "children": []
+          }
+        ],
+        "views": []
+      },
+      "roots": [
+        {
+          "namespace": "c02b-vector",
+          "value": "a"
+        },
+        {
+          "namespace": "c02b-vector",
+          "value": "b"
+        }
+      ],
+      "property_id": {
+        "namespace": "c02b-vector",
+        "value": "signed-amount"
+      },
+      "output_unit": {
+        "schema": "noyau.unit",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "u"
+        },
+        "dimension": {
+          "namespace": "c02b-vector",
+          "value": "declared-dimension"
+        },
+        "scale": {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      },
+      "expected": {
+        "known_total": {
+          "schema": "noyau.quantity",
+          "version": 1,
+          "value": {
+            "numerator": "9223372036854775807",
+            "denominator": "1"
+          },
+          "unit": {
+            "schema": "noyau.unit",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "u"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "declared-dimension"
+            },
+            "scale": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          }
+        },
+        "total": {
+          "schema": "noyau.quantity",
+          "version": 1,
+          "value": {
+            "numerator": "9223372036854775807",
+            "denominator": "1"
+          },
+          "unit": {
+            "schema": "noyau.unit",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "u"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "declared-dimension"
+            },
+            "scale": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          }
+        },
+        "complete": true,
+        "roots": [
+          {
+            "namespace": "c02b-vector",
+            "value": "a"
+          },
+          {
+            "namespace": "c02b-vector",
+            "value": "b"
+          }
+        ],
+        "component_ids": [
+          {
+            "namespace": "c02b-vector",
+            "value": "a"
+          },
+          {
+            "namespace": "c02b-vector",
+            "value": "b"
+          }
+        ],
+        "missing_ids": []
+      }
+    },
+    {
+      "name": "empty-selection",
+      "manual_derivation": "The union of no selected instances has known sum 0 and no missing contribution.",
+      "catalogue": {
+        "schema": "noyau.nomenclature",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "empty-proof"
+        },
+        "properties": [
+          {
+            "schema": "noyau.additive_property",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "mass"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "mass-dimension"
+            },
+            "definition_version": "1",
+            "allow_negative": false
+          }
+        ],
+        "components": [],
+        "views": []
+      },
+      "roots": [],
+      "property_id": {
+        "namespace": "c02b-vector",
+        "value": "mass"
+      },
+      "output_unit": {
+        "schema": "noyau.unit",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "kg"
+        },
+        "dimension": {
+          "namespace": "c02b-vector",
+          "value": "mass-dimension"
+        },
+        "scale": {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      },
+      "expected": {
+        "known_total": {
+          "schema": "noyau.quantity",
+          "version": 1,
+          "value": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "unit": {
+            "schema": "noyau.unit",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "kg"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "mass-dimension"
+            },
+            "scale": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          }
+        },
+        "total": {
+          "schema": "noyau.quantity",
+          "version": 1,
+          "value": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "unit": {
+            "schema": "noyau.unit",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "kg"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "mass-dimension"
+            },
+            "scale": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          }
+        },
+        "complete": true,
+        "roots": [],
+        "component_ids": [],
+        "missing_ids": []
+      }
+    },
+    {
+      "name": "exact-fraction-conversion",
+      "manual_derivation": "(1/2 + 1/3) / (2/3) = 5/4 of the selected output unit.",
+      "catalogue": {
+        "schema": "noyau.nomenclature",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "fraction-proof"
+        },
+        "properties": [
+          {
+            "schema": "noyau.additive_property",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "amount"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "declared-dimension"
+            },
+            "definition_version": "1",
+            "allow_negative": false
+          }
+        ],
+        "components": [
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "a"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [
+              {
+                "schema": "noyau.component_contribution",
+                "version": 1,
+                "property_id": {
+                  "namespace": "c02b-vector",
+                  "value": "amount"
+                },
+                "quantity": {
+                  "schema": "noyau.quantity",
+                  "version": 1,
+                  "value": {
+                    "numerator": "1",
+                    "denominator": "2"
+                  },
+                  "unit": {
+                    "schema": "noyau.unit",
+                    "version": 1,
+                    "id": {
+                      "namespace": "c02b-vector",
+                      "value": "u"
+                    },
+                    "dimension": {
+                      "namespace": "c02b-vector",
+                      "value": "declared-dimension"
+                    },
+                    "scale": {
+                      "numerator": "1",
+                      "denominator": "1"
+                    }
+                  }
+                }
+              }
+            ],
+            "children": []
+          },
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "b"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [
+              {
+                "schema": "noyau.component_contribution",
+                "version": 1,
+                "property_id": {
+                  "namespace": "c02b-vector",
+                  "value": "amount"
+                },
+                "quantity": {
+                  "schema": "noyau.quantity",
+                  "version": 1,
+                  "value": {
+                    "numerator": "1",
+                    "denominator": "3"
+                  },
+                  "unit": {
+                    "schema": "noyau.unit",
+                    "version": 1,
+                    "id": {
+                      "namespace": "c02b-vector",
+                      "value": "u"
+                    },
+                    "dimension": {
+                      "namespace": "c02b-vector",
+                      "value": "declared-dimension"
+                    },
+                    "scale": {
+                      "numerator": "1",
+                      "denominator": "1"
+                    }
+                  }
+                }
+              }
+            ],
+            "children": []
+          }
+        ],
+        "views": []
+      },
+      "roots": [
+        {
+          "namespace": "c02b-vector",
+          "value": "b"
+        },
+        {
+          "namespace": "c02b-vector",
+          "value": "a"
+        }
+      ],
+      "property_id": {
+        "namespace": "c02b-vector",
+        "value": "amount"
+      },
+      "output_unit": {
+        "schema": "noyau.unit",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "two-thirds-u"
+        },
+        "dimension": {
+          "namespace": "c02b-vector",
+          "value": "declared-dimension"
+        },
+        "scale": {
+          "numerator": "2",
+          "denominator": "3"
+        }
+      },
+      "expected": {
+        "known_total": {
+          "schema": "noyau.quantity",
+          "version": 1,
+          "value": {
+            "numerator": "5",
+            "denominator": "4"
+          },
+          "unit": {
+            "schema": "noyau.unit",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "two-thirds-u"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "declared-dimension"
+            },
+            "scale": {
+              "numerator": "2",
+              "denominator": "3"
+            }
+          }
+        },
+        "total": {
+          "schema": "noyau.quantity",
+          "version": 1,
+          "value": {
+            "numerator": "5",
+            "denominator": "4"
+          },
+          "unit": {
+            "schema": "noyau.unit",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "two-thirds-u"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "declared-dimension"
+            },
+            "scale": {
+              "numerator": "2",
+              "denominator": "3"
+            }
+          }
+        },
+        "complete": true,
+        "roots": [
+          {
+            "namespace": "c02b-vector",
+            "value": "a"
+          },
+          {
+            "namespace": "c02b-vector",
+            "value": "b"
+          }
+        ],
+        "component_ids": [
+          {
+            "namespace": "c02b-vector",
+            "value": "a"
+          },
+          {
+            "namespace": "c02b-vector",
+            "value": "b"
+          }
+        ],
+        "missing_ids": []
+      }
+    }
+  ],
+  "rejected_catalogues": [
+    {
+      "name": "two-owners",
+      "catalogue": {
+        "schema": "noyau.nomenclature",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "invalid-ownership"
+        },
+        "properties": [
+          {
+            "schema": "noyau.additive_property",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "mass"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "mass-dimension"
+            },
+            "definition_version": "1",
+            "allow_negative": false
+          }
+        ],
+        "components": [
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "a"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [],
+            "children": [
+              {
+                "namespace": "c02b-vector",
+                "value": "piece"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "b"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [],
+            "children": [
+              {
+                "namespace": "c02b-vector",
+                "value": "piece"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "piece"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [],
+            "children": []
+          }
+        ],
+        "views": []
+      },
+      "error": "multiple_parents"
+    },
+    {
+      "name": "composition-cycle",
+      "catalogue": {
+        "schema": "noyau.nomenclature",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "invalid-cycle"
+        },
+        "properties": [
+          {
+            "schema": "noyau.additive_property",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "mass"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "mass-dimension"
+            },
+            "definition_version": "1",
+            "allow_negative": false
+          }
+        ],
+        "components": [
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "a"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [],
+            "children": [
+              {
+                "namespace": "c02b-vector",
+                "value": "b"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "b"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [],
+            "children": [
+              {
+                "namespace": "c02b-vector",
+                "value": "a"
+              }
+            ]
+          }
+        ],
+        "views": []
+      },
+      "error": "composition_cycle"
+    },
+    {
+      "name": "conflicting-unit-definitions",
+      "catalogue": {
+        "schema": "noyau.nomenclature",
+        "version": 1,
+        "id": {
+          "namespace": "c02b-vector",
+          "value": "invalid-unit"
+        },
+        "properties": [
+          {
+            "schema": "noyau.additive_property",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "mass"
+            },
+            "dimension": {
+              "namespace": "c02b-vector",
+              "value": "mass-dimension"
+            },
+            "definition_version": "1",
+            "allow_negative": false
+          }
+        ],
+        "components": [
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "a"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [
+              {
+                "schema": "noyau.component_contribution",
+                "version": 1,
+                "property_id": {
+                  "namespace": "c02b-vector",
+                  "value": "mass"
+                },
+                "quantity": {
+                  "schema": "noyau.quantity",
+                  "version": 1,
+                  "value": {
+                    "numerator": "1",
+                    "denominator": "1"
+                  },
+                  "unit": {
+                    "schema": "noyau.unit",
+                    "version": 1,
+                    "id": {
+                      "namespace": "c02b-vector",
+                      "value": "kg"
+                    },
+                    "dimension": {
+                      "namespace": "c02b-vector",
+                      "value": "mass-dimension"
+                    },
+                    "scale": {
+                      "numerator": "1",
+                      "denominator": "1"
+                    }
+                  }
+                }
+              }
+            ],
+            "children": []
+          },
+          {
+            "schema": "noyau.component",
+            "version": 1,
+            "id": {
+              "namespace": "c02b-vector",
+              "value": "b"
+            },
+            "origin": {
+              "kind": "initial",
+              "source": {
+                "namespace": "c02b-vector",
+                "value": "fixture-author"
+              },
+              "cause": {
+                "namespace": "c02b-vector",
+                "value": "declared-configuration"
+              }
+            },
+            "own_contributions": [
+              {
+                "schema": "noyau.component_contribution",
+                "version": 1,
+                "property_id": {
+                  "namespace": "c02b-vector",
+                  "value": "mass"
+                },
+                "quantity": {
+                  "schema": "noyau.quantity",
+                  "version": 1,
+                  "value": {
+                    "numerator": "1",
+                    "denominator": "1"
+                  },
+                  "unit": {
+                    "schema": "noyau.unit",
+                    "version": 1,
+                    "id": {
+                      "namespace": "c02b-vector",
+                      "value": "kg"
+                    },
+                    "dimension": {
+                      "namespace": "c02b-vector",
+                      "value": "mass-dimension"
+                    },
+                    "scale": {
+                      "numerator": "2",
+                      "denominator": "1"
+                    }
+                  }
+                }
+              }
+            ],
+            "children": []
+          }
+        ],
+        "views": []
+      },
+      "error": "unit_conflict"
+    }
+  ]
+}
