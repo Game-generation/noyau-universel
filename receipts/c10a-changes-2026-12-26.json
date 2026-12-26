@@ -1,0 +1,97 @@
+{
+  "increment": "C10a",
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "instance_count": 1000,
+  "grid_step_metres": 0.5,
+  "canvas_kind": "counting adapter, no native display or GPU",
+  "timing_benchmark": false,
+  "chromebook_measured": false,
+  "events": {
+    "initial": {
+      "projected_instances": 1000,
+      "polygons": 3000,
+      "created": 3000,
+      "updated": 0,
+      "deleted": 0,
+      "reordered": 3000,
+      "draw_calls": 6001
+    },
+    "unchanged": {
+      "projected_instances": 0,
+      "polygons": 3000,
+      "created": 0,
+      "updated": 0,
+      "deleted": 0,
+      "reordered": 0,
+      "draw_calls": 0
+    },
+    "move_one": {
+      "projected_instances": 1,
+      "polygons": 3000,
+      "created": 0,
+      "updated": 3,
+      "deleted": 0,
+      "reordered": 0,
+      "draw_calls": 3
+    },
+    "select_only": {
+      "projected_instances": 0,
+      "polygons": 3000,
+      "created": 0,
+      "updated": 3,
+      "deleted": 0,
+      "reordered": 0,
+      "draw_calls": 3
+    },
+    "replace_shared_definition": {
+      "projected_instances": 500,
+      "polygons": 3000,
+      "created": 0,
+      "updated": 1500,
+      "deleted": 0,
+      "reordered": 0,
+      "draw_calls": 1500
+    },
+    "move_camera": {
+      "projected_instances": 1000,
+      "polygons": 3000,
+      "created": 0,
+      "updated": 3000,
+      "deleted": 0,
+      "reordered": 0,
+      "draw_calls": 3000
+    },
+    "unchanged_again": {
+      "projected_instances": 0,
+      "polygons": 3000,
+      "created": 0,
+      "updated": 0,
+      "deleted": 0,
+      "reordered": 0,
+      "draw_calls": 0
+    }
+  },
+  "other_measurements_reused_after_local_move": 999,
+  "whole_object": {
+    "instances": 1,
+    "boxes": 1,
+    "size": [
+      6.0,
+      3.0,
+      2.0
+    ],
+    "bounding_volume": 36.0,
+    "footprint": [
+      0,
+      0,
+      12,
+      6
+    ],
+    "cell_count": 72
+  },
+  "limits": [
+    "changed scenes may scan references and sort cached faces",
+    "bounding volume is not material volume or mass"
+  ]
+}

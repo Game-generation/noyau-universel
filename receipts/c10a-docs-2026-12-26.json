@@ -1,0 +1,60 @@
+{
+  "examples": [
+    {
+      "document": "docs/C01A_FONDATIONS.md",
+      "example": 1,
+      "exit_code": 0
+    },
+    {
+      "document": "docs/C01A_FONDATIONS.md",
+      "example": 2,
+      "exit_code": 0
+    },
+    {
+      "document": "docs/C01B_COMMANDES.md",
+      "example": 1,
+      "exit_code": 0
+    },
+    {
+      "document": "docs/C01C_LIVRAISON_ET_REPRISE.md",
+      "example": 1,
+      "exit_code": 0
+    },
+    {
+      "document": "docs/C01D_CORRECTIONS_ET_INSPECTION.md",
+      "example": 1,
+      "exit_code": 0
+    },
+    {
+      "document": "docs/C02A_ADRESSES_ET_INTERFACES.md",
+      "example": 1,
+      "exit_code": 0
+    },
+    {
+      "document": "docs/C02A_ADRESSES_ET_INTERFACES.md",
+      "example": 2,
+      "exit_code": 0
+    },
+    {
+      "document": "docs/C02A_ADRESSES_ET_INTERFACES.md",
+      "example": 3,
+      "exit_code": 0
+    },
+    {
+      "document": "docs/C02B_NOMENCLATURE_STATIQUE.md",
+      "example": 1,
+      "exit_code": 0
+    },
+    {
+      "document": "docs/C03A_LIENS_CONTEXTUALISES.md",
+      "example": 1,
+      "exit_code": 0
+    },
+    {
+      "document": "docs/C10A_BRIQUES_GRAPHIQUES.md",
+      "example": 1,
+      "exit_code": 0
+    }
+  ],
+  "broken_local_links_or_examples": []
+}

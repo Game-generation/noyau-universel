@@ -75,6 +75,8 @@ Le [contrôle différentiel C01e](../tests/test_c01e_differential.py) compare le
 
 Le [banc comparatif C01e](../benchmarks/c01e_comparison.py) mesure séparément les cycles et les lectures, avec temps, comptes d’appels et allocations dans des passes distinctes. Le [relevé](../receipts/c01e-comparison-2026-12-26.json) porte sur les historiques 0, 8, 32 et 128 avec une seule commande active. Les caches suppriment la reconversion du contenu historique au profil constant mais augmentent la mémoire retenue. Le [rapport](C01E_EXECUTION_ET_BUDGETS.md) donne ce compromis, les coûts résiduels et les limites de la mesure. Aucun seuil chronométrique n’est imposé par la CI.
 
+Le [relevé C10a](../receipts/c10a-changes-2026-12-26.json) et son [script](../benchmarks/c10a_changes.py) comptent les invalidations sur 1 000 instances : aucune reprojection ni dessin au repos ; une seule instance reprojetée après un déplacement local. Un adaptateur de comptage observe les appels de dessin. Ce résultat ne mesure ni la cadence de Tk ni le Chromebook. La recette native séparée ouvre réellement une fenêtre Tk sous Xvfb dans le job `graphics-native`, sans exiger d’accélération 3D.
+
 ## 7. Preuves et intégration à l’outillage
 
 Chaque livraison conserve la version du code, les paramètres, entrées, graines/états pertinents, environnement, commandes réellement exécutées, résultats et limites. Les rapports distinguent proposé, exécuté, réussi, échoué et non testé. Les preuves historiques du Vaisseau et du Germe restent des preuves de ces instantanés ; elles ne certifient pas le nouveau noyau.

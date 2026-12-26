@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="660" viewBox="0 0 1050 660">
+<title>Briques graphiques — profil C10a</title>
+<desc>Projection de lecture ; aucune simulation ni subdivision en cellules.</desc>
+<rect width="100%" height="100%" fill="#17212b"/>
+<polygon data-instance="support" points="435,122 867,338 531,506 99,290" fill="#405768" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="bloc-entier" points="435,74 723,218 579,290 291,146" fill="#78aeb9" stroke="#f3bd5a" stroke-width="2"/>
+<polygon data-instance="conduit" points="267,270 459,366 455,368 263,272" fill="#57b9c9" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="conduit" points="263,276 455,372 455,368 263,272" fill="#4b9fad" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="bloc-entier" points="291,242 579,386 579,290 291,146" fill="#67969f" stroke="#f3bd5a" stroke-width="2"/>
+<polygon data-instance="cable" points="243,287 435,383 434,383 242,287" fill="#e8b65b" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="cable" points="242,289 434,385 434,383 242,287" fill="#c89d4e" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="bloc-entier" points="723,314 579,386 579,290 723,218" fill="#567d85" stroke="#f3bd5a" stroke-width="2"/>
+<polygon data-instance="conduit" points="459,370 455,372 455,368 459,366" fill="#3f8591" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="petit-bloc" points="339,338 363,350 339,362 315,350" fill="#94a9bb" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="petit-bloc" points="363,374 339,386 339,362 363,350" fill="#6b7a87" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="petit-bloc" points="315,374 339,386 339,362 315,350" fill="#7f91a1" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="cable" points="435,384 434,385 434,383 435,383" fill="#a78342" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="panneau" points="723,362 675,386 675,314 723,290" fill="#8c918d" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="support" points="99,292 531,508 531,506 99,290" fill="#374b59" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="panneau" points="671,384 675,386 675,314 671,312" fill="#a7ada9" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="panneau" points="719,288 723,290 675,314 671,312" fill="#c2c9c4" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="support" points="867,340 531,508 531,506 867,338" fill="#2e3f4b" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="repere" points="445,415 435,420 435,381 445,376" fill="#a16454" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="repere" points="425,415 435,420 435,381 425,376" fill="#c07865" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="repere" points="435,372 445,376 435,381 425,376" fill="#df8b75" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="ouverture" points="561,425 555,428 555,332 561,329" fill="#8c918d" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="ouverture" points="549,425 555,428 555,332 549,329" fill="#a7ada9" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="ouverture" points="603,446 597,449 597,353 603,350" fill="#8c918d" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="ouverture" points="591,446 597,449 597,353 591,350" fill="#a7ada9" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="ouverture" points="555,326 561,329 555,332 549,329" fill="#c2c9c4" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="ouverture" points="561,329 597,347 591,350 555,332" fill="#c2c9c4" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="ouverture" points="555,338 591,356 591,350 555,332" fill="#a7ada9" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="ouverture" points="597,353 591,356 591,350 597,347" fill="#8c918d" stroke="#14212b" stroke-width="1"/>
+<polygon data-instance="ouverture" points="597,347 603,350 597,353 591,350" fill="#c2c9c4" stroke="#14212b" stroke-width="1"/>
+</svg>

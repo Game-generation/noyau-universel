@@ -1,0 +1,19 @@
+{
+  "wheel": "noyau_universel-0.1.0a9-py3-none-any.whl",
+  "sha256": "9ea1af3a3b059e5ad9fb30788256b031de3c69930d26dbc59423f86303aae2a5",
+  "size_bytes": 69208,
+  "runtime_dependencies": [],
+  "build_command": "python3 -m pip wheel . --no-deps --no-build-isolation --no-index --wheel-dir dist",
+  "exit_code": 0,
+  "package_version": "0.1.0a9",
+  "loaded_modules": [
+    "noyau",
+    "noyau.graphics",
+    "noyau.graphics_tk",
+    "noyau.graphics_view"
+  ],
+  "tkinter_loaded": false,
+  "isolated": true,
+  "no_site": true,
+  "whole_object_cells": 72
+}

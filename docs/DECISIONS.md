@@ -18,6 +18,10 @@
 | D10 | Développer d'abord les briques généralistes ; introduire progressivement les applications au Vaisseau et à un village médiéval de gestion | Ces projets clients éprouveront l'indépendance au moment approprié ; ils ne déterminent ni les premiers objets, ni l'API du socle, ni les livrables immédiats |
 | D11 | Partager les propriétés et le sens des effets entre domaines, puis spécialiser les capacités et leurs conditions d'emploi | Une même grandeur conserve son sens quel que soit son producteur ; les conditions de production, de transport et de compatibilité restent explicites |
 | D12 | Rendre le dépôt public pour permettre l'exécution des CI | Changement effectué par Quentin le 26 décembre 2026 ; la visibilité ne tranche pas le choix d'une licence |
+| D13 | Une branche par microprojet, puis livraison et fusion des lots vérifiés | Séparer les responsabilités et conserver une reprise concrète de chaque capacité |
+| D14 | Choisir des conventions utilisables pour construire et jouer | La bibliothèque fournit des choix par défaut ; elle ne poursuit pas une exploration ouverte de toutes les possibilités procédurales |
+| D15 | Conserver les définitions et expliciter leurs rôles et leurs liens | Adressage, objet métier, ressource graphique et vue sont distincts ; une maille de 0,5 m ne subdivise pas obligatoirement un grand objet |
+| D16 | Les outils calculent les valeurs dérivées et réutilisent ce qui reste valide | Calcul à la création ou au changement des entrées ; pas de simulation systématique de chaque partie à chaque image |
 
 D01/D03/D04/D07/D08 proviennent de la demande du 26 décembre 2026 dans ce projet. D02/D05/D06 reprennent aussi les échanges précédents et la ratification enregistrée dans [35m, §13.2–13.3](https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2).
 
@@ -125,3 +129,16 @@ La version `0.1.0a5` sépare l’exécution de la reconstruction de sauvegarde. 
 Le choix répond au coût de reconversion mesuré, sans modifier les plafonds, la rétention ni les schémas v1. Il consomme davantage de mémoire retenue pour réduire le travail CPU et les reconstructions temporaires. Copies de références, parcours et tris subsistent ; aucun temps constant global ni débit Chromebook n’est annoncé. Les données dérivées ne sont pas sérialisées et ne constituent pas une nouvelle API publique.
 
 La référence C01d est figée uniquement dans les tests. Les 194 tests et le banc CPU/mémoire sont décrits dans [C01e](C01E_EXECUTION_ET_BUDGETS.md). C02a et C03a restent les prochaines preuves autonomes ; elles ne sont pas obligées d’employer un propriétaire de commande ou un ordonnanceur.
+
+
+## Convention graphique et calculs selon les changements — C10a
+
+D14–D16 reprennent la correction de Quentin du 26 décembre 2026 après C02a/C02b/C03a. Les définitions existantes restent disponibles. La priorité devient une convention graphique munie d’un catalogue et d’outils concrets, avant une nouvelle extension abstraite.
+
+Le choix d’implémentation est un profil en mètres, X/Y au sol et Z vertical, placement assisté sur 0,5 m, quarts de tour pour la construction, vue orthographique oblique et dessin CPU natif. Ces choix sont des valeurs par défaut remplaçables. Les flottants finis et l’arrondi aux pixels sont admis pour la présentation ; les contrats exacts de quantité, d’identité ou de reprise ne sont pas affaiblis.
+
+Une brique de 6 × 3 × 2 m peut rester une seule instance et un seul volume graphique. Son emprise de 72 cellules est une plage calculée, sans création de 72 objets. Les 36 m³ indiqués sont un volume d’encombrement ; matière, vide et masse demandent leurs propres données. Une brique graphique n’invente pas ces propriétés métier.
+
+C10a réutilise les géométries et projections jusqu’à modification de leurs entrées. L’absence de changement supprime le recalcul et le dessin ; la caméra invalide les projections de sa vue. C02b conserve son calcul pur de bilan à la demande : un cache métier incrémental général n’est pas livré par cette optimisation graphique. Un mécanisme actif dont l’état évolue continue à être calculé aux échéances nécessaires.
+
+Le [contrat C10a](C10A_BRIQUES_GRAPHIQUES.md) et le [plan](PLAN_AVANCEMENT.md) deviennent les références de ce choix. Le critère de passage est une utilisation concrète du catalogue et des outils, avec vérification des calculs et du coût, pas l’égalité de toutes les images entre plateformes.

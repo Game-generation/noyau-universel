@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : socle C01a–e et trois briques autonomes C02a, C02b, C03a.** Le cadrage couvre 18 familles. Les fondations temporelles et de commande sont rejointes par les adresses et repères statiques, les nomenclatures et bilans d’assemblages, puis les liens contextualisés. Chacune de ces trois briques utilise seulement les contrats communs F00. Les 283 tests couvrent leurs invariants et conservent la comparaison à C01d figé. L’API Python `0.1.0a8` reste révisable. Les mesures CPU et mémoire de C01e concernent l’hôte x86-64 ; le Chromebook reste à mesurer. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue chaque tranche livrée des capacités encore proposées.
+**État au 26 décembre 2026 : une convention graphique utilisable, avec les fondations conservées.** Le profil C10a ajoute un catalogue de briques, des instances plaçables, leurs dimensions et emprises calculées, une vue oblique CPU et un atelier natif de manipulation. La grille de 0,5 m ne découpe pas automatiquement un grand objet ; les calculs dérivés et le dessin sont réutilisés tant que leurs entrées restent valides. C01a–e, C02a, C02b et C03a gardent leurs rôles autonomes. L’API Python `0.1.0a9` reste expérimentale et la performance sur Chromebook reste à mesurer. La [convention graphique](docs/C10A_BRIQUES_GRAPHIQUES.md) donne les choix par défaut ; le [plan](docs/PLAN_AVANCEMENT.md) distingue les capacités disponibles et futures.
 
 ## Finalité
 
@@ -28,10 +28,35 @@ Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une c
 - **Coût borné et mesurable.** Structures parcimonieuses, échéances, zones actives, calculs par lots et limites déclarées précèdent les optimisations matérielles.
 - **Portabilité par contrats.** Les données, unités, erreurs et profils de reproductibilité sont spécifiés indépendamment des classes Python ou Nim.
 
+## Utiliser les briques graphiques
+
+Depuis le dépôt, avec Python 3.12 ou ultérieur et Tk disponible pour la fenêtre :
+
+```bash
+python3 -m noyau.graphics_tk
+```
+
+L’atelier permet de créer une boîte à ses dimensions, choisir une brique, la placer, la sélectionner, la déplacer, la tourner et la retirer. Il affiche les dimensions, le volume d’encombrement et l’emprise calculée. Un volume de **6 × 3 × 2 m reste une seule instance** : ses 72 cellules d’emprise ne sont pas 72 objets à simuler. Les représentations sont génériques ; leurs propriétés métier et leurs règles appartiennent à l’application.
+
+La vue utilise des formes conservées et se met à jour sur modification. Elle ne contient pas une boucle qui redessine en permanence une scène immobile. Caméra, zoom et coupe restent des paramètres de présentation.
+
+Un export sans fenêtre est également disponible :
+
+```bash
+python3 -m noyau.graphics_tk --svg scene.svg
+```
+
+![Vue CPU du catalogue générique : grand bloc unique et formes fines](docs/assets/c10a-apercu.png)
+
+*Aperçu produit par le plan de dessin fourni, également exportable en [SVG](docs/assets/c10a-apercu.svg) ; ce n’est pas une capture de la fenêtre native.*
+
+Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et la correspondance entre **définition graphique**, **instance affichée**, **adressage spatial** et **objet métier**. La [méthode d’intégration](docs/INTEGRATION_PROGRESSIVE.md) explique comment brancher ensuite les règles du jeu.
+
 ## Lire les documents
 
 | Besoin | Document |
 | --- | --- |
+| Prendre une brique graphique, la placer et la manipuler | [C10a : convention et outils graphiques](docs/C10A_BRIQUES_GRAPHIQUES.md) |
 | Comprendre toutes les familles et leurs sous-familles | [Arbre des familles](docs/ARBRE_DES_FAMILLES.md) |
 | Comprendre ce qu’est une brique et comment elle expose ses services | [Architecture et contrats](docs/ARCHITECTURE_ET_CONTRATS.md) |
 | Utiliser les premières fondations et connaître leurs limites exactes | [API C01a](docs/C01A_FONDATIONS.md) |
@@ -63,7 +88,7 @@ Depuis la racine du dépôt, avec **Python 3.12 ou ultérieur**, les tests s’e
 python3 -m unittest discover -s tests -v
 ```
 
-Les modules s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal`, `noyau.codec`, `noyau.commands`, `noyau.delivery`, `noyau.spatial`, `noyau.assemblies` et `noyau.relations`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md), [C01b](docs/C01B_COMMANDES.md) et [C01c](docs/C01C_LIVRAISON_ET_REPRISE.md).
+Les fondations s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal`, `noyau.codec`, `noyau.commands`, `noyau.delivery`, `noyau.spatial`, `noyau.assemblies` et `noyau.relations`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md), [C01b](docs/C01B_COMMANDES.md) et [C01c](docs/C01C_LIVRAISON_ET_REPRISE.md).
 
 La file temporelle prépare et confirme des **livraisons d’échéances**. Elle n’exécute aucun callback et ne garantit pas encore l’engagement atomique d’effets chez plusieurs propriétaires. Cette frontière évite de confondre une date distribuée avec une action réellement accomplie.
 
@@ -103,7 +128,7 @@ Les familles sont des frontières de responsabilité, pas une obligation de cré
 | F13 | [Génération et construction procédurale](docs/families/F13-generation.md) | Règle ou opérateur produisant un candidat sous contraintes |
 | F14 | [Échelles et niveaux de résolution](docs/families/F14-resolution.md) | Unité de représentation avec contrat de conservation et de perte |
 | F15 | [Persistance et évolution des formats](docs/families/F15-persistance.md) | Enregistrement versionné ou frontière de reprise cohérente |
-| F16 | [Présentation et adaptateurs](docs/families/F16-presentation.md) | Projection de lecture ou traduction d’une commande |
+| F16 | [Présentation et adaptateurs](docs/families/F16-presentation.md) | Définition graphique, instance ou vue ; projection de lecture et commande selon l’usage |
 | F17 | [Validation et observabilité](docs/families/F17-validation.md) | Assertion, cas de conformité, mesure ou trace causale |
 
 Chaque fiche détaille le minimum nécessaire, les extensions optionnelles, les interactions internes et externes, les coûts, les limites et les lots de développement. « Plus fine » signifie *plus petite unité pertinente pour le contrat*, jamais atome universel de toute simulation.
@@ -118,7 +143,7 @@ Une relation n’exige ni coordonnées ni masse. Un objet inerte n’exige ni ci
 
 ### Des granularités différentes, des échanges cohérents
 
-Le **pas de grille de 0,5 m** est le premier profil spatial à essayer, avec 1 m comme comparaison. Les objets et conduites peuvent être plus petits et occuper plusieurs cellules. Les caissons de 6 m deviennent des assemblages ou des patrons ; leur définition ne force pas l’allocation de milliers d’objets-cellules.
+Le **pas de grille de 0,5 m** est le placement assisté fourni par défaut dans C10a, tout en restant configurable. Les objets et conduites peuvent être plus petits et occuper plusieurs cellules. Un caisson de 6 m peut rester une instance unique ; une composition détaillée n’est ajoutée que si son usage la demande. Le placement ne force pas l’allocation d’objets-cellules.
 
 Le **quantum logique de 1/120 s** est un profil temporel initial à éprouver, pas une boucle globale ni une précision maximale. Les intégrateurs peuvent employer des sous-pas ; les échanges nécessitant une datation plus fine doivent choisir une horloge compatible. Les décisions sociales, récoltes et travaux se calculent à leurs échéances. Une simulation peut avancer de plusieurs jours sans parcourir tous les tics intermédiaires, lorsqu’elle dispose d’un modèle autorisant cette avance.
 
@@ -128,12 +153,12 @@ L’affichage interpole des états déjà validés. Une baisse de cadence graphi
 
 La première référence utilise **Python 3.12 et sa bibliothèque standard**, pour la lisibilité et les essais locaux. Des boucles coûteuses pourront être portées en Nim ou dans un autre langage après mesure, sans imposer ce langage à toutes les familles. Une interface native par lots et un format d’échange documenté permettront plusieurs implémentations.
 
-L’exécution et les tests n’ont aucune dépendance externe. La construction facultative d’un paquet utilise `setuptools` ; elle reste distincte de l’utilisation depuis le dépôt. NumPy, un solveur, SQLite, Qt/PySide, SDL, SimPy, un moteur graphique ou un standard de cosimulation sont des options à examiner selon les besoins, jamais des obligations globales. Le dépôt a été rendu public par Quentin ; la licence de réutilisation reste à choisir et les droits des éventuels réemplois restent à vérifier.
+Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bibliothèque standard. La fenêtre demande Tk ; sa recette native en CI utilise Xvfb. La construction facultative d’un paquet utilise `setuptools` ; elle reste distincte de l’utilisation depuis le dépôt. NumPy, un solveur, SQLite, Qt/PySide, SDL, SimPy, un moteur graphique ou un standard de cosimulation sont des options à examiner selon les besoins, jamais des obligations globales. Le dépôt a été rendu public par Quentin ; la licence de réutilisation reste à choisir et les droits des éventuels réemplois restent à vérifier.
 
 ## Ordre de réalisation
 
-1. Maintenir les garanties du socle C01a–e ; mesurer les coûts résiduels et le compromis mémoire sur les profils clients, avec comparaison à la référence.
-2. Poursuivre C02a par l’occupation bornée C02c ; composer séparément l’avis différé C03b, avec ses dates et sa reprise explicites. Préserver l’autonomie de C02a, C02b et C03a.
+1. Utiliser et améliorer le profil graphique C10a à partir de manipulations concrètes ; conserver les définitions du socle derrière cette façade et mesurer sur la cible.
+2. Relier ensuite le placement à l’occupation bornée C02c. Développer séparément l’avis différé C03b ; cette capacité ne bloque pas l’usage graphique.
 3. Ajouter gravité/appuis, stocks/transferts et travail interrompable, avec tests d’unités et de conservation.
 4. Relier des familles par des profils explicites : atelier, laboratoire, relations abstraites, société agrégée.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; établir une seconde implémentation d’un contrat réduit.
