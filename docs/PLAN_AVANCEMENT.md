@@ -1,6 +1,6 @@
 # Plan d’avancement et critères de passage
 
-**Version documentaire 0.14 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
+**Version documentaire 0.15 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
 
 ## État présent
 
@@ -22,8 +22,9 @@
 | Interactions et mouvement C02d | Prototype `0.1.0a11` : trajet linéaire, capacités par objet, règle commune et effets préparés ensemble ; [contrat et usage](C02D_INTERACTIONS_ET_MOUVEMENT.md) |
 | Mécanique élémentaire C04a | Prototype `0.1.0a12` : masse, vitesse, forces, impulsions, accélérations uniformes et intégrateur borné ; [contrat et exemples](C04A_MECANIQUE_ELEMENTAIRE.md) |
 | Appui et déplacement mécanique C04b | Prototype `0.1.0a13` : appui plan explicite, segments contrôlés, réaction normale, repos/réveil et adaptateur graphique ; [contrat et exemples](C04B_APPUI_ET_DEPLACEMENT.md) |
-| Moteurs de domaine et API stables | Tranches statiques F02/F03/F10, cinématique/actions C02d, mécanique C04a et appui plan C04b ; contacts généraux, processus durables, autres domaines et API stables restent à développer |
-| Tests de conformité exécutables | Les 498 tests antérieurs sont conservés ; appuis, refus tardifs, repos et publication graphique ajoutés en C04b. Résultats exacts dans le [reçu courant](../receipts/c04b-2026-12-26.json), avec recette native dans le job CI `graphics-native` |
+| Stocks et transferts C05a | Prototype `0.1.0a14` : réserves entières, capacités, transferts ordonnés et conservation par ressource ; [contrat et exemples](C05A_STOCKS_ET_TRANSFERTS.md) |
+| Moteurs de domaine et API stables | Tranches F02/F03/F10, cinématique/actions C02d, mécanique/appui C04 et stocks locaux C05a ; contacts généraux, processus durables, réseaux complets et API stables restent à développer |
+| Tests de conformité exécutables | Les 549 tests antérieurs sont conservés ; transferts, conservation exacte et refus tardifs ajoutés en C05a. Résultats exacts dans le [reçu courant](../receipts/c05a-2026-12-26.json), avec recette native dans le job CI `graphics-native` |
 | Mesures CPU | Banc comparatif C01d/C01e, historique 0/8/32/128 sur hôte Linux x86-64 partagé ; temps, appels et allocations séparés ; aucune qualification ARM64 |
 | Conformité multilangage | Non réalisée |
 | Mesure sur le Chromebook de Quentin | Non réalisée |
@@ -69,6 +70,7 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 | **C04a — Mécanique élémentaire** | Masse, vitesse, forces/impulsions nommées, accélération uniforme explicite, segment par pas numérique borné | Données SI dans un repère déclaré ; bibliothèque standard seule | Accélération selon la masse, inertie, gravité explicite, convergence, valeurs non finies refusées ; aucune pose ou énergie inventée |
 | **C04b — Appui et déplacement mécanique** | Raccord C04a/C02d ; appui plan explicite et publication commune du mouvement | C04a et C02d ; tranche F04.F | Chute puis appui, réveil, trajectoire entière contrôlée, budget commun et refus sans effet partiel ; livré avec adaptateur graphique facultatif |
 | **C04 — Dynamique locale** | Champ, repère, appui et mouvement borné | F04.1–3 et tranche d’appui F04.4, fournisseurs de forme/masse ; tranches C02 utiles comme scène | Corps soutenu, chute libre, poussée et rotation distingués ; domaine et erreur annoncés |
+| **C05a — Stocks et transferts locaux** | Réserves typées, capacités et lot de transferts exacts chez un propriétaire | Unités indivisibles nommées ; bibliothèque standard seule | Conservation par ressource, refus tardif sans effets, bornes exactes, instantanés périmés et partage des contenants inchangés |
 | **C05 — Travail et ressources** | Stock, transfert, travail interrompable et produit | F03, F05.1–3, F06.1–4, protocoles C01 ; réservations et coordination métier à établir dans ce lot | Réservation unique, bilan, interruption, panne et reprise sans création de matière |
 | **C06 — Compositions sociales et vivantes** | Agent simple, groupe/institution, besoin et échange abstrait | Sous-ensembles F07–F12, C03 ; C05 seulement si logistique matérielle active | Société sans carte ; droits distincts des opinions ; effectifs et comptes uniques |
 | **C07 — Génération réalisable** | Patron matériel et patron social validés puis réalisés | F13.1–3, capacités cibles disponibles | Candidat distinct de réalisation ; coût borné ; impossible distinct d’inexploré |
@@ -89,6 +91,7 @@ Une branche et une PR portent une capacité vérifiable, ses tests, son contrat 
 | C02d — Interactions par objet | `codex/c02d-interactions-objets` | Trajet linéaire, profils, règles remplaçables et publication multiobjet préparée |
 | C04a — Mécanique élémentaire | `codex/c04a-mecanique-elementaire` | Calcul autonome en SI, références analytiques, vecteurs et domaine numérique explicite |
 | C04b — Appui et déplacement | `codex/c04b-appui-et-deplacement` | Appui plan, deux segments contrôlés, réaction et publication commune avec la présentation facultative |
+| C05a — Stocks et transferts locaux | `codex/c05a-stocks-et-transferts` | Unités exactes, capacités, conservation et préparation de transferts ordonnés |
 
 **C02 et C03 sont parallélisables.** Leurs sous-tranches sont des livraisons distinctes : le lien statique de C03a n’attend pas C03b ; l’adresse de C02a n’attend pas la construction. Le profil graphique C10a devient une capacité disponible par défaut pour les usages spatiaux. Les autres familles restent utilisables sans interface ; le graphique ne doit pas attendre une horloge ou un moteur relationnel. C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
 
@@ -121,7 +124,7 @@ Les trois premiers critères sont exercés par C01e : références figées, comp
 
 ### Limites des premières preuves spatiales et relationnelles
 
-C02b calcule la composition d’objets déclarés. Il ne fabrique rien et ne prélève aucun stock. Un magasin local peut suivre en réunissant sous une même autorité les emplacements dont le transfert doit être indivisible. Construire, réserver ou transférer entre plusieurs propriétaires exige ensuite une preuve propre d’engagement et de reprise ; deux appels successifs à un propriétaire ne forment pas une transaction commune.
+C02b calcule la composition d’objets déclarés. Il ne fabrique rien et ne prélève aucun stock. C05a fournit le magasin local qui réunit sous une même autorité les emplacements dont le transfert doit être indivisible. Construire, réserver ou transférer entre plusieurs propriétaires exige ensuite une preuve propre d’engagement et de reprise ; deux appels successifs à un propriétaire ne forment pas une transaction commune.
 
 C02d vérifie les rencontres d'une translation et ses effets géométriques explicitement déclarés. L'effort est un score, pas un stock consommé. La pénétration garde les deux identités ; un remplacement exige des substituts, avec provenance, mais ne migre pas les états des autres propriétaires. Rotation continue, dégâts, contenance, cascades, forces, stocks et reprise durable nécessitent leurs preuves propres. L'extension d'un phénomène reprend le protocole de préparation et publication sans imposer une loi universelle.
 
@@ -190,7 +193,7 @@ Les performances sont comparées à une base identifiée, sur une machine identi
 
 **À différer tant qu’aucun besoin concret ne le demande :** serveur distribué, ABI exhaustive, moteur graphique GPU, éditeur universel, portage de toutes les familles, modélisation détaillée de tous les domaines scientifiques.
 
-C01e est vérifié dans son périmètre et traite les reconversions historiques. La prochaine mesure du socle doit couvrir la mémoire, les échéances actives et les contenus du profil client, puis la cible ARM64 ; elle ne bloque pas une fonction autonome sans ordonnanceur. **C02a, C02b et C03a sont disponibles** : adresses et interfaces, nomenclature statique, puis liens contextualisés sans carte. C10a donne la convention graphique, C02c le placement et C02d les interactions par objet sur trajet linéaire. C04a fournit désormais les forces, impulsions et accélérations explicites. C04b raccorde ces résultats au trajet contrôlé et à un appui plan déclaré, avec publication commune de la pose et de la vitesse. Les suites utiles sont les appuis finis avec sortie de bord, les réponses aux obstacles et les réserves explicites alimentant une action. Chaque suite devra fixer sa propre loi, ses invariants et son coût ; rotation, frottement, corps multiples et stocks conservent leurs preuves propres. Les mesures sur cible restent nécessaires. L’avis différé C03b reste une suite autonome ; réservations, contenance, dommages, transformations matérielles et stocks se développent selon leurs contrats propres.
+C01e est vérifié dans son périmètre et traite les reconversions historiques. La prochaine mesure du socle doit couvrir la mémoire, les échéances actives et les contenus du profil client, puis la cible ARM64 ; elle ne bloque pas une fonction autonome sans ordonnanceur. **C02a, C02b et C03a sont disponibles** : adresses et interfaces, nomenclature statique, puis liens contextualisés sans carte. C10a donne la convention graphique, C02c le placement et C02d les interactions par objet sur trajet linéaire. C04a fournit désormais les forces, impulsions et accélérations explicites. C04b raccorde ces résultats au trajet contrôlé et à un appui plan déclaré, avec publication commune de la pose et de la vitesse. Les suites utiles sont les appuis finis avec sortie de bord, les réponses aux obstacles et les réserves explicites alimentant une action. Chaque suite devra fixer sa propre loi, ses invariants et son coût ; rotation, frottement, corps multiples et stocks conservent leurs preuves propres. Les mesures sur cible restent nécessaires. L’avis différé C03b reste une suite autonome ; réservations, contenance, dommages, transformations matérielles et extensions des stocks se développent selon leurs contrats propres.
 
 ## Prochaines capacités délimitées après C04b
 
@@ -198,7 +201,7 @@ C01e est vérifié dans son périmètre et traite les reconversions historiques.
 | --- | --- | --- |
 | Appuis finis | Dessus d’un volume ou surface bornée, sortie de bord et perte d’appui | Ne pas transformer un plan infini en plateforme finie par son seul affichage ; passage de bord testé et nouvelle chute cohérente |
 | Réponse aux obstacles | Arrêt à l’impact, puis éventuel glissement ou rebond selon un modèle nommé | Temps réellement atteint, normale et réponse déclarés ; jamais conserver une vitesse incohérente avec une pose refusée |
-| Ressource locale | Réserve, transfert ou débit confirmé chez un propriétaire unique | Quantité disponible et bilan exact ; aucune force alimentée par une consommation fictive |
+| Ressource locale C05a livrée ; réservation et consommation suivantes | Réserve et transfert local disponibles ; engagements et conversions à développer | Disponibilité et bilan exact ; une consommation ou une force exige son modèle et son engagement commun, pas deux appels indépendants |
 | Information C03b | Fait, émission, réception différée et effet relationnel | Indépendant de la mécanique ; reprise et absence de révélation anticipée |
 | Qualification client | Mesures du petit monde réellement utilisé sur ARM64 | Environnement identifié, temps CPU et mémoire distincts de l’affichage ; portage seulement après mesure |
 

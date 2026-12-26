@@ -235,3 +235,11 @@ Le [profil C04b](C04B_APPUI_ET_DEPLACEMENT.md) fournit cette première compositi
 Un pas accepté ne signifie pas que tous les autres corps ont avancé. Cette API traite un corps avec les autres occupations figées ; un calendrier ou un solveur simultané relève d’une orchestration ultérieure. Le champ et les impulsions sont fournis pour chaque intervalle. Une impulsion livrée deux fois est demandée deux fois : les identités d’événement et la reprise durable restent chez l’hôte.
 
 Le résultat `resting` peut aider l’hôte à interrompre les demandes tant que leurs entrées pertinentes restent inchangées. Ce n’est pas un abonnement automatique aux forces, au plan ou aux mouvements de voisins. La caméra ne participe pas à cette décision. Un objet masqué dans la scène conserve sa mécanique, et une modification de masse reste une déclaration de l’hôte qui nécessite sa propre politique de transfert matériel.
+
+## Raccord disponible : une réserve locale avant les processus consommateurs
+
+[C05a](C05A_STOCKS_ET_TRANSFERTS.md) permet au jeu de déclarer ses réserves et de préparer une répartition sans importer les réseaux ou la mécanique. Il réunit les contenants concernés sous un seul propriétaire de quantité. Un déplacement d’objet physique et un transfert de contenu sont deux actions distinctes : aucune position ni masse de réservoir ne découle du seul registre.
+
+Pour préparer un futur équipement consommateur, le jeu sépare la demande, le stock disponible, le modèle de conversion et l’effet demandé. Le stock C05a ne délivre qu’un transfert conservatif entre contenants compatibles. Il n’autorise pas encore un carburant à devenir poussée ou chaleur. La conversion devra déclarer ses produits, pertes et domaines, puis publier ses bilans avec l’effet accepté.
+
+La composition doit décider d’un engagement commun avant de modifier ses propriétaires. Préparer séparément un transfert et un pas mécanique peut être une étape de ce protocole ; engager l’un puis découvrir le refus de l’autre ne doit pas être présenté comme atomique. Aucune commande externe ni réservation n’est produite par une simple préparation de plan C05a.

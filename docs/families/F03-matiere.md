@@ -1,11 +1,13 @@
 # F03 — Matière, objets, stocks et assemblages
 
-**Statut : tranche statique C02b et profils d'interaction C02d implémentés, API expérimentale ; extensions proposées.** Cette famille fournit des objets configurables et des quantités conservées. Elle ne contient pas un catalogue obligatoire d'équipements, de technologies ou d'époques. Un matériau spécialisé est une configuration justifiée de propriétés et de lois disponibles, pas une nouvelle branche de code portant le nom d'un jeu.
+**Statut : nomenclature C02b, profils d'interaction C02d et stocks locaux C05a implémentés, API expérimentale ; extensions proposées.** Cette famille fournit des objets configurables et des quantités conservées. Elle ne contient pas un catalogue obligatoire d'équipements, de technologies ou d'époques. Un matériau spécialisé est une configuration justifiée de propriétés et de lois disponibles, pas une nouvelle branche de code portant le nom d'un jeu.
 
 [C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) associe aux identités d'occupation des capacités individuelles : effets provoqués et réponses acceptées sont distincts. Les paramètres et résistances ne viennent ni du nom ni de la couleur. Un remplacement exige des substituts fournis et préserve leur provenance, mais ne transfère pas automatiquement les contributions C02b, stocks ou autres propriétés matérielles. Ces propriétaires doivent participer explicitement à une transformation matérielle complète.
 
 
-La [livraison C02b](../C02B_NOMENCLATURE_STATIQUE.md) fournit `noyau.assemblies` : propriétés additives explicites, instances à origine déclarée, composition exclusive et références de vues. Son bilan exact compte chaque pièce sélectionnée une seule fois et conserve les contributions inconnues. Les 30 tests couvrent notamment cycles, unités, imports et limites ; une chaîne de 1 200 composants est parcourue sans récursion. Stocks, fabrication, montage effectif, placement et transformations de composition restent des capacités distinctes à développer.
+La [livraison C02b](../C02B_NOMENCLATURE_STATIQUE.md) fournit `noyau.assemblies` : propriétés additives explicites, instances à origine déclarée, composition exclusive et références de vues. Son bilan exact compte chaque pièce sélectionnée une seule fois et conserve les contributions inconnues. Les 30 tests couvrent notamment cycles, unités, imports et limites ; une chaîne de 1 200 composants est parcourue sans récursion. Les stocks et transferts locaux sont désormais disponibles dans [C05a](../C05A_STOCKS_ET_TRANSFERTS.md). Fabrication, montage effectif et transformations de composition restent des capacités distinctes ; le placement est fourni par C02c.
+
+C05a associe un type de ressource et son unité indivisible à des contenants de capacité explicite. `StockBook` possède leurs quantités exactes ; un transfert ou lot ordonné de transferts conserve les totaux et refuse tout effet partiel. Aucun poids de contenant, volume géométrique, débit, conversion, consommation ou création de matière n’est déduit. Le code est autonome sans F00, horloge ou espace.
 
 ## 1. Rôle et frontières
 
@@ -98,7 +100,7 @@ Les contrats sérialisés n'exposent ni pointeur Python ni représentation inter
 
 **Première preuve C02b.** Deux vues d’une interface référencent une même pièce, puis un assemblage référence cette pièce et une seconde. Le calcul pur retrouve la masse et la composition déclarées sans double compte ; une référence cyclique est rejetée. Cette preuve ne dépend ni de F03.2 ni d’une file d’événements. Elle distingue une pièce partagée par plusieurs vues d’une pièce possédée plusieurs fois.
 
-**Engagement ultérieur.** Un magasin local peut regrouper les emplacements dont le transfert doit rester indivisible. Réservation, prélèvement, transit et livraison seront ensuite testés à leurs frontières : la réservation réduit la disponibilité, le transit conserve une autorité unique et une reprise ne répète pas le débit. Deux commandes acceptées successivement par des propriétaires différents ne constituent pas une garantie d’atomicité. C05 doit établir la coordination qu’exige effectivement son exemple avant de revendiquer une construction transactionnelle distribuée.
+**Magasin local livré en C05a, engagements ultérieurs.** Le magasin regroupe les emplacements dont le transfert doit rester indivisible. Réservation, prélèvement, transit et livraison seront ensuite testés à leurs frontières : la réservation réduit la disponibilité, le transit conserve une autorité unique et une reprise ne répète pas le débit. Deux commandes acceptées successivement par des propriétaires différents ne constituent pas une garantie d’atomicité. C05 doit établir la coordination qu’exige effectivement son exemple avant de revendiquer une construction transactionnelle distribuée.
 
 ## 9. Scènes et limites
 

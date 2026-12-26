@@ -1,0 +1,91 @@
+{
+  "wheel": "noyau_universel-0.1.0a14-py3-none-any.whl",
+  "version": "0.1.0a14",
+  "size_bytes": 114923,
+  "sha256": "f3b82ad3af3f4cd8831c8fe8f79d507ceb0e7b1c75a9d08799dac895b13957c4",
+  "runtime_dependencies": [],
+  "build_command": "python3 -m pip wheel . --no-deps --no-build-isolation --no-index --wheel-dir dist",
+  "cases": [
+    {
+      "case": "independent_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.mechanics"
+      ],
+      "no_position_owner": true,
+      "explicit_sources": 3
+    },
+    {
+      "case": "legacy_interactions_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.interactions",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "legacy_independence": true
+    },
+    {
+      "case": "svg_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_tk",
+        "noyau.graphics_view"
+      ],
+      "svg_generated": true,
+      "tkinter_loaded": false
+    },
+    {
+      "case": "independent_stocks",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.stocks"
+      ],
+      "late_refusal_preserves_source": true,
+      "exact_conserved_total": true,
+      "derived_total_beyond_int64": true
+    },
+    {
+      "case": "independent_support_composition",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.interactions",
+        "noyau.mechanics",
+        "noyau.mechanics_motion",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "two_checked_segments": true,
+      "source_preserved": true
+    },
+    {
+      "case": "optional_graphic_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_mechanics",
+        "noyau.graphics_placement",
+        "noyau.interactions",
+        "noyau.mechanics",
+        "noyau.mechanics_motion",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "common_publication": true,
+      "single_scene_revision": true
+    }
+  ]
+}

@@ -183,3 +183,13 @@ La vitesse du modèle discret produit un trajet jusqu’au contact, puis un dép
 La tolérance d’appui borne un écart du côté libre ; elle n’autorise jamais une position sous le plan. Les translations restent celles de l’objet entier, sans corriger séparément ses sommets. Une représentation flottante inadmissible est refusée. Le repos ne donne un témoin de dégagement réutilisable qu’après vérification sur un instantané immuable exact ; modifier l’environnement ou l’appui invalide ce témoin.
 
 L’adaptateur graphique applique les segments dans leur ordre et exige les mêmes formes finales que l’occupation préparée. Il publie scène, index et état mécanique ensemble. Les corrections externes doivent être synchronisées, et l’effacement d’une géométrie ne supprime son état mécanique qu’avec un choix explicite. Ce protocole est local et synchrone, sans horloge globale, journal de rejeu ou transaction entre services. Voir le [guide C04b](C04B_APPUI_ET_DEPLACEMENT.md).
+
+## Réserves et transferts locaux exacts — C05a
+
+La suite ajoute une responsabilité autonome : posséder une quantité disponible et transférer cette quantité entre contenants connus, sans création ni effacement implicite. Un type de ressource fixe l’identité et le libellé d’une unité indivisible. Chaque contenant admet une quantité et une capacité entières non négatives bornées à `2**63 - 1`. Le choix d’un millilitre, d’un grain ou d’une autre unité règle la granularité du profil ; le module ne convertit pas les unités et ne déduit aucune masse.
+
+Un lot contient au plus 128 transferts évalués dans l’ordre. À chaque étape, la source doit disposer de la quantité et la destination de la capacité ; un réapprovisionnement ultérieur ne rend pas rétroactivement valide un premier prélèvement. Un échec conserve l’ensemble de l’état initial. Les quantités totales par ressource restent exactes, calculées une fois pour les réserves déclarées puis réutilisées lors des transferts qui les conservent. Leur borne dérivée est explicitée pour le portage.
+
+Le plan est local et lié à son instantané. Une proposition n’est ni une réservation de stock ni un reçu durable ; conserver l’ancien instantané ne permet pas de publier un plan ancien sur un nouveau propriétaire. Des transferts qui s’annulent conservent leur description mais ne créent pas un événement temporel implicite. Réservation, débit, conversion, consommation et reprise attendent des contrats propres.
+
+Relier un coût à une force exige ensuite un propriétaire composé ou un protocole d’engagement commun. Débiter le stock puis déplacer l’objet par deux engagements indépendants ne fournit pas cette garantie. Les [contrat et exemples C05a](C05A_STOCKS_ET_TRANSFERTS.md) distinguent cette frontière.
