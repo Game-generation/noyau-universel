@@ -196,3 +196,9 @@ La première référence calcule les rencontres de translations avec les rapport
 Les règles portent une identité/version et une échelle nommée. Une fonction Python ne se sérialise pas en règle portable : un portage fournit son implémentation du même contrat et ses paramètres. Les [vecteurs C02d](../tests/fixtures/c02d-vectors.json) couvrent les effets déclarés ; les tests du trajet donnent les tangences, diagonales et limites numériques. Aucun second langage ni nouveau format de sauvegarde de ces plans n'est livré.
 
 Les limites de paires, cibles et substitutions sont partagées par l'opération. Elles bornent le travail géométrique demandé ; elles ne limitent pas la durée d'une fonction personnalisée arbitraire. Les règles d'application sont du code de confiance, pur par contrat, sans évaluation de texte ni service distant obligatoire.
+
+## Mécanique élémentaire C04a
+
+`noyau.mechanics` dépend uniquement de la bibliothèque standard. Son profil SI numérique tolérant précise masse, vitesse, force, impulsion, accélération, repère et durée en secondes ; il ne charge ni types rationnels, ordonnanceur, occupation, rendu ni moteur scientifique. Une application peut convertir explicitement ses quantités F00 et ses durées F01 vers ce profil.
+
+Le portage conserve l’ordre du modèle `semi-implicit-euler/v1`, les bornes, le refus des données non finies et des sources répétées, la somme des contributions et la provenance. Il doit comparer les résultats selon les scénarios numériques, sans prétendre une égalité bit à bit universelle. Les [vecteurs C04a](../tests/fixtures/c04a-vectors.json) sont des cas de conformité, pas un format de sauvegarde des états ou des fonctions. Aucun second langage ni distribution PyPI n’est ajouté dans ce lot.

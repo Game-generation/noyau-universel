@@ -219,3 +219,11 @@ Le critère final est concret : **un composant peut être remplacé derrière so
 ## Source technique
 
 - **S1 — SQLite, transactions :** [SQLite Is Transactional](https://www.sqlite.org/transactional.html), consulté le 26 décembre 2026. Cette source documente les garanties du stockage ; les frontières de mutation et la boîte de sortie ci-dessus sont des choix d'architecture proposés pour le projet.
+
+## Raccord disponible : une proposition mécanique sans deuxième pose
+
+[C04a](C04A_MECANIQUE_ELEMENTAIRE.md) peut remplacer le calcul de vitesse d’un jeu sans lui imposer un nouveau propriétaire des positions. L’hôte fournit l’identifiant, la masse, la vitesse, le repère et les contributions de l’intervalle. Le résultat conserve l’état d’origine et propose un nouvel état mécanique ainsi qu’un déplacement.
+
+Le point d’adaptation suivant est l’admission du trajet. L’hôte doit préparer ensemble la position candidate et la vitesse candidate, puis publier seulement si les contrôles requis aboutissent. Il ne met pas à jour la vitesse avant de découvrir que le volume ne peut pas se déplacer. C02d fournit un contrôle de segment linéaire ; les appuis et réactions demandent leur modèle propre. Une durée refusée n’est pas annoncée accomplie. Les règles de ressources doivent être composées avant toute affirmation de consommation ou de conservation énergétique.
+
+L’affichage lit les états publiés. Afficher moins souvent ne réduit pas le nombre de pas mécaniques et dessiner plus souvent ne crée aucune force. Le pas de placement de 0,5 m reste indépendant des déplacements continus calculés, et un grand objet conserve son identité unique.

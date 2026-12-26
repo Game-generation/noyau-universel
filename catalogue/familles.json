@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.12",
+  "schema_version": "0.13",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -204,24 +204,29 @@
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
       "runtime_import_dependencies": [
-        "C02d motion: occupancy and stdlib only"
+        "C02d motion: occupancy and stdlib only",
+        "C04a mechanics: stdlib only"
       ],
       "dependencies_by_increment": {
         "C02d": [
           "F02"
-        ]
+        ],
+        "C04a": []
       },
       "implementation": {
         "increments": [
-          "C02d"
+          "C02d",
+          "C04a"
         ],
-        "version": "0.1.0a11",
+        "version": "0.1.0a12",
         "paths": [
-          "noyau/motion.py"
+          "noyau/motion.py",
+          "noyau/mechanics.py"
         ],
-        "scope": "Trajet linéaire de volumes entiers, rencontres continues avec budgets, mouvements relatifs, tangences, domaine connu et limites numériques explicites. Aucune force, gravité, impulsion, intégration temporelle ou rotation continue.",
+        "scope": "C02d : trajet linéaire contrôlé. C04a : masse/vitesse, forces et impulsions nommées, accélérations uniformes et intégration SI bornée. Aucune pose supplémentaire, gravité implicite, consommation de ressource, réaction de contact ou rotation.",
         "contracts": [
-          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md"
+          "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
+          "docs/C04A_MECANIQUE_ELEMENTAIRE.md"
         ]
       }
     },
