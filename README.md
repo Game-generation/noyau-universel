@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : exécution et interruptions de parcours disponibles.** C04c.3 ajoute démarrage, pause, reprise, arrêt et changement de consigne aux parcours fournis C04c.2. Un état immuable réunit position, date et progression ; sa lecture reste passive. Le [guide C04c.3](docs/C04C3_EXECUTION_ET_INTERRUPTION.md) explique l’autorité de position et les commandes préparées. Le contrôleur fonctionne en mémoire sans journal ; son export de reprise est facultatif, et un jeu peut choisir de ne garder que la position atteinte. Le contrôle des obstacles reste C04c.4. Les autres briques restent utilisables séparément. L’API `0.1.0a18` est expérimentale, sans dépendance d’exécution externe ni GPU. La performance Chromebook reste à mesurer.
+**État au 26 décembre 2026 : exécution et interruptions de parcours disponibles.** C04c.3 ajoute démarrage, pause, reprise, arrêt et changement de consigne aux parcours fournis C04c.2. Un état immuable réunit position, date et progression ; sa lecture reste passive. Le [guide C04c.3](docs/C04C3_EXECUTION_ET_INTERRUPTION.md) explique l’autorité de position et les commandes préparées. Le contrôleur fonctionne en mémoire sans journal ; son export de reprise est facultatif, et un jeu peut choisir de ne garder que la position atteinte. Le contrôle des obstacles reste C04c.4. Les autres briques restent utilisables séparément. L’API `0.1.0a19` est expérimentale, sans dépendance d’exécution externe ni GPU. La performance Chromebook reste à mesurer.
 
 ## Finalité
 
@@ -195,3 +195,7 @@ Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bib
 6. Migrer une fonction à la fois dans les jeux clients, après comparaison et avec retour possible au dernier état compatible.
 
 Les lots précis, dépendances et critères de passage sont dans le [plan d’avancement](docs/PLAN_AVANCEMENT.md). L’extension de l’arbre ne doit jamais retarder la livraison d’une brique utile et autonome.
+
+### C04c.4 — Admission spatiale
+
+Le [profil facultatif de contrôle des parcours](docs/C04C4_ADMISSION_SPATIALE.md) relie les dates à l'occupation : contrôle des portions et des coins, budget partagé, refus intégral, projection de la forme entière depuis une ancre stable. Le contrôleur sans admission reste utilisable seul. Pas de recherche de chemin ni de simulation simultanée de corps.
