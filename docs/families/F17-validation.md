@@ -2,6 +2,8 @@
 
 **Statut : proposition d'outillage et plan.** F17 accompagne le développement des composants. Ce n'est pas une dépendance d'exécution obligatoire de chaque jeu. Aucun résultat de performance ou test moteur n'est revendiqué par cette fiche.
 
+**Tranche C01a disponible :** tests standard `unittest` des fondations, cas abstraits de reprise et entrées invalides ; voir [périmètre et vérification](../C01A_FONDATIONS.md). Le harnais multilangage, les scènes composées et les campagnes Chromebook restent futurs. Les tests ne sont pas une dépendance d’exécution du paquet `noyau`.
+
 ## 1. Responsabilité et sous-familles
 
 - **Conformité de contrat** : unités, domaines, erreurs, capacités et propriété des états.

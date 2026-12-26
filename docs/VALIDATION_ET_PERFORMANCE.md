@@ -1,6 +1,6 @@
 # Validation, performances et admission des composants
 
-**Statut : protocole à implémenter.** Aucun nombre de cellules, de citoyens ou d’images par seconde n’est garanti sur Chromebook par ce document. Voir [F17](families/F17-validation.md) et [portabilité](PORTABILITE_ET_DEPENDANCES.md).
+**Statut : protocole progressif.** Les tests de [C01a](C01A_FONDATIONS.md) portent sur des valeurs et échéances abstraites. Les scènes inter-familles ci-dessous sont futures et ne conditionnent pas la livraison de ces fondations. Aucun nombre de cellules, de citoyens ou d’images par seconde n’est garanti sur Chromebook par ce document. Voir [F17](families/F17-validation.md) et [portabilité](PORTABILITE_ET_DEPENDANCES.md).
 
 ## 1. Trois questions de validation
 
@@ -21,7 +21,7 @@ La référence de correction est explicitée pour chaque cas : résultat analyti
 | S07 — Patron puis réalisation | Génération et capacités cibles | Budget borné ; échec sans objets fantômes ; plan distinct de construction |
 | S08 — Migration d’un service | Ancien fournisseur, nouveau fournisseur, reprise | Comparaison sans effets dupliqués ; transfert d’autorité ; sauvegarde restaurable |
 
-Ces scènes sont petites et paramétrables. Elles constituent un jeu de conformité, pas un nouveau produit de simulation à développer avant les composants.
+Ces scènes sont petites et paramétrables. Elles deviendront des cas de conformité lorsque les capacités correspondantes seront disponibles. Leur intérêt futur ne justifie pas de développer immédiatement des constituants thématiques. Les tests de fondation actuels restent indépendants de tous ces scénarios.
 
 ## 3. Invariants et essais ciblés
 

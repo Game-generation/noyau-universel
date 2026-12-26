@@ -4,13 +4,15 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : cadrage documentaire initial.** Ce dépôt contient le README, l’arbre des familles, leurs plans et les règles d’intégration. Les interfaces décrites sont des contrats proposés ; aucun moteur, paquet installable, benchmark Chromebook ou portage n’est encore livré. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue les documents disponibles des travaux à réaliser.
+**État au 26 décembre 2026 : premières fondations expérimentales C01a.** Le cadrage couvre 18 familles ; le code se limite aux identités, origines déclarées, quantités exactes, horloges, échéances et formats de reprise. L’API Python `0.1.0a1` reste révisable. Les moteurs de domaine, les applications, le portage et les mesures Chromebook restent à développer. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue les tranches effectivement livrées des contrats proposés.
 
 ## Finalité
 
 Le même composant doit pouvoir servir à plusieurs applications : un habitat spatial en 2155, un atelier médiéval, une simulation de relations sans carte, une économie abstraite ou une société composée de groupes. Chaque application choisit ses modèles, ses paramètres, ses conventions de jeu et ses composants actifs.
 
 Le noyau est indépendant du Vaisseau et du Germe. Il doit, à terme, **remplacer progressivement leurs composants concernés**, en conservant les propriétés utiles et vérifiées. Ces jeux sont des clients et des terrains d’épreuve. Ils ne définissent pas l’architecture générale. Leurs mécanismes existants pourront être réemployés après examen des frontières, des tests et des droits de réutilisation ; leurs catalogues et règles d’univers restent chez eux.
+
+**La bibliothèque progresse selon ses propres responsabilités.** Le Vaisseau et un futur village médiéval de gestion éprouveront les composants au fur et à mesure de leur maturité. Leurs composants spécialisés ne font pas partie du premier incrément. Les premières vérifications portent sur des cas abstraits, sans carte, population ni technologie d’époque.
 
 Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une collection de contenus d’époque, une interface unique ou un nouveau bac à sable « génération procédurale et jeu » ne sont pas des prérequis. La génération procédurale est elle-même une famille de composants qui produit des propositions validées par les autres familles.
 
@@ -22,6 +24,7 @@ Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une c
 - **Composition facultative.** Un moteur relationnel fonctionne sans physique ; une physique fonctionne sans institutions ; un modèle de société peut manipuler des cohortes sans instancier chaque habitant.
 - **Temps explicite.** Une durée, une date logique, un calendrier, une fréquence de calcul et une fréquence d’affichage sont des notions distinctes.
 - **Une autorité par fait.** Les masses, stocks, droits, relations, positions et événements ont des propriétaires identifiés. Les autres composants soumettent des commandes ou lisent des projections.
+- **Des influences explicites.** Chaque effet provient d’un état, d’une règle ou d’une entrée déclarée, même lorsqu’il est masqué dans l’interface. Les frontières du modèle et ses invariants déterminent le détail nécessaire.
 - **Coût borné et mesurable.** Structures parcimonieuses, échéances, zones actives, calculs par lots et limites déclarées précèdent les optimisations matérielles.
 - **Portabilité par contrats.** Les données, unités, erreurs et profils de reproductibilité sont spécifiés indépendamment des classes Python ou Nim.
 
@@ -31,6 +34,8 @@ Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une c
 | --- | --- |
 | Comprendre toutes les familles et leurs sous-familles | [Arbre des familles](docs/ARBRE_DES_FAMILLES.md) |
 | Comprendre ce qu’est une brique et comment elle expose ses services | [Architecture et contrats](docs/ARCHITECTURE_ET_CONTRATS.md) |
+| Utiliser les premières fondations et connaître leurs limites exactes | [API C01a](docs/C01A_FONDATIONS.md) |
+| Distinguer origines, effets, frontières du modèle et historique | [Causalité et provenance](docs/CAUSALITE_ET_PROVENANCE.md) |
 | Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
 | Construire dès maintenant un jeu qui recevra les futurs moteurs | [Intégration progressive](docs/INTEGRATION_PROGRESSIVE.md) |
@@ -42,6 +47,18 @@ Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une c
 | Distinguer décisions, hypothèses et points ouverts | [Décisions](docs/DECISIONS.md) et [sources](docs/SOURCES.md) |
 
 Le [catalogue JSON](catalogue/familles.json) inventorie les mêmes familles pour les outils. Il décrit le plan documentaire ; ce n’est pas encore un manifeste exécutable de plugins.
+
+## Essayer les fondations
+
+Depuis la racine du dépôt, avec **Python 3.12 ou ultérieur**, les tests s’exécutent directement sans installation ni dépendance externe :
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Les modules s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal` et `noyau.codec`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md).
+
+La file temporelle prépare et confirme des **livraisons d’échéances**. Elle n’exécute aucun callback et ne garantit pas encore l’engagement atomique d’effets chez plusieurs propriétaires. Cette frontière évite de confondre une date distribuée avec une action réellement accomplie.
 
 ## Les 18 familles
 
@@ -88,9 +105,9 @@ L’affichage interpole des états déjà validés. Une baisse de cadence graphi
 
 ### Une trajectoire de portage progressive
 
-La proposition de départ est une **référence Python avec bibliothèque standard**, adaptée à la lisibilité et aux essais locaux. Des boucles coûteuses pourront être portées en Nim ou dans un autre langage après mesure, sans imposer ce langage à toutes les familles. Une interface native par lots et un format d’échange documenté permettront plusieurs implémentations.
+La première référence utilise **Python 3.12 et sa bibliothèque standard**, pour la lisibilité et les essais locaux. Des boucles coûteuses pourront être portées en Nim ou dans un autre langage après mesure, sans imposer ce langage à toutes les familles. Une interface native par lots et un format d’échange documenté permettront plusieurs implémentations.
 
-Aucune dépendance externe n’est installée à ce stade. NumPy, un solveur, SQLite, Qt/PySide, SDL, SimPy, un moteur graphique ou un standard de cosimulation sont des options à examiner selon les besoins, jamais des obligations globales. La licence du projet et celles d’éventuels réemplois devront être décidées/vérifiées avant leur distribution.
+L’exécution et les tests n’ont aucune dépendance externe. La construction facultative d’un paquet utilise `setuptools` ; elle reste distincte de l’utilisation depuis le dépôt. NumPy, un solveur, SQLite, Qt/PySide, SDL, SimPy, un moteur graphique ou un standard de cosimulation sont des options à examiner selon les besoins, jamais des obligations globales. La licence du projet et celles d’éventuels réemplois devront être décidées/vérifiées avant leur distribution.
 
 ## Ordre de réalisation
 

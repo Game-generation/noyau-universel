@@ -14,8 +14,13 @@
 | D06 | Prévoir une granularité fine et des assemblages pratiques | Tuiles de 1 m ou 0,5 m envisagées ; conduites sous-cellule ; caissons préfabriqués sans blocage du détail |
 | D07 | Préparer d’autres langages et des usages hors navigateur | Modèles, formats et interfaces indépendants de la présentation |
 | D08 | Publier README, arbre, plans et marches à suivre dans le nouveau dépôt GitHub | Le dépôt est la référence des documents techniques ; Notion conserve décisions et pointeurs |
+| D09 | Représenter les éléments qui exercent une influence, y compris par des états non affichés, et rattacher chaque effet à une origine déclarée | Éviter les ressources, changements et dépendances implicites ; une source initiale ou extérieure peut être une frontière explicite du modèle |
+| D10 | Développer d'abord les briques généralistes ; introduire progressivement les applications au Vaisseau et à un village médiéval de gestion | Ces projets clients éprouveront l'indépendance au moment approprié ; ils ne déterminent ni les premiers objets, ni l'API du socle, ni les livrables immédiats |
+| D11 | Partager les propriétés et le sens des effets entre domaines, puis spécialiser les capacités et leurs conditions d'emploi | Une même grandeur conserve son sens quel que soit son producteur ; les conditions de production, de transport et de compatibilité restent explicites |
 
 D01/D03/D04/D07/D08 proviennent de la demande du 26 décembre 2026 dans ce projet. D02/D05/D06 reprennent aussi les échanges précédents et la ratification enregistrée dans [35m, §13.2–13.3](https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2).
+
+D09/D10/D11 consignent les précisions du 26 décembre 2026 dans la conversation du projet. D10 intègre la correction ultérieure de Quentin : les briques applicatives viennent **au fur et à mesure**, après les fondations nécessaires. La représentation d'une influence n'impose ni un objet visible ni une simulation atomique. Sa portée pratique est précisée dans [Causalité et provenance](CAUSALITE_ET_PROVENANCE.md).
 
 ## Choix proposés dans ce cadrage
 
@@ -25,14 +30,20 @@ D01/D03/D04/D07/D08 proviennent de la demande du 26 décembre 2026 dans ce proje
 | P02 | F00 réduit ; ordonnanceur F01 substituable par celui de l’hôte | Autonomie réelle et intégration progressive | Affiner les contrats à partir de deux usages indépendants |
 | P03 | Python et bibliothèque standard comme première référence | Lisibilité, essais locaux, absence de dépendances lourdes | Mesurer puis porter les calculs qui le justifient |
 | P04 | Un propriétaire par fait ; commandes et engagement coordonné | Éviter doubles stocks, dépenses, effets et états contradictoires | Implémentations de stockage différentes possibles sans changer le sens |
-| P05 | Premier coordinateur dans un seul processus | Réduire le coût et rendre les transactions contrôlables | Distribution seulement sur besoin et protocole distincts |
+| P05 | Coordinateur futur dans un seul processus, après un protocole éprouvé chez un propriétaire | Réduire le coût et rendre les transactions contrôlables ; C01a livre seulement une file d’échéances | Distribution seulement sur besoin et protocole distincts |
 | P06 | Profils E/N/S de reproductibilité | Séparer exactitude discrète, tolérances numériques et équivalence statistique | Chaque capacité déclare son propre domaine testé |
 | P07 | Console/import sans interface, rendu logiciel facultatif | Satisfaire la contrainte CPU ; ne pas bloquer les moteurs sur le choix graphique | Choisir le client natif après essai sur cible |
 | P08 | Fonctionnement local et hors ligne par défaut | Limiter dépendances et faciliter les tests ; aucune IA nécessaire aux effets de base | Adaptateurs réseau/IA facultatifs, sans dépendance de chargement |
-| P09 | Deux premières épreuves : cellules et relations sans carte | Détecter tôt les dépendances spatiales ou d’univers cachées | Ajuster les petits exemples, conserver la diversité |
+| P09 | Éprouver chaque primitive par des cas abstraits ; introduire cellules et relations sans carte lorsque leurs contrats sont prêts | Détecter les dépendances spatiales ou d'univers cachées sans anticiper les composants d'un jeu | Conserver la diversité des usages ; avancer les applications seulement au rythme des capacités disponibles |
 | P10 | Migrations capacité par capacité, sans suppression immédiate | Maintenir les jeux fonctionnels pendant le développement | Bascule après contrats, conversion, comparaison et reprise |
 
 Ces choix ne sont pas présentés comme des demandes supplémentaires imposées par Quentin. Ils constituent la réponse technique proposée à son mandat.
+
+## Précision de portée — 26 décembre 2026
+
+Le travail initial porte sur les responsabilités communes : identités, grandeurs, temps, causalité, propriété des états et composition. Chaque contrat reçoit seulement les données utiles à cette responsabilité. Il n'est pas nécessaire de créer immédiatement une infrastructure de provenance complète, toutes les propriétés physiques ou tous les consommateurs possibles.
+
+L'origine d'un effet doit pouvoir être désignée et les règles qui le produisent doivent être explicites. Le niveau d'historique conservé, l'instrumentation et le détail interne sont des choix distincts. Un état agrégé peut être suffisant si sa signification, ses limites et ses interfaces sont documentées. Les clients applicatifs interviendront comme épreuves progressives, sans dépendance de la bibliothèque envers leurs catalogues, technologies ou règles de gestion.
 
 ## Hypothèses à éprouver
 
@@ -46,9 +57,17 @@ Une décision de modèle ou de fidélité est enregistrée. Elle ne varie pas si
 
 ## À trancher au bon moment
 
-Avant distribution : licence et droits de réemploi. Avant première version exécutable : version minimale de Python, formats numériques/identités/horloges précis et petite enveloppe de sauvegarde. Avant optimisation : mesures réelles sur le Chromebook, dépendances adaptées à ARM64 et coût d’installation. Avant bascule d’un client : matrice de compatibilité et données non convertibles.
+Avant distribution : licence et droits de réemploi. Avant stabilisation de C01 : protocole de commande et résultat chez un propriétaire, rétention des résultats et point de reprise cohérent. Avant optimisation : mesures réelles sur le Chromebook, dépendances adaptées à ARM64 et coût d’installation. Avant bascule d’un client : matrice de compatibilité et données non convertibles.
 
 Aucun choix de GPU, moteur graphique généraliste, moteur de physique externe ou service IA n’est nécessaire pour commencer C01.
+
+## Choix d’implémentation expérimentaux de C01a
+
+Le 26 décembre 2026, la première tranche adopte Python 3.12 minimum, les identités opaques à espace de noms, les entiers de contrat bornés sur 64 bits, les quantités rationnelles exactes et un codec JSON strict versionné. Les entiers de grande plage s’échangent comme chaînes décimales. Une horloge est logique ; sa conversion en secondes est facultative et aucune cadence n’est imposée. L’exécution et les tests utilisent seulement la bibliothèque standard ; la construction facultative d’un paquet utilise `setuptools`.
+
+La file d’échéances expose une préparation sans mutation et une confirmation vérifiée sur sa propre révision. Cette confirmation signifie livraison par la file, pas engagement d’un effet chez un consommateur. Les enregistrements annulés et livrés restent mémorisés dans des limites déclarées ; le prototype refuse la saturation plutôt que d’effacer silencieusement les identités déjà utilisées. Les choix détaillés et les limites sont dans [C01a](C01A_FONDATIONS.md).
+
+Ces choix ont le statut d’API expérimentale `0.1.0a1`, pas de standard définitif ni de validation sur Chromebook. C01 reste en cours. Les briques applicatives et les deux projets clients restent différés selon D10.
 
 ## Corrections issues de la revue de conception
 

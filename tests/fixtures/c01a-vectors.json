@@ -1,0 +1,30 @@
+{
+  "schema": "noyau.conformance.c01a",
+  "version": 1,
+  "quantities": [
+    {"id": "convert-rational", "value": ["3", "2"], "from_scale": ["4", "1"], "to_scale": ["3", "1"], "expected": ["2", "1"]},
+    {"id": "convert-negative", "value": ["-7", "3"], "from_scale": ["3", "5"], "to_scale": ["2", "5"], "expected": ["-7", "2"]},
+    {"id": "int64-min", "value": ["-9223372036854775808", "1"], "from_scale": ["1", "1"], "to_scale": ["1", "1"], "expected": ["-9223372036854775808", "1"]},
+    {"id": "overflow", "value": ["9223372036854775807", "1"], "from_scale": ["2", "1"], "to_scale": ["1", "1"], "error": "integer_range"}
+  ],
+  "durations": [
+    {"id": "rational-seconds", "quantum": ["1", "8"], "seconds": ["3", "2"], "expected_ticks": "12"},
+    {"id": "nonrepresentable", "quantum": ["1", "8"], "seconds": ["1", "3"], "error": "unrepresentable_time"},
+    {"id": "above-json-integer", "quantum": ["1", "1"], "seconds": ["9007199254740993", "1"], "expected_ticks": "9007199254740993"}
+  ],
+  "queue": {
+    "schedule": [
+      {"id": "a", "tick": "5", "phase": "2"},
+      {"id": "b", "tick": "5", "phase": "1"},
+      {"id": "c", "tick": "5", "phase": "1"},
+      {"id": "d", "tick": "2", "phase": "0"},
+      {"id": "e", "tick": "8", "phase": "0"}
+    ],
+    "cancel": ["d"],
+    "target": "12",
+    "batches": [
+      {"limit": "2", "expected_ids": ["b", "c"], "reached": "5", "reason": "work_limit"},
+      {"limit": "2", "expected_ids": ["a", "e"], "reached": "12", "reason": "target_reached"}
+    ]
+  }
+}

@@ -2,6 +2,8 @@
 
 **Statut : conception proposée.** Le contrat temporel est commun ; l’ordonnanceur de cette bibliothèque est une implémentation facultative de ce contrat. Une application peut conserver le sien si elle respecte les garanties. Voir [temps et causalité](../TEMPS_ET_CAUSALITE.md).
 
+**Tranche C01a disponible :** horloge logique, dates/durées, conversion exacte facultative en secondes, file ordonnée, annulation et reprise de cette file. Voir [l’API exacte](../C01A_FONDATIONS.md). La file prépare et confirme des livraisons ; elle ne traite pas les effets métier. Horizons de solveurs, effets composés, correspondances entre horloges, calendrier et parallélisme restent à développer.
+
 ## Sous-familles
 
 - **Horloges** : domaine, époque, tic rationnel, instant, durée et comparaison.
