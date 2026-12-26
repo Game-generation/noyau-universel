@@ -1,0 +1,2752 @@
+{
+  "schema": "noyau.c02a_vectors",
+  "version": 1,
+  "profile": "Exact 2D/3D signed axis permutations, rational translations and explicit multiplicative units; expected coordinates computed independently by hand.",
+  "cases": [
+    {
+      "name": "scaled-point-quarter-turn",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "child"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "cm"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "100"
+              }
+            },
+            "parent": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "axes": [
+              -2,
+              1
+            ],
+            "offset": [
+              {
+                "numerator": "10",
+                "denominator": "1"
+              },
+              {
+                "numerator": "-3",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "child"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "cm"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "100"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "200",
+            "denominator": "1"
+          },
+          {
+            "numerator": "500",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "expected": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          {
+            "numerator": "-1",
+            "denominator": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "scaled-vector-no-translation",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "child"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "cm"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "100"
+              }
+            },
+            "parent": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "axes": [
+              -2,
+              1
+            ],
+            "offset": [
+              {
+                "numerator": "10",
+                "denominator": "1"
+              },
+              {
+                "numerator": "-3",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.vector",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "child"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "cm"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "100"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "200",
+            "denominator": "1"
+          },
+          {
+            "numerator": "500",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "expected": {
+        "schema": "noyau.vector",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "-5",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "inverse-scaled-point",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "child"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "cm"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "100"
+              }
+            },
+            "parent": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "axes": [
+              -2,
+              1
+            ],
+            "offset": [
+              {
+                "numerator": "10",
+                "denominator": "1"
+              },
+              {
+                "numerator": "-3",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          {
+            "numerator": "-1",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "child"
+      },
+      "expected": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "child"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "cm"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "100"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "200",
+            "denominator": "1"
+          },
+          {
+            "numerator": "500",
+            "denominator": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "same-frame-unit-conversion",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "cm"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "100"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "100",
+            "denominator": "1"
+          },
+          {
+            "numerator": "-250",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "expected": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "-5",
+            "denominator": "2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reflection-is-allowed",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "mirror"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "axes": [
+              -1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "mirror"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          {
+            "numerator": "4",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "expected": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "-3",
+            "denominator": "1"
+          },
+          {
+            "numerator": "4",
+            "denominator": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "three-dimensions",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 3,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2,
+              3
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "child"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 3,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "cm"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "100"
+              }
+            },
+            "parent": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "axes": [
+              3,
+              -1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "2",
+                "denominator": "1"
+              },
+              {
+                "numerator": "-4",
+                "denominator": "1"
+              },
+              {
+                "numerator": "7",
+                "denominator": "2"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "child"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "cm"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "100"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "100",
+            "denominator": "1"
+          },
+          {
+            "numerator": "200",
+            "denominator": "1"
+          },
+          {
+            "numerator": "300",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "expected": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          {
+            "numerator": "-5",
+            "denominator": "1"
+          },
+          {
+            "numerator": "11",
+            "denominator": "2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown-target",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "absent"
+      },
+      "error": "unknown_frame"
+    },
+    {
+      "name": "disconnected-roots",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "other"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "other"
+      },
+      "error": "disconnected_frames"
+    },
+    {
+      "name": "foreign-declared-space",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "other"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "elsewhere"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "other"
+      },
+      "error": "space_mismatch"
+    },
+    {
+      "name": "point-dimension-mismatch",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          },
+          {
+            "numerator": "3",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "error": "dimension_mismatch"
+    },
+    {
+      "name": "missing-parent",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "child"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "cm"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "100"
+              }
+            },
+            "parent": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "axes": [
+              -2,
+              1
+            ],
+            "offset": [
+              {
+                "numerator": "10",
+                "denominator": "1"
+              },
+              {
+                "numerator": "-3",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "child"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "child"
+      },
+      "error": "unknown_frame"
+    },
+    {
+      "name": "cycle",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "a"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": {
+              "namespace": "vector",
+              "value": "b"
+            },
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "b"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": {
+              "namespace": "vector",
+              "value": "a"
+            },
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "a"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "b"
+      },
+      "error": "frame_cycle"
+    },
+    {
+      "name": "duplicate-definition",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "error": "duplicate_frame"
+    },
+    {
+      "name": "conflicting-unit-identity",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "other"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "2",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "error": "unit_conflict"
+    },
+    {
+      "name": "incompatible-unit-dimension",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "seconds"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "time"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "error": "incompatible_dimension"
+    },
+    {
+      "name": "nonzero-root-offset",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "error": "invalid_root"
+    },
+    {
+      "name": "invalid-axis-permutation",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "child"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "axes": [
+              1,
+              1
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "child"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "error": "invalid_axes"
+    },
+    {
+      "name": "intermediate-overflow-cancels",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "middle"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "-9223372036854775807",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "deep"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": {
+              "namespace": "vector",
+              "value": "middle"
+            },
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "9223372036854775807",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "deep"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "9223372036854775807",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "expected": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "9223372036854775807",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-overflow-refused",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          },
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "child"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "9223372036854775807",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "child"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "error": "integer_range"
+    },
+    {
+      "name": "unreduced-rational",
+      "frames": {
+        "schema": "noyau.frame_set",
+        "version": 1,
+        "frames": [
+          {
+            "schema": "noyau.frame",
+            "version": 1,
+            "id": {
+              "namespace": "vector",
+              "value": "root"
+            },
+            "space": {
+              "namespace": "vector",
+              "value": "world"
+            },
+            "dimensions": 2,
+            "unit": {
+              "schema": "noyau.unit",
+              "version": 1,
+              "id": {
+                "namespace": "vector",
+                "value": "m"
+              },
+              "dimension": {
+                "namespace": "vector",
+                "value": "length"
+              },
+              "scale": {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            },
+            "parent": null,
+            "axes": [
+              1,
+              2
+            ],
+            "offset": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "schema": "noyau.point",
+        "version": 1,
+        "frame": {
+          "namespace": "vector",
+          "value": "root"
+        },
+        "unit": {
+          "schema": "noyau.unit",
+          "version": 1,
+          "id": {
+            "namespace": "vector",
+            "value": "m"
+          },
+          "dimension": {
+            "namespace": "vector",
+            "value": "length"
+          },
+          "scale": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "coordinates": [
+          {
+            "numerator": "2",
+            "denominator": "4"
+          },
+          {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        ]
+      },
+      "target": {
+        "namespace": "vector",
+        "value": "root"
+      },
+      "error": "noncanonical_rational"
+    }
+  ]
+}
