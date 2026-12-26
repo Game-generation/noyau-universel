@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : premiers déplacements prescrits datés disponibles.** Après C03b, C04c.1 fournit deux règles coordonnées/temps : durée imposée et vitesse maximale avec arrivée sur un tic compatible. Un segment entier se consulte directement à une date, sans accumuler les déplacements des images précédentes. Le [guide C04c.1](docs/C04C1_DEPLACEMENTS_DATES.md) précise les calculs, unités et limites ; parcours multiples, pause/reprise et contrôle d’obstacles restent les étapes suivantes. Les avis C03b, la mécanique C04a/C04b et les stocks C05a restent disponibles séparément. L’API `0.1.0a16` est expérimentale, sans dépendance d’exécution externe ni GPU. La performance Chromebook reste à mesurer.
+**État au 26 décembre 2026 : parcours fournis et attentes disponibles.** C04c.2 compose les segments datés C04c.1 en itinéraires explicites, avec règle commune et réglages par étape. Une position prévue se consulte directement à une date, sans rejouer les étapes passées. Le [guide C04c.2](docs/C04C2_PARCOURS_ET_ATTENTES.md) précise les bornes, attentes et budgets. Le parcours fonctionne en mémoire ; son export est facultatif et conserve uniquement les entrées. Exécution, pause/reprise et contrôle d’obstacles restent les étapes C04c.3–4. Les autres briques restent utilisables séparément. L’API `0.1.0a17` est expérimentale, sans dépendance d’exécution externe ni GPU. La performance Chromebook reste à mesurer.
 
 ## Finalité
 
@@ -22,6 +22,7 @@ Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une c
 - **Usage hors navigateur.** Une bibliothèque importable et une exécution sans interface sont prioritaires. Terminal, application native et client web sont des adaptateurs possibles.
 - **Fonctionnement local et hors ligne.** Aucun service distant, compte, serveur, LLM ou inférence payante n’est nécessaire au noyau.
 - **Composition facultative.** Un moteur relationnel fonctionne sans physique ; une physique fonctionne sans institutions ; un modèle de société peut manipuler des cohortes sans instancier chaque habitant.
+- **Détail et conservation choisis par le jeu.** Une règle simple, un état temporaire ou une reconstruction peuvent suffire. Les caches et résultats dérivés ne deviennent pas des sauvegardes obligatoires ; les effets et engagements que le jeu conserve gardent une reprise cohérente.
 - **Temps explicite.** Une durée, une date logique, un calendrier, une fréquence de calcul et une fréquence d’affichage sont des notions distinctes.
 - **Une autorité par fait.** Les masses, stocks, droits, relations, positions et événements ont des propriétaires identifiés. Les autres composants soumettent des commandes ou lisent des projections.
 - **Des influences explicites.** Chaque effet provient d’un état, d’une règle ou d’une entrée déclarée, même lorsqu’il est masqué dans l’interface. Les frontières du modèle et ses invariants déterminent le détail nécessaire.
@@ -76,6 +77,7 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Décrire et consulter des liens sans carte ni horloge | [C03a : liens contextualisés](docs/C03A_LIENS_CONTEXTUALISES.md) |
 | Recevoir une information à sa date, reprendre le transit et appliquer un effet explicite | [C03b : avis différés](docs/C03B_AVIS_DIFFERES.md) |
 | Donner une durée ou une vitesse maximale à un segment et lire sa position datée | [C04c.1 : déplacements datés](docs/C04C1_DEPLACEMENTS_DATES.md) |
+| Fournir un itinéraire avec attentes, règle commune et export facultatif | [C04c.2 : parcours et attentes](docs/C04C2_PARCOURS_ET_ATTENTES.md) |
 | Distinguer origines, effets, frontières du modèle et historique | [Causalité et provenance](docs/CAUSALITE_ET_PROVENANCE.md) |
 | Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
@@ -129,6 +131,8 @@ C03b distingue une assertion de sa livraison à un destinataire. Une affirmation
 
 C04c.1 ajoute une proposition cinématique analytique : un départ, une destination, une date et une règle suffisent. La règle de durée utilise des tics logiques ; la règle de vitesse demande une conversion explicite en secondes et respecte une vitesse euclidienne maximale. Lire une position ne déplace aucun objet du jeu. L’hôte garde l’autorité de pose ; la grille de construction, les forces, la recherche de chemin et les collisions ne sont pas imposées par ce calcul. Le [guide C04c.1](docs/C04C1_DEPLACEMENTS_DATES.md) donne quatre exemples autonomes.
 
+C04c.2 ajoute les étapes `MoveTo` et `WaitFor` et un parcours immuable. Le plan résout les durées, prépare ses segments et cherche directement celui correspondant à la date demandée. Il ne coupe pas les coins, distingue attente et mouvement, et refuse un budget insuffisant sans renvoyer un trajet tronqué. La définition peut être exportée explicitement ; segments calculés, bornes et échantillons sont reconstruits. Il n’y a ni sauvegarde automatique, ni journal, ni nouvelle autorité de pose. Le [guide C04c.2](docs/C04C2_PARCOURS_ET_ATTENTES.md) donne quatre exemples autonomes.
+
 ## Les 18 familles
 
 Les familles sont des frontières de responsabilité, pas une obligation de créer dix-huit processus, bibliothèques binaires ou objets géants.
@@ -180,8 +184,8 @@ Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bib
 
 ## Ordre de réalisation
 
-1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segment daté C04c.1, stocks C05a et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
-2. Poursuivre **C04c — déplacements prescrits dans le temps** après la première tranche C04c.1 livrée : parcours fourni et attentes C04c.2, exécution et interruptions C04c.3, puis contrôle de trajet C04c.4. F04/F01 portent cette convention ; contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue le calcul disponible des étapes encore à développer.
+1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segment et parcours datés C04c.1–2, stocks C05a et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
+2. Poursuivre **C04c — déplacements prescrits dans le temps** après les segments et parcours C04c.1–2 livrés : exécution et interruptions C04c.3, puis contrôle de trajet C04c.4. F04/F01 portent cette convention ; contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue le calcul disponible des étapes encore à développer.
 3. Poursuivre les capacités délimitées selon les besoins : appuis finis, réponses aux obstacles, réservations, conversions et travail interrompable, avec leurs bilans et une publication commune des coûts et effets.
 4. Relier des familles par des profils explicites : laboratoire, relations abstraites ou société agrégée, avant les composants propres aux jeux clients.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; mesurer sur la cible puis établir une seconde implémentation d’un contrat réduit.

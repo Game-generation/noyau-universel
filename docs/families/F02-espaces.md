@@ -9,7 +9,7 @@ La [livraison C02c](../C02C_OCCUPATION_SPATIALE.md) fournit `noyau.occupancy` : 
 
 [C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) réutilise cet index pour retrouver les rencontres d'une translation linéaire et préparer les effets autorisés par objet. Le trajet relève de la cinématique F04 ; la configuration des effets converge avec F03/F06. Les numéros de familles restent des responsabilités, sans duplication des poses ni subdivision du grand objet.
 
-**Suite prévue après C03b : C04c — Déplacements prescrits dans le temps.** Les règles coordonnées/temps appartiennent à F04.A et F01. F02 leur fournit, si nécessaire, un repère, une vue d’occupation ou un parcours ; il ne choisit pas leur vitesse et ne conserve pas une deuxième position. La première règle doit fonctionner avec un segment donné, sans attendre la navigation F02.4. Voir le [découpage C04c](../PLAN_AVANCEMENT.md).
+**C04c — Déplacements prescrits dans le temps, premières tranches disponibles après C03b.** Les règles coordonnées/temps appartiennent à F04.A et F01. F02 leur fournit, si nécessaire, un repère, une vue d’occupation ou un parcours ; il ne choisit pas leur vitesse et ne conserve pas une deuxième position. Segments et parcours fournis fonctionnent sans attendre la navigation F02.4. Voir le [découpage C04c](../PLAN_AVANCEMENT.md).
 
 ## 1. Rôle et frontières
 
@@ -113,4 +113,4 @@ La première scène abstraite comporte deux régions, une frontière et ses deux
 
 L'objectif initial n'est ni un maillage universel, ni une navigation de foule exhaustive, ni un solveur de terrain déformable. Un fournisseur incompatible doit être refusé clairement. Le choix de 0,5 m est la convention de placement fournie, à évaluer sur les usages ; les formes d’occupation et la physique ne sont pas limitées à cette précision.
 
-La première tranche [C04c.1](../C04C1_DEPLACEMENTS_DATES.md) est disponible : elle réutilise les points 2D/3D de C02a pour calculer un segment daté. Elle ne modifie pas l’occupation et ne prouve aucun passage ; le raccord aux requêtes de trajet reste C04c.4.
+[C04c.1](../C04C1_DEPLACEMENTS_DATES.md) réutilise les points 2D/3D de C02a pour calculer un segment daté ; [C04c.2](../C04C2_PARCOURS_ET_ATTENTES.md) en compose un parcours fourni avec attentes. Ces calculs ne modifient pas l’occupation et ne prouvent aucun passage ; le raccord aux requêtes de trajet reste C04c.4.

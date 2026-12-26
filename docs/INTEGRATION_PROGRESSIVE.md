@@ -124,7 +124,7 @@ Une capacité manquante au démarrage et un composant qui tombe en erreur pendan
 | Détaillé | Un modèle plus fin fournit le contrat | Les données et budgets nécessaires existent |
 | Indisponible | Le fournisseur attendu ne fonctionne pas | Erreur ou reprise contrôlée, pas un mode de jeu implicite |
 
-Le manifeste et ses changements sont sauvegardés. La difficulté, les hypothèses du monde ou la granularité ne doivent pas varier discrètement avec la vitesse de l'ordinateur.
+Pour une partie sauvegardable, les choix de composition nécessaires à la reprise sont conservés ou reconstruits depuis une définition compatible. Un manifeste n’impose pas de sauvegarde à un usage temporaire. La difficulté, les hypothèses du monde ou la granularité ne doivent pas varier discrètement avec la vitesse de l’ordinateur.
 
 ## 5. Organiser le temps et les interactions
 
@@ -147,11 +147,11 @@ Un bus d'événements transporte des informations. Il ne résout ni la simultan�
 
 ## 6. Faire une mutation cohérente
 
-Une commande porte au minimum un identifiant, son origine identifiable lorsqu'elle est nécessaire au profil, sa date logique, ses cibles, ses paramètres et les révisions attendues des états lus. Le propriétaire vérifie les préconditions avant tout engagement. Le résultat est soit un refus structuré, soit une mutation validée et les événements qui en découlent.
+Le profil de commandes C01 utilise un identifiant, une origine déclarée, une date logique, des cibles, des paramètres et les révisions attendues des états lus. Un calcul pur ou un appel local sans les garanties de ce protocole n’est pas obligé de devenir une commande C01. Le propriétaire vérifie les préconditions avant tout engagement. Le résultat est soit un refus structuré, soit une mutation validée et les événements qui en découlent.
 
 Pour une opération touchant plusieurs propriétaires, le coordinateur local prépare un ensemble de changements sans les exposer, vérifie les contraintes communes, puis les valide à une frontière unique. Les réservations ont une identité, un propriétaire et une expiration ; les répétitions d'une même commande ne consomment pas deux fois les mêmes ressources. La préparation propose les réservations ; leur effet métier n'est publié qu'à l'engagement. Si la préparation échoue, ses propositions et verrous internes sont abandonnés sans disponibilité fantôme. Les réservations d'une activité déjà engagée sont libérées seulement selon le contrat d'annulation de cette activité.
 
-Le journal de commande, l'état validé et les événements à diffuser doivent correspondre à la même validation. Une **boîte de sortie** durable peut conserver les événements encore à livrer ; chaque destinataire déduplique leur identifiant. Cela vise une seule application des effets, sans prétendre qu'un transport délivre physiquement chaque message exactement une fois. SQLite est un candidat de stockage transactionnel pour ce regroupement local [S1], sans devenir une dépendance obligatoire des familles.
+Si le profil conserve un journal de commandes et des événements à diffuser, ils doivent correspondre à la même validation que l’état publié. Une **boîte de sortie** durable peut conserver les événements encore à livrer ; chaque destinataire déduplique leur identifiant. Cela vise une seule application des effets, sans prétendre qu'un transport délivre physiquement chaque message exactement une fois. SQLite est un candidat de stockage transactionnel pour ce regroupement local [S1], sans devenir une dépendance obligatoire des familles.
 
 Cette stratégie n'implique pas que toute dynamique continue soit une grosse transaction de base de données. Le solveur peut travailler en mémoire sur une copie de travail et produire un point validé. Le stockage persistant intervient aux frontières prévues par le profil de reprise.
 
@@ -191,14 +191,14 @@ La migration porte sur une capacité à la fois. Les fonctionnalités non concer
 | --- | --- | --- |
 | M1 — Délimiter | Inventorier états, règles, événements, unités et effets du composant existant | Aucun champ faisant autorité ni effet externe oublié |
 | M2 — Encapsuler | Placer l'existant derrière le port choisi | Même comportement observable sur les scénarios de référence |
-| M3 — Préparer | Écrire export, import et migrations ; identifier les données manquantes | Migration répétable ; rapport de pertes ou incompatibilités |
+| M3 — Préparer | Définir les conversions utiles ; écrire export/import si l’état doit être conservé, ou une reconstruction annoncée | Migration répétable selon le profil ; pertes et incompatibilités explicites |
 | M4 — Comparer | Exécuter le nouveau fournisseur sur une copie, sans effet réel | Différences expliquées selon le contrat numérique |
-| M5 — Basculer | Geler à une frontière cohérente, sauvegarder, changer de propriétaire | Validation des invariants et capacité de retour |
-| M6 — Consolider | Garder les anciennes sauvegardes et retirer progressivement l'adaptateur | Période de recette et matrice de compatibilité terminées |
+| M5 — Basculer | Préparer à une frontière cohérente ; conserver l’état nécessaire au retour, puis changer de fournisseur | Validation des invariants et retour adapté à l’état conservé |
+| M6 — Consolider | Garder les sauvegardes utiles lorsqu’elles existent et retirer progressivement l’adaptateur | Recette et compatibilité requises par le profil terminées |
 
 Le mode de comparaison en parallèle reçoit les mêmes commandes et données d'entrée, mais ne publie aucun événement de jeu, ne débite aucune ressource réelle et ne livre aucune commande externe. Les écarts ne sont pas tous des défauts : une correction peut être légitime si elle est justifiée et acceptée. Une trajectoire flottante n'a pas nécessairement une égalité bit à bit ; le profil de conformité fixe la comparaison.
 
-Le point de reprise comprend l'état, les versions de définition, les identifiants stables, les horloges, l'ordre des événements en attente, les réservations, les intentions en cours et les états des flux pseudo-aléatoires. Copier seulement les positions visibles laisse de côté une partie de la simulation.
+Le point de reprise conserve les faits nécessaires au profil choisi : état faisant autorité, définitions compatibles, références encore utilisées, chronologie et effets à livrer que le jeu garde. Une intention peut être abandonnée ou reconstruite si le contrat le permet. Une réservation conservée doit rester cohérente avec la disponibilité des ressources ; une annulation décidée à la reprise doit être explicite. Les caches, positions intermédiaires calculées et traces de diagnostic n’ont pas à être enregistrés. Copier seulement les positions visibles ne suffit pas lorsqu’une autre donnée continue d’influencer les effets que l’on veut reprendre.
 
 Un retour après échec restaure ce point avant de reprendre l'ancien fournisseur. Une reprise ne doit pas rejouer des effets externes déjà livrés ; la boîte de sortie et les accusés de traitement font partie du contrôle. Si la transformation de données est irréversible, on revient à la sauvegarde antérieure, pas à une conversion inverse inventée.
 
@@ -212,7 +212,7 @@ Un jeu médiéval sert de seconde épreuve : cellule, mur, réserve, travail, pe
 
 ## 10. Recette d'une application prête à migrer
 
-La recette minimale vérifie le fonctionnement sans fenêtre ni GPU ; la reprise au milieu d'un travail ; le refus d'une commande périmée ; la répétition d'un événement ; l'absence explicite d'une famille optionnelle ; la panne d'un fournisseur avant validation ; une boucle de couplage non convergente ; et la comparaison de deux cadences d'affichage pour une même simulation.
+La recette vérifie les capacités effectivement activées : fonctionnement sans fenêtre ni GPU ; absence prévue d’une famille optionnelle ; panne avant publication ; comparaison de cadences d’affichage si un rendu existe. Reprise au milieu d’un travail, refus d’une commande périmée, déduplication d’événement et boucle de couplage se testent lorsque le profil les expose. Une fonction pure ne demande pas une campagne de reprise d’activité durable.
 
 Le critère final est concret : **un composant peut être remplacé derrière son contrat, avec des différences explicables et sans second propriétaire des faits**. Prévoir cette frontière dès le premier prototype coûte moins que convertir plus tard des classes du jeu qui mélangent rendu, règles, calculs et sauvegarde.
 
@@ -261,4 +261,14 @@ Une règle `DurationRule` s’utilise avec les tics logiques de l’hôte. Une r
 
 Choisir ensuite une frontière de publication adaptée : la position calculée est une proposition à l’instant demandé. Si l’environnement exige des contrôles d’occupation, il faut vérifier le trajet entre l’état réellement engagé et la proposition, avec les versions et budgets du fournisseur retenu. Interroger seulement la destination ne suffit pas à vérifier un passage. C04c.1 n’effectue pas encore ce raccord et ne fournit pas un reçu d’exécution.
 
-Un changement de consigne repartira de l’état réellement atteint à son instant déclaré. Une interruption, un obstacle découvert ou une ressource manquante ne doit pas laisser publier plus tard une ancienne proposition. Les commandes de parcours, de pause/reprise et leurs préconditions restent C04c.2–4. Le jeu peut conserver son exécuteur pendant qu’il remplace uniquement le calcul de segment.
+Un changement de consigne repartira de l’état réellement atteint à son instant déclaré. Une interruption, un obstacle découvert ou une ressource manquante ne doit pas laisser publier plus tard une ancienne proposition. C04c.2 fournit maintenant le calcul du parcours ; les commandes de pause/reprise et l’admission du trajet restent C04c.3–4. Le jeu peut conserver son exécuteur pendant qu’il remplace uniquement le calcul de segment.
+
+## Introduire un parcours sans imposer sa sauvegarde — C04c.2
+
+Le jeu fournit une suite de destinations et d’attentes à `noyau.routes`, avec une règle commune et des réglages par étape si nécessaire. Il peut comparer les positions prévues à son système existant, puis réutiliser ce calcul derrière le même propriétaire de pose. Une consultation ne publie aucune position et ne contrôle pas les obstacles ; ces raccords restent C04c.3–4. Le [guide C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) fournit les exemples exécutables.
+
+Choisir ensuite ce que le jeu veut conserver. Un déplacement décoratif peut rester temporaire. Un itinéraire prévu peut être recalculé depuis une destination et une politique connues. Un parcours dont la définition doit rester identique peut être exporté par ses seules entrées ; ses segments et index temporels sont reconstruits. Aucun de ces choix ne demande de sauvegarder les positions de toutes les images ou un journal de toutes les consultations.
+
+Cette simplification ne modifie pas rétroactivement les conséquences déjà conservées. Si le départ a consommé une ressource ou retenu une réservation, la reprise choisit explicitement de poursuivre, d’annuler ou de reconstruire l’action en cohérence avec cet état. La bibliothèque n’impose pas une politique unique à tous les jeux ; l’application précise ce qu’elle veut retrouver et les pertes qu’elle accepte. Les garanties des composants C01/C03b restent inchangées lorsqu’ils sont utilisés.
+
+La capacité de mémoire et celle d’export sont distinctes : `max_steps` limite le parcours admis par l’hôte ; le codec borne une définition exportée. Un refus d’export n’a aucun effet sur le parcours en mémoire. Les petits enregistrements des segments C04c.1 restent validés à leur construction ; le coût de cette validation est distinct d’une sauvegarde automatique.

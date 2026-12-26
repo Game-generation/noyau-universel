@@ -14,7 +14,7 @@
 
 Les tranches [C04a](../C04A_MECANIQUE_ELEMENTAIRE.md), [C04b](../C04B_APPUI_ET_DEPLACEMENT.md) et [C05a](../C05A_STOCKS_ET_TRANSFERTS.md) ajoutent calcul mécanique, appui et bilans de stocks. [C03b](../C03B_AVIS_DIFFERES.md) vérifie ensuite les dates distinctes, l’absence de révélation anticipée, les refus/erreurs d’effet, les contrôles croisés de reprise et les budgets composés. Les [12 vecteurs C03b](../../tests/fixtures/c03b-vectors.json) sont comparés à un oracle indépendant. Le [reçu C03b](../../receipts/c03b-2026-12-26.json) donne le compte exécuté de la suite à cette livraison ; les reçus précédents restent des preuves de leurs versions.
 
-[C04c.1](../C04C1_DEPLACEMENTS_DATES.md) ajoute les règles de segment daté, les échantillons exacts et leurs limites : durée, vitesse plafonnée, horloges, repères, absence de dérive accumulée et refus des valeurs non représentables. Le [reçu C04c.1](../../receipts/c04c1-2026-12-26.json) devient la référence de la suite courante ; les autres reçus restent historiques.
+[C04c.1](../C04C1_DEPLACEMENTS_DATES.md) ajoute les règles de segment daté, les échantillons exacts et leurs limites : durée, vitesse plafonnée, horloges, repères, absence de dérive accumulée et refus des valeurs non représentables. Le [reçu C04c.1](../../receipts/c04c1-2026-12-26.json) conserve les preuves de cette tranche.
 
 ## 1. Responsabilité et sous-familles
 
@@ -91,3 +91,11 @@ Une validation de cohérence ludique n'établit pas le réalisme scientifique d'
 | **F17.4** | Campagnes CPU et reçus reproductibles | F17.2 ; scénarios composés | Environnements séparés, protocole complet, artefacts vérifiables et aucune extrapolation sans données |
 
 L'acceptation d'une famille comprend un cas autonome, un couplage utile et un cas de dépendance absente. La matrice s'élargit pour résoudre des risques concrets, sans multiplier des tests qui ne font que recopier l'implémentation.
+
+## Parcours et conservation facultative — C04c.2
+
+[C04c.2](../C04C2_PARCOURS_ET_ATTENTES.md) ajoute les parcours fournis et les attentes : les tests vérifient les coins, les frontières temporelles, les règles communes et particulières, les parcours vides, les budgets et l’absence de progression causée par une lecture. Les [vecteurs](../../tests/fixtures/c04c2-vectors.json) sont confrontés à un oracle cumulatif distinct de la recherche binaire utilisée par le moteur.
+
+La conservation est un choix de l’application. La préparation et les lectures fonctionnent sans export global ; un échec d’export n’altère pas le parcours en mémoire. La définition exportée permet de reconstruire les segments et l’index sans garder de positions consultées ni d’historique. Ce choix n’efface aucune conséquence autoritaire : le parcours pur n’en publie pas. L’exécution interruptible C04c.3 et le contrôle spatial C04c.4 restent à développer.
+
+Le [banc](../../benchmarks/c04c2_routes.py) distingue construction, consultations, export explicite, encodage et reconstruction. Les validations des segments C04c.1 restent présentes à la construction. Une consultation active évalue une seule étape après une recherche temporelle ; le nombre d’étapes et la taille des valeurs ont néanmoins un coût en préparation et en mémoire. Les [mesures](../../receipts/c04c2-costs-2026-12-26.json), le [paquet isolé](../../receipts/c04c2-package-2026-12-26.json) et le [reçu C04c.2](../../receipts/c04c2-2026-12-26.json) deviennent les références de la suite courante. Les reçus précédents restent historiques ; aucune cadence Chromebook ou qualification ARM64 n’est déduite des mesures x86-64.

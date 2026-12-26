@@ -22,6 +22,7 @@
 | D14 | Choisir des conventions utilisables pour construire et jouer | La bibliothèque fournit des choix par défaut ; elle ne poursuit pas une exploration ouverte de toutes les possibilités procédurales |
 | D15 | Conserver les définitions et expliciter leurs rôles et leurs liens | Adressage, objet métier, ressource graphique et vue sont distincts ; une maille de 0,5 m ne subdivise pas obligatoirement un grand objet |
 | D16 | Les outils calculent les valeurs dérivées et réutilisent ce qui reste valide | Calcul à la création ou au changement des entrées ; pas de simulation systématique de chaque partie à chaque image |
+| D17 | De nombreux éléments d’un jeu peuvent être simplifiés ou ne pas être sauvegardés | Choisir le modèle utile et les faits à conserver ; reconstruire les caches ; ne pas imposer un historique exhaustif ou une reprise durable à chaque brique |
 
 D01/D03/D04/D07/D08 proviennent de la demande du 26 décembre 2026 dans ce projet. D02/D05/D06 reprennent aussi les échanges précédents et la ratification enregistrée dans [35m, §13.2–13.3](https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2).
 
@@ -213,4 +214,14 @@ Après la livraison et la vérification de C03b, C04c.1 fournit le calcul pur qu
 
 La progression se recalcule depuis les extrémités et la date de départ. Elle ne dépend pas des lectures précédentes. Les points sont exacts, dans le même repère, la même dimension et la même unité ; les conversions sont explicites. Un segment nul de durée positive représente une attente. Une durée nulle ne déplace pas un point. Une fraction intermédiaire hors du profil numérique est refusée, sans arrondi de position implicite.
 
-Le plan n’est pas propriétaire d’une pose et ne commande aucun mouvement. Son export conserve les entrées et la règle ; la fin est recalculée à l’import. Cette définition portable n’est pas une reprise d’action engagée. Les parcours C04c.2, l’exécution et ses interruptions C04c.3, puis l’admission du trajet C04c.4 restent distincts. Voir le [contrat et les exemples C04c.1](C04C1_DEPLACEMENTS_DATES.md).
+Le plan n’est pas propriétaire d’une pose et ne commande aucun mouvement. Son export conserve les entrées et la règle ; la fin est recalculée à l’import. Cette définition portable n’est pas une reprise d’action engagée. Les parcours C04c.2 complètent ensuite ce calcul ; l’exécution et ses interruptions C04c.3, puis l’admission du trajet C04c.4 restent distinctes et à développer. Voir le [contrat et les exemples C04c.1](C04C1_DEPLACEMENTS_DATES.md).
+
+## Parcours utiles et conservation facultative — C04c.2
+
+Quentin rappelle que beaucoup d’éléments d’un jeu peuvent être simplifiés ou ne pas être sauvegardés. D17 précise la portée de D09 et D16 : représenter une influence et garder ses conséquences cohérentes n’oblige pas à conserver tous les calculs, échantillons, intentions ou événements passés. Le jeu choisit ce qui est temporaire, reconstruisible ou nécessaire à sa reprise. Une proposition sans effet peut être abandonnée ; un effet publié ou un engagement conservé exige un état repris cohérent, selon le profil choisi.
+
+C04c.2 applique cette convention à une capacité bornée : `MoveTo`, `WaitFor` et un parcours pur. Les étapes peuvent partager une règle immuable ou fournir leur propre réglage ; une durée commune s’applique à chaque segment qui l’utilise. Les coins restent ceux de l’itinéraire fourni. La lecture trouve une étape par ses bornes temporelles et la calcule directement ; elle ne simule pas de nouveau les étapes passées.
+
+Le parcours n’a ni identifiant d’action, journal, propriétaire de pose ou sauvegarde automatique. Son export facultatif conserve les entrées ; les segments, bornes, échantillons et budget de l’hôte ne sont pas sauvegardés. L’admission en mémoire et l’export JSON global ont des budgets distincts : refuser l’export d’une grande définition n’annule pas son usage courant. La validation de chaque petit segment C04c.1 reste inchangée.
+
+Ce choix n’enlève pas de garanties aux API C01/C03b existantes : leurs reçus et points de reprise restent ceux de leurs contrats. Il évite de les imposer aux calculs qui n’en ont pas besoin. L’exécution interruptible C04c.3 choisira son état minimal et ses garanties de conservation avant le raccord spatial C04c.4. Voir le [guide C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) et [F15](families/F15-persistance.md).
