@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : fondations expérimentales C01a et C01b.** Le cadrage couvre 18 familles ; le code fournit des identités, origines déclarées, quantités exactes, horloges, échéances, ainsi qu’un protocole de commande et de reprise chez un propriétaire d’état. L’API Python `0.1.0a2` reste révisable. Les moteurs de domaine, les applications, le portage et les mesures Chromebook restent à développer. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue les tranches effectivement livrées des contrats proposés.
+**État au 26 décembre 2026 : fondations expérimentales C01a, C01b et C01c.** Le cadrage couvre 18 familles ; le code fournit des identités, origines déclarées, quantités exactes, horloges, échéances, commandes et résultats conservés. Une composition facultative relie maintenant une file à un propriétaire d’état, avec reprise entre traitement et acquittement. L’API Python `0.1.0a3` reste révisable. Les moteurs de domaine, les applications, le portage et les mesures Chromebook restent à développer. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue les tranches effectivement livrées des contrats proposés.
 
 ## Finalité
 
@@ -36,6 +36,7 @@ Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une c
 | Comprendre ce qu’est une brique et comment elle expose ses services | [Architecture et contrats](docs/ARCHITECTURE_ET_CONTRATS.md) |
 | Utiliser les premières fondations et connaître leurs limites exactes | [API C01a](docs/C01A_FONDATIONS.md) |
 | Exécuter une commande sans double effet chez un propriétaire d’état | [API C01b](docs/C01B_COMMANDES.md) |
+| Relier échéance, résultat et acquittement avec une reprise commune | [API C01c](docs/C01C_LIVRAISON_ET_REPRISE.md) |
 | Distinguer origines, effets, frontières du modèle et historique | [Causalité et provenance](docs/CAUSALITE_ET_PROVENANCE.md) |
 | Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
@@ -57,11 +58,13 @@ Depuis la racine du dépôt, avec **Python 3.12 ou ultérieur**, les tests s’e
 python3 -m unittest discover -s tests -v
 ```
 
-Les modules s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal`, `noyau.codec` et `noyau.commands`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md) et [C01b](docs/C01B_COMMANDES.md).
+Les modules s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal`, `noyau.codec`, `noyau.commands` et `noyau.delivery`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md), [C01b](docs/C01B_COMMANDES.md) et [C01c](docs/C01C_LIVRAISON_ET_REPRISE.md).
 
 La file temporelle prépare et confirme des **livraisons d’échéances**. Elle n’exécute aucun callback et ne garantit pas encore l’engagement atomique d’effets chez plusieurs propriétaires. Cette frontière évite de confondre une date distribuée avec une action réellement accomplie.
 
-Le propriétaire de référence facultatif de C01b publie ensemble son état, sa révision et le reçu d’une commande acceptée. Une répétition exacte retrouve le résultat initial. Ses transitions et invariants sont fournis par le domaine : le noyau n’invente aucune règle métier et n’impose aucune horloge à cette capacité. Le point de reprise commun avec la file reste à construire.
+Le propriétaire de référence facultatif de C01b publie ensemble son état, sa révision et le reçu d’une commande acceptée. Une répétition exacte retrouve le résultat initial. Ses transitions et invariants sont fournis par le domaine : le noyau n’invente aucune règle métier et n’impose aucune horloge à cette capacité.
+
+C01c ajoute une composition qui possède ses copies de la file et du propriétaire. Elle conserve au plus une livraison traitée en attente d’acquittement, avec son acceptation ou son refus. Une reprise retrouve ce résultat sans réexécuter la transition. La date de la livraison en cours et la frontière déjà acquittée restent distinctes dans les lectures ; une avance sans échéance est explicite. Ce protocole ne constitue ni une transaction entre plusieurs propriétaires métier ni un stockage résistant à un arrêt brutal.
 
 ## Les 18 familles
 

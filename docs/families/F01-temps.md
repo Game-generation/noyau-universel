@@ -4,6 +4,8 @@
 
 **Tranche C01a disponible :** horloge logique, dates/durées, conversion exacte facultative en secondes, file ordonnée, annulation et reprise de cette file. Voir [l’API exacte](../C01A_FONDATIONS.md). La file prépare et confirme des livraisons ; elle ne traite pas les effets métier. Horizons de solveurs, effets composés, correspondances entre horloges, calendrier et parallélisme restent à développer.
 
+**Composition C01c disponible :** un adaptateur facultatif relie cette file à un propriétaire de commandes, avec un résultat en cours et acquittement explicite. L’acquittement n’avance que jusqu’à la date de l’échéance ; le saut d’un intervalle vide est séparé. La reprise conserve les quotas de la file et vérifie aussi la correspondance avec les effets acceptés ou refusés. Voir [le contrat](../C01C_LIVRAISON_ET_REPRISE.md). Il ne s’agit pas d’un coordinateur de solveurs ou de plusieurs domaines métier.
+
 ## Sous-familles
 
 - **Horloges** : domaine, époque, tic rationnel, instant, durée et comparaison.

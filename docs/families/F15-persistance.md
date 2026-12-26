@@ -2,7 +2,7 @@
 
 **Statut : proposition de conception et plan.** F15 permet de conserver et restaurer une composition sans imposer un stockage unique aux familles. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [l'intégration](../INTEGRATION_PROGRESSIVE.md) et [les formats portables](../PORTABILITE_ET_DEPENDANCES.md).
 
-**Tranches disponibles :** codec JSON exact borné et export/import versionné d’une file d’échéances dans [C01a](../C01A_FONDATIONS.md), puis état et reçus de commandes d’un propriétaire dans [C01b](../C01B_COMMANDES.md). Cela couvre une partie de F15.1 ; le point de reprise commun file/propriétaire, un journal durable, les migrations et la résistance aux interruptions de stockage restent à développer.
+**Tranches disponibles :** codec JSON exact borné et export/import versionné d’une file d’échéances dans [C01a](../C01A_FONDATIONS.md), puis état et reçus de commandes d’un propriétaire dans [C01b](../C01B_COMMANDES.md). [C01c](../C01C_LIVRAISON_ET_REPRISE.md) ajoute un point de reprise commun, y compris entre traitement et acquittement, avec contrôles des correspondances entre file et résultats. Cela couvre des parties de F15.1–2 ; la composition de plusieurs propriétaires métier, un journal durable, les migrations et la résistance aux interruptions de stockage restent à développer.
 
 ## 1. Responsabilité et sous-familles
 

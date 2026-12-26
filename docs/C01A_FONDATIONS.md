@@ -1,6 +1,6 @@
 # C01a — Premières fondations exécutables
 
-**API expérimentale de C01a, introduite en `0.1.0a1` — 26 décembre 2026.** Cette tranche construit des valeurs et un service d’échéances utilisables indépendamment d’un univers. Elle correspond à des parties de F00.1, F01.1–2, F15.1 et F17.1. [C01b](C01B_COMMANDES.md) ajoute ensuite le protocole et les reçus chez un propriétaire. **C01 reste en cours** : la reprise commune avec la file et la coordination entre propriétaires sont des travaux ultérieurs.
+**API expérimentale de C01a, introduite en `0.1.0a1` — 26 décembre 2026.** Cette tranche construit des valeurs et un service d’échéances utilisables indépendamment d’un univers. Elle correspond à des parties de F00.1, F01.1–2, F15.1 et F17.1. [C01b](C01B_COMMANDES.md) ajoute ensuite le protocole et les reçus chez un propriétaire ; [C01c](C01C_LIVRAISON_ET_REPRISE.md) fournit leur composition facultative avec reprise commune. La coordination de plusieurs propriétaires métier reste ultérieure.
 
 ## 1. Ce qui est disponible
 
@@ -147,7 +147,7 @@ assert codec.dumps(restored.export_state()) == saved
 assert restored.query(item.id).status == "delivered"
 ```
 
-**Une livraison n’est pas un effet métier accepté.** Aucun callback n’est appelé. Une exception ou une écriture dans un autre objet ne peut pas être annulée par cette file. Le protocole de propriétaire [C01b](C01B_COMMANDES.md) fournit une frontière distincte ; enregistrer ensemble état métier et livraison reste à construire dans C01c. Le curseur de la file ne prouve pas à lui seul l’avancement de toute une simulation.
+**Une livraison n’est pas un effet métier accepté.** Aucun callback n’est appelé par la file. Une exception ou une écriture dans un autre objet ne peut pas être annulée par cette file. Le protocole de propriétaire [C01b](C01B_COMMANDES.md) fournit une frontière distincte ; [C01c](C01C_LIVRAISON_ET_REPRISE.md) les relie et conserve un état de protocole explicite entre traitement et acquittement. Le curseur de la file ne prouve pas à lui seul l’avancement de toute une simulation.
 
 ## 7. Reprise, limites et diagnostics
 
@@ -180,4 +180,4 @@ Les mêmes opérations et frontières de confirmation donnent le même état can
 
 Le prototype est séquentiel. Il trie les entrées pertinentes et vérifie un document complet avant mutation. Son coût dépend de l’historique et des payloads conservés, pas du nombre de tics vides entre deux échéances. Il convient à la validation de ces contrats ; les volumes et latences acceptables sur Chromebook restent à mesurer avant optimisation.
 
-La tranche [C01b](C01B_COMMANDES.md) porte sur les intentions, révisions et résultats chez un propriétaire abstrait. La convergence de la file et du propriétaire constitue la suite C01c. Les composants de domaine et les applications suivront leurs propres critères de maturité.
+La tranche [C01b](C01B_COMMANDES.md) porte sur les intentions, révisions et résultats chez un propriétaire abstrait. La convergence minimale de la file et du propriétaire est décrite dans [C01c](C01C_LIVRAISON_ET_REPRISE.md). Les composants de domaine et les applications suivront leurs propres critères de maturité.
