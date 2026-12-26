@@ -2,6 +2,9 @@
 
 **Statut : spécification proposée, 26 décembre 2026.** Les interfaces et les lots ci-dessous décrivent le développement attendu ; ils ne sont pas une API déjà disponible. Cette famille peut servir à une carte de cases, à un bâtiment, à un réseau de lieux abstraits ou à un espace continu. Elle ne contient aucune règle propre au Vaisseau ou au Germe.
 
+
+La [livraison C02a](../C02A_ADRESSES_ET_INTERFACES.md) fournit `noyau.spatial` : adresses abstraites ou de cellules, points/vecteurs, transformations orthogonales statiques exactes et interfaces à deux vues. La grille est facultative et ne stocke aucune cellule. Les 32 tests comprennent un oracle de matrices et des vecteurs portables. L’identité canonique d’une interface est déclarée par l’hôte : détecter automatiquement deux faces géométriquement identiques reste un travail ultérieur, comme l’occupation et la navigation.
+
 ## 1. Rôle et frontières
 
 F02 répond à « où ? », « dans quel repère ? », « qu'est-ce qui est adjacent ? » et « quelles zones se recouvrent ? ». Elle expose les supports de requêtes spatiales, les frontières et la connectivité. Une cellule représente une subdivision de l'espace ; ce n'est ni un objet matériel, ni un corps rigide, ni un habitant, ni nécessairement une unité de stockage physique.

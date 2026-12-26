@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.7",
+  "schema_version": "0.8",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -92,7 +92,7 @@
       "title": "Espaces et topologies",
       "group": "Milieux matériels",
       "document": "docs/families/F02-espaces.md",
-      "status": "specified_not_implemented",
+      "status": "partially_implemented_experimental",
       "primitive": "Position, cellule, interface ou arc de passage",
       "subfamilies": [
         "Coordonnées et repères",
@@ -106,7 +106,22 @@
         "F00"
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
-      "runtime_import_dependencies": "not fixed; capability ports first"
+      "runtime_import_dependencies": [
+        "F00 contracts, quantities and codec only"
+      ],
+      "implementation": {
+        "increments": [
+          "C02a"
+        ],
+        "version": "0.1.0a7",
+        "paths": [
+          "noyau/spatial.py"
+        ],
+        "scope": "Adresses abstraites/de cellules, points et vecteurs, repères orthogonaux statiques 2D/3D exacts, grille facultative sans allocation et vues orientées d’interfaces déclarées. Pas d’occupation, mouvement, trajet ni déduplication géométrique.",
+        "contracts": [
+          "docs/C02A_ADRESSES_ET_INTERFACES.md"
+        ]
+      }
     },
     {
       "id": "F03",
@@ -480,23 +495,25 @@
           "C01c",
           "C01d",
           "C01e",
-          "C03a"
+          "C03a",
+          "C02a"
         ],
-        "version": "0.1.0a6",
+        "version": "0.1.0a7",
         "paths": [
           "tests/",
           ".github/workflows/ci.yml",
           "benchmarks/c01_history.py",
           "benchmarks/c01e_comparison.py"
         ],
-        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité.",
+        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
           "docs/C01C_LIVRAISON_ET_REPRISE.md",
           "docs/C01D_CORRECTIONS_ET_INSPECTION.md",
           "docs/C01E_EXECUTION_ET_BUDGETS.md",
-          "docs/C03A_LIENS_CONTEXTUALISES.md"
+          "docs/C03A_LIENS_CONTEXTUALISES.md",
+          "docs/C02A_ADRESSES_ET_INTERFACES.md"
         ]
       }
     }

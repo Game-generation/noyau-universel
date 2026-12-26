@@ -1,0 +1,248 @@
+{
+  "schema": "noyau.delivery_receipt",
+  "version": 1,
+  "date": "2026-12-26",
+  "increment": "C02a",
+  "package_version": "0.1.0a7",
+  "branch": "codex/c02a-adresses-interfaces",
+  "source_baseline": {
+    "repository": "ThomasValbret/noyau-universel",
+    "commit": "e201b408cf5864770a4fcd42fd4673bd702595bd",
+    "tree": "bf61ffc78322e0bd74e829440100453d300c524d",
+    "increment": "C03a",
+    "module_dependency_on_previous_increment": false
+  },
+  "previous_microproject": {
+    "pr": 6,
+    "feature_commit": "4f100e2db488d73047fd19140b2f52d0b11f9f31",
+    "feature_ci_run": 51890358623,
+    "python": [
+      "3.12",
+      "3.13"
+    ],
+    "tests_each": 221,
+    "conclusion": "success"
+  },
+  "scope": "Abstract place/cell addresses, exact static orthogonal 2D/3D frames, optional grid addressing without cell allocation, and two oriented views of a host-declared interface; F00 only.",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "chromebook_measured": false
+  },
+  "verification": {
+    "unit_tests": {
+      "command": "python3 -B -S -m unittest discover -s tests -v",
+      "passed": 253,
+      "failed": 0,
+      "skipped": 0,
+      "previous_tests": 221,
+      "new_tests": 32,
+      "log": "receipts/c02a-tests-2026-12-26.txt"
+    },
+    "oracles": {
+      "signed_axis_permutations": 56,
+      "dimensions": [
+        2,
+        3
+      ],
+      "portable_vectors": 20,
+      "method": "Independent dense-matrix expected transforms and explicit fixture results"
+    },
+    "packaging_and_documentation": {
+      "wheel": "noyau_universel-0.1.0a7-py3-none-any.whl",
+      "sha256": "16f910ad958fdadc97fdd5a2e74cfa7aa3a17d19694c87f5e1420be82af0dbd6",
+      "size_bytes": 48070,
+      "runtime_dependencies": [],
+      "isolated": true,
+      "no_site": true,
+      "cases": [
+        "point/vector transformations with units",
+        "round trip",
+        "negative-coordinate optional grid",
+        "opposite interface views",
+        "only F00 loaded"
+      ],
+      "exit_code": 0,
+      "documentation_examples": [
+        {
+          "document": "docs/C01A_FONDATIONS.md",
+          "example": 1,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C01A_FONDATIONS.md",
+          "example": 2,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C01B_COMMANDES.md",
+          "example": 1,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C01C_LIVRAISON_ET_REPRISE.md",
+          "example": 1,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C01D_CORRECTIONS_ET_INSPECTION.md",
+          "example": 1,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C02A_ADRESSES_ET_INTERFACES.md",
+          "example": 1,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C02A_ADRESSES_ET_INTERFACES.md",
+          "example": 2,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C02A_ADRESSES_ET_INTERFACES.md",
+          "example": 3,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C03A_LIENS_CONTEXTUALISES.md",
+          "example": 1,
+          "exit_code": 0
+        }
+      ],
+      "relative_links": 220,
+      "families": 18
+    },
+    "review": {
+      "root": "Reviewed frame arithmetic, unit definitions, canonical identity, optional-grid semantics, interfaces and tests",
+      "corrected_findings": [
+        "Input and output units with the same unknown-to-forest identity but conflicting definitions now rejected",
+        "Spatial export/import boundaries reject noncanonical subclasses"
+      ],
+      "blocking_findings_remaining": 0
+    },
+    "ci": "Local results recorded here. GitHub Actions on the feature and merge commits are the authority for remote CI."
+  },
+  "limits": [
+    "Experimental Python API; existing C01/C03a formats unchanged",
+    "Signed permutations include reflections; no arbitrary-angle rotation or dynamic frame",
+    "Grid addressing is not allocation, occupancy or a construction right",
+    "Interface identity is supplied by the host; geometric deduplication is not implemented",
+    "No physics, navigation, rendering, game-specific object or second-language implementation",
+    "Maximum counts and complete JSON limits are cumulative; no Chromebook performance claim"
+  ],
+  "digest_excludes_receipt_itself": true,
+  "files_sha256": {
+    ".github/workflows/ci.yml": "39cd6853f5ab419ab041042d2a63e9b6c2027c9ab17594be3d4a95b336d3fed4",
+    ".gitignore": "c876de662f1d7a05dd8f15757b5f72218909efb5e3bfb205eb2d775208400df9",
+    "README.md": "035c591fe2d6e2f0938de7e4428ae4b9c4791d7c4fb46f6041c68884e4699ef2",
+    "benchmarks/c01_history.py": "56247fd64c74413efd0b5184559421d1fd0ffd5a5b7ed231e1fc0d98efc0fdd7",
+    "benchmarks/c01e_comparison.py": "7ca26e951fc85299c7099dd87d2706ef3c3c13caab1b76714e5a783b60348fbb",
+    "catalogue/familles.json": "f0fee4336c7590341efa405ccdc6b507183f826c8b0c58c756ed0427251c6d0f",
+    "docs/ARBRE_DES_FAMILLES.md": "36a9caa5fdb0d71b27b96b15d483fc9567875cff96707058d83858d0feb9d506",
+    "docs/ARCHITECTURE_ET_CONTRATS.md": "92401719416744a7344710deab6597fc0d75d0247d5631619411d9034d5eaec2",
+    "docs/C01A_FONDATIONS.md": "d71e2dd5b8003cf56a09755967a3e7b0fcaed60ce13417c50096375d50a8c55f",
+    "docs/C01B_COMMANDES.md": "9ae41c9f7bbcc86e62efb120774d228ca4c2d35781ea95d697a60b805a8aea36",
+    "docs/C01C_LIVRAISON_ET_REPRISE.md": "c05f983360acea9c201ec144c83d76e6a197f69e3bd46c0d61fa8a61af9cb720",
+    "docs/C01D_CORRECTIONS_ET_INSPECTION.md": "6edae4931e383d91d32b454ff2469adb77f3768ded4bd52770ede6ee1861797a",
+    "docs/C01E_EXECUTION_ET_BUDGETS.md": "99cd6cb8def1041d966f67339c79d25a22a2fb9a91d695b6c98c482b6328a6ea",
+    "docs/C02A_ADRESSES_ET_INTERFACES.md": "4a915fbe0128845c81c6c3019ff87a81c5d82aecc95e8978a480d2f245c6ea2a",
+    "docs/C03A_LIENS_CONTEXTUALISES.md": "f9e50de0f686c7696b48794e028ddb8c45d78609dd8ef24a249e604d4f5b7da6",
+    "docs/CAUSALITE_ET_PROVENANCE.md": "664a946f4eff399e0b3d05c83e84c5e34170ee2a94040ed0420d105b1682c659",
+    "docs/CONTRIBUER_UNE_BRIQUE.md": "b310caccdca44c557049460c57857ad4d3ca27bfc80301f99f29f25887ca301d",
+    "docs/COUPLAGES_ET_PROFILS.md": "530cf2e4afa9d0f5f42ee07fbaded5f8a64f24164b0ae553981fa6c2a06d1ef5",
+    "docs/DECISIONS.md": "3879dc2cce36b80bdc0cf840be2d1b660a98a100fdf988e9ab58e9a134d99a61",
+    "docs/INTEGRATION_PROGRESSIVE.md": "41ec1eebe0cdfd3f4bcb44b25bfe2220f7d7a3b25e3832d008f36549908b5de7",
+    "docs/PLAN_AVANCEMENT.md": "80118803349c32b9c1c7d72b33b8508663a9319e56024d7ff009973885223855",
+    "docs/PORTABILITE_ET_DEPENDANCES.md": "3f42f72764c9b2d690f4f348ebef2c805d28b1b26ddefff44120468918fc94f8",
+    "docs/REEMPLOI_ET_MIGRATION.md": "f82845e9166b95429cca5ef6cc9593a95d6fc20fd62b45e5b5efa4b138f4ed23",
+    "docs/SOURCES.md": "e10fbcac9616d6d5dfcb2b92e505e4dd45e1626f6400dd1f69a195c3133c7a92",
+    "docs/TEMPS_ET_CAUSALITE.md": "f73d488b430cf72ec7a01bf75b07465287b79bcbf7520c2411e81c5b3ea4d80f",
+    "docs/VALIDATION_ET_PERFORMANCE.md": "b1835eccac9beee17098021430610ccf9e3fe33fe002a6dbfbd887b74f8bd712",
+    "docs/families/F00-contrats.md": "01bddc3271185cc080f213af39da16212600c82acbeb567582904bf7027ce7c1",
+    "docs/families/F01-temps.md": "0208e9f3545b72eda72ac81a4a79309f54b431a09799ae30d1236620fbdbb1af",
+    "docs/families/F02-espaces.md": "14f605efe790cda09c3d222e508859415961ec1c21747e310b9b092e0af09684",
+    "docs/families/F03-matiere.md": "f060da72abe4ba604a36a556a65d1c1511be679844657bbf10f18c79ff844cfc",
+    "docs/families/F04-dynamique.md": "ec32a208ac5f6306cc8a81fab8438560daf9174fe41d70c83dc417d13cabbe1f",
+    "docs/families/F05-reseaux.md": "e2f5091ab60fcd07fb587b9b9efbae6a2d28ac67e7c52ebe2d88b2d4f0e29576",
+    "docs/families/F06-processus.md": "02d6a6b990da3058b121e608e920c684cb0d2aed320d4019edf122a4babdd7a1",
+    "docs/families/F07-vivant.md": "a835d301f7621589e4c71a0af031ea30a4536e22814c198f124a722065637a5a",
+    "docs/families/F08-information.md": "5dade784c5599b1f87209f9e2b04df8dbf810d38888898361836b2949645ec79",
+    "docs/families/F09-agents.md": "aa78ef010d27c2664526190160f3bcaee0a83791875fccaa273254a2b2df6214",
+    "docs/families/F10-relations.md": "48877970bf78b4b9133e565471d572e0ef88b89cacb6c76aca14e62fee299721",
+    "docs/families/F11-societe.md": "fb4936ccee4b381d5b84f050328f4d0085e31fd75e9c2bd87448486fcf761d7f",
+    "docs/families/F12-economie.md": "a20a73232551a1b06f7da8f0b2c589fe7d5b46fbc4fb6a6b1a88e2f95360c71a",
+    "docs/families/F13-generation.md": "58b6b3a4a547c78f516ec352703b359414759a01bd3520f66ad8036fcdd0b0ab",
+    "docs/families/F14-resolution.md": "fd9009b3db06ca6d3c1c2e94f027dfa8c0830ee36a9db114b29d0ba37f6d6cfb",
+    "docs/families/F15-persistance.md": "1942cc10d01a9f9bcb9f6c7c0601b4bcff081816ef7a88bcbdb410d4c0066858",
+    "docs/families/F16-presentation.md": "574a9d8ab5ba2d0aef48d03049e2144f539b87753fe6758e1228efb35743a62d",
+    "docs/families/F17-validation.md": "63d286a67b4f30236afa247dd34e2577669d39ed6a2acaa79b9fe6df4670b078",
+    "docs/templates/FICHE_BRIQUE.md": "ef2efa422978c44f279a56babb99b6a1620a7b5ef555f81e65e4b0c8025adee9",
+    "noyau/__init__.py": "36bcf47a3b1f7230ac979e99fdf4feb4fef83f43b64494a7d0ea7a90b3225ce9",
+    "noyau/_wire.py": "690cd25cd2a959c527604133dcd844768809394b0947146c067f5c4e2db25696",
+    "noyau/codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+    "noyau/commands.py": "f2295ffbaa5e0f28e89973cbd49112ce4fd59b340c6e644127f530af9793dd61",
+    "noyau/contracts.py": "cd0048314fb037c2242faa62a1f4ab292f4b93a74430782a58f5ebc1455fa3d5",
+    "noyau/delivery.py": "3baeb913fb4e3cc530ded2e0bb7833ba62a39c27a2ddb649cff5007724aa73a1",
+    "noyau/relations.py": "db445939e59a02296a22c4a8a543784552884f5e3ea1256aadbb27c6a9494470",
+    "noyau/spatial.py": "d724d4787703ec197695bd76f216f81548dec80b992e03d99900db66246c97ce",
+    "noyau/temporal.py": "22ca09523756bd1758041f664d42e9772d50a5e09c33c18ab1f7d0cdc268a235",
+    "noyau/values.py": "fea4dd0a7948b6a907abe32f7788b8410015c266c7e19cebf4ba4b385e8b050c",
+    "pyproject.toml": "6d2e2c6f3f8f4b9acdf9210d603bba15772344c09cc13afee779c238319b1b14",
+    "receipts/c01a-2026-12-26.json": "1679fa9a706f0f60b8157d0f03beb642e8b25faccfc622a373b4dc9e8c77697f",
+    "receipts/c01a-tests-2026-12-26.txt": "bfeaf9f67d4a8168a72f063979cf2e2b41c55c05543bfccf4849eaaa781c99fa",
+    "receipts/c01b-2026-12-26.json": "5bd362c08c88b732113eeed2c6cae9569b0237bda4434887861c47a54618dc4b",
+    "receipts/c01b-tests-2026-12-26.txt": "fc56caaa5b1a18087d9d02be01b3f37b120fd15679adcf816c98407f23e22e3f",
+    "receipts/c01c-2026-12-26.json": "d9d1354c523a608dbe085f477d793f67e0b20743d0fca1bac86320dc5081f7b8",
+    "receipts/c01c-tests-2026-12-26.txt": "c5ea3eb6cfbb650440dfbd6e9f35b2cc899cb013e7c5100bfb0058b6baa7d2b2",
+    "receipts/c01d-2026-12-26.json": "415b944b6b9d24ec23a1d4c0458ef61f3a82018fad13c2c33200da9809d04c7b",
+    "receipts/c01d-critique-tests-2026-12-26.txt": "8d54b68837c816344cf8965628147b23e8fa1ca6cbaf3386865f683b9d2e129d",
+    "receipts/c01d-history-2026-12-26.json": "cea205ccb0d248c5edc552db8e2e1857f0b05d6aa17a49d6f7d8e7236eedee0e",
+    "receipts/c01d-history-baseline-2026-12-26.json": "821aa0a02af59bc054492a74e986f3c8ecc3431d7a7ec701e2727d5ed48709e3",
+    "receipts/c01d-history-paired-2026-12-26.json": "e7c886cb77efd7401125344a2fd45ba2f61341f7a9c6612d5784a8174ef5996c",
+    "receipts/c01d-tests-2026-12-26.txt": "fbedcde5b3fd763a99ef68c0ac69bfdb0d005ce66ae861820329f777753bfad2",
+    "receipts/c01e-2026-12-26.json": "ad774e558777a0da5bd4aa674fe851f760f14e82ae5917fe604f19af2b1b6842",
+    "receipts/c01e-comparison-2026-12-26.json": "a290d773519fb6c9c2e1c4aa359c7cb2dc4f4972206e220fe5df14e05604b0eb",
+    "receipts/c01e-tests-2026-12-26.txt": "309c69da77c825666aeaee18af7552a6e15ab2cb311ceed836f9cc30915c0d6c",
+    "receipts/c02a-tests-2026-12-26.txt": "0e24496424216e2e688acc118522b44a0ca773668af9e8d412bdbfaaed885b79",
+    "receipts/c03a-2026-12-26.json": "436458305d7cc8a541e9afcb2b165459ab43d71f5705970067c168774f41f706",
+    "receipts/c03a-tests-2026-12-26.txt": "f5aa8f9bb7e11f17323e9a20d2887298e94d80602483f3a8afb48fa21c793bcc",
+    "receipts/cadrage-2026-12-26.json": "49c367c6cc98a5fe14865b1c51369f80c0a2746a0ffcc8b230d78539bd576035",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/fixtures/c01a-vectors.json": "ba3a5867c8694e3645bc927695cde243b1b52b60cb855d188f88064b35e58f1f",
+    "tests/fixtures/c01b-vectors.json": "5fbb7f474ff023aa381d5810f91177d83b549eec96dd30403d013148d3f62b77",
+    "tests/fixtures/c01c-vectors.json": "39f6cc4effef56acbf0d253cafa25d8bee81b28c22d9888a0df1d6e640f303bd",
+    "tests/fixtures/c02a-vectors.json": "2d537bb4cbce2ec5324b97f9a71d7c3a749e32a0d1849e674f4c087448e9d908",
+    "tests/fixtures/c03a-vectors.json": "d7fc5ed530e7cd2e3a93fcf04ac474b6ae46edfccef1aaa4a19a811bfee2b545",
+    "tests/reference_c01d/SOURCE.json": "cf7cbe478f75d50e8779097d5e9c6147b7431106c60c7bd945cb6268b3eb378b",
+    "tests/reference_c01d/__init__.py": "066e4ab33a61009e01660ac8121cf943dd6de0ef6b18c2f110c0562488876c04",
+    "tests/reference_c01d/codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+    "tests/reference_c01d/commands.py": "3aa3c2a495d023d5088b63615f64c151c16dda0885140289eb8ed4276d928bfe",
+    "tests/reference_c01d/contracts.py": "cd0048314fb037c2242faa62a1f4ab292f4b93a74430782a58f5ebc1455fa3d5",
+    "tests/reference_c01d/delivery.py": "cf61a10769b3fe56a353d8b5ab7b3594c1ebef8093aecf5bfa06229f78d17612",
+    "tests/reference_c01d/temporal.py": "b025b2fcbba10d22ce66a4b0c7260ac7230a73f8e22b56e75eab266af0bf15bd",
+    "tests/reference_c01d/values.py": "fea4dd0a7948b6a907abe32f7788b8410015c266c7e19cebf4ba4b385e8b050c",
+    "tests/test_c01e_differential.py": "5587d5cc0b434bbf22ababac67866ac23a4dc2d9c13386f7754e7f5da41e72d2",
+    "tests/test_canonical_contracts.py": "52b53885525008cc151811554c926a8bb13f8087b5900ca10f69ac9480afb512",
+    "tests/test_checkpoint_paths.py": "d94086fa6cfb3bb7291fad837857e677e40caad347fb672a61d2a10919f101e8",
+    "tests/test_codec.py": "be05e4b00660a6ce272f08c231c0be391c61c17b1a626024756a2f822191ef28",
+    "tests/test_command_vectors.py": "92ed1fc180ac2b6862b224ed7dbc83faf1bd48e1083e9004299cb4649fae2643",
+    "tests/test_commands.py": "21e5a6664d283ce35905a0ec8954ccfa916dcd3644fdb2a77774c8c3c352b3d6",
+    "tests/test_conformance_vectors.py": "38ab546f6df6750bcf0a48c6196cc35c9315ab3c6bc00310bf0d27f8a12fef07",
+    "tests/test_contracts.py": "941539e5c3af640a6862fb10f8b0301e91b8baf304219d79dca5e4ada0d53762",
+    "tests/test_delivery.py": "cc8983789ad42ded2a390858ab4657d4bc54cc4c8054ff282695b56fcf87639c",
+    "tests/test_delivery_runtime.py": "1826826643cad6bb2a03a3ce7d31261693ce512c9074fe6ddf998922a654d73c",
+    "tests/test_delivery_vectors.py": "38350db11c8ef2fb088dda09f775e137931f5daf2ba20c9ff47d71f280b35c6e",
+    "tests/test_owner_runtime.py": "2cfdfda84c247bad84cf873c8f5c4b18c9cf169c5c2fc3859fd13632a1bcad3c",
+    "tests/test_progress.py": "d69529073000b9616b96f513fc3533f2559010afecf23586829393f24525854b",
+    "tests/test_queue_runtime.py": "57b72a5e3532e3f24559dd1ac6e6a88e0317767fd0ca5affa28b44faaba419f0",
+    "tests/test_relations.py": "a0304e112a9b378a8d2f0b859e839a475862c0b2073b50f97238706553b9cfc7",
+    "tests/test_revision_bounds.py": "e7fbb334577f533e65459e9ab8e61842658ec12c55def657758fb06ce1fa6300",
+    "tests/test_spatial.py": "cf876f7ab66a18171819a8521f830c24ed81d1fb501e7e7cc0836982bd93349a",
+    "tests/test_temporal.py": "94b925a5ca4abd41fc33e461e9048fb1942b852e42b1419339a6504680cc01ea",
+    "tests/test_values.py": "b33e7c067800a168654d5c1cb7b28f846ac93be238089c78070cc5ee4d099c41",
+    "tests/test_wire_budget.py": "adc5fa96314e217a1ae788f6d14c75054ea6f946981c62aa3cdc50b9294d586d"
+  },
+  "file_count_including_receipt": 110
+}
