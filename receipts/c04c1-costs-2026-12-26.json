@@ -1,0 +1,1857 @@
+{
+  "environment": {
+    "arm64_measured": false,
+    "chromebook_measured": false,
+    "gpu_used": false,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "shared_host": true
+  },
+  "generated_at_utc": "2026-12-26T06:38:03.712569+00:00",
+  "increment": "C04c.1",
+  "limits": [
+    "Only four fixed prescribed-segment inputs; no complete motor activity, state owner, route search, collision, physics or renderer is measured.",
+    "Endpoint, rule and clock construction are outside all clocks; proposal construction, sampling, record materialisation, encoding and restoration have separate measurements.",
+    "Each proposal has the same inputs. Each sampled instant and formatted plan is fixed; timings are not a changing-world workload or a throughput guarantee.",
+    "Active sampling recomputes its exact interpolation. The unchanged cached duration is reused; no persistent cache of arbitrary sample times is claimed.",
+    "Public formatting describes a plan's inputs, not a saved movement owner or a completed migration of a game.",
+    "Exact arithmetic costs depend on numeric bit lengths and profile validation; no universal constant-time claim is made.",
+    "Elapsed wall time and process CPU time are separate local observations; medians aggregate round means, not individual latency percentiles.",
+    "Python allocation observations use tracemalloc separately, with the single returned result retained; process RSS and native memory are not measured.",
+    "No comparative baseline, GPU work, ARM64 or Chromebook qualification, frame rate or real-time scheduling guarantee is claimed."
+  ],
+  "measurements": [
+    {
+      "checks": {
+        "active_sample_reuses_origin_point": false,
+        "arrived_sample_reuses_destination_point": true,
+        "pending_sample_reuses_origin_point": true,
+        "public_input_round_trip_recomputes_same_plan": true,
+        "same_source_preserved_after_all_operations": true,
+        "sample_independent_of_prior_reverse_order_queries": true,
+        "speed": {
+          "maximum_respected_by_squared_metric": true,
+          "previous_tick_count_insufficient": true
+        }
+      },
+      "derived": {
+        "active_sample": {
+          "at": {
+            "clock_id": {
+              "namespace": "benchmark",
+              "value": "exact-clock"
+            },
+            "ticks": "112"
+          },
+          "position": {
+            "coordinates": [
+              {
+                "denominator": "25",
+                "numerator": "36"
+              },
+              {
+                "denominator": "25",
+                "numerator": "48"
+              }
+            ],
+            "frame": {
+              "namespace": "benchmark",
+              "value": "frame"
+            },
+            "schema": "noyau.point",
+            "unit": {
+              "dimension": {
+                "namespace": "benchmark",
+                "value": "length"
+              },
+              "id": {
+                "namespace": "benchmark",
+                "value": "metre"
+              },
+              "scale": {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              "schema": "noyau.unit",
+              "version": 1
+            },
+            "version": 1
+          },
+          "progress": {
+            "denominator": "25",
+            "numerator": "12"
+          },
+          "status": "active"
+        },
+        "duration": {
+          "clock_id": {
+            "namespace": "benchmark",
+            "value": "exact-clock"
+          },
+          "ticks": "25"
+        },
+        "finish": {
+          "clock_id": {
+            "namespace": "benchmark",
+            "value": "exact-clock"
+          },
+          "ticks": "125"
+        }
+      },
+      "inputs": {
+        "destination": {
+          "coordinates": [
+            {
+              "denominator": "1",
+              "numerator": "3"
+            },
+            {
+              "denominator": "1",
+              "numerator": "4"
+            }
+          ],
+          "frame": {
+            "namespace": "benchmark",
+            "value": "frame"
+          },
+          "schema": "noyau.point",
+          "unit": {
+            "dimension": {
+              "namespace": "benchmark",
+              "value": "length"
+            },
+            "id": {
+              "namespace": "benchmark",
+              "value": "metre"
+            },
+            "scale": {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            "schema": "noyau.unit",
+            "version": 1
+          },
+          "version": 1
+        },
+        "origin": {
+          "coordinates": [
+            {
+              "denominator": "1",
+              "numerator": "0"
+            },
+            {
+              "denominator": "1",
+              "numerator": "0"
+            }
+          ],
+          "frame": {
+            "namespace": "benchmark",
+            "value": "frame"
+          },
+          "schema": "noyau.point",
+          "unit": {
+            "dimension": {
+              "namespace": "benchmark",
+              "value": "length"
+            },
+            "id": {
+              "namespace": "benchmark",
+              "value": "metre"
+            },
+            "scale": {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            "schema": "noyau.unit",
+            "version": 1
+          },
+          "version": 1
+        },
+        "rule": {
+          "clock": {
+            "epoch": {
+              "namespace": "benchmark",
+              "value": "epoch"
+            },
+            "id": {
+              "namespace": "benchmark",
+              "value": "exact-clock"
+            },
+            "quantum_seconds": {
+              "denominator": "10",
+              "numerator": "1"
+            }
+          },
+          "maximum": {
+            "denominator": "1",
+            "numerator": "2"
+          },
+          "schema": "noyau.locomotion_speed_rule",
+          "version": 1
+        },
+        "schema": "noyau.move_plan",
+        "start": {
+          "clock_id": {
+            "namespace": "benchmark",
+            "value": "exact-clock"
+          },
+          "ticks": "100"
+        },
+        "version": 1
+      },
+      "name": "speed_2d_exact",
+      "python_allocation": {
+        "construct_plan": {
+          "peak_increment_bytes": 12274,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 8464,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "encode_public_record": {
+          "peak_increment_bytes": 11498,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 9021,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "restore_public_record": {
+          "peak_increment_bytes": 19666,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 15856,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_active": {
+          "peak_increment_bytes": 1350,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 840,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_arrived": {
+          "peak_increment_bytes": 620,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 512,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_pending": {
+          "peak_increment_bytes": 620,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 512,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "to_public_record": {
+          "peak_increment_bytes": 5637,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 5637,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        }
+      },
+      "timing": {
+        "construct_plan": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Construct and validate a fresh proposal from fixed, already constructed inputs; no pose publication.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.0006391950100078247,
+            "seconds_per_operation": [
+              0.000860845849965699,
+              0.0010389579900220269,
+              0.0006391950100078247,
+              0.00027450061003037263,
+              0.0004615117100183852
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0006391361600000007,
+            "seconds_per_operation": [
+              0.0008607569599999998,
+              0.0010374316900000002,
+              0.0006391361600000007,
+              0.0002744033899999998,
+              0.00046141868000000087
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "encode_public_record": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Materialise and encode the public plan record as canonical JSON; no file I/O.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.0003572809399338439,
+            "seconds_per_operation": [
+              0.0004929636300221318,
+              0.0003572809399338439,
+              0.00024713671999052164,
+              0.00028572930998052473,
+              0.0005436373799602733
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0003555814699999993,
+            "seconds_per_operation": [
+              0.0004928694,
+              0.0003555814699999993,
+              0.00024706949000000036,
+              0.0002856526999999987,
+              0.0005435616999999993
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "restore_public_record": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Validate and recalculate a proposal from an already decoded public record; JSON parsing excluded.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.0024138308400142704,
+            "seconds_per_operation": [
+              0.0024138308400142704,
+              0.0011583687699749134,
+              0.0016445358299824874,
+              0.004458784270027536,
+              0.002422472510006628
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0024124824600000004,
+            "seconds_per_operation": [
+              0.0024124824600000004,
+              0.001158277240000003,
+              0.0016379847799999991,
+              0.00445865162,
+              0.0024221094699999977
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_active": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample the same active instant of one already calculated plan; includes public Point/MoveSample validation.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 1.393540995195508e-05,
+            "seconds_per_operation": [
+              1.055161003023386e-05,
+              1.2953359982930124e-05,
+              1.393540995195508e-05,
+              1.9639039965113626e-05,
+              1.709708994894754e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 1.3846670000000615e-05,
+            "seconds_per_operation": [
+              1.0473960000000338e-05,
+              1.2866910000000065e-05,
+              1.3846670000000615e-05,
+              1.9555350000000084e-05,
+              1.6990640000000832e-05
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_arrived": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample at finish, reusing the destination Point.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 8.813539971015416e-06,
+            "seconds_per_operation": [
+              4.784869961440563e-06,
+              9.213430021191015e-06,
+              8.813539971015416e-06,
+              8.569870042265393e-06,
+              2.8967739999643528e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 8.700619999999493e-06,
+            "seconds_per_operation": [
+              4.710199999999887e-06,
+              9.119549999999644e-06,
+              8.700619999999493e-06,
+              8.490809999999183e-06,
+              2.8872380000000142e-05
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_pending": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample before start, reusing the original endpoint Point.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 5.515359953278676e-06,
+            "seconds_per_operation": [
+              5.608790015685372e-06,
+              5.515359953278676e-06,
+              5.9303700254531576e-06,
+              4.679820049204863e-06,
+              4.723089950857684e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 5.211139999999892e-06,
+            "seconds_per_operation": [
+              5.211139999999892e-06,
+              5.4264599999997995e-06,
+              5.818239999999531e-06,
+              4.631279999999238e-06,
+              4.633079999999401e-06
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "to_public_record": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Materialise the input-only public Python record of the existing plan; no JSON encoding.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 5.851149981026538e-06,
+            "seconds_per_operation": [
+              5.851149981026538e-06,
+              5.817600031150505e-06,
+              1.4891330065438524e-05,
+              5.284220023895614e-06,
+              6.115750002209097e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 5.793610000000005e-06,
+            "seconds_per_operation": [
+              5.793610000000005e-06,
+              5.739319999999992e-06,
+              1.4802280000001388e-05,
+              5.219149999999839e-06,
+              6.015029999999477e-06
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        }
+      },
+      "work_counts": {
+        "instrumentation_outside_timing": true,
+        "one_hundred_active_samples": {
+          "codec_dumps_calls": 0,
+          "duration_square_root_calls": 0
+        },
+        "one_plan_construction": {
+          "codec_dumps_calls": 1,
+          "duration_square_root_calls": 1
+        },
+        "sample_count": 100,
+        "scope": "implementation counters for this revision, not a public performance contract"
+      }
+    },
+    {
+      "checks": {
+        "active_sample_reuses_origin_point": false,
+        "arrived_sample_reuses_destination_point": true,
+        "pending_sample_reuses_origin_point": true,
+        "public_input_round_trip_recomputes_same_plan": true,
+        "same_source_preserved_after_all_operations": true,
+        "sample_independent_of_prior_reverse_order_queries": true,
+        "speed": {
+          "maximum_respected_by_squared_metric": true,
+          "previous_tick_count_insufficient": true
+        }
+      },
+      "derived": {
+        "active_sample": {
+          "at": {
+            "clock_id": {
+              "namespace": "benchmark",
+              "value": "rounded-clock"
+            },
+            "ticks": "103"
+          },
+          "position": {
+            "coordinates": [
+              {
+                "denominator": "2",
+                "numerator": "1"
+              },
+              {
+                "denominator": "2",
+                "numerator": "1"
+              }
+            ],
+            "frame": {
+              "namespace": "benchmark",
+              "value": "frame"
+            },
+            "schema": "noyau.point",
+            "unit": {
+              "dimension": {
+                "namespace": "benchmark",
+                "value": "length"
+              },
+              "id": {
+                "namespace": "benchmark",
+                "value": "metre"
+              },
+              "scale": {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              "schema": "noyau.unit",
+              "version": 1
+            },
+            "version": 1
+          },
+          "progress": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "status": "active"
+        },
+        "duration": {
+          "clock_id": {
+            "namespace": "benchmark",
+            "value": "rounded-clock"
+          },
+          "ticks": "6"
+        },
+        "finish": {
+          "clock_id": {
+            "namespace": "benchmark",
+            "value": "rounded-clock"
+          },
+          "ticks": "106"
+        }
+      },
+      "inputs": {
+        "destination": {
+          "coordinates": [
+            {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            {
+              "denominator": "1",
+              "numerator": "1"
+            }
+          ],
+          "frame": {
+            "namespace": "benchmark",
+            "value": "frame"
+          },
+          "schema": "noyau.point",
+          "unit": {
+            "dimension": {
+              "namespace": "benchmark",
+              "value": "length"
+            },
+            "id": {
+              "namespace": "benchmark",
+              "value": "metre"
+            },
+            "scale": {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            "schema": "noyau.unit",
+            "version": 1
+          },
+          "version": 1
+        },
+        "origin": {
+          "coordinates": [
+            {
+              "denominator": "1",
+              "numerator": "0"
+            },
+            {
+              "denominator": "1",
+              "numerator": "0"
+            }
+          ],
+          "frame": {
+            "namespace": "benchmark",
+            "value": "frame"
+          },
+          "schema": "noyau.point",
+          "unit": {
+            "dimension": {
+              "namespace": "benchmark",
+              "value": "length"
+            },
+            "id": {
+              "namespace": "benchmark",
+              "value": "metre"
+            },
+            "scale": {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            "schema": "noyau.unit",
+            "version": 1
+          },
+          "version": 1
+        },
+        "rule": {
+          "clock": {
+            "epoch": {
+              "namespace": "benchmark",
+              "value": "epoch"
+            },
+            "id": {
+              "namespace": "benchmark",
+              "value": "rounded-clock"
+            },
+            "quantum_seconds": {
+              "denominator": "4",
+              "numerator": "1"
+            }
+          },
+          "maximum": {
+            "denominator": "1",
+            "numerator": "1"
+          },
+          "schema": "noyau.locomotion_speed_rule",
+          "version": 1
+        },
+        "schema": "noyau.move_plan",
+        "start": {
+          "clock_id": {
+            "namespace": "benchmark",
+            "value": "rounded-clock"
+          },
+          "ticks": "100"
+        },
+        "version": 1
+      },
+      "name": "speed_2d_rounded",
+      "python_allocation": {
+        "construct_plan": {
+          "peak_increment_bytes": 12249,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 8464,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "encode_public_record": {
+          "peak_increment_bytes": 11473,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 9024,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "restore_public_record": {
+          "peak_increment_bytes": 19129,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 15344,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_active": {
+          "peak_increment_bytes": 1350,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 840,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_arrived": {
+          "peak_increment_bytes": 620,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 512,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_pending": {
+          "peak_increment_bytes": 620,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 512,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "to_public_record": {
+          "peak_increment_bytes": 5636,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 5636,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        }
+      },
+      "timing": {
+        "construct_plan": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Construct and validate a fresh proposal from fixed, already constructed inputs; no pose publication.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.0007607479599391809,
+            "seconds_per_operation": [
+              0.0007607479599391809,
+              0.0009676107700215652,
+              0.0006927747600275325,
+              0.000566420469986042,
+              0.0008385767199797556
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0007606833499999999,
+            "seconds_per_operation": [
+              0.0007606833499999999,
+              0.0009671780399999985,
+              0.0006927060300000009,
+              0.0005663438399999965,
+              0.0008384885799999964
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "encode_public_record": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Materialise and encode the public plan record as canonical JSON; no file I/O.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.0005928031000075862,
+            "seconds_per_operation": [
+              0.0005971901900193188,
+              0.0005891586100187852,
+              0.0005563586799689802,
+              0.0007023824399948353,
+              0.0005928031000075862
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0005927122100000037,
+            "seconds_per_operation": [
+              0.0005971281600000022,
+              0.0005890841099999999,
+              0.0005561253600000082,
+              0.0007023252800000001,
+              0.0005927122100000037
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "restore_public_record": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Validate and recalculate a proposal from an already decoded public record; JSON parsing excluded.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.002440840039998875,
+            "seconds_per_operation": [
+              0.002341457669972442,
+              0.0025399632699554787,
+              0.0024635925899929136,
+              0.002440840039998875,
+              0.001927232539965189
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.002439533899999997,
+            "seconds_per_operation": [
+              0.0023359151400000043,
+              0.002539892869999996,
+              0.002463536849999999,
+              0.002439533899999997,
+              0.0019271540700000055
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_active": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample the same active instant of one already calculated plan; includes public Point/MoveSample validation.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 2.3715280040050857e-05,
+            "seconds_per_operation": [
+              2.841401998011861e-05,
+              1.276547998713795e-05,
+              2.3715280040050857e-05,
+              7.78851994255092e-06,
+              3.076209999562707e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 2.362659999999739e-05,
+            "seconds_per_operation": [
+              2.8308249999997592e-05,
+              1.265008999999928e-05,
+              2.362659999999739e-05,
+              7.700540000001865e-06,
+              3.066525000000375e-05
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_arrived": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample at finish, reusing the destination Point.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 2.3887529969215394e-05,
+            "seconds_per_operation": [
+              3.5907810015487485e-05,
+              2.3887529969215394e-05,
+              1.0339900036342442e-05,
+              2.0057759975316003e-05,
+              3.066296005272306e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 2.381908000000266e-05,
+            "seconds_per_operation": [
+              3.580148000000172e-05,
+              2.381908000000266e-05,
+              1.0267349999999454e-05,
+              1.9980070000000793e-05,
+              3.0564899999996344e-05
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_pending": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample before start, reusing the original endpoint Point.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 1.115710001613479e-05,
+            "seconds_per_operation": [
+              5.743866997363512e-05,
+              1.115710001613479e-05,
+              5.02893999509979e-06,
+              4.344629996921867e-06,
+              2.626264998980332e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 1.1086970000002694e-05,
+            "seconds_per_operation": [
+              5.7355990000003134e-05,
+              1.1086970000002694e-05,
+              4.758669999995746e-06,
+              4.2795599999934095e-06,
+              2.6191799999999433e-05
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "to_public_record": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Materialise the input-only public Python record of the existing plan; no JSON encoding.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 1.0221019983873703e-05,
+            "seconds_per_operation": [
+              6.8382199970074e-06,
+              4.6009060024516654e-05,
+              1.0221019983873703e-05,
+              5.270300025586039e-06,
+              3.493268006423023e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 9.938560000000151e-06,
+            "seconds_per_operation": [
+              6.757039999998326e-06,
+              4.593803999999757e-05,
+              9.938560000000151e-06,
+              5.2169499999976665e-06,
+              3.483815000000057e-05
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        }
+      },
+      "work_counts": {
+        "instrumentation_outside_timing": true,
+        "one_hundred_active_samples": {
+          "codec_dumps_calls": 0,
+          "duration_square_root_calls": 0
+        },
+        "one_plan_construction": {
+          "codec_dumps_calls": 1,
+          "duration_square_root_calls": 1
+        },
+        "sample_count": 100,
+        "scope": "implementation counters for this revision, not a public performance contract"
+      }
+    },
+    {
+      "checks": {
+        "active_sample_reuses_origin_point": false,
+        "arrived_sample_reuses_destination_point": true,
+        "pending_sample_reuses_origin_point": true,
+        "public_input_round_trip_recomputes_same_plan": true,
+        "same_source_preserved_after_all_operations": true,
+        "sample_independent_of_prior_reverse_order_queries": true,
+        "speed": null
+      },
+      "derived": {
+        "active_sample": {
+          "at": {
+            "clock_id": {
+              "namespace": "benchmark",
+              "value": "logical-clock"
+            },
+            "ticks": "106"
+          },
+          "position": {
+            "coordinates": [
+              {
+                "denominator": "2",
+                "numerator": "1"
+              },
+              {
+                "denominator": "3",
+                "numerator": "4"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ],
+            "frame": {
+              "namespace": "benchmark",
+              "value": "frame"
+            },
+            "schema": "noyau.point",
+            "unit": {
+              "dimension": {
+                "namespace": "benchmark",
+                "value": "length"
+              },
+              "id": {
+                "namespace": "benchmark",
+                "value": "metre"
+              },
+              "scale": {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              "schema": "noyau.unit",
+              "version": 1
+            },
+            "version": 1
+          },
+          "progress": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "status": "active"
+        },
+        "duration": {
+          "clock_id": {
+            "namespace": "benchmark",
+            "value": "logical-clock"
+          },
+          "ticks": "12"
+        },
+        "finish": {
+          "clock_id": {
+            "namespace": "benchmark",
+            "value": "logical-clock"
+          },
+          "ticks": "112"
+        }
+      },
+      "inputs": {
+        "destination": {
+          "coordinates": [
+            {
+              "denominator": "2",
+              "numerator": "3"
+            },
+            {
+              "denominator": "3",
+              "numerator": "7"
+            },
+            {
+              "denominator": "1",
+              "numerator": "-2"
+            }
+          ],
+          "frame": {
+            "namespace": "benchmark",
+            "value": "frame"
+          },
+          "schema": "noyau.point",
+          "unit": {
+            "dimension": {
+              "namespace": "benchmark",
+              "value": "length"
+            },
+            "id": {
+              "namespace": "benchmark",
+              "value": "metre"
+            },
+            "scale": {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            "schema": "noyau.unit",
+            "version": 1
+          },
+          "version": 1
+        },
+        "origin": {
+          "coordinates": [
+            {
+              "denominator": "2",
+              "numerator": "-1"
+            },
+            {
+              "denominator": "3",
+              "numerator": "1"
+            },
+            {
+              "denominator": "1",
+              "numerator": "2"
+            }
+          ],
+          "frame": {
+            "namespace": "benchmark",
+            "value": "frame"
+          },
+          "schema": "noyau.point",
+          "unit": {
+            "dimension": {
+              "namespace": "benchmark",
+              "value": "length"
+            },
+            "id": {
+              "namespace": "benchmark",
+              "value": "metre"
+            },
+            "scale": {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            "schema": "noyau.unit",
+            "version": 1
+          },
+          "version": 1
+        },
+        "rule": {
+          "duration": {
+            "clock_id": {
+              "namespace": "benchmark",
+              "value": "logical-clock"
+            },
+            "ticks": "12"
+          },
+          "schema": "noyau.locomotion_duration_rule",
+          "version": 1
+        },
+        "schema": "noyau.move_plan",
+        "start": {
+          "clock_id": {
+            "namespace": "benchmark",
+            "value": "logical-clock"
+          },
+          "ticks": "100"
+        },
+        "version": 1
+      },
+      "name": "duration_3d",
+      "python_allocation": {
+        "construct_plan": {
+          "peak_increment_bytes": 11882,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 8288,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "encode_public_record": {
+          "peak_increment_bytes": 11242,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 8789,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "restore_public_record": {
+          "peak_increment_bytes": 18458,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 14816,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_active": {
+          "peak_increment_bytes": 1406,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 904,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_arrived": {
+          "peak_increment_bytes": 620,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 512,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_pending": {
+          "peak_increment_bytes": 620,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 512,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "to_public_record": {
+          "peak_increment_bytes": 5497,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 5497,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        }
+      },
+      "timing": {
+        "construct_plan": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Construct and validate a fresh proposal from fixed, already constructed inputs; no pose publication.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.00038962829996307846,
+            "seconds_per_operation": [
+              0.0003260794599918881,
+              0.0005746738300513244,
+              0.00031927052994433323,
+              0.00038962829996307846,
+              0.000569986299960874
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.00038913616000000315,
+            "seconds_per_operation": [
+              0.0003259848200000004,
+              0.000574608870000004,
+              0.0003191975799999991,
+              0.00038913616000000315,
+              0.0005698823500000039
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "encode_public_record": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Materialise and encode the public plan record as canonical JSON; no file I/O.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.0004153688400401734,
+            "seconds_per_operation": [
+              0.00023117136996006593,
+              0.00030094066001765894,
+              0.0004153688400401734,
+              0.0004480265000165673,
+              0.0005032812300487422
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0004152862599999985,
+            "seconds_per_operation": [
+              0.00023108295000000113,
+              0.00030088283000000436,
+              0.0004152862599999985,
+              0.00044797016000000414,
+              0.0005032115099999945
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "restore_public_record": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Validate and recalculate a proposal from an already decoded public record; JSON parsing excluded.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.0009898996599804377,
+            "seconds_per_operation": [
+              0.0011635396599740488,
+              0.0010169644399866228,
+              0.0009898996599804377,
+              0.0007712123900273582,
+              0.0008656954600155586
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.000989831480000003,
+            "seconds_per_operation": [
+              0.0011634599899999999,
+              0.001015358950000005,
+              0.000989831480000003,
+              0.0007711562599999944,
+              0.0008656207800000005
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_active": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample the same active instant of one already calculated plan; includes public Point/MoveSample validation.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 1.2774099959642626e-05,
+            "seconds_per_operation": [
+              1.2774099959642626e-05,
+              1.2955560014233925e-05,
+              1.0141400052816606e-05,
+              1.2767579974024557e-05,
+              3.811913004028611e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 1.2728409999995804e-05,
+            "seconds_per_operation": [
+              1.2728409999995804e-05,
+              1.2908779999998288e-05,
+              1.0088089999999993e-05,
+              1.2700370000002793e-05,
+              3.804686999999696e-05
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_arrived": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample at finish, reusing the destination Point.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 6.16220997471828e-06,
+            "seconds_per_operation": [
+              5.337490001693368e-06,
+              6.846530013717711e-06,
+              6.16220997471828e-06,
+              6.652039955952205e-06,
+              5.756309983553365e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 5.9008599999987865e-06,
+            "seconds_per_operation": [
+              5.265720000000584e-06,
+              6.761040000000662e-06,
+              6.081330000000662e-06,
+              5.9008599999987865e-06,
+              5.672629999997625e-06
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_pending": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample before start, reusing the original endpoint Point.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 6.805769953643903e-06,
+            "seconds_per_operation": [
+              6.603869987884536e-06,
+              5.046759979450144e-06,
+              6.805769953643903e-06,
+              1.108739998016972e-05,
+              1.1783629961428233e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 6.721989999993738e-06,
+            "seconds_per_operation": [
+              6.530800000001946e-06,
+              5.000920000002296e-06,
+              6.721989999993738e-06,
+              6.9726600000041826e-06,
+              1.1680150000001887e-05
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "to_public_record": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Materialise the input-only public Python record of the existing plan; no JSON encoding.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 4.692749935202301e-06,
+            "seconds_per_operation": [
+              7.697379987803288e-06,
+              4.491040017455816e-06,
+              4.692749935202301e-06,
+              5.298440009937622e-06,
+              4.360949969850481e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 4.62096000000578e-06,
+            "seconds_per_operation": [
+              7.63673999999881e-06,
+              4.430690000001292e-06,
+              4.62096000000578e-06,
+              5.234979999997335e-06,
+              4.310900000001894e-06
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        }
+      },
+      "work_counts": {
+        "instrumentation_outside_timing": true,
+        "one_hundred_active_samples": {
+          "codec_dumps_calls": 0,
+          "duration_square_root_calls": 0
+        },
+        "one_plan_construction": {
+          "codec_dumps_calls": 1,
+          "duration_square_root_calls": 0
+        },
+        "sample_count": 100,
+        "scope": "implementation counters for this revision, not a public performance contract"
+      }
+    },
+    {
+      "checks": {
+        "active_sample_reuses_origin_point": true,
+        "arrived_sample_reuses_destination_point": true,
+        "pending_sample_reuses_origin_point": true,
+        "public_input_round_trip_recomputes_same_plan": true,
+        "same_source_preserved_after_all_operations": true,
+        "sample_independent_of_prior_reverse_order_queries": true,
+        "speed": null
+      },
+      "derived": {
+        "active_sample": {
+          "at": {
+            "clock_id": {
+              "namespace": "benchmark",
+              "value": "logical-clock"
+            },
+            "ticks": "106"
+          },
+          "position": {
+            "coordinates": [
+              {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              {
+                "denominator": "1",
+                "numerator": "2"
+              },
+              {
+                "denominator": "1",
+                "numerator": "3"
+              }
+            ],
+            "frame": {
+              "namespace": "benchmark",
+              "value": "frame"
+            },
+            "schema": "noyau.point",
+            "unit": {
+              "dimension": {
+                "namespace": "benchmark",
+                "value": "length"
+              },
+              "id": {
+                "namespace": "benchmark",
+                "value": "metre"
+              },
+              "scale": {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              "schema": "noyau.unit",
+              "version": 1
+            },
+            "version": 1
+          },
+          "progress": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "status": "active"
+        },
+        "duration": {
+          "clock_id": {
+            "namespace": "benchmark",
+            "value": "logical-clock"
+          },
+          "ticks": "12"
+        },
+        "finish": {
+          "clock_id": {
+            "namespace": "benchmark",
+            "value": "logical-clock"
+          },
+          "ticks": "112"
+        }
+      },
+      "inputs": {
+        "destination": {
+          "coordinates": [
+            {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            {
+              "denominator": "1",
+              "numerator": "2"
+            },
+            {
+              "denominator": "1",
+              "numerator": "3"
+            }
+          ],
+          "frame": {
+            "namespace": "benchmark",
+            "value": "frame"
+          },
+          "schema": "noyau.point",
+          "unit": {
+            "dimension": {
+              "namespace": "benchmark",
+              "value": "length"
+            },
+            "id": {
+              "namespace": "benchmark",
+              "value": "metre"
+            },
+            "scale": {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            "schema": "noyau.unit",
+            "version": 1
+          },
+          "version": 1
+        },
+        "origin": {
+          "coordinates": [
+            {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            {
+              "denominator": "1",
+              "numerator": "2"
+            },
+            {
+              "denominator": "1",
+              "numerator": "3"
+            }
+          ],
+          "frame": {
+            "namespace": "benchmark",
+            "value": "frame"
+          },
+          "schema": "noyau.point",
+          "unit": {
+            "dimension": {
+              "namespace": "benchmark",
+              "value": "length"
+            },
+            "id": {
+              "namespace": "benchmark",
+              "value": "metre"
+            },
+            "scale": {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            "schema": "noyau.unit",
+            "version": 1
+          },
+          "version": 1
+        },
+        "rule": {
+          "duration": {
+            "clock_id": {
+              "namespace": "benchmark",
+              "value": "logical-clock"
+            },
+            "ticks": "12"
+          },
+          "schema": "noyau.locomotion_duration_rule",
+          "version": 1
+        },
+        "schema": "noyau.move_plan",
+        "start": {
+          "clock_id": {
+            "namespace": "benchmark",
+            "value": "logical-clock"
+          },
+          "ticks": "100"
+        },
+        "version": 1
+      },
+      "name": "duration_wait_3d",
+      "python_allocation": {
+        "construct_plan": {
+          "peak_increment_bytes": 11897,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 8288,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "encode_public_record": {
+          "peak_increment_bytes": 11257,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 8787,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "restore_public_record": {
+          "peak_increment_bytes": 18729,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 15072,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_active": {
+          "peak_increment_bytes": 572,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 464,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_arrived": {
+          "peak_increment_bytes": 620,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 512,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_pending": {
+          "peak_increment_bytes": 620,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 512,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "to_public_record": {
+          "peak_increment_bytes": 5495,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 5495,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        }
+      },
+      "timing": {
+        "construct_plan": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Construct and validate a fresh proposal from fixed, already constructed inputs; no pose publication.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.00043663372998707927,
+            "seconds_per_operation": [
+              0.0002835597100056475,
+              0.00048572243002126925,
+              0.00043663372998707927,
+              0.00034708617997239346,
+              0.00047153154999250545
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.00043655474999999556,
+            "seconds_per_operation": [
+              0.0002834747700000051,
+              0.00048563285000000176,
+              0.00043655474999999556,
+              0.000347008639999995,
+              0.0004714643999999879
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "encode_public_record": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Materialise and encode the public plan record as canonical JSON; no file I/O.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.000256854809995275,
+            "seconds_per_operation": [
+              0.00028277505000005474,
+              0.00025450553999689874,
+              0.000250795950050815,
+              0.00029073142002744134,
+              0.000256854809995275
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.00025494841000000434,
+            "seconds_per_operation": [
+              0.0002826755799999958,
+              0.0002544139999999828,
+              0.0002507205200000051,
+              0.0002906191800000002,
+              0.00025494841000000434
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "restore_public_record": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Validate and recalculate a proposal from an already decoded public record; JSON parsing excluded.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.0009254092800256331,
+            "seconds_per_operation": [
+              0.0009611544400104321,
+              0.0009162282999750459,
+              0.0009489906599628739,
+              0.0009254092800256331,
+              0.0009156964099383913
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0009253031299999926,
+            "seconds_per_operation": [
+              0.000961059139999989,
+              0.0009161414200000096,
+              0.0009487322300000045,
+              0.0009253031299999926,
+              0.0009136813599999982
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_active": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample the same active instant of one already calculated plan; includes public Point/MoveSample validation.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 7.289680070243776e-06,
+            "seconds_per_operation": [
+              9.02264000615105e-06,
+              9.996389999287202e-06,
+              6.902209934196435e-06,
+              7.289680070243776e-06,
+              4.193499989924021e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 7.201000000005564e-06,
+            "seconds_per_operation": [
+              8.945090000000989e-06,
+              9.941669999999903e-06,
+              6.835349999985141e-06,
+              7.201000000005564e-06,
+              4.1294300000060955e-06
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_arrived": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample at finish, reusing the destination Point.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 5.28361000760924e-06,
+            "seconds_per_operation": [
+              3.372690043761395e-06,
+              2.2411350000766108e-05,
+              3.397629989194684e-06,
+              9.27622000745032e-06,
+              5.28361000760924e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 5.20543000000373e-06,
+            "seconds_per_operation": [
+              3.297199999998668e-06,
+              2.2310540000010092e-05,
+              3.3254400000082283e-06,
+              9.184239999999733e-06,
+              5.20543000000373e-06
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_pending": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample before start, reusing the original endpoint Point.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 3.5225100145908074e-06,
+            "seconds_per_operation": [
+              3.5225100145908074e-06,
+              3.327820013510063e-06,
+              3.218359997845255e-06,
+              1.1141479990328663e-05,
+              4.040570056531578e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 3.4721499999967875e-06,
+            "seconds_per_operation": [
+              3.4721499999967875e-06,
+              3.2384100000015793e-06,
+              3.1580899999994473e-06,
+              1.1071749999995717e-05,
+              3.9581800000121345e-06
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "to_public_record": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Materialise the input-only public Python record of the existing plan; no JSON encoding.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 5.848950022482313e-06,
+            "seconds_per_operation": [
+              5.55512000573799e-06,
+              6.2482399516738955e-06,
+              6.034620018908754e-06,
+              5.681500042555854e-06,
+              5.848950022482313e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 100,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 5.7872000000003255e-06,
+            "seconds_per_operation": [
+              5.470820000006426e-06,
+              6.155349999996673e-06,
+              5.940329999987171e-06,
+              5.615740000006752e-06,
+              5.7872000000003255e-06
+            ]
+          },
+          "rounds": 5,
+          "tracemalloc_or_counter_patching_during_timing": false
+        }
+      },
+      "work_counts": {
+        "instrumentation_outside_timing": true,
+        "one_hundred_active_samples": {
+          "codec_dumps_calls": 0,
+          "duration_square_root_calls": 0
+        },
+        "one_plan_construction": {
+          "codec_dumps_calls": 1,
+          "duration_square_root_calls": 0
+        },
+        "sample_count": 100,
+        "scope": "implementation counters for this revision, not a public performance contract"
+      }
+    }
+  ],
+  "source_sha256": {
+    "benchmarks/c04c1_locomotion.py": "79d459ca2bfcb5466fe74ace5987692bdfc968826a36233132c0739c26956c1d",
+    "noyau/_wire.py": "690cd25cd2a959c527604133dcd844768809394b0947146c067f5c4e2db25696",
+    "noyau/codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+    "noyau/contracts.py": "cd0048314fb037c2242faa62a1f4ab292f4b93a74430782a58f5ebc1455fa3d5",
+    "noyau/locomotion.py": "dd56efc97630171230fdcc09081dee5e3996d69ded4e2d87fcbab5c16ac7569f",
+    "noyau/spatial.py": "d724d4787703ec197695bd76f216f81548dec80b992e03d99900db66246c97ce",
+    "noyau/temporal.py": "22ca09523756bd1758041f664d42e9772d50a5e09c33c18ab1f7d0cdc268a235",
+    "noyau/values.py": "fea4dd0a7948b6a907abe32f7788b8410015c266c7e19cebf4ba4b385e8b050c"
+  },
+  "sources_unchanged_during_measurement": true
+}

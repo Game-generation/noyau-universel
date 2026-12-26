@@ -205,3 +205,12 @@ La règle relationnelle fournie filtre un type et un contexte d’assertion, pui
 ## Ordre demandé pour les règles de déplacement — C04c
 
 Quentin demande ensuite des jeux de règles de déplacement en coordonnées et temps pour des individus ou d’autres objets, **après C03b**, sans accélérer ce chantier au détriment de l’ordre. Le [plan](PLAN_AVANCEMENT.md) réserve C04c à la cinématique F04.A et au contrat temporel F01. Un trajet fourni, une vitesse ou une durée, des attentes et des interruptions précèdent la recherche de chemin ou la foule. Le choix de destination F09, l’activité F06, le contrôle C02d et la présentation sont des couplages facultatifs. L’ordre de réalisation n’impose aucune dépendance au module d’information. La position reste sous une autorité unique ; la grille de placement de 0,5 m ne dicte pas la résolution du mouvement.
+
+
+## Deux règles de segment daté — C04c.1
+
+Après la livraison et la vérification de C03b, C04c.1 fournit le calcul pur qui était la première étape demandée : une règle de durée logique et une règle de vitesse euclidienne maximale. Le choix reste explicite par plan. La durée n’exige pas de secondes ; la vitesse exige un quantum déclaré et s’exprime dans l’unité des coordonnées par seconde. La fin de la règle de vitesse est le premier tic respectant le plafond, obtenu par comparaison exacte ; le mouvement est uniforme sur la durée retenue. Ce choix évite une arrivée arrondie trop tôt sans introduire un sous-tic caché.
+
+La progression se recalcule depuis les extrémités et la date de départ. Elle ne dépend pas des lectures précédentes. Les points sont exacts, dans le même repère, la même dimension et la même unité ; les conversions sont explicites. Un segment nul de durée positive représente une attente. Une durée nulle ne déplace pas un point. Une fraction intermédiaire hors du profil numérique est refusée, sans arrondi de position implicite.
+
+Le plan n’est pas propriétaire d’une pose et ne commande aucun mouvement. Son export conserve les entrées et la règle ; la fin est recalculée à l’import. Cette définition portable n’est pas une reprise d’action engagée. Les parcours C04c.2, l’exécution et ses interruptions C04c.3, puis l’admission du trajet C04c.4 restent distincts. Voir le [contrat et les exemples C04c.1](C04C1_DEPLACEMENTS_DATES.md).

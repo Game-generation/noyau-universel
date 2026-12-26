@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.16",
+  "schema_version": "0.17",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -211,7 +211,8 @@
       "runtime_import_dependencies": [
         "C02d motion: occupancy and stdlib only",
         "C04a mechanics: stdlib only",
-        "C04b mechanics_motion: mechanics, interactions, motion, occupancy and stdlib"
+        "C04b mechanics_motion: mechanics, interactions, motion, occupancy and stdlib",
+        "C04c.1 locomotion: F00 values, F01 time values, C02a Point and stdlib; no information, physics solver or graphics"
       ],
       "dependencies_by_increment": {
         "C02d": [
@@ -221,33 +222,49 @@
         "C04b": [
           "C04a",
           "C02d"
+        ],
+        "C04c.1": [
+          "F00",
+          "F01",
+          "C02a"
         ]
       },
       "implementation": {
         "increments": [
           "C02d",
           "C04a",
-          "C04b"
+          "C04b",
+          "C04c.1"
         ],
-        "version": "0.1.0a13",
+        "version": "0.1.0a16",
         "paths": [
           "noyau/motion.py",
           "noyau/mechanics.py",
-          "noyau/mechanics_motion.py"
+          "noyau/mechanics_motion.py",
+          "noyau/locomotion.py"
         ],
-        "scope": "C02d : trajet linéaire contrôlé. C04a : masse/vitesse, forces, impulsions et intégration SI bornée. C04b : appui horizontal infini explicite, réaction normale, deux segments au plus, refus entier, repos et réveil ; un corps par opération. Pas de plateforme finie, frottement, rebond, rotation ou solveur multibody.",
+        "scope": "C02d : trajet linéaire contrôlé. C04a : masse/vitesse, forces, impulsions et intégration SI bornée. C04b : appui horizontal infini explicite, réaction normale, deux segments au plus, refus entier, repos et réveil ; un corps par opération. Pas de plateforme finie, frottement, rebond, rotation ou solveur multibody. C04c.1 fournit séparément deux règles de segment daté (durée imposée ou vitesse maximale), interpolation analytique sur points exacts 2D/3D et arrivée au tic admissible ; sans propriétaire de pose, force, obstacle, chemin ou décision implicite.",
         "contracts": [
           "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
           "docs/C04A_MECANIQUE_ELEMENTAIRE.md",
-          "docs/C04B_APPUI_ET_DEPLACEMENT.md"
+          "docs/C04B_APPUI_ET_DEPLACEMENT.md",
+          "docs/C04C1_DEPLACEMENTS_DATES.md"
         ]
       },
       "planned_extensions": [
         {
           "increment": "C04c",
-          "status": "planned_not_implemented",
-          "priority": "after C03b",
-          "scope": "Déplacements prescrits en coordonnées/temps, parcours fourni, attente et interruption ; contrôle spatial et agent facultatifs."
+          "status": "partially_implemented_experimental",
+          "priority": "after C03b, first slice C04c.1 delivered",
+          "delivered": [
+            "C04c.1"
+          ],
+          "remaining": [
+            "C04c.2 supplied path and waits",
+            "C04c.3 execution and interruptions",
+            "C04c.4 optional spatial admission"
+          ],
+          "scope": "Règles de coordonnées/temps, puis parcours fourni, attente et interruption ; contrôle spatial et agent facultatifs."
         }
       ]
     },
@@ -702,9 +719,10 @@
           "C04a",
           "C04b",
           "C05a",
-          "C03b"
+          "C03b",
+          "C04c.1"
         ],
-        "version": "0.1.0a15",
+        "version": "0.1.0a16",
         "paths": [
           "tests/",
           ".github/workflows/ci.yml",
@@ -722,9 +740,11 @@
           "benchmarks/c05a_stocks.py",
           "tests/fixtures/c05a-vectors.json",
           "benchmarks/c03b_information.py",
-          "tests/fixtures/c03b-vectors.json"
+          "tests/fixtures/c03b-vectors.json",
+          "benchmarks/c04c1_locomotion.py",
+          "tests/fixtures/c04c1-vectors.json"
         ],
-        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook. C02c ajoute un oracle exhaustif rationnel sur plusieurs tailles de blocs, neuf vecteurs de conformité, des compteurs de stockage/travail et les refus atomiques de l’atelier. Les images par seconde sur Chromebook restent non mesurées. C02d vérifie les trajets par oracle de temps critiques, les capacités et formules par objet, les remplacements, les plans périmés et les refus multiobjet ; mesure de préparation et allocations Python sur hôte partagé, sans qualification Chromebook. C04a/b, C05a et C03b ajoutent mécanique bornée, appui, stocks exacts et information reçue : oracles, vecteurs, refus atomiques, reprises et coûts mesurés séparément.",
+        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook. C02c ajoute un oracle exhaustif rationnel sur plusieurs tailles de blocs, neuf vecteurs de conformité, des compteurs de stockage/travail et les refus atomiques de l’atelier. Les images par seconde sur Chromebook restent non mesurées. C02d vérifie les trajets par oracle de temps critiques, les capacités et formules par objet, les remplacements, les plans périmés et les refus multiobjet ; mesure de préparation et allocations Python sur hôte partagé, sans qualification Chromebook. C04a/b, C05a et C03b ajoutent mécanique bornée, appui, stocks exacts et information reçue : oracles, vecteurs, refus atomiques, reprises et coûts mesurés séparément. C04c.1 vérifie dates, plafond de vitesse, arrivée exacte, échantillonnage indépendant des lectures antérieures et domaine rationnel des positions.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
@@ -740,7 +760,8 @@
           "docs/C04A_MECANIQUE_ELEMENTAIRE.md",
           "docs/C04B_APPUI_ET_DEPLACEMENT.md",
           "docs/C05A_STOCKS_ET_TRANSFERTS.md",
-          "docs/C03B_AVIS_DIFFERES.md"
+          "docs/C03B_AVIS_DIFFERES.md",
+          "docs/C04C1_DEPLACEMENTS_DATES.md"
         ]
       }
     }

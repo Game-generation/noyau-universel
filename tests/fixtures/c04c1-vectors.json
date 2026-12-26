@@ -1,0 +1,134 @@
+{
+  "schema": "noyau.c04c1_vectors",
+  "version": 1,
+  "description": "Handwritten prescribed-motion cases, not a save format. Coordinates, speed, quantum and progress use reduced signed numerator/positive-denominator strings. Ticks are decimal strings. Unless stated otherwise, all coordinates use the same metre unit and frame. Speed is measured in coordinate units per second; its discrete duration is the least tick count satisfying squared_distance <= (maximum * quantum * ticks)^2.",
+  "cases": [
+    {
+      "name": "duration-two-dimensional-absolute-queries",
+      "origin": ["0/1", "0/1"], "destination": ["10/1", "0/1"],
+      "start": "100", "rule": {"kind": "duration", "ticks": "10"},
+      "duration": "10", "finish": "110",
+      "samples": [
+        {"at": "90", "status": "pending", "progress": "0/1", "position": ["0/1", "0/1"]},
+        {"at": "100", "status": "active", "progress": "0/1", "position": ["0/1", "0/1"]},
+        {"at": "103", "status": "active", "progress": "3/10", "position": ["3/1", "0/1"]},
+        {"at": "110", "status": "arrived", "progress": "1/1", "position": ["10/1", "0/1"]},
+        {"at": "200", "status": "arrived", "progress": "1/1", "position": ["10/1", "0/1"]}
+      ]
+    },
+    {
+      "name": "duration-three-dimensional-rational-coordinates",
+      "origin": ["-1/2", "1/3", "2/1"], "destination": ["3/2", "7/3", "-2/1"],
+      "start": "8", "rule": {"kind": "duration", "ticks": "12"},
+      "duration": "12", "finish": "20",
+      "samples": [
+        {"at": "11", "status": "active", "progress": "1/4", "position": ["0/1", "5/6", "1/1"]},
+        {"at": "14", "status": "active", "progress": "1/2", "position": ["1/2", "4/3", "0/1"]},
+        {"at": "20", "status": "arrived", "progress": "1/1", "position": ["3/2", "7/3", "-2/1"]}
+      ]
+    },
+    {
+      "name": "speed-pythagorean-distance-exact-tick-boundary",
+      "origin": ["0/1", "0/1"], "destination": ["3/1", "4/1"],
+      "start": "7", "rule": {"kind": "speed", "quantum_seconds": "1/10", "maximum": "2/1"},
+      "duration": "25", "finish": "32",
+      "samples": [
+        {"at": "12", "status": "active", "progress": "1/5", "position": ["3/5", "4/5"]},
+        {"at": "32", "status": "arrived", "progress": "1/1", "position": ["3/1", "4/1"]}
+      ]
+    },
+    {
+      "name": "speed-irrational-distance-rounded-up-to-ticks",
+      "origin": ["0/1", "0/1"], "destination": ["1/1", "1/1"],
+      "start": "0", "rule": {"kind": "speed", "quantum_seconds": "1/4", "maximum": "1/1"},
+      "duration": "6", "finish": "6",
+      "samples": [
+        {"at": "3", "status": "active", "progress": "1/2", "position": ["1/2", "1/2"]},
+        {"at": "5", "status": "active", "progress": "5/6", "position": ["5/6", "5/6"]},
+        {"at": "6", "status": "arrived", "progress": "1/1", "position": ["1/1", "1/1"]}
+      ]
+    },
+    {
+      "name": "speed-in-explicit-centimetre-coordinates",
+      "unit": {"id": "centimetre", "scale": "1/100"},
+      "origin": ["0/1", "0/1"], "destination": ["300/1", "400/1"],
+      "start": "2", "rule": {"kind": "speed", "quantum_seconds": "1/2", "maximum": "100/1"},
+      "duration": "10", "finish": "12",
+      "samples": [
+        {"at": "7", "status": "active", "progress": "1/2", "position": ["150/1", "200/1"]},
+        {"at": "12", "status": "arrived", "progress": "1/1", "position": ["300/1", "400/1"]}
+      ]
+    },
+    {
+      "name": "stationary-explicit-duration-means-waiting",
+      "origin": ["2/1", "-3/1"], "destination": ["2/1", "-3/1"],
+      "start": "10", "rule": {"kind": "duration", "ticks": "7"},
+      "duration": "7", "finish": "17",
+      "samples": [
+        {"at": "9", "status": "pending", "progress": "0/1", "position": ["2/1", "-3/1"]},
+        {"at": "10", "status": "active", "progress": "0/1", "position": ["2/1", "-3/1"]},
+        {"at": "12", "status": "active", "progress": "2/7", "position": ["2/1", "-3/1"]},
+        {"at": "17", "status": "arrived", "progress": "1/1", "position": ["2/1", "-3/1"]}
+      ]
+    },
+    {
+      "name": "zero-duration-zero-distance",
+      "origin": ["1/2", "1/3"], "destination": ["1/2", "1/3"],
+      "start": "3", "rule": {"kind": "duration", "ticks": "0"},
+      "duration": "0", "finish": "3",
+      "samples": [
+        {"at": "2", "status": "pending", "progress": "0/1", "position": ["1/2", "1/3"]},
+        {"at": "3", "status": "arrived", "progress": "1/1", "position": ["1/2", "1/3"]},
+        {"at": "7", "status": "arrived", "progress": "1/1", "position": ["1/2", "1/3"]}
+      ]
+    },
+    {
+      "name": "zero-distance-speed-rule-finishes-at-start",
+      "origin": ["1/1", "2/1", "3/1"], "destination": ["1/1", "2/1", "3/1"],
+      "start": "3", "rule": {"kind": "speed", "quantum_seconds": "1/3", "maximum": "2/1"},
+      "duration": "0", "finish": "3",
+      "samples": [
+        {"at": "2", "status": "pending", "progress": "0/1", "position": ["1/1", "2/1", "3/1"]},
+        {"at": "3", "status": "arrived", "progress": "1/1", "position": ["1/1", "2/1", "3/1"]}
+      ]
+    },
+    {
+      "name": "speed-three-dimensional-rational-quantum",
+      "origin": ["0/1", "0/1", "0/1"], "destination": ["1/1", "2/1", "2/1"],
+      "start": "4", "rule": {"kind": "speed", "quantum_seconds": "2/3", "maximum": "9/4"},
+      "duration": "2", "finish": "6",
+      "samples": [
+        {"at": "5", "status": "active", "progress": "1/2", "position": ["1/2", "1/1", "1/1"]},
+        {"at": "6", "status": "arrived", "progress": "1/1", "position": ["1/1", "2/1", "2/1"]}
+      ]
+    },
+    {
+      "name": "wide-private-delta-with-representable-midpoint",
+      "origin": ["-9223372036854775807/1", "0/1"], "destination": ["9223372036854775807/1", "0/1"],
+      "start": "10", "rule": {"kind": "duration", "ticks": "2"},
+      "duration": "2", "finish": "12",
+      "samples": [
+        {"at": "11", "status": "active", "progress": "1/2", "position": ["0/1", "0/1"]},
+        {"at": "12", "status": "arrived", "progress": "1/1", "position": ["9223372036854775807/1", "0/1"]}
+      ]
+    },
+    {
+      "name": "interior-coordinate-outside-portable-rational-profile",
+      "origin": ["1/9223372036854775807", "0/1"], "destination": ["1/9223372036854775806", "0/1"],
+      "start": "10", "rule": {"kind": "duration", "ticks": "2"},
+      "duration": "2", "finish": "12",
+      "samples": [
+        {"at": "10", "status": "active", "progress": "0/1", "position": ["1/9223372036854775807", "0/1"]},
+        {"at": "11", "error": "unrepresentable_position"},
+        {"at": "12", "status": "arrived", "progress": "1/1", "position": ["1/9223372036854775806", "0/1"]}
+      ]
+    },
+    {
+      "name": "finish-outside-signed-64-bit-time",
+      "origin": ["0/1", "0/1"], "destination": ["1/1", "0/1"],
+      "start": "9223372036854775807", "rule": {"kind": "duration", "ticks": "1"},
+      "construction_error": "integer_range",
+      "samples": []
+    }
+  ]
+}

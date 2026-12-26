@@ -226,3 +226,14 @@ Les contenants et les définitions immuables se partagent entre instantanés ; l
 Les schémas `noyau.assertion`, `noyau.notice`, `noyau.inbox` et `noyau.notice_delivery` sont en version 1. Tics, versions de définition et capacités bornées emploient des chaînes décimales canoniques ; la version de schéma reste un entier JSON ; un contenu exact distingue `1` et `true`. Les fonctions ne sont jamais exportées. Un port retrouve une règle et ses paramètres déclarés, valide les liens croisés et ne réexécute pas les effets à l’import. La vérification structurelle ne prouve ni la vérité de l’assertion ni l’histoire absente des données métier.
 
 Les [vecteurs C03b](../tests/fixtures/c03b-vectors.json) et le [guide](C03B_AVIS_DIFFERES.md) fixent des cas d’ordre, de temps, de réception, de reprise et d’effet. Ils préparent le portage ; aucun second langage n’est qualifié. Les avis reçus peuvent être relus sans conversion JSON ; réception, validation et reprise parcourent encore des historiques bornés. Le modèle de sauvegarde est un état commun à sérialiser par l’hôte, pas un service de stockage durable ou une transaction répartie.
+
+
+## Segments prescrits datés C04c.1
+
+`noyau.locomotion` utilise les valeurs spatiales exactes de C02a, les dates de F01, les contrats et le codec F00, ainsi que la bibliothèque standard. Il ne charge aucun fournisseur de forces, occupation, information, agent ou rendu. Les règles datées se consultent sans créer de file ni de propriétaire de pose.
+
+Les schémas `noyau.locomotion_duration_rule`, `noyau.locomotion_speed_rule` et `noyau.move_plan` sont en version 1. Le plan conserve les points, le départ et la règle ; l’arrivée et les différences dérivées sont recalculées à l’import. Les tics et rationnels suivent les bornes existantes ; les versions de schéma restent des entiers JSON. La vue `MoveSample` n’est pas un schéma de sauvegarde d’exécution.
+
+Pour la règle de vitesse, le port doit retrouver le plus petit nombre entier de tics dont la distance possible couvre la distance euclidienne. Le calcul de référence compare exactement les carrés et peut employer des entiers intermédiaires plus larges que 64 bits. Il n’accepte pas qu’un débordement ou une approximation flottante anticipe l’arrivée. Une position intermédiaire hors du profil rationnel est refusée explicitement, même si les extrémités sont valides. Une autre politique numérique devra annoncer un autre contrat.
+
+Le [guide C04c.1](C04C1_DEPLACEMENTS_DATES.md) expose les exemples et les erreurs. Les formats préparent une seconde implémentation sans en revendiquer la conformité. Le calcul analytique évite de parcourir les tics intermédiaires ; il ne constitue pas une mesure de cadence sur Chromebook ni une validation ARM64.

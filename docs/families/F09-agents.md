@@ -92,3 +92,5 @@ La validation comprend une vue périmée, une ressource disparue, un chemin deve
 Un technicien spatial choisit entre inspection et réparation. Un artisan médiéval arbitre commandes, disponibilité de son atelier et repos. Une organisation sans individus simulés décide d'accepter un contrat et délègue sa réalisation à un processus abstrait.
 
 Les trois utilisent intentions, préconditions, ressources et reçus. Ils peuvent changer de représentation ou d'algorithme de décision sans imposer cette évolution aux autres agents du monde. Cette indépendance rend possible une migration progressive vers le noyau commun.
+
+Un demandeur peut déjà utiliser [C04c.1](../C04C1_DEPLACEMENTS_DATES.md) pour décrire un déplacement à durée imposée ou vitesse plafonnée. Le calcul ne choisit aucune destination et ne construit aucun agent. Une politique de décision peut donc proposer les entrées plus tard, sans devenir un prérequis à la règle de déplacement.

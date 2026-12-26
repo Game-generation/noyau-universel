@@ -250,4 +250,15 @@ Un jeu peut conserver ses identifiants, ses personnages et son horloge, puis int
 
 Avant d’activer un effet, faire circuler les avis avec une règle absente. La comparaison porte sur les dates et les identités reçues. Pour activer ensuite une influence relationnelle, déplacer l’autorité de la donnée concernée dans l’état composé ou établir un véritable protocole de publication commun. Appliquer le reçu à un second propriétaire après coup ne rend pas les deux changements atomiques. L’adaptateur fourni conserve réception et état relationnel dans un propriétaire ; C03a reste autonome pour les autres usages. Le [guide C03b](C03B_AVIS_DIFFERES.md) donne les exemples et les formats.
 
-Les futures règles C04c suivent la même discipline : un jeu expose sa pose faisant autorité et ses demandes de déplacement datées. Le calcul temporel propose une progression ; les contrôles spatiaux activés valident la portion parcourue avant publication. Le moteur générique ne reçoit pas une deuxième position concurrente, et son introduction n’attend ni un agent autonome complet ni la migration des relations.
+Les règles C04c.1 suivent la même discipline : un jeu expose sa pose faisant autorité et prépare un segment daté à durée imposée ou vitesse maximale. Le calcul propose une position ; il n’écrit pas dans la scène. Les futurs contrôles de C04c.4 devront valider la portion parcourue avant publication. Le moteur générique ne reçoit pas une deuxième position concurrente, et son introduction n’attend ni un agent autonome complet ni la migration des relations.
+
+
+## Introduire un calcul de déplacement daté — C04c.1
+
+Commencer par un segment connu du jeu : lire départ, destination et date dans les unités et le repère choisis, puis construire un plan avec `noyau.locomotion`. Comparer ses positions aux résultats du fournisseur existant à quelques dates utiles. Aucune boucle de jeu ni fenêtre n’est requise pour cette première comparaison ; le [guide](C04C1_DEPLACEMENTS_DATES.md) donne quatre exemples autonomes.
+
+Une règle `DurationRule` s’utilise avec les tics logiques de l’hôte. Une règle `SpeedRule` exige la conversion secondes/tics et une vitesse dans l’unité des coordonnées par seconde. Changer de mètres en centimètres nécessite de convertir les points et le paramètre de vitesse ; partager seulement la même valeur numérique changerait le mouvement. Les transformations de repères et conversions d’unités restent explicites.
+
+Choisir ensuite une frontière de publication adaptée : la position calculée est une proposition à l’instant demandé. Si l’environnement exige des contrôles d’occupation, il faut vérifier le trajet entre l’état réellement engagé et la proposition, avec les versions et budgets du fournisseur retenu. Interroger seulement la destination ne suffit pas à vérifier un passage. C04c.1 n’effectue pas encore ce raccord et ne fournit pas un reçu d’exécution.
+
+Un changement de consigne repartira de l’état réellement atteint à son instant déclaré. Une interruption, un obstacle découvert ou une ressource manquante ne doit pas laisser publier plus tard une ancienne proposition. Les commandes de parcours, de pause/reprise et leurs préconditions restent C04c.2–4. Le jeu peut conserver son exécuteur pendant qu’il remplace uniquement le calcul de segment.

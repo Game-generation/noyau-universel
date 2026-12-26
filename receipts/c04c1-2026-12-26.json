@@ -1,0 +1,78 @@
+{
+  "increment": "C04c.1",
+  "date": "2026-12-26",
+  "version": "0.1.0a16",
+  "base_commit": "656c1ca31b2789eee03ebd8c2f3c045143f460a7",
+  "base_tree": "12d3e04a11dde954890d1ac0a55e977768a8b078",
+  "branch": "codex/c04c1-deplacements-dates",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "gpu_required": false
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "exit_code": 0,
+    "count": 687,
+    "seconds_reported": 145.592,
+    "wall_seconds": 147.1464058499987,
+    "log": "receipts/c04c1-tests-2026-12-26.txt",
+    "new_locomotion_tests": 21,
+    "new_vector_tests": 4,
+    "handwritten_vectors": 12,
+    "independent_speed_profiles": 243
+  },
+  "documentation": "receipts/c04c1-docs-2026-12-26.json",
+  "package": "receipts/c04c1-package-2026-12-26.json",
+  "costs": "receipts/c04c1-costs-2026-12-26.json",
+  "native_local_run": false,
+  "native_limit": "No local display or Xvfb. Existing graphics-native CI remains required; no new window controls. Prescribed segments have no graphics dependency.",
+  "source_sha256": {
+    "noyau/__init__.py": "924203992c9bcfd9484050c59df365a7ea8f765898fb52f91ad11af392613789",
+    "noyau/locomotion.py": "dd56efc97630171230fdcc09081dee5e3996d69ded4e2d87fcbab5c16ac7569f",
+    "tests/test_locomotion.py": "b8cae55479879453108cf6a0e1c30bd0706ddf8712a71248fc4f900f08da696e",
+    "tests/test_locomotion_vectors.py": "8a1dec7de2bbd80097a39bdd63a89e8d6aac45a3a766c19b051007b6c43722d9",
+    "tests/fixtures/c04c1-vectors.json": "11ba04c3f2cfe9da69b5ed49a42440db58e4ebc1982cd61d20eb0106aaf1a66d",
+    "benchmarks/c04c1_locomotion.py": "79d459ca2bfcb5466fe74ace5987692bdfc968826a36233132c0739c26956c1d",
+    "scripts/check_c04c1_distribution.py": "7a7a0d3ad475c2dd48e25166229bc9edb665ce5570c07a5e6f34a5980193dc9e",
+    "scripts/check_c03b_distribution.py": "4a9695683b88b9ac783cff90d8722a3b7d451a07bb7987f4841265e2d3158506",
+    "scripts/check_doc_examples.py": "746d278a8b3fa0bad6e36c0ef64f61a3268e167b9bfdb74c8f41eda1b67f708d"
+  },
+  "scope": [
+    "immutable prescribed segment with two exact rules: fixed duration or positive maximum speed",
+    "existing 2D/3D points, explicit common frame and coordinate unit, one declared clock",
+    "maximum-speed rule uses explicit seconds quantum and rounds arrival up to the first admissible integer tick",
+    "analytic position queries independent of prior query order, density and rendering frequency",
+    "whole-object proposal with continuous coordinates; placement grid does not subdivide movement",
+    "portable versioned input records recompute duration on restoration; derived caches are not serialized",
+    "no authoritative position write; one host position authority remains possible"
+  ],
+  "limits": [
+    "a sampled arrival is a plan projection, not evidence that an action executed or that an obstacle was crossed",
+    "no path search, piecewise itinerary, activity execution, pause/resume, collision admission or force integration",
+    "no implicit frame, unit or inter-clock conversion",
+    "speed is measured in coordinate units per second; all endpoints must use the same complete unit",
+    "fixed-duration rule may use an unscaled clock; maximum-speed rule requires a positive seconds quantum",
+    "an interior position outside the portable rational profile is refused without rounding or snapping",
+    "exact arithmetic costs depend on numeric bit length; measured sources are bounded shared-x86_64 inputs",
+    "no ARM64/Chromebook or second-language qualification, frame rate or real-time scheduling guarantee"
+  ],
+  "ordered_followups": [
+    {
+      "id": "C04c.2",
+      "status": "planned_not_implemented",
+      "purpose": "explicit piecewise paths and waits"
+    },
+    {
+      "id": "C04c.3",
+      "status": "planned_not_implemented",
+      "purpose": "execution and interruption under one authoritative position owner"
+    },
+    {
+      "id": "C04c.4",
+      "status": "planned_not_implemented",
+      "purpose": "optional C02d admission of the traversed segments"
+    }
+  ]
+}
