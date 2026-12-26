@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : avis différés et effets de réception disponibles.** C03b ajoute des assertions attribuées, des avis en transit, une vue des informations reçues et un effet relationnel facultatif. Fait rapporté, émission et réception ont des dates distinctes ; la reprise et la répétition ne produisent pas de second effet. La mécanique C04a/C04b et les stocks C05a restent disponibles séparément. L’API `0.1.0a15` est expérimentale, sans dépendance d’exécution externe ni GPU. Le [guide C03b](docs/C03B_AVIS_DIFFERES.md) donne quatre exemples autonomes ; le [plan](docs/PLAN_AVANCEMENT.md) place ensuite **C04c, les règles de déplacement en coordonnées et temps**, conformément à la demande de Quentin. La performance Chromebook reste à mesurer.
+**État au 26 décembre 2026 : premiers déplacements prescrits datés disponibles.** Après C03b, C04c.1 fournit deux règles coordonnées/temps : durée imposée et vitesse maximale avec arrivée sur un tic compatible. Un segment entier se consulte directement à une date, sans accumuler les déplacements des images précédentes. Le [guide C04c.1](docs/C04C1_DEPLACEMENTS_DATES.md) précise les calculs, unités et limites ; parcours multiples, pause/reprise et contrôle d’obstacles restent les étapes suivantes. Les avis C03b, la mécanique C04a/C04b et les stocks C05a restent disponibles séparément. L’API `0.1.0a16` est expérimentale, sans dépendance d’exécution externe ni GPU. La performance Chromebook reste à mesurer.
 
 ## Finalité
 
@@ -75,6 +75,7 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Répartir des réserves sans créer de quantité ou laisser un transfert partiel | [C05a : stocks et transferts locaux](docs/C05A_STOCKS_ET_TRANSFERTS.md) |
 | Décrire et consulter des liens sans carte ni horloge | [C03a : liens contextualisés](docs/C03A_LIENS_CONTEXTUALISES.md) |
 | Recevoir une information à sa date, reprendre le transit et appliquer un effet explicite | [C03b : avis différés](docs/C03B_AVIS_DIFFERES.md) |
+| Donner une durée ou une vitesse maximale à un segment et lire sa position datée | [C04c.1 : déplacements datés](docs/C04C1_DEPLACEMENTS_DATES.md) |
 | Distinguer origines, effets, frontières du modèle et historique | [Causalité et provenance](docs/CAUSALITE_ET_PROVENANCE.md) |
 | Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
@@ -96,7 +97,7 @@ Depuis la racine du dépôt, avec **Python 3.12 ou ultérieur**, les tests s’e
 python3 -m unittest discover -s tests -v
 ```
 
-Les fondations s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal`, `noyau.codec`, `noyau.commands`, `noyau.delivery`, `noyau.spatial`, `noyau.assemblies`, `noyau.occupancy`, `noyau.motion`, `noyau.interactions`, `noyau.mechanics`, `noyau.mechanics_motion`, `noyau.stocks`, `noyau.relations`, `noyau.information`, `noyau.information_delivery` et `noyau.information_relations`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md), [C01b](docs/C01B_COMMANDES.md) et [C01c](docs/C01C_LIVRAISON_ET_REPRISE.md).
+Les fondations s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal`, `noyau.codec`, `noyau.commands`, `noyau.delivery`, `noyau.spatial`, `noyau.assemblies`, `noyau.occupancy`, `noyau.motion`, `noyau.interactions`, `noyau.mechanics`, `noyau.mechanics_motion`, `noyau.stocks`, `noyau.relations`, `noyau.information`, `noyau.information_delivery`, `noyau.information_relations` et `noyau.locomotion`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md), [C01b](docs/C01B_COMMANDES.md) et [C01c](docs/C01C_LIVRAISON_ET_REPRISE.md).
 
 La file temporelle prépare et confirme des **livraisons d’échéances**. Elle n’exécute aucun callback et ne garantit pas encore l’engagement atomique d’effets chez plusieurs propriétaires. Cette frontière évite de confondre une date distribuée avec une action réellement accomplie.
 
@@ -125,6 +126,8 @@ C05a possède des réserves locales dans des contenants identifiés, chacun avec
 C03a fournit un index immuable de liens dirigés, typés et contextualisés. Les dimensions utilisent des échelles rationnelles définies par l’application ; lien absent, dimension non déclarée, valeur inconnue et valeur connue zéro restent distincts. Plusieurs liens identifiés peuvent relier les mêmes participants. Aucun lien inverse, avis reçu, droit ou changement temporel n’est inventé. Le [contrat et l’exemple autonome C03a](docs/C03A_LIENS_CONTEXTUALISES.md) précisent les formats, limites et ports d’intégration futurs.
 
 C03b distingue une assertion de sa livraison à un destinataire. Une affirmation reçue ne devient pas automatiquement un fait du monde. `NoticeDelivery` conserve les avis en transit puis construit une commande de réception à l’arrivée : leur révision n’est pas devinée à l’émission. Réception, effet éventuel, reçu et acquittement sont publiés ensemble. Un refus métier de l’effet conserve l’information reçue ; une exception ne publie aucune partie du changement. L’extension relationnelle ajoute un delta exact à une dimension connue d’un lien explicitement choisi, sans création, réciprocité ou saturation implicite. Le [guide C03b](docs/C03B_AVIS_DIFFERES.md) précise les frontières de lecture, les limites et la reprise.
+
+C04c.1 ajoute une proposition cinématique analytique : un départ, une destination, une date et une règle suffisent. La règle de durée utilise des tics logiques ; la règle de vitesse demande une conversion explicite en secondes et respecte une vitesse euclidienne maximale. Lire une position ne déplace aucun objet du jeu. L’hôte garde l’autorité de pose ; la grille de construction, les forces, la recherche de chemin et les collisions ne sont pas imposées par ce calcul. Le [guide C04c.1](docs/C04C1_DEPLACEMENTS_DATES.md) donne quatre exemples autonomes.
 
 ## Les 18 familles
 
@@ -177,8 +180,8 @@ Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bib
 
 ## Ordre de réalisation
 
-1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, stocks C05a et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
-2. Après C03b, développer **C04c — déplacements prescrits dans le temps** : coordonnées, métrique, vitesse ou durée explicite, parcours fourni, attente et interruption. F04/F01 portent cette convention ; contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue ses quatre tranches, encore à développer.
+1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segment daté C04c.1, stocks C05a et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
+2. Poursuivre **C04c — déplacements prescrits dans le temps** après la première tranche C04c.1 livrée : parcours fourni et attentes C04c.2, exécution et interruptions C04c.3, puis contrôle de trajet C04c.4. F04/F01 portent cette convention ; contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue le calcul disponible des étapes encore à développer.
 3. Poursuivre les capacités délimitées selon les besoins : appuis finis, réponses aux obstacles, réservations, conversions et travail interrompable, avec leurs bilans et une publication commune des coûts et effets.
 4. Relier des familles par des profils explicites : laboratoire, relations abstraites ou société agrégée, avant les composants propres aux jeux clients.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; mesurer sur la cible puis établir une seconde implémentation d’un contrat réduit.

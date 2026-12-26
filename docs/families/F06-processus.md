@@ -111,3 +111,5 @@ Le premier atelier transforme un lot de matière en objet avec travail et déche
 Les durées, rendements, risques et facteurs de productivité sont des paramètres de modèle, pas des données réalistes par défaut. Une compression ludique précise les paramètres modifiés et reste compatible avec les débits, puissances, rendements et bilans des ports activés ; raccourcir la durée n'autorise pas une consommation d'énergie impossible dans ce modèle. La planification générale optimale, la négociation autonome et les savoir-faire universels ne sont pas inclus dans le premier moteur de processus. Ils peuvent se brancher sur les capacités et résultats sans en changer les garanties fondamentales.
 
 Critère transversal d’autonomie : exercer les ports requis avec un fournisseur minimal de test, sans import du moteur de domaine facultatif correspondant.
+
+[C04c.1](../C04C1_DEPLACEMENTS_DATES.md) fournit le calcul pur du segment daté. Son statut `arrived` est une lecture du plan, pas la preuve qu’une activité a déplacé l’objet. La progression engagée, les interruptions et la publication avec les autres ressources restent les responsabilités prévues en C04c.3 et F06.

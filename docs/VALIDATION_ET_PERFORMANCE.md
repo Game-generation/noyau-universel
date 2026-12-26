@@ -127,6 +127,14 @@ Le [banc C03b](../benchmarks/c03b_information.py) et son [relevé](../receipts/c
 
 Les [exemples exécutés](../receipts/c03b-docs-2026-12-26.json), le [paquet isolé](../receipts/c03b-package-2026-12-26.json) et le [reçu](../receipts/c03b-2026-12-26.json) fixent les preuves du lot. Les imports de l’information sans relations/espace et de C03a sans information sont vérifiés séparément. Le parcours graphique historique reste couvert par la CI ; aucune interface de communication ou de locomotion n’est ajoutée à l’atelier.
 
+## Déplacements prescrits datés C04c.1
+
+Les [tests C04c.1](../tests/test_locomotion.py) vérifient les deux règles temporelles, les repères et unités explicites, les points 2D/3D, l’arrivée exacte et les limites des valeurs portables. Une lecture calcule la position depuis l’origine et le début du segment ; la suite de dates interrogées ne change donc pas son résultat. La vitesse maximale fixe le premier tic d’arrivée admissible, sans dépassement dû à un arrondi vers le bas. Les positions intérieures non représentables dans le profil rationnel sont refusées explicitement.
+
+Les [vecteurs manuscrits](../tests/fixtures/c04c1-vectors.json) et leur [oracle indépendant](../tests/test_locomotion_vectors.py) comparent la progression et les durées à des calculs de référence, sans utiliser le calcul de racine du module. Le [banc](../benchmarks/c04c1_locomotion.py) et son [relevé](../receipts/c04c1-costs-2026-12-26.json) séparent la préparation d’un plan, son échantillonnage et les allocations Python. Ils ne mesurent ni une foule, ni la vérification d’obstacles, ni une cadence d’affichage ou la cible ARM64.
+
+Le [guide](C04C1_DEPLACEMENTS_DATES.md), les [exemples vérifiés](../receipts/c04c1-docs-2026-12-26.json), le [paquet isolé](../receipts/c04c1-package-2026-12-26.json) et le [reçu](../receipts/c04c1-2026-12-26.json) délimitent la tranche livrée. C04c.2–4 gardent leurs propres preuves : parcours et attente, exécution/interruption, puis raccord spatial facultatif. Le résultat actuel est une proposition de position datée ; il ne publie aucune pose et n’accorde aucun passage à travers un obstacle.
+
 ## 7. Preuves et intégration à l’outillage
 
 Chaque livraison conserve la version du code, les paramètres, entrées, graines/états pertinents, environnement, commandes réellement exécutées, résultats et limites. Les rapports distinguent proposé, exécuté, réussi, échoué et non testé. Les preuves historiques du Vaisseau et du Germe restent des preuves de ces instantanés ; elles ne certifient pas le nouveau noyau.

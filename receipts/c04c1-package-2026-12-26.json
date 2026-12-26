@@ -1,0 +1,191 @@
+{
+  "wheel": "noyau_universel-0.1.0a16-py3-none-any.whl",
+  "version": "0.1.0a16",
+  "size_bytes": 131786,
+  "sha256": "8c051f3b958122c7b5cbe907af9a3b65fc0958ce3386155178eeca3e2dd73acc",
+  "runtime_dependencies": [],
+  "build_command": "python3 -m pip wheel . --no-deps --no-build-isolation --no-index --wheel-dir dist",
+  "cases": [
+    {
+      "case": "independent_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.mechanics"
+      ],
+      "no_position_owner": true,
+      "explicit_sources": 3
+    },
+    {
+      "case": "legacy_interactions_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.interactions",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "legacy_independence": true
+    },
+    {
+      "case": "svg_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_tk",
+        "noyau.graphics_view"
+      ],
+      "svg_generated": true,
+      "tkinter_loaded": false
+    },
+    {
+      "case": "independent_stocks",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.stocks"
+      ],
+      "late_refusal_preserves_source": true,
+      "exact_conserved_total": true,
+      "derived_total_beyond_int64": true
+    },
+    {
+      "case": "information_without_relations_or_space",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau._wire",
+        "noyau.codec",
+        "noyau.commands",
+        "noyau.contracts",
+        "noyau.information",
+        "noyau.temporal"
+      ],
+      "three_dates": [
+        2,
+        5,
+        12
+      ],
+      "runtime_dependencies": []
+    },
+    {
+      "case": "delayed_notice_resume_and_duplicate",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau._wire",
+        "noyau.codec",
+        "noyau.commands",
+        "noyau.contracts",
+        "noyau.information",
+        "noyau.information_delivery",
+        "noyau.temporal"
+      ],
+      "resumed_in_transit": true,
+      "received_without_early_revelation": true,
+      "duplicate_without_effect": true
+    },
+    {
+      "case": "optional_relation_effect_on_reception",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau._wire",
+        "noyau.codec",
+        "noyau.commands",
+        "noyau.contracts",
+        "noyau.information",
+        "noyau.information_delivery",
+        "noyau.information_relations",
+        "noyau.relations",
+        "noyau.temporal",
+        "noyau.values"
+      ],
+      "exact_relation_after": "5",
+      "receipt_and_effect_recovered": true
+    },
+    {
+      "case": "static_relations_without_information",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.codec",
+        "noyau.contracts",
+        "noyau.relations",
+        "noyau.values"
+      ],
+      "static_relation_independence_preserved": true
+    },
+    {
+      "case": "dated_segment_without_seconds_or_domains",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau._wire",
+        "noyau.codec",
+        "noyau.contracts",
+        "noyau.locomotion",
+        "noyau.spatial",
+        "noyau.temporal",
+        "noyau.values"
+      ],
+      "unscaled_clock_supported": true,
+      "exact_analytic_midpoint": true,
+      "plan_roundtrip": true
+    },
+    {
+      "case": "maximum_speed_and_exact_arrival",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "speed_units": "coordinate units per second",
+      "five_units_at_two_per_second_ticks": 300,
+      "diagonal_arrival_ticks": 170,
+      "nonportable_interior_refused": true,
+      "no_position_published": true
+    },
+    {
+      "case": "independent_support_composition",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.interactions",
+        "noyau.mechanics",
+        "noyau.mechanics_motion",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "two_checked_segments": true,
+      "source_preserved": true
+    },
+    {
+      "case": "optional_graphic_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_mechanics",
+        "noyau.graphics_placement",
+        "noyau.interactions",
+        "noyau.mechanics",
+        "noyau.mechanics_motion",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "common_publication": true,
+      "single_scene_revision": true
+    }
+  ]
+}

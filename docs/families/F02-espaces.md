@@ -112,3 +112,5 @@ Chaque requête coûteuse accepte une limite de travail ou retourne une continua
 La première scène abstraite comporte deux régions, une frontière et ses deux vues. La preuve d’occupation ajoute une ouverture et un élément fin. Une simulation sans géométrie peut ensuite employer trois lieux et leurs liaisons. Les adaptations à une salle médiévale ou à un habitat mobile viendront lorsque leurs capacités seront disponibles ; elles ne sont pas des livrables initiaux. Toutes ces preuves doivent pouvoir fonctionner sans moteur graphique.
 
 L'objectif initial n'est ni un maillage universel, ni une navigation de foule exhaustive, ni un solveur de terrain déformable. Un fournisseur incompatible doit être refusé clairement. Le choix de 0,5 m est la convention de placement fournie, à évaluer sur les usages ; les formes d’occupation et la physique ne sont pas limitées à cette précision.
+
+La première tranche [C04c.1](../C04C1_DEPLACEMENTS_DATES.md) est disponible : elle réutilise les points 2D/3D de C02a pour calculer un segment daté. Elle ne modifie pas l’occupation et ne prouve aucun passage ; le raccord aux requêtes de trajet reste C04c.4.

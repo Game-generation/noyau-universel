@@ -1,6 +1,6 @@
 # Plan d’avancement et critères de passage
 
-**Version documentaire 0.16 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
+**Version documentaire 0.17 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
 
 ## État présent
 
@@ -22,10 +22,11 @@
 | Interactions et mouvement C02d | Prototype `0.1.0a11` : trajet linéaire, capacités par objet, règle commune et effets préparés ensemble ; [contrat et usage](C02D_INTERACTIONS_ET_MOUVEMENT.md) |
 | Mécanique élémentaire C04a | Prototype `0.1.0a12` : masse, vitesse, forces, impulsions, accélérations uniformes et intégrateur borné ; [contrat et exemples](C04A_MECANIQUE_ELEMENTAIRE.md) |
 | Appui et déplacement mécanique C04b | Prototype `0.1.0a13` : appui plan explicite, segments contrôlés, réaction normale, repos/réveil et adaptateur graphique ; [contrat et exemples](C04B_APPUI_ET_DEPLACEMENT.md) |
+| Déplacement daté C04c.1 | Prototype `0.1.0a16` : segment analytique exact, durée imposée ou vitesse maximale ; [contrat et exemples](C04C1_DEPLACEMENTS_DATES.md). Parcours et exécution restent futurs |
 | Avis différé C03b | Prototype `0.1.0a15` : assertions attribuées, transit, réception et effet facultatif publiés ensemble ; [contrat et exemples](C03B_AVIS_DIFFERES.md) |
 | Stocks et transferts C05a | Prototype `0.1.0a14` : réserves entières, capacités, transferts ordonnés et conservation par ressource ; [contrat et exemples](C05A_STOCKS_ET_TRANSFERTS.md) |
-| Moteurs de domaine et API stables | Tranches F02/F03/F10, cinématique/actions C02d, mécanique/appui C04 et stocks locaux C05a ; contacts généraux, processus durables, réseaux complets et API stables restent à développer |
-| Tests de conformité exécutables | Les 579 tests antérieurs sont conservés ; information différée, effets facultatifs et reprise ajoutés en C03b. Résultats exacts dans le [reçu courant](../receipts/c03b-2026-12-26.json), avec recette native dans le job CI `graphics-native` |
+| Moteurs de domaine et API stables | Tranches F02/F03/F08/F10, cinématique/actions C02d, mécanique/appui C04a–b, segment daté C04c.1 et stocks locaux C05a ; contacts généraux, exécution de parcours, processus durables, réseaux complets et API stables restent à développer |
+| Tests de conformité exécutables | Les 662 tests de C03b sont conservés ; segments datés, métrique, arrivée et consultations pures ajoutés en C04c.1. Résultats exacts dans le [reçu courant](../receipts/c04c1-2026-12-26.json), avec recette native dans le job CI `graphics-native` |
 | Mesures CPU | Banc comparatif C01d/C01e, historique 0/8/32/128 sur hôte Linux x86-64 partagé ; temps, appels et allocations séparés ; aucune qualification ARM64 |
 | Conformité multilangage | Non réalisée |
 | Mesure sur le Chromebook de Quentin | Non réalisée |
@@ -42,7 +43,7 @@ La convention donne un catalogue, des poses en mètres, une grille de placement 
 
 La demande suivante de Quentin priorise C02d : les interactions doivent pouvoir déplacer, remplacer ou pénétrer un objet, avec activation individuelle et formule commune remplaçable. Ce protocole doit recevoir des lois différentes ; les exemples de rocher, porte, matière ou cellule ne deviennent pas des cas particuliers codés dans le noyau. C03b conserve sa place comme chantier indépendant.
 
-La demande suivante de Quentin fixe désormais l’ordre **C03b, puis C04c — Déplacements prescrits dans le temps**. C04c préparera des jeux de règles configurables pour faire évoluer des coordonnées dans le temps, pour un individu ou tout autre mobile. Il relève de la cinématique F04 et du contrat temporel F01 ; sa place après C03b est une priorité de développement, pas une dépendance au moteur d’information. Le périmètre et les étapes encore à développer sont détaillés ci-dessous.
+La demande suivante de Quentin fixe désormais l’ordre **C03b, puis C04c — Déplacements prescrits dans le temps**. C04c.1 livre désormais les premières règles pour faire évoluer des coordonnées dans le temps, pour un individu ou tout autre mobile ; parcours, exécution et contrôle spatial suivront par tranches. Il relève de la cinématique F04 et du contrat temporel F01 ; sa place après C03b est une priorité de développement, pas une dépendance au moteur d’information. Le périmètre et les étapes encore à développer sont détaillés ci-dessous.
 
 Le premier objectif est une brique utilisable avec un exemple autonome et des limites claires. On n’attend pas la définition complète de tous les mondes avant de livrer une cellule, un stock ou un lien.
 
@@ -72,7 +73,7 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 | **C03b — Avis différé** | Émission, réception et effet relationnel explicitement séparés | C01 file/propriétaire et dates ; C03a seulement pour l’effet relationnel facultatif ; tranches F08.1–2/F10.2/F15 | Réception différée, répétition et reprise en transit ; aucune révélation avant réception |
 | **C04a — Mécanique élémentaire** | Masse, vitesse, forces/impulsions nommées, accélération uniforme explicite, segment par pas numérique borné | Données SI dans un repère déclaré ; bibliothèque standard seule | Accélération selon la masse, inertie, gravité explicite, convergence, valeurs non finies refusées ; aucune pose ou énergie inventée |
 | **C04b — Appui et déplacement mécanique** | Raccord C04a/C02d ; appui plan explicite et publication commune du mouvement | C04a et C02d ; tranche F04.F | Chute puis appui, réveil, trajectoire entière contrôlée, budget commun et refus sans effet partiel ; livré avec adaptateur graphique facultatif |
-| **C04c — Déplacements prescrits dans le temps (prévu après C03b)** | Règles de trajet daté, progression analytique et cycle de déplacement | Tranche F04.A et dates/durées F01 ; C02d seulement pour le contrôle spatial activé ; F06/F09 facultatifs | Position et instant cohérents, arrivée sans dépassement, attente/pause/reprise sans saut, même trajet sans rendu ; publication par une seule autorité |
+| **C04c — Déplacements prescrits dans le temps (C04c.1 livré après C03b)** | Règles de trajet daté, progression analytique et cycle de déplacement | Tranche F04.A et dates/durées F01 ; C02d seulement pour le contrôle spatial activé ; F06/F09 facultatifs | Position et instant cohérents, arrivée sans dépassement, attente/pause/reprise sans saut, même trajet sans rendu ; publication par une seule autorité |
 | **C04 — Dynamique locale** | Champ, repère, appui et mouvement borné | F04.1–3 et tranche d’appui F04.4, fournisseurs de forme/masse ; tranches C02 utiles comme scène | Corps soutenu, chute libre, poussée et rotation distingués ; domaine et erreur annoncés |
 | **C05a — Stocks et transferts locaux** | Réserves typées, capacités et lot de transferts exacts chez un propriétaire | Unités indivisibles nommées ; bibliothèque standard seule | Conservation par ressource, refus tardif sans effets, bornes exactes, instantanés périmés et partage des contenants inchangés |
 | **C05 — Travail et ressources** | Stock, transfert, travail interrompable et produit | F03, F05.1–3, F06.1–4, protocoles C01 ; réservations et coordination métier à établir dans ce lot | Réservation unique, bilan, interruption, panne et reprise sans création de matière |
@@ -81,15 +82,15 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 | **C08 — Résolutions contrôlées** | Agrégation/raffinement dans un domaine borné | F14, F15 ; au moins deux modèles établis du domaine | Bilans, identités protégées, engagements et erreurs vérifiés ; caméra neutre |
 | **C09 — Intégration et portage progressifs** | Un contrat repris dans un jeu client, puis un calcul porté si justifié | Contrat concerné validé, F15/F17 ; mesure avant optimisation | Comparaison, migration, retour documenté ; conformité du second langage |
 
-### C04c — Étapes prévues après C03b
+### C04c — Première tranche livrée après C03b et étapes suivantes
 
-**Ce chantier n’est pas encore implémenté.** C04c suit la livraison vérifiée de C03b. Les règles datées prolongent la translation contrôlée de C02d sans rendre obligatoires les forces C04a, les appuis C04b, un agent F09 ou un moteur graphique.
+**C04c.1 est livré ; C04c.2–4 restent à développer.** La première tranche suit la livraison vérifiée de C03b et fournit le calcul pur d’un segment daté. Elle ne requiert ni forces C04a, ni appuis C04b, ni agent F09, ni moteur graphique. Le raccord au contrôle C02d est prévu dans C04c.4, sans être exécuté par une simple consultation de C04c.1.
 
-La première convention sera un mobile entier dans un repère identifié, une position de départ datée et une consigne. Une règle nommée et versionnée fixe le calcul : rejoindre une destination à vitesse donnée, ou suivre un segment pendant une durée donnée. Le profil précise les unités, les bornes, la métrique et l’arrondi temporel ; il ne déduit aucune vitesse d’un nom comme « humain ». Une durée nulle, une destination déjà atteinte et une vitesse nulle reçoivent des traitements explicites. Le pas de placement de 0,5 m reste indépendant des positions intermédiaires.
+La première convention représente un segment entier dans un repère identifié, avec départ daté et destination. Deux règles fixent le calcul : une durée imposée, ou une vitesse euclidienne maximale. Le second profil arrondit l’arrivée au premier tic permettant de respecter cette limite ; il demande une conversion temporelle explicite en secondes. Les coordonnées 2D/3D rationnelles conservent les mêmes repère et unité. Une durée positive sur un segment nul représente une attente ; un segment non nul ne peut avoir une durée nulle. Aucune vitesse n’est déduite d’un nom comme « humain », et le pas de placement de 0,5 m reste indépendant des positions intermédiaires.
 
-| Étape prévue | Capacité utile | Preuves attendues |
+| Étape | Capacité utile | Preuves attendues |
 | --- | --- | --- |
-| **C04c.1 — Segment daté** | Règles simples à vitesse constante ou durée imposée ; calcul de la position et de l’arrivée à partir d’une origine datée | Fin sans dépassement ; unités et horloges incompatibles refusées ; même position à un même instant quel que soit le découpage des consultations, dans le domaine numérique déclaré |
+| **C04c.1 — Segment daté, livré** | Durée imposée ou vitesse maximale ; calcul exact depuis une origine datée ; attente sur segment nul ; [guide](C04C1_DEPLACEMENTS_DATES.md) | Fin sans dépassement ; arrivée arrondie sans vitesse excessive ; unités et horloges incompatibles refusées ; même position à une même date dans le domaine numérique déclaré |
 | **C04c.2 — Parcours et attente** | Suite bornée de segments fournis par l’hôte et étapes d’attente ; paramètres par mobile ou partagés par profil | Coin franchi sans couper le trajet ; attente immobile ; budget épuisé distinct d’une arrivée ; aucune recherche de chemin implicite |
 | **C04c.3 — Exécution et interruptions** | Démarrage, pause, reprise, arrêt et changement de consigne ; identité de la demande et état exportable si le déplacement est durable | Pause sans progression ; reprise depuis l’état atteint ; commande répétée sans deuxième départ ; résultat ancien refusé ; pose et progression engagées ensemble |
 | **C04c.4 — Contrôle du trajet choisi** | Adaptateur facultatif vers C02d pour chaque portion parcourue ; dépendances et invalidations explicites | Obstacle intermédiaire détecté ; domaine inconnu et budget signalés ; temps réellement atteint associé à la pose ; aucun préfixe publié si le profil refuse tout le pas |
@@ -98,7 +99,7 @@ Une définition de trajet peut fournir sa position par une formule entre deux ch
 
 F04 fournit le calcul du mouvement ; F01 porte les dates et durées ; F02 fournit repères, occupation ou connectivité lorsque le profil les utilise. F06 peut suivre « aller à cette destination » comme activité et F09 peut la demander ; ni l’un ni l’autre ne tient une seconde position. Un joueur ou un script utilise le même contrat. Le choix de l’itinéraire, les permissions de passage, les réservations entre mobiles, l’évitement de foule et les effets de fatigue viennent ensuite par ports explicites, sans bloquer le premier segment daté.
 
-Chaque étape reste une capacité bornée à valider avant la suivante. L’API précise et la subdivision en PR seront arrêtées au début de C04c ; ce plan n’ajoute pas de dépendance d’exécution aux modules déjà livrés.
+Chaque étape reste une capacité bornée à valider avant la suivante. L’API de C04c.1 est décrite dans son guide ; les interfaces des parcours, interruptions et admissions seront fixées dans leurs lots propres. Le plan ne transforme pas un échantillon de position en mutation autoritaire ni en preuve de passage libre.
 
 ### Branches par microprojet
 
@@ -106,6 +107,7 @@ Une branche et une PR portent une capacité vérifiable, ses tests, son contrat 
 
 | Microprojet | Branche | État de cette livraison |
 | --- | --- | --- |
+| C04c.1 — Déplacements datés | `codex/c04c1-deplacements-dates` | Durée ou vitesse maximale, segment analytique et position consultable sans effet |
 | C03b — Avis différés | `codex/c03b-avis-differes` | Assertion/avis, réception bornée, reprise et effet relationnel facultatif ; commande construite à l’arrivée |
 | C03a — Liens contextualisés | `codex/c03a-liens-contextualises` | Code, contrat et 27 tests livrés ; types F00 seulement |
 | C02a — Adresses et interfaces | `codex/c02a-adresses-interfaces` | Code, contrat et 32 tests livrés ; types F00 seulement |
@@ -117,7 +119,7 @@ Une branche et une PR portent une capacité vérifiable, ses tests, son contrat 
 | C04b — Appui et déplacement | `codex/c04b-appui-et-deplacement` | Appui plan, deux segments contrôlés, réaction et publication commune avec la présentation facultative |
 | C05a — Stocks et transferts locaux | `codex/c05a-stocks-et-transferts` | Unités exactes, capacités, conservation et préparation de transferts ordonnés |
 
-**C02 et C03 restent techniquement parallélisables ; l’ordre demandé pour les prochains travaux est C03b puis C04c.** Leurs sous-tranches sont des livraisons distinctes : le lien statique de C03a n’attend pas C03b ; l’adresse de C02a n’attend pas la construction. Le profil graphique C10a devient une capacité disponible par défaut pour les usages spatiaux. Les autres familles restent utilisables sans interface ; le graphique ne doit pas attendre une horloge ou un moteur relationnel. C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
+**C02 et C03 restent techniquement parallélisables ; C03b puis C04c.1 ont suivi l’ordre demandé.** Leurs sous-tranches sont des livraisons distinctes : le lien statique de C03a n’attend pas C03b ; l’adresse de C02a n’attend pas la construction. Le profil graphique C10a devient une capacité disponible par défaut pour les usages spatiaux. Les autres familles restent utilisables sans interface ; le graphique ne doit pas attendre une horloge ou un moteur relationnel. C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
 
 ### Portée exacte des tranches de C01
 
@@ -217,14 +219,15 @@ Les performances sont comparées à une base identifiée, sur une machine identi
 
 **À différer tant qu’aucun besoin concret ne le demande :** serveur distribué, ABI exhaustive, moteur graphique GPU, éditeur universel, portage de toutes les familles, modélisation détaillée de tous les domaines scientifiques.
 
-C01e est vérifié dans son périmètre et traite les reconversions historiques. La prochaine mesure du socle doit couvrir la mémoire, les échéances actives et les contenus du profil client, puis la cible ARM64 ; elle ne bloque pas une fonction autonome sans ordonnanceur. **C02a, C02b et C03a sont disponibles** : adresses et interfaces, nomenclature statique, puis liens contextualisés sans carte. C10a donne la convention graphique, C02c le placement et C02d les interactions par objet sur trajet linéaire. C04a fournit désormais les forces, impulsions et accélérations explicites. C04b raccorde ces résultats au trajet contrôlé et à un appui plan déclaré, avec publication commune de la pose et de la vitesse. Les suites utiles sont les appuis finis avec sortie de bord, les réponses aux obstacles et les réserves explicites alimentant une action. Chaque suite devra fixer sa propre loi, ses invariants et son coût ; rotation, frottement, corps multiples et stocks conservent leurs preuves propres. Les mesures sur cible restent nécessaires. L’avis différé C03b est livré dans cette version ; la prochaine priorité est le déplacement prescrit daté C04c. Réservations, contenance, dommages, transformations matérielles et extensions des stocks se développent selon leurs contrats propres.
+C01e est vérifié dans son périmètre et traite les reconversions historiques. La prochaine mesure du socle doit couvrir la mémoire, les échéances actives et les contenus du profil client, puis la cible ARM64 ; elle ne bloque pas une fonction autonome sans ordonnanceur. **C02a, C02b et C03a sont disponibles** : adresses et interfaces, nomenclature statique, puis liens contextualisés sans carte. C10a donne la convention graphique, C02c le placement et C02d les interactions par objet sur trajet linéaire. C04a fournit désormais les forces, impulsions et accélérations explicites. C04b raccorde ces résultats au trajet contrôlé et à un appui plan déclaré, avec publication commune de la pose et de la vitesse. Les suites utiles sont les appuis finis avec sortie de bord, les réponses aux obstacles et les réserves explicites alimentant une action. Chaque suite devra fixer sa propre loi, ses invariants et son coût ; rotation, frottement, corps multiples et stocks conservent leurs preuves propres. Les mesures sur cible restent nécessaires. L’avis différé C03b et le segment daté C04c.1 sont livrés ; la suite de déplacement commence par les parcours et attentes C04c.2, avant l’exécution interruptible C04c.3 et le contrôle de trajet C04c.4. Réservations, contenance, dommages, transformations matérielles et extensions des stocks se développent selon leurs contrats propres.
 
 ## Ordre retenu et autres capacités délimitées
 
 | Capacité | Résultat attendu | Condition de passage |
 | --- | --- | --- |
 | **C03b livré — Avis différés** | Fait rapporté, émission, réception différée et effet relationnel facultatif | [Contrat livré](C03B_AVIS_DIFFERES.md) ; indépendant de la mécanique, reprise et absence de révélation anticipée vérifiées |
-| **Prochaine priorité — Déplacements datés C04c, après C03b** | Jeux de règles de coordonnées/temps, progression et interruptions explicites | Tranches C04c.1–4 ci-dessus ; individuel ou autre mobile, sans moteur de décision ni forces obligatoires |
+| **C04c.1 livré — Segment daté** | Durée imposée ou vitesse euclidienne maximale ; position analytique à la date demandée | [Contrat livré](C04C1_DEPLACEMENTS_DATES.md) ; calcul pur, sans propriétaire de pose ni contrôle d’obstacle |
+| **Prochaine priorité — Parcours C04c.2, puis exécution C04c.3 et admission C04c.4** | Segments et attentes fournis ; interruption et contrôle spatial ensuite | Préserver le calcul pur ; suivre les tranches ci-dessus sans annoncer un système de navigation complet |
 | Appuis finis | Dessus d’un volume ou surface bornée, sortie de bord et perte d’appui | Ne pas transformer un plan infini en plateforme finie par son seul affichage ; passage de bord testé et nouvelle chute cohérente |
 | Réponse aux obstacles | Arrêt à l’impact, puis éventuel glissement ou rebond selon un modèle nommé | Temps réellement atteint, normale et réponse déclarés ; jamais conserver une vitesse incohérente avec une pose refusée |
 | Ressource locale C05a livrée ; réservation et consommation suivantes | Réserve et transfert local disponibles ; engagements et conversions à développer | Disponibilité et bilan exact ; une consommation ou une force exige son modèle et son engagement commun, pas deux appels indépendants |
