@@ -1,4 +1,4 @@
-name: Fondations C01a
+name: Fondations du noyau
 
 on:
   pull_request:

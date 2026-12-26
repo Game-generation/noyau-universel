@@ -17,6 +17,7 @@
 | D09 | Représenter les éléments qui exercent une influence, y compris par des états non affichés, et rattacher chaque effet à une origine déclarée | Éviter les ressources, changements et dépendances implicites ; une source initiale ou extérieure peut être une frontière explicite du modèle |
 | D10 | Développer d'abord les briques généralistes ; introduire progressivement les applications au Vaisseau et à un village médiéval de gestion | Ces projets clients éprouveront l'indépendance au moment approprié ; ils ne déterminent ni les premiers objets, ni l'API du socle, ni les livrables immédiats |
 | D11 | Partager les propriétés et le sens des effets entre domaines, puis spécialiser les capacités et leurs conditions d'emploi | Une même grandeur conserve son sens quel que soit son producteur ; les conditions de production, de transport et de compatibilité restent explicites |
+| D12 | Rendre le dépôt public pour permettre l'exécution des CI | Changement effectué par Quentin le 26 décembre 2026 ; la visibilité ne tranche pas le choix d'une licence |
 
 D01/D03/D04/D07/D08 proviennent de la demande du 26 décembre 2026 dans ce projet. D02/D05/D06 reprennent aussi les échanges précédents et la ratification enregistrée dans [35m, §13.2–13.3](https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2).
 
@@ -30,7 +31,7 @@ D09/D10/D11 consignent les précisions du 26 décembre 2026 dans la conversation
 | P02 | F00 réduit ; ordonnanceur F01 substituable par celui de l’hôte | Autonomie réelle et intégration progressive | Affiner les contrats à partir de deux usages indépendants |
 | P03 | Python et bibliothèque standard comme première référence | Lisibilité, essais locaux, absence de dépendances lourdes | Mesurer puis porter les calculs qui le justifient |
 | P04 | Un propriétaire par fait ; commandes et engagement coordonné | Éviter doubles stocks, dépenses, effets et états contradictoires | Implémentations de stockage différentes possibles sans changer le sens |
-| P05 | Coordinateur futur dans un seul processus, après un protocole éprouvé chez un propriétaire | Réduire le coût et rendre les transactions contrôlables ; C01a livre seulement une file d’échéances | Distribution seulement sur besoin et protocole distincts |
+| P05 | Coordinateur futur dans un seul processus, après un protocole éprouvé chez un propriétaire | C01a livre une file d’échéances ; C01b un propriétaire facultatif ; leur point de reprise commun reste à construire | Distribution seulement sur besoin et protocole distincts |
 | P06 | Profils E/N/S de reproductibilité | Séparer exactitude discrète, tolérances numériques et équivalence statistique | Chaque capacité déclare son propre domaine testé |
 | P07 | Console/import sans interface, rendu logiciel facultatif | Satisfaire la contrainte CPU ; ne pas bloquer les moteurs sur le choix graphique | Choisir le client natif après essai sur cible |
 | P08 | Fonctionnement local et hors ligne par défaut | Limiter dépendances et faciliter les tests ; aucune IA nécessaire aux effets de base | Adaptateurs réseau/IA facultatifs, sans dépendance de chargement |
@@ -57,7 +58,7 @@ Une décision de modèle ou de fidélité est enregistrée. Elle ne varie pas si
 
 ## À trancher au bon moment
 
-Avant distribution : licence et droits de réemploi. Avant stabilisation de C01 : protocole de commande et résultat chez un propriétaire, rétention des résultats et point de reprise cohérent. Avant optimisation : mesures réelles sur le Chromebook, dépendances adaptées à ARM64 et coût d’installation. Avant bascule d’un client : matrice de compatibilité et données non convertibles.
+Avant distribution : licence et droits de réemploi. Avant stabilisation de C01 : convergence de la file et du propriétaire, politique d'accusé de réception et point de reprise cohérent. Le protocole et la rétention bornée du propriétaire restent expérimentaux. Avant optimisation : mesures réelles sur le Chromebook, dépendances adaptées à ARM64 et coût d’installation. Avant bascule d’un client : matrice de compatibilité et données non convertibles.
 
 Aucun choix de GPU, moteur graphique généraliste, moteur de physique externe ou service IA n’est nécessaire pour commencer C01.
 
@@ -68,6 +69,18 @@ Le 26 décembre 2026, la première tranche adopte Python 3.12 minimum, les ident
 La file d’échéances expose une préparation sans mutation et une confirmation vérifiée sur sa propre révision. Cette confirmation signifie livraison par la file, pas engagement d’un effet chez un consommateur. Les enregistrements annulés et livrés restent mémorisés dans des limites déclarées ; le prototype refuse la saturation plutôt que d’effacer silencieusement les identités déjà utilisées. Les choix détaillés et les limites sont dans [C01a](C01A_FONDATIONS.md).
 
 Ces choix ont le statut d’API expérimentale `0.1.0a1`, pas de standard définitif ni de validation sur Chromebook. C01 reste en cours. Les briques applicatives et les deux projets clients restent différés selon D10.
+
+## Choix d’implémentation expérimentaux de C01b
+
+La tranche `0.1.0a2` ajoute un protocole de commande et un propriétaire facultatif, indépendant de l'horloge. Une capacité est une fonction définie par l'hôte ; le noyau ne fournit ni langage universel de modification de champs ni catalogue d'objets de jeu. Un modèle déclare ses capacités versionnées et un validateur d'état. Les fonctions doivent dépendre uniquement de l'état, de la commande et de définitions immuables versionnées ; toute configuration mutable qui influence les effets appartient à l'état ou aux entrées.
+
+La commande désigne sa cible, sa capacité, sa version, sa révision attendue et son origine. La publication remplace ensemble l'état, la révision et le reçu accepté. Une répétition exacte retrouve ce reçu avant de vérifier la révision actuelle ou la saturation de la rétention. Une identité déjà acceptée ne peut plus recevoir une autre enveloppe. Un refus métier ne change pas l'état et ne réserve pas l'identité ; la révision compte les acceptations, pas le temps écoulé.
+
+Le choix d'une rétention finie sans éviction évite de promettre une déduplication après oubli. Le profil initial conserve tous les reçus acceptés depuis la révision zéro. Les limites en nombre et celles du codec bornent l'instantané entier ; la saturation est explicite. Le compactage et le stockage durable restent des capacités futures, dont les garanties devront être définies séparément.
+
+La reprise vérifie le manifeste du modèle, l'état courant et la cohérence structurelle des reçus. Les fonctions sont fournies par l'hôte et ne sont pas sérialisées. Leurs versions déclarées ne prouvent ni leur pureté ni leur identité effective ; l'instantané ne reconstitue pas les états historiques. L'atomicité se limite à un propriétaire en mémoire, avec appels sérialisés par l'hôte. L'accusé de livraison dans la file C01a, les entrées/sorties externes et les autres propriétaires ne participent pas à cet engagement.
+
+Ces limites motivent la tranche suivante [C01c](PLAN_AVANCEMENT.md) : établir une frontière de reprise commune avant d'introduire des couplages plus larges. Les contrats et les cas d'usage restent abstraits conformément à D10. Voir [C01b](C01B_COMMANDES.md) pour l'API et les erreurs distinguées.
 
 ## Corrections issues de la revue de conception
 

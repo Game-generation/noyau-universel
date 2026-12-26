@@ -1,6 +1,6 @@
 # Plan d’avancement et critères de passage
 
-**Version documentaire 0.2 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées.
+**Version documentaire 0.3 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées.
 
 ## État présent
 
@@ -9,12 +9,13 @@
 | README, arbre de 18 familles, contrats et guides | Rédigés dans ce lot documentaire |
 | Plans de chaque famille, couplages et critères | Décrits ; à éprouver par les premières implémentations |
 | Fondations Python C01a | Prototype `0.1.0a1` : valeurs, dates, file et reprise ; voir [périmètre exact](C01A_FONDATIONS.md) |
-| Moteurs de domaine, commandes métier et API stables | À développer ; C01 reste en cours |
-| Tests de conformité exécutables | Cas abstraits de C01a ; les autres familles restent à éprouver |
+| Commandes et propriétaire C01b | Prototype `0.1.0a2` : protocole, refus, résultats acceptés et reprise chez un propriétaire ; voir [périmètre exact](C01B_COMMANDES.md) |
+| Moteurs de domaine et API stables | À développer ; C01 reste en cours jusqu’à la convergence file/propriétaire |
+| Tests de conformité exécutables | Cas abstraits de C01a et C01b ; les autres familles restent à éprouver |
 | Benchmarks et conformité multilangage | Non réalisés |
 | Mesure sur le Chromebook de Quentin | Non réalisée |
 | Migration du Germe ou du Vaisseau | Non réalisée ; versions existantes préservées |
-| Choix de licence de distribution | À décider avant distribution/réemploi de code concerné |
+| Visibilité et licence de réutilisation | Dépôt rendu public par Quentin ; licence non encore choisie |
 
 Le dépôt conserve les décisions de conception. Les statuts d’implémentation seront accompagnés d’une version, de scénarios et de preuves lors de chaque livraison ; la présence d’une fiche ne signifie pas que son module existe.
 
@@ -34,6 +35,8 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 | --- | --- | --- | --- |
 | **C00 — Cadrage** | Documents, arbre et règles de contribution | Mandat actuel | Navigation cohérente, toutes les familles ont un plan, limites et états explicites |
 | **C01a — Premières fondations** | Identités, origines déclarées, quantités exactes, dates, file d’échéances et reprise de cette file | Tranches de F00.1, F01.1–2, F15.1 et F17.1 | Cas abstraits, lectures sans effet, livraisons bornées, refus sans mutation, annulations et ordre conservés à la reprise |
+| **C01b — Commande chez un propriétaire** | Commandes, capacités, refus et reçus acceptés ; publication de l’état et de son reçu ; reprise isolée | C01a : contrats et codec seulement ; tranches F00.2/F15.1/F17.1 | Répétition exacte prioritaire, refus sans mutation, exception isolée, état/révision/reçu cohérents, saturation explicite |
+| **C01c — Convergence à éprouver** | Livraison vers un propriétaire, politique d’acquittement et point de reprise commun | C01a + C01b | Interruption entre engagement et acquittement sans double effet ; reprise de la composition ; aucun progrès temporel fictif |
 | **C01 — Socle exécutable réduit** | Identités, quantités, commande validée, horloge et reprise d’un processus simple | F00.1–2, F01.1–2, tranche minimale F15.1/F17.1 | Lancer sans fenêtre ni réseau ; rejouer sans double effet ; refus sans mutation |
 | **C02 — Cellules et assemblage minimal** | Pièce, interfaces partagées, petit objet et assemblage statique | C01 seulement pour l’exécution temporalisée ; F02.1–2, F03.1–3, F16.1 | Même primitive dans atelier et habitat ; aucune masse de cloison doublée ; objets sous-cellule |
 | **C03 — Relations autonomes** | Liens dirigés/contextuels, événements et observations simples | F00, dates F01 ; F08.1–2, F10.1–2 ; reprise F15 minimale ou fournisseur hôte conforme | Exemple sans coordonnées, matière, physique ni UI ; réception différée et reprise conservées |
@@ -46,11 +49,13 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 
 **C02 et C03 sont parallélisables.** C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
 
-### Portée exacte de C01a et suite de C01
+### Portée exacte des tranches et suite de C01
 
 C01a est la première tranche de C01, pas son achèvement. Il ne livre ni commande métier transactionnelle, ni moteur de processus, ni coordinateur multi-propriétaires. Confirmer une livraison dans la file n’atteste pas l’exécution de son effet ailleurs. Les jeux clients ne sont pas modifiés.
 
-La tranche suivante, **C01b**, doit préciser et éprouver le protocole de commande chez un seul propriétaire abstrait : révision attendue, proposition, refus sans mutation, mémorisation du résultat accepté, répétition exacte et conflit d’identifiant, puis reprise de cet ensemble. Les types ne deviennent publics qu’après vérification de leur utilité et de leurs limites. La coordination de plusieurs propriétaires vient ensuite, lorsqu’une composition l’exige.
+C01b ajoute un protocole chez un seul propriétaire abstrait : révision attendue, proposition, refus sans mutation, mémorisation du résultat accepté, répétition exacte et conflit d’identifiant, puis reprise de cet ensemble. Le propriétaire de référence est facultatif et sa logique de transition vient du domaine. Les refus ne sont pas mémorisés dans ce premier profil ; les reçus acceptés restent conservés sous plafond.
+
+**C01c reste à réaliser.** Il devra relier une livraison à une commande et préciser les politiques d’acceptation, de refus, d’acquittement et de reprise. C01b n’établit pas à lui seul un checkpoint atomique avec la file. La coordination transactionnelle de plusieurs propriétaires métier, le compactage de l’historique et la persistance résistante aux interruptions du stockage sont des travaux distincts, à engager selon un besoin concret.
 
 Les adaptations au Vaisseau et au village médiéval de gestion sont des épreuves ultérieures. Une responsabilité ne devient pas prioritaire simplement parce qu’elle facilite une démonstration de l’un de ces jeux.
 
@@ -115,4 +120,4 @@ Les performances sont comparées à une base identifiée, sur une machine identi
 
 **À différer tant qu’aucun besoin concret ne le demande :** serveur distribué, ABI exhaustive, moteur graphique GPU, éditeur universel, portage de toutes les familles, modélisation détaillée de tous les domaines scientifiques.
 
-La prochaine tranche proposée est **C01b**, dans le périmètre générique décrit ci-dessus. C02, C03 et les clients applicatifs progressent ensuite selon les capacités disponibles et les critères de passage ; aucun composant thématique n’est requis pour terminer les fondations.
+La prochaine tranche proposée est **C01c**, dans le périmètre générique décrit ci-dessus. C02, C03 et les clients applicatifs progressent ensuite selon les capacités disponibles et les critères de passage ; aucun composant thématique n’est requis pour terminer les fondations.

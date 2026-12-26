@@ -2,7 +2,7 @@
 
 **Statut : conception proposée.** Famille de fondation ; elle décrit les échanges sans imposer un moteur de stockage ou une organisation de toutes les entités. Voir [architecture](../ARCHITECTURE_ET_CONTRATS.md).
 
-**Tranche C01a disponible :** identités opaques, origine déclarée, rationnels bornés, unités linéaires et diagnostics. Voir [l’API exacte](../C01A_FONDATIONS.md). F00.1 est partiel : pas encore de vecteurs, intervalles ou registre de capacités. F00.2 (commandes et résultats métier), F00.3 (dont aléatoire) et F00.4 restent à réaliser.
+**Tranches disponibles :** C01a fournit les identités opaques, origines déclarées, rationnels bornés, unités linéaires et diagnostics ; voir [son API](../C01A_FONDATIONS.md). C01b fournit les enveloppes de commande, capacités et reçus avec un propriétaire de référence facultatif ; voir [son API](../C01B_COMMANDES.md). F00.1 et F00.2 restent partiels : pas de vecteurs, d’intervalles, de négociation générale des capacités ou de coordination multi-propriétaires. F00.3 (dont aléatoire) et F00.4 restent à réaliser.
 
 ## Sous-familles et granularité
 
