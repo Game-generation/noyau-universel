@@ -10,7 +10,7 @@ Une règle et deux points définissent une proposition de mouvement. La consulta
 
 Les dimensions de l’objet et la grille de construction de 0,5 m ne découpent pas ce segment. Le plan ne consulte ni l’occupation ni les forces. L’hôte reste responsable de la pose autoritaire, des événements susceptibles de changer le trajet et des contrôles de passage qu’il active. Un échantillon marqué `arrived` décrit le plan à la date demandée ; il n’est pas un reçu d’exécution d’une action.
 
-Les étapes [C04c.2–4 du plan commun](PLAN_AVANCEMENT.md) ajouteront respectivement parcours composés, exécution interruptible et admission du trajet. C04c.1 se limite au calcul du segment et à l’échange de sa définition.
+[C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) compose désormais ces segments avec des attentes. Les étapes C04c.3–4 du [plan commun](PLAN_AVANCEMENT.md) ajouteront exécution interruptible et admission du trajet. C04c.1 se limite au calcul du segment et à l’échange de sa définition.
 
 ## 2. Deux règles pratiques
 
@@ -228,4 +228,4 @@ Les positions se calculent depuis l’origine datée, sans boucle sur les tics p
 
 La construction conserve les extrémités, la règle et des différences dérivées ; elle n’alloue aucune cellule traversée. Une consultation calcule seulement les deux ou trois coordonnées concernées. Les validations, l’arithmétique exacte, l’export et la reconstruction des valeurs ont néanmoins un coût : aucune cadence Chromebook ou qualification ARM64 n’est déduite de ce profil fonctionnel.
 
-Le contrôle des obstacles doit vérifier les portions réellement parcourues, y compris entre deux dates consultées. Le [contrat C02d](C02D_INTERACTIONS_ET_MOUVEMENT.md) constitue un fournisseur possible ; son raccord à ces coordonnées exactes, à ses mètres flottants et à la publication de la pose reste C04c.4. Parcours, pauses commandées, réservations, recherche de chemin, foule et couplage aux forces gardent leurs propres étapes et critères.
+Le contrôle des obstacles doit vérifier les portions réellement parcourues, y compris entre deux dates consultées. Le [contrat C02d](C02D_INTERACTIONS_ET_MOUVEMENT.md) constitue un fournisseur possible ; son raccord à ces coordonnées exactes, à ses mètres flottants et à la publication de la pose reste C04c.4. Les parcours fournis et attentes planifiées sont disponibles dans [C04c.2](C04C2_PARCOURS_ET_ATTENTES.md). Pauses commandées, réservations, recherche de chemin, foule et couplage aux forces gardent leurs propres étapes et critères.

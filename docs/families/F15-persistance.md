@@ -1,12 +1,16 @@
 # F15 — Persistance, versions et reprise
 
-**Statut : codec et reprises bornées C01/C03b disponibles ; migrations et stockage durable à développer.** F15 permet de conserver et restaurer une composition sans imposer un stockage unique aux familles. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [l'intégration](../INTEGRATION_PROGRESSIVE.md) et [les formats portables](../PORTABILITE_ET_DEPENDANCES.md).
+**Statut : codec et reprises bornées C01/C03b disponibles ; export facultatif de parcours C04c.2 ; migrations et stockage durable à développer.** F15 permet de conserver et restaurer une composition sans imposer un stockage unique aux familles. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [l'intégration](../INTEGRATION_PROGRESSIVE.md) et [les formats portables](../PORTABILITE_ET_DEPENDANCES.md).
 
 **Tranches disponibles :** codec JSON exact borné et export/import versionné d’une file d’échéances dans [C01a](../C01A_FONDATIONS.md), puis état et reçus de commandes d’un propriétaire dans [C01b](../C01B_COMMANDES.md). [C01c](../C01C_LIVRAISON_ET_REPRISE.md) ajoute un point de reprise commun, y compris entre traitement et acquittement, avec contrôles des correspondances entre file et résultats. Cela couvre des parties de F15.1–2 ; la composition de plusieurs propriétaires métier, un journal durable, les migrations et la résistance aux interruptions de stockage restent à développer.
 
 **C01e sépare les caches d’exécution du format sauvegardé :** les index et fragments immuables sont reconstruits en isolation depuis les données importées, et publiés seulement après validation exhaustive de l’ensemble. Les schémas restent en version 1, les exports sont des copies fraîches et les budgets incluent toujours le futur acquittement. Voir [le rapport](../C01E_EXECUTION_ET_BUDGETS.md).
 
 [C03b](../C03B_AVIS_DIFFERES.md) ajoute une reprise cohérente des avis en transit, de leurs réceptions et de l’effet facultatif. Les liens entre la file, l’inbox et les reçus sont vérifiés sans rappeler la règle d’effet. Réception et acquittement sont ici une publication commune. Cet instantané sérialisable ne constitue pas un stockage durable ; le format et les limites sont décrits dans le guide.
+
+**La conservation est un choix de l’application.** Un jeu peut simplifier un mécanisme, garder un état seulement en mémoire, reconstruire une donnée ou choisir de l’abandonner à la reprise. La bibliothèque n’impose ni une sauvegarde à chaque brique ni un historique exhaustif. Les faits et engagements retenus doivent rester cohérents avec les effets que le jeu conserve. Cette précision ne retire aucune garantie aux contrats C01/C03b déjà utilisés.
+
+[C04c.2](../C04C2_PARCOURS_ET_ATTENTES.md) applique ce principe : un parcours peut être construit et consulté sans export global automatique. Son format facultatif ne garde que les entrées ; segments, bornes temporelles et échantillons sont reconstruits. Il ne contient ni journal ni progression engagée dans le monde.
 
 ## 1. Responsabilité et sous-familles
 
@@ -22,21 +26,23 @@ F15 possède les artefacts sauvegardés et leurs métadonnées. Les familles mé
 
 ## 2. Primitive et exigences minimales
 
-La primitive est **un enregistrement versionné d'état, d'événement ou de définition, lié à un domaine et une révision**. Un ensemble de tels enregistrements forme un point de reprise cohérent.
+La primitive est **un enregistrement versionné des données que l’application choisit de conserver**. Une définition pure peut se limiter à son schéma, sa version et ses entrées. Domaine, révision, identité d’action et date logique s’ajoutent lorsque le contrat de l’état ou du propriétaire les exige. Un ensemble d’états conservés peut former un point de reprise cohérent.
 
-Une fonction pure n'a pas d'état à exporter. Un composant avec état qui veut participer à une application sauvegardable doit en revanche fournir un export/import minimal complet ou un procédé de reconstruction équivalent vérifié. Il n'est pas obligé d'importer SQLite, de gérer un fichier ou de conserver lui-même un historique illimité.
+Une fonction pure n’a pas d’état courant à sauvegarder ; sa définition peut être échangée si utile. Un composant avec état fournit un export/import minimal ou une reconstruction vérifiée seulement pour ce que le jeu veut retrouver. Les autres données peuvent rester temporaires ou être abandonnées selon une politique déclarée. Il n’est pas obligé d’importer SQLite, de gérer un fichier ou de conserver un historique illimité.
 
-| Donnée | Nécessaire pour une reprise | Optionnel |
+Le tableau suivant décrit les besoins des capacités qui participent à une reprise durable. Il ne définit pas un enregistrement obligatoire identique pour toutes les familles :
+
+| Donnée | Nécessaire selon le profil de reprise | Optionnel |
 | --- | --- | --- |
-| Enveloppe | Schéma, version, domaine, révision, date logique | Métadonnées de diagnostic |
+| Enveloppe | Schéma et version ; domaine, révision et date logique si le contrat les utilise | Métadonnées de diagnostic |
 | Composition | Fournisseurs, capacités, règles actives et propriétaires | Informations d'environnement d'exécution |
 | État | Tous les faits persistants du domaine | Caches explicitement reconstructibles |
 | Identités | Références, correspondances et objets retirés encore cités | Étiquettes de présentation |
 | Temps | Horloges, époques, dates atteintes, files et annulations | Historique d'avancement |
-| Engagements | Intentions, travail engagé, réservations, sorties à livrer | Trace détaillée des calculs préparatoires |
+| Engagements | Travail, réservations et sorties que le profil veut poursuivre ou honorer | Intentions abandonnables, calculs préparatoires et traces non nécessaires à la reprise |
 | Aléatoire | Générateur établi, version et état des flux utilisés | Journal des tirages si nécessaire au diagnostic |
 
-Enregistrer une graine sans la position des flux n'est pas suffisant pour reprendre une partie commencée. Une file d'événements comprend l'ordre de départage et les annulations ; une liste de dates seule ne restaure pas l'ordonnanceur.
+Pour reprendre la même suite de tirages, une graine sans la position des flux ne suffit pas. Si une file d’événements doit être restaurée avec le même comportement, elle conserve son ordre de départage et les annulations ; une liste de dates seule ne restaure pas cet ordonnanceur. Un profil qui reconstruit autrement ces données annonce les différences acceptées.
 
 ## 3. Cohérence, import et erreurs
 
@@ -70,7 +76,9 @@ Le premier adaptateur peut manipuler des documents portables ; SQLite reste une 
 
 ## 6. Coût et limites
 
-Les exports se font par domaines ou blocs bornés. Les caches reconstruisibles peuvent être exclus ; les réservations et intentions ne le peuvent pas. Le journal est compacté après un point vérifié, avec une politique de conservation explicite. Une simulation longue ne doit pas imposer un historique infini en mémoire.
+Les exports se font par domaines ou blocs bornés. Les caches reconstruisibles, échantillons et intentions sans effet conservé peuvent être exclus. Une réservation que la reprise garde doit rester cohérente avec les quantités disponibles ; si le jeu choisit de l’annuler, il reprend un état où cette annulation est explicite. L’abandon d’un calcul ne doit pas effacer une consommation ou une conséquence déjà conservée. Un journal n’est nécessaire que si le profil en a besoin ; son compactage et sa rétention suivent alors un contrat annoncé. Une simulation longue ne doit pas imposer un historique infini en mémoire.
+
+Le budget d’exécution peut être différent du budget d’un export. C04c.2 accepte un parcours borné en mémoire sans sérialiser la définition complète à sa construction. Si son export dépasse le budget JSON, il est refusé sans modifier le parcours courant. Le budget d’étapes reste choisi par l’hôte à l’import, et ne provient pas du fichier.
 
 Les données sont limitées en taille et profondeur avant import. Une vérification d'intégrité détecte certaines corruptions ; elle ne prouve pas à elle seule la cohérence métier. Les migrations peuvent être irréversibles : le retour utilise alors l'artefact original conservé. Aucune durée de sauvegarde ni résistance aux interruptions système n'est annoncée sans validation de l'adaptateur concerné.
 

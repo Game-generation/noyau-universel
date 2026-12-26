@@ -1,0 +1,81 @@
+{
+  "increment": "C04c.2",
+  "date": "2026-12-26",
+  "version": "0.1.0a17",
+  "base_commit": "3c2539d5d1f5ca035fc10d530a4fe53c96375dfb",
+  "base_tree": "3111831fc6079116b045e1617fdc6b6e27df3be5",
+  "branch": "codex/c04c2-parcours-et-attentes",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "gpu_required": false
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "exit_code": 0,
+    "count": 722,
+    "seconds_reported": 68.92,
+    "wall_seconds": 71.29839751099644,
+    "log": "receipts/c04c2-tests-2026-12-26.txt",
+    "new_route_tests": 31,
+    "new_vector_tests": 4,
+    "handwritten_vectors": 14,
+    "independent_generated_routes": 108
+  },
+  "documentation": "receipts/c04c2-docs-2026-12-26.json",
+  "package": "receipts/c04c2-package-2026-12-26.json",
+  "costs": "receipts/c04c2-costs-2026-12-26.json",
+  "native_local_run": false,
+  "native_limit": "No local display or Xvfb. The existing graphics-native CI remains required; no new window controls. Routes have no graphics dependency.",
+  "source_sha256": {
+    "noyau/__init__.py": "292fa38e81047acce7262615af43c477f84a3fc37f286edb0ac0dcd082510519",
+    "noyau/routes.py": "d8ff742d00238d7a0988890454b8a40dd666dd979c7898f712f8625f6226d740",
+    "noyau/locomotion.py": "dd56efc97630171230fdcc09081dee5e3996d69ded4e2d87fcbab5c16ac7569f",
+    "tests/test_routes.py": "9052b30046128cdb5c92c8992dd99976a6143b57e5070eb8b4a79422651315ba",
+    "tests/test_routes_vectors.py": "39d71993ca32f0183cf00f8b3230bbfc8e43633147dbe0149cac191c31e38fca",
+    "tests/fixtures/c04c2-vectors.json": "3316f39609588f6a632e72638304a8360bb4b41fdc26d3820e55690d13549add",
+    "benchmarks/c04c2_routes.py": "a6144dcddc8e7dfda34c9601fdf44d7f2df2ddd5b4b6e0a4b546160ac8f2cb0b",
+    "scripts/check_c04c2_distribution.py": "b943816327677c6ac4c94c027f75c1cf011c84356f352df4b37cc04025714e9f",
+    "scripts/check_c04c1_distribution.py": "7a7a0d3ad475c2dd48e25166229bc9edb665ce5570c07a5e6f34a5980193dc9e",
+    "scripts/check_doc_examples.py": "746d278a8b3fa0bad6e36c0ef64f61a3268e167b9bfdb74c8f41eda1b67f708d"
+  },
+  "scope": [
+    "supplied immutable MoveTo and WaitFor steps, shared rule and per-move overrides",
+    "whole-object route using existing exact 2D/3D segments; prescribed corners and waits retained",
+    "half-open active intervals; zero-duration steps skipped; empty and all-zero routes arrive at their start",
+    "global temporal progress and active-step progress are separate; waiting consumes time without movement",
+    "bounded preparation with no partial result; host step budget is not imported from the saved definition",
+    "one active segment evaluated after binary search of cached end times, with no replay or query history",
+    "runtime use independent of whole-route export; explicit export refusal preserves the route",
+    "optional versioned input definition rebuilds segments and time index; no automatic save or execution owner"
+  ],
+  "limits": [
+    "a sampled arrival is a plan view, not evidence of executed movement or permitted passage",
+    "no pathfinding, pause/resume controller, collision admission, simultaneous-mobile arbitration or force integration",
+    "step admission budget differs from total codec limits; an admitted runtime route need not be exportable",
+    "construction prepares all segments and retains their existing local codec validations; no zero-encoding preparation claim",
+    "lookup is logarithmic in step count; coordinate arithmetic and validation depend on numeric bit length",
+    "an exact interior position outside the portable rational profile is refused without rounding",
+    "saved definitions do not restore an executed activity, committed world position or consumed resource",
+    "measurements concern four supplied routes on a shared x86_64 host; no Chromebook/ARM64, frame-rate or second-language qualification"
+  ],
+  "conservation_decision": {
+    "source": "User instruction in this session: many game elements may be simplified or not saved",
+    "runtime": "no mandatory route identity, journal, position history, storage service or automatic global export",
+    "optional_export": "inputs only; computed segments, indexes, samples and host budgets omitted",
+    "boundary": "an application chooses what it resumes, reconstructs or abandons while preserving the consequences and commitments it keeps; existing C01/C03b contracts remain unchanged"
+  },
+  "ordered_followups": [
+    {
+      "id": "C04c.3",
+      "status": "planned_not_implemented",
+      "purpose": "execution and interruption with one authoritative position and a chosen minimal conservation profile"
+    },
+    {
+      "id": "C04c.4",
+      "status": "planned_not_implemented",
+      "purpose": "optional C02d admission of portions actually traversed"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Arbre des familles de briques
 
-**Version documentaire 0.9 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
+**Version documentaire 0.10 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
 
 ## Comment lire l’arbre
 
@@ -12,7 +12,7 @@ La tranche [C04a](C04A_MECANIQUE_ELEMENTAIRE.md) fournit maintenant une partie d
 
 [C05a](C05A_STOCKS_ET_TRANSFERTS.md) ajoute les réserves à capacité et les transferts locaux exacts, au croisement de F03 et du transport discret F05. Le réseau de conduites, les conversions de F06 et les réservations temporelles ne sont pas nécessaires à cette brique et restent des capacités distinctes.
 
-Le chantier **C04c — Déplacements prescrits dans le temps** commence après C03b par [C04c.1](C04C1_DEPLACEMENTS_DATES.md), livré : segment entier, durée imposée ou vitesse maximale, position analytique à une date. Il appartient à la cinématique F04 et au temps F01. Parcours, interruptions et contrôle du trajet restent les étapes suivantes du [plan](PLAN_AVANCEMENT.md). F02/C02d et les demandeurs F06/F09 se raccordent selon le profil, sans être nécessaires au calcul pur.
+Le chantier **C04c — Déplacements prescrits dans le temps** suit C03b : [C04c.1](C04C1_DEPLACEMENTS_DATES.md) fournit le segment daté et [C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) les parcours avec attentes. Ces calculs appartiennent à la cinématique F04 et au temps F01. Exécution, interruptions et contrôle du trajet restent C04c.3–4 dans le [plan](PLAN_AVANCEMENT.md). F02/C02d et les demandeurs F06/F09 se raccordent selon le profil, sans être nécessaires au calcul pur. La conservation est choisie par le jeu : entrées exportables si utiles, caches reconstruits et aucun journal imposé au parcours.
 
 ## Arbre détaillé
 
@@ -92,7 +92,7 @@ Le chantier **C04c — Déplacements prescrits dans le temps** commence après C
 
   - Translations prescrites et rencontres continues C02d.
 
-  - Segment daté C04c.1 livré : durée ou vitesse maximale ; parcours et exécution C04c.2–4 à développer.
+  - Segments et parcours datés C04c.1–2 livrés : durée ou vitesse maximale, étapes fournies et attentes ; exécution et admission C04c.3–4 à développer.
 
   - Champs et gravitation.
 
@@ -297,6 +297,8 @@ Le chantier **C04c — Déplacements prescrits dans le temps** commence après C
 ### Intégration et outillage
 
 - **[F15 — Persistance et évolution des formats](families/F15-persistance.md)**
+
+  - Profils de conservation choisis par le jeu ; états temporaires et données reconstruisibles.
 
   - Exports de données et schémas.
 

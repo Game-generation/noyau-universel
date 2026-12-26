@@ -1,0 +1,1942 @@
+{
+  "environment": {
+    "arm64_measured": false,
+    "chromebook_measured": false,
+    "gpu_used": false,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "shared_host": true
+  },
+  "fixture": {
+    "coordinate_unit": "metre",
+    "host_max_steps": "set explicitly to the supplied step count; absent from exported definition",
+    "maximum_speed": "4/1",
+    "quantum_seconds": "1/4",
+    "recipe": "For each step index i: if i % 4 == 1, wait 2 ticks. Otherwise move 4 metres, alternating +x and +y by moving-step count, using one shared SpeedRule. Origin is (0,0).",
+    "source_construction_excluded_from_all_timings": true,
+    "start_tick": 100,
+    "step_counts": [
+      1,
+      16,
+      256,
+      1024
+    ]
+  },
+  "generated_at_utc": "2026-12-26T07:02:57.924221+00:00",
+  "increment": "C04c.2",
+  "limits": [
+    "Only four fixed routes are measured; no path search, activity execution, obstacle admission, force integration, simulation population or rendering is included.",
+    "Construction prepares the full route and retains its per-segment derived data. It is not incremental and still encodes local segment values for their existing validation.",
+    "Each sampled instant is fixed. These are operation costs, not a changing-world workload, end-to-end throughput, or a frame-rate guarantee.",
+    "Binary-search work counters are separate from timings; the probe view measures lookups against the same tuple values and cross-checks the resulting index.",
+    "The four route sizes do not prove universal constant-time sampling. Search depth and exact arithmetic bit lengths still matter.",
+    "Export is optional. Only accepted exports have encoding/restoration timings; a refused export leaves the live route consultable and is reported explicitly.",
+    "Formatting contains supplied definitions, not an executing movement owner, a journal or a complete game checkpoint. Omitting derived samples is not permission to discard unrelated authoritative game state.",
+    "Elapsed wall time and process CPU time are separate local observations; medians aggregate round means, not individual latency percentiles.",
+    "Tracemalloc observes Python allocations separately with one returned result retained, excluding prebuilt source objects; it does not measure process RSS or native memory.",
+    "There is no comparative baseline, ARM64/Chromebook qualification, GPU work, real-time scheduling or universal performance claim."
+  ],
+  "measurements": [
+    {
+      "checks": {
+        "common_rule_reused_for_moves": true,
+        "last_sample_unchanged_after_other_queries_and_operations": true,
+        "pending_and_arrived_reuse_endpoints": true,
+        "source_steps_reused_as_immutable_tuple": true,
+        "waits_reuse_preceding_point": true
+      },
+      "derived": {
+        "duration": {
+          "clock_id": {
+            "namespace": "route-benchmark",
+            "value": "clock"
+          },
+          "ticks": "4"
+        },
+        "finish": {
+          "clock_id": {
+            "namespace": "route-benchmark",
+            "value": "clock"
+          },
+          "ticks": "104"
+        },
+        "first_sample": {
+          "at": {
+            "clock_id": {
+              "namespace": "route-benchmark",
+              "value": "clock"
+            },
+            "ticks": "101"
+          },
+          "position": {
+            "coordinates": [
+              {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ],
+            "frame": {
+              "namespace": "route-benchmark",
+              "value": "frame"
+            },
+            "schema": "noyau.point",
+            "unit": {
+              "dimension": {
+                "namespace": "route-benchmark",
+                "value": "length"
+              },
+              "id": {
+                "namespace": "route-benchmark",
+                "value": "metre"
+              },
+              "scale": {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              "schema": "noyau.unit",
+              "version": 1
+            },
+            "version": 1
+          },
+          "progress": {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          "status": "moving",
+          "step_index": 0,
+          "step_progress": {
+            "denominator": "4",
+            "numerator": "1"
+          }
+        },
+        "last_sample": {
+          "at": {
+            "clock_id": {
+              "namespace": "route-benchmark",
+              "value": "clock"
+            },
+            "ticks": "101"
+          },
+          "position": {
+            "coordinates": [
+              {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ],
+            "frame": {
+              "namespace": "route-benchmark",
+              "value": "frame"
+            },
+            "schema": "noyau.point",
+            "unit": {
+              "dimension": {
+                "namespace": "route-benchmark",
+                "value": "length"
+              },
+              "id": {
+                "namespace": "route-benchmark",
+                "value": "metre"
+              },
+              "scale": {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              "schema": "noyau.unit",
+              "version": 1
+            },
+            "version": 1
+          },
+          "progress": {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          "status": "moving",
+          "step_index": 0,
+          "step_progress": {
+            "denominator": "4",
+            "numerator": "1"
+          }
+        }
+      },
+      "move_count": 1,
+      "optional_export": {
+        "bytes": 1228,
+        "definition_sha256": "2e31b1cf049d3dd9a9481b6ac8c22370a291ecbeb2e01788ac5ff820d4276fdf",
+        "no_derived_fields": true,
+        "requested_explicitly": true,
+        "restored_definition_and_samples_match": true,
+        "status": "accepted"
+      },
+      "python_allocation": {
+        "construct_route": {
+          "peak_increment_bytes": 12849,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 9024,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "encode_prepared_definition": {
+          "peak_increment_bytes": 6334,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 4733,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "export_definition": {
+          "peak_increment_bytes": 12186,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 9316,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "restore_predecoded_definition": {
+          "peak_increment_bytes": 20505,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 16680,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_arrived": {
+          "peak_increment_bytes": 674,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 544,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_first": {
+          "peak_increment_bytes": 1350,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 992,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_last": {
+          "peak_increment_bytes": 1350,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 992,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_pending": {
+          "peak_increment_bytes": 674,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 544,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        }
+      },
+      "step_count": 1,
+      "timing": {
+        "construct_route": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Prepare all segments and the temporal index from fixed inputs; includes existing per-segment validation encodings, no global route export.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.0006271279999054968,
+            "seconds_per_operation": [
+              0.0004041580032208003,
+              0.0016984620015136898,
+              0.0006271279999054968
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.00039558800000000227,
+            "seconds_per_operation": [
+              0.00039558800000000227,
+              0.0016876969999999325,
+              0.0003015880000000193
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "encode_prepared_definition": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Validate and encode an already prepared plain record; excludes route construction and definition materialisation.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.00036958699638489634,
+            "seconds_per_operation": [
+              0.0006025109978509136,
+              0.00029910200100857764,
+              0.00036958699638489634
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0003633190000000841,
+            "seconds_per_operation": [
+              0.0005939120000000297,
+              0.0002944270000000415,
+              0.0003633190000000841
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "export_definition": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Materialise the input-only definition and validate its complete codec budget, including the validation encoding inside to_wire; no file I/O.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.00034236600185977295,
+            "seconds_per_operation": [
+              0.00033841100230347365,
+              0.00039772799937054515,
+              0.00034236600185977295
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0003355389999999403,
+            "seconds_per_operation": [
+              0.00032929900000011614,
+              0.000389618000000036,
+              0.0003355389999999403
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "restore_predecoded_definition": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Validate an already decoded record and rebuild every derived segment and index; JSON parsing excluded.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.001221787002577912,
+            "seconds_per_operation": [
+              0.0014614319952670485,
+              0.001221787002577912,
+              0.0011211890014237724
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0012145540000001454,
+            "seconds_per_operation": [
+              0.0014510249999999392,
+              0.0012145540000001454,
+              0.0011137640000000726
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_arrived": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Read at arrival; reuse the destination Point without searching the route.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 8.73216699983459e-06,
+            "seconds_per_operation": [
+              1.185275200259639e-05,
+              8.73216699983459e-06,
+              5.499605002114549e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 8.723798000000116e-06,
+            "seconds_per_operation": [
+              1.1840957999999957e-05,
+              8.723798000000116e-06,
+              5.491788000000053e-06
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_first": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample the first moving segment of an already prepared route; includes exact Point and view validation.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 3.12997790024383e-05,
+            "seconds_per_operation": [
+              3.194219800207065e-05,
+              2.7345448994310573e-05,
+              3.12997790024383e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 3.128775400000006e-05,
+            "seconds_per_operation": [
+              3.192460999999991e-05,
+              2.7282264999999972e-05,
+              3.128775400000006e-05
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_last": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample the last moving segment directly; previous segments are not evaluated.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 3.2441166003991386e-05,
+            "seconds_per_operation": [
+              2.7306471005431376e-05,
+              3.249549600150204e-05,
+              3.2441166003991386e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 3.2429399999999944e-05,
+            "seconds_per_operation": [
+              2.729742699999993e-05,
+              3.2483350000000025e-05,
+              3.2429399999999944e-05
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_pending": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Read before start; reuse the supplied origin Point without searching the route.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 5.548687004193198e-06,
+            "seconds_per_operation": [
+              9.733056998811663e-06,
+              5.257618002360686e-06,
+              5.548687004193198e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 5.538736999999961e-06,
+            "seconds_per_operation": [
+              9.721419999999981e-06,
+              5.2488970000000855e-06,
+              5.538736999999961e-06
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        }
+      },
+      "wait_count": 0,
+      "work_counts": {
+        "index_probes_instrumentation": "bisect on a sequence view of the same cached tuple; result cross-checked against the tuple",
+        "instrumentation_outside_timing": true,
+        "one_hundred_samples": {
+          "first": {
+            "codec_dumps_calls": 0,
+            "codec_loads_calls": 0,
+            "duration_square_root_calls": 0,
+            "index_probes": 100,
+            "index_searches": 100,
+            "route_exports": 0,
+            "segment_constructions": 0,
+            "segment_samples": 100
+          },
+          "last": {
+            "codec_dumps_calls": 0,
+            "codec_loads_calls": 0,
+            "duration_square_root_calls": 0,
+            "index_probes": 100,
+            "index_searches": 100,
+            "route_exports": 0,
+            "segment_constructions": 0,
+            "segment_samples": 100
+          }
+        },
+        "one_route_construction": {
+          "codec_dumps_calls": 1,
+          "codec_loads_calls": 0,
+          "duration_square_root_calls": 1,
+          "index_probes": 0,
+          "index_searches": 0,
+          "route_exports": 0,
+          "segment_constructions": 1,
+          "segment_samples": 0
+        },
+        "scope": "implementation counters for this revision, not a public performance contract"
+      }
+    },
+    {
+      "checks": {
+        "common_rule_reused_for_moves": true,
+        "last_sample_unchanged_after_other_queries_and_operations": true,
+        "pending_and_arrived_reuse_endpoints": true,
+        "source_steps_reused_as_immutable_tuple": true,
+        "waits_reuse_preceding_point": true
+      },
+      "derived": {
+        "duration": {
+          "clock_id": {
+            "namespace": "route-benchmark",
+            "value": "clock"
+          },
+          "ticks": "56"
+        },
+        "finish": {
+          "clock_id": {
+            "namespace": "route-benchmark",
+            "value": "clock"
+          },
+          "ticks": "156"
+        },
+        "first_sample": {
+          "at": {
+            "clock_id": {
+              "namespace": "route-benchmark",
+              "value": "clock"
+            },
+            "ticks": "101"
+          },
+          "position": {
+            "coordinates": [
+              {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ],
+            "frame": {
+              "namespace": "route-benchmark",
+              "value": "frame"
+            },
+            "schema": "noyau.point",
+            "unit": {
+              "dimension": {
+                "namespace": "route-benchmark",
+                "value": "length"
+              },
+              "id": {
+                "namespace": "route-benchmark",
+                "value": "metre"
+              },
+              "scale": {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              "schema": "noyau.unit",
+              "version": 1
+            },
+            "version": 1
+          },
+          "progress": {
+            "denominator": "56",
+            "numerator": "1"
+          },
+          "status": "moving",
+          "step_index": 0,
+          "step_progress": {
+            "denominator": "4",
+            "numerator": "1"
+          }
+        },
+        "last_sample": {
+          "at": {
+            "clock_id": {
+              "namespace": "route-benchmark",
+              "value": "clock"
+            },
+            "ticks": "153"
+          },
+          "position": {
+            "coordinates": [
+              {
+                "denominator": "1",
+                "numerator": "24"
+              },
+              {
+                "denominator": "1",
+                "numerator": "21"
+              }
+            ],
+            "frame": {
+              "namespace": "route-benchmark",
+              "value": "frame"
+            },
+            "schema": "noyau.point",
+            "unit": {
+              "dimension": {
+                "namespace": "route-benchmark",
+                "value": "length"
+              },
+              "id": {
+                "namespace": "route-benchmark",
+                "value": "metre"
+              },
+              "scale": {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              "schema": "noyau.unit",
+              "version": 1
+            },
+            "version": 1
+          },
+          "progress": {
+            "denominator": "56",
+            "numerator": "53"
+          },
+          "status": "moving",
+          "step_index": 15,
+          "step_progress": {
+            "denominator": "4",
+            "numerator": "1"
+          }
+        }
+      },
+      "move_count": 12,
+      "optional_export": {
+        "bytes": 6307,
+        "definition_sha256": "750f5faa9992af1a0495e5c292ab23f637723cae969d419b4d8cd63b2a5d2595",
+        "no_derived_fields": true,
+        "requested_explicitly": true,
+        "restored_definition_and_samples_match": true,
+        "status": "accepted"
+      },
+      "python_allocation": {
+        "construct_route": {
+          "peak_increment_bytes": 42418,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 38744,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "encode_prepared_definition": {
+          "peak_increment_bytes": 12088,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 9844,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "export_definition": {
+          "peak_increment_bytes": 42383,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 33791,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "restore_predecoded_definition": {
+          "peak_increment_bytes": 69002,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 65328,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_arrived": {
+          "peak_increment_bytes": 674,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 544,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_first": {
+          "peak_increment_bytes": 1350,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 992,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_last": {
+          "peak_increment_bytes": 1350,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 992,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_pending": {
+          "peak_increment_bytes": 674,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 544,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_waiting": {
+          "peak_increment_bytes": 815,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 616,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        }
+      },
+      "step_count": 16,
+      "timing": {
+        "construct_route": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Prepare all segments and the temporal index from fixed inputs; includes existing per-segment validation encodings, no global route export.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.004498934998991899,
+            "seconds_per_operation": [
+              0.00432067100337008,
+              0.005445765003969427,
+              0.004498934998991899
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0044894079999999725,
+            "seconds_per_operation": [
+              0.0043097409999999226,
+              0.005436594999999933,
+              0.0044894079999999725
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "encode_prepared_definition": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Validate and encode an already prepared plain record; excludes route construction and definition materialisation.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.001371108002786059,
+            "seconds_per_operation": [
+              0.0013622250044136308,
+              0.001371108002786059,
+              0.0015094929985934868
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.00136743100000003,
+            "seconds_per_operation": [
+              0.00135451200000003,
+              0.00136743100000003,
+              0.0015065869999999482
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "export_definition": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Materialise the input-only definition and validate its complete codec budget, including the validation encoding inside to_wire; no file I/O.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.0015690709988120943,
+            "seconds_per_operation": [
+              0.00162974999693688,
+              0.0015690709988120943,
+              0.0014768940018257126
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0015601270000000778,
+            "seconds_per_operation": [
+              0.0016197259999999325,
+              0.0015601270000000778,
+              0.0014704439999999597
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "restore_predecoded_definition": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Validate an already decoded record and rebuild every derived segment and index; JSON parsing excluded.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.008524328004568815,
+            "seconds_per_operation": [
+              0.008431472000665963,
+              0.008524328004568815,
+              0.00860561800072901
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.008512344000000116,
+            "seconds_per_operation": [
+              0.008417533000000033,
+              0.008512344000000116,
+              0.008598541999999876
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_arrived": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Read at arrival; reuse the destination Point without searching the route.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 4.798537993337959e-06,
+            "seconds_per_operation": [
+              4.622638000000734e-06,
+              4.857205000007525e-06,
+              4.798537993337959e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 4.790124999999978e-06,
+            "seconds_per_operation": [
+              4.615164999999921e-06,
+              4.8515369999999615e-06,
+              4.790124999999978e-06
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_first": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample the first moving segment of an already prepared route; includes exact Point and view validation.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 2.59388670019689e-05,
+            "seconds_per_operation": [
+              2.59388670019689e-05,
+              2.2464920002676082e-05,
+              2.939982799580321e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 2.5928834999999984e-05,
+            "seconds_per_operation": [
+              2.5928834999999984e-05,
+              2.2457488000000136e-05,
+              2.938992600000012e-05
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_last": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample the last moving segment directly; previous segments are not evaluated.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 2.2050155996112153e-05,
+            "seconds_per_operation": [
+              2.184665499953553e-05,
+              2.2993521997705103e-05,
+              2.2050155996112153e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 2.204111899999983e-05,
+            "seconds_per_operation": [
+              2.1838438000000073e-05,
+              2.2984711000000102e-05,
+              2.204111899999983e-05
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_pending": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Read before start; reuse the supplied origin Point without searching the route.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 4.52900899836095e-06,
+            "seconds_per_operation": [
+              4.714643997431267e-06,
+              4.4972929972573185e-06,
+              4.52900899836095e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 4.521285999999902e-06,
+            "seconds_per_operation": [
+              4.7064209999998495e-06,
+              4.4926240000000565e-06,
+              4.521285999999902e-06
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_waiting": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Read a declared wait; interpolate no spatial displacement and retain the waiting point.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 1.3531003998650704e-05,
+            "seconds_per_operation": [
+              1.3720394999836571e-05,
+              1.3531003998650704e-05,
+              1.2839532006182707e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 1.3444409999999963e-05,
+            "seconds_per_operation": [
+              1.3709544000000129e-05,
+              1.3444409999999963e-05,
+              1.2833161999999953e-05
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        }
+      },
+      "wait_count": 4,
+      "work_counts": {
+        "index_probes_instrumentation": "bisect on a sequence view of the same cached tuple; result cross-checked against the tuple",
+        "instrumentation_outside_timing": true,
+        "one_hundred_samples": {
+          "first": {
+            "codec_dumps_calls": 0,
+            "codec_loads_calls": 0,
+            "duration_square_root_calls": 0,
+            "index_probes": 500,
+            "index_searches": 100,
+            "route_exports": 0,
+            "segment_constructions": 0,
+            "segment_samples": 100
+          },
+          "last": {
+            "codec_dumps_calls": 0,
+            "codec_loads_calls": 0,
+            "duration_square_root_calls": 0,
+            "index_probes": 400,
+            "index_searches": 100,
+            "route_exports": 0,
+            "segment_constructions": 0,
+            "segment_samples": 100
+          }
+        },
+        "one_route_construction": {
+          "codec_dumps_calls": 20,
+          "codec_loads_calls": 0,
+          "duration_square_root_calls": 12,
+          "index_probes": 0,
+          "index_searches": 0,
+          "route_exports": 0,
+          "segment_constructions": 16,
+          "segment_samples": 0
+        },
+        "scope": "implementation counters for this revision, not a public performance contract"
+      }
+    },
+    {
+      "checks": {
+        "common_rule_reused_for_moves": true,
+        "last_sample_unchanged_after_other_queries_and_operations": true,
+        "pending_and_arrived_reuse_endpoints": true,
+        "source_steps_reused_as_immutable_tuple": true,
+        "waits_reuse_preceding_point": true
+      },
+      "derived": {
+        "duration": {
+          "clock_id": {
+            "namespace": "route-benchmark",
+            "value": "clock"
+          },
+          "ticks": "896"
+        },
+        "finish": {
+          "clock_id": {
+            "namespace": "route-benchmark",
+            "value": "clock"
+          },
+          "ticks": "996"
+        },
+        "first_sample": {
+          "at": {
+            "clock_id": {
+              "namespace": "route-benchmark",
+              "value": "clock"
+            },
+            "ticks": "101"
+          },
+          "position": {
+            "coordinates": [
+              {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ],
+            "frame": {
+              "namespace": "route-benchmark",
+              "value": "frame"
+            },
+            "schema": "noyau.point",
+            "unit": {
+              "dimension": {
+                "namespace": "route-benchmark",
+                "value": "length"
+              },
+              "id": {
+                "namespace": "route-benchmark",
+                "value": "metre"
+              },
+              "scale": {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              "schema": "noyau.unit",
+              "version": 1
+            },
+            "version": 1
+          },
+          "progress": {
+            "denominator": "896",
+            "numerator": "1"
+          },
+          "status": "moving",
+          "step_index": 0,
+          "step_progress": {
+            "denominator": "4",
+            "numerator": "1"
+          }
+        },
+        "last_sample": {
+          "at": {
+            "clock_id": {
+              "namespace": "route-benchmark",
+              "value": "clock"
+            },
+            "ticks": "993"
+          },
+          "position": {
+            "coordinates": [
+              {
+                "denominator": "1",
+                "numerator": "384"
+              },
+              {
+                "denominator": "1",
+                "numerator": "381"
+              }
+            ],
+            "frame": {
+              "namespace": "route-benchmark",
+              "value": "frame"
+            },
+            "schema": "noyau.point",
+            "unit": {
+              "dimension": {
+                "namespace": "route-benchmark",
+                "value": "length"
+              },
+              "id": {
+                "namespace": "route-benchmark",
+                "value": "metre"
+              },
+              "scale": {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              "schema": "noyau.unit",
+              "version": 1
+            },
+            "version": 1
+          },
+          "progress": {
+            "denominator": "896",
+            "numerator": "893"
+          },
+          "status": "moving",
+          "step_index": 255,
+          "step_progress": {
+            "denominator": "4",
+            "numerator": "1"
+          }
+        }
+      },
+      "move_count": 192,
+      "optional_export": {
+        "bytes": 89274,
+        "definition_sha256": "87503c36ceea540dfc6e1cbd36fd3577e309f4bcb1ea96e2ab5b1f465e3711dd",
+        "no_derived_fields": true,
+        "requested_explicitly": true,
+        "restored_definition_and_samples_match": true,
+        "status": "accepted"
+      },
+      "python_allocation": {
+        "construct_route": {
+          "peak_increment_bytes": 176733,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 122880,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "encode_prepared_definition": {
+          "peak_increment_bytes": 106112,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 92811,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "export_definition": {
+          "peak_increment_bytes": 533990,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 431374,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "restore_predecoded_definition": {
+          "peak_increment_bytes": 291907,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 283856,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_arrived": {
+          "peak_increment_bytes": 674,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 544,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_first": {
+          "peak_increment_bytes": 1350,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 1024,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_last": {
+          "peak_increment_bytes": 1414,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 1120,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_pending": {
+          "peak_increment_bytes": 674,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 544,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_waiting": {
+          "peak_increment_bytes": 847,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 648,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        }
+      },
+      "step_count": 256,
+      "timing": {
+        "construct_route": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Prepare all segments and the temporal index from fixed inputs; includes existing per-segment validation encodings, no global route export.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.07229709999955958,
+            "seconds_per_operation": [
+              0.07229709999955958,
+              0.06916234299569624,
+              0.0859804899955634
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.0722883160000003,
+            "seconds_per_operation": [
+              0.0722883160000003,
+              0.06915200700000002,
+              0.08596732499999993
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "encode_prepared_definition": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Validate and encode an already prepared plain record; excludes route construction and definition materialisation.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.018045771998004057,
+            "seconds_per_operation": [
+              0.017635235999478027,
+              0.018438354003592394,
+              0.018045771998004057
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.018032275000000375,
+            "seconds_per_operation": [
+              0.017622957000000383,
+              0.01842943500000027,
+              0.018032275000000375
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "export_definition": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Materialise the input-only definition and validate its complete codec budget, including the validation encoding inside to_wire; no file I/O.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.01795079200383043,
+            "seconds_per_operation": [
+              0.017815823004639242,
+              0.01817421300074784,
+              0.01795079200383043
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.017940008000000063,
+            "seconds_per_operation": [
+              0.017803304000000075,
+              0.018125402999999984,
+              0.017940008000000063
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "restore_predecoded_definition": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Validate an already decoded record and rebuild every derived segment and index; JSON parsing excluded.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.10596849000285147,
+            "seconds_per_operation": [
+              0.10596849000285147,
+              0.10178005499619758,
+              0.11608993200206896
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.10588764299999998,
+            "seconds_per_operation": [
+              0.10588764299999998,
+              0.10176613199999984,
+              0.11607332400000026
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_arrived": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Read at arrival; reuse the destination Point without searching the route.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 4.7625840015825815e-06,
+            "seconds_per_operation": [
+              4.969770998286549e-06,
+              4.7625840015825815e-06,
+              4.7266710025724025e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 4.7497349999998665e-06,
+            "seconds_per_operation": [
+              4.957993999999743e-06,
+              4.7497349999998665e-06,
+              4.717376999999967e-06
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_first": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample the first moving segment of an already prepared route; includes exact Point and view validation.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 1.991969499795232e-05,
+            "seconds_per_operation": [
+              1.7394949994923083e-05,
+              2.0587093000358436e-05,
+              1.991969499795232e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 1.9909592999999947e-05,
+            "seconds_per_operation": [
+              1.7384803000000117e-05,
+              2.0575632999999983e-05,
+              1.9909592999999947e-05
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_last": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample the last moving segment directly; previous segments are not evaluated.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 1.9679730001371352e-05,
+            "seconds_per_operation": [
+              1.9187231999239885e-05,
+              1.9679730001371352e-05,
+              1.974073000019416e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 1.9670568e-05,
+            "seconds_per_operation": [
+              1.91753229999998e-05,
+              1.9670568e-05,
+              1.9728033999999893e-05
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_pending": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Read before start; reuse the supplied origin Point without searching the route.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 4.491804000281263e-06,
+            "seconds_per_operation": [
+              4.939035999996122e-06,
+              4.251368998666294e-06,
+              4.491804000281263e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 4.482668999999717e-06,
+            "seconds_per_operation": [
+              4.92809999999988e-06,
+              4.234901000000235e-06,
+              4.482668999999717e-06
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_waiting": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Read a declared wait; interpolate no spatial displacement and retain the waiting point.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 1.2026970005535987e-05,
+            "seconds_per_operation": [
+              1.5021147999505047e-05,
+              1.2026970005535987e-05,
+              1.1926061000849587e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 1.2013384000000294e-05,
+            "seconds_per_operation": [
+              1.5009684999999883e-05,
+              1.2013384000000294e-05,
+              1.1919184999999998e-05
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        }
+      },
+      "wait_count": 64,
+      "work_counts": {
+        "index_probes_instrumentation": "bisect on a sequence view of the same cached tuple; result cross-checked against the tuple",
+        "instrumentation_outside_timing": true,
+        "one_hundred_samples": {
+          "first": {
+            "codec_dumps_calls": 0,
+            "codec_loads_calls": 0,
+            "duration_square_root_calls": 0,
+            "index_probes": 900,
+            "index_searches": 100,
+            "route_exports": 0,
+            "segment_constructions": 0,
+            "segment_samples": 100
+          },
+          "last": {
+            "codec_dumps_calls": 0,
+            "codec_loads_calls": 0,
+            "duration_square_root_calls": 0,
+            "index_probes": 800,
+            "index_searches": 100,
+            "route_exports": 0,
+            "segment_constructions": 0,
+            "segment_samples": 100
+          }
+        },
+        "one_route_construction": {
+          "codec_dumps_calls": 320,
+          "codec_loads_calls": 0,
+          "duration_square_root_calls": 192,
+          "index_probes": 0,
+          "index_searches": 0,
+          "route_exports": 0,
+          "segment_constructions": 256,
+          "segment_samples": 0
+        },
+        "scope": "implementation counters for this revision, not a public performance contract"
+      }
+    },
+    {
+      "checks": {
+        "common_rule_reused_for_moves": true,
+        "last_sample_unchanged_after_other_queries_and_operations": true,
+        "pending_and_arrived_reuse_endpoints": true,
+        "source_steps_reused_as_immutable_tuple": true,
+        "waits_reuse_preceding_point": true
+      },
+      "derived": {
+        "duration": {
+          "clock_id": {
+            "namespace": "route-benchmark",
+            "value": "clock"
+          },
+          "ticks": "3584"
+        },
+        "finish": {
+          "clock_id": {
+            "namespace": "route-benchmark",
+            "value": "clock"
+          },
+          "ticks": "3684"
+        },
+        "first_sample": {
+          "at": {
+            "clock_id": {
+              "namespace": "route-benchmark",
+              "value": "clock"
+            },
+            "ticks": "101"
+          },
+          "position": {
+            "coordinates": [
+              {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ],
+            "frame": {
+              "namespace": "route-benchmark",
+              "value": "frame"
+            },
+            "schema": "noyau.point",
+            "unit": {
+              "dimension": {
+                "namespace": "route-benchmark",
+                "value": "length"
+              },
+              "id": {
+                "namespace": "route-benchmark",
+                "value": "metre"
+              },
+              "scale": {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              "schema": "noyau.unit",
+              "version": 1
+            },
+            "version": 1
+          },
+          "progress": {
+            "denominator": "3584",
+            "numerator": "1"
+          },
+          "status": "moving",
+          "step_index": 0,
+          "step_progress": {
+            "denominator": "4",
+            "numerator": "1"
+          }
+        },
+        "last_sample": {
+          "at": {
+            "clock_id": {
+              "namespace": "route-benchmark",
+              "value": "clock"
+            },
+            "ticks": "3681"
+          },
+          "position": {
+            "coordinates": [
+              {
+                "denominator": "1",
+                "numerator": "1536"
+              },
+              {
+                "denominator": "1",
+                "numerator": "1533"
+              }
+            ],
+            "frame": {
+              "namespace": "route-benchmark",
+              "value": "frame"
+            },
+            "schema": "noyau.point",
+            "unit": {
+              "dimension": {
+                "namespace": "route-benchmark",
+                "value": "length"
+              },
+              "id": {
+                "namespace": "route-benchmark",
+                "value": "metre"
+              },
+              "scale": {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              "schema": "noyau.unit",
+              "version": 1
+            },
+            "version": 1
+          },
+          "progress": {
+            "denominator": "3584",
+            "numerator": "3581"
+          },
+          "status": "moving",
+          "step_index": 1023,
+          "step_progress": {
+            "denominator": "4",
+            "numerator": "1"
+          }
+        }
+      },
+      "move_count": 768,
+      "optional_export": {
+        "bytes": 355541,
+        "definition_sha256": "c67b6a93ece0a3ec975144433865f6ddbb0f5cb216e961e217749ddc4a79a1d3",
+        "no_derived_fields": true,
+        "requested_explicitly": true,
+        "restored_definition_and_samples_match": true,
+        "status": "accepted"
+      },
+      "python_allocation": {
+        "construct_route": {
+          "peak_increment_bytes": 472152,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 460768,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "encode_prepared_definition": {
+          "peak_increment_bytes": 390294,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 359078,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "export_definition": {
+          "peak_increment_bytes": 2091415,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 1704617,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "restore_predecoded_definition": {
+          "peak_increment_bytes": 988992,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 977608,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_arrived": {
+          "peak_increment_bytes": 674,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 544,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_first": {
+          "peak_increment_bytes": 1350,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 1024,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_last": {
+          "peak_increment_bytes": 1442,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 1148,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_pending": {
+          "peak_increment_bytes": 674,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 544,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        },
+        "sample_waiting": {
+          "peak_increment_bytes": 847,
+          "process_rss_or_native_memory": false,
+          "retained_increment_bytes": 648,
+          "scope": "one operation with its result retained; immutable sources already exist",
+          "separate_from_timing": true
+        }
+      },
+      "step_count": 1024,
+      "timing": {
+        "construct_route": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Prepare all segments and the temporal index from fixed inputs; includes existing per-segment validation encodings, no global route export.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.27191433100233553,
+            "seconds_per_operation": [
+              0.27191433100233553,
+              0.33053720699535916,
+              0.25919946199428523
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.271896892,
+            "seconds_per_operation": [
+              0.271896892,
+              0.3305264989999994,
+              0.2591852189999999
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "encode_prepared_definition": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Validate and encode an already prepared plain record; excludes route construction and definition materialisation.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.061650235002161935,
+            "seconds_per_operation": [
+              0.061650235002161935,
+              0.06100964800134534,
+              0.06704899299802491
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.06163877699999887,
+            "seconds_per_operation": [
+              0.06163877699999887,
+              0.06099595200000074,
+              0.06703672499999946
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "export_definition": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Materialise the input-only definition and validate its complete codec budget, including the validation encoding inside to_wire; no file I/O.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.08287622199713951,
+            "seconds_per_operation": [
+              0.09354031099792337,
+              0.08287622199713951,
+              0.0786446319980314
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.08286482699999986,
+            "seconds_per_operation": [
+              0.09352625699999884,
+              0.08286482699999986,
+              0.07863310099999943
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "restore_predecoded_definition": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Validate an already decoded record and rebuild every derived segment and index; JSON parsing excluded.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 0.41597165200073505,
+            "seconds_per_operation": [
+              0.8454901359946234,
+              0.393691191005928,
+              0.41597165200073505
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 0.41594922400000023,
+            "seconds_per_operation": [
+              0.8303717740000014,
+              0.3935102229999998,
+              0.41594922400000023
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_arrived": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Read at arrival; reuse the destination Point without searching the route.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 5.572513000515755e-06,
+            "seconds_per_operation": [
+              5.7018549996428196e-06,
+              5.572513000515755e-06,
+              5.256946002191398e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 5.554871000001071e-06,
+            "seconds_per_operation": [
+              5.691614000001621e-06,
+              5.554871000001071e-06,
+              5.243108000000163e-06
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_first": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample the first moving segment of an already prepared route; includes exact Point and view validation.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 2.4337329996342305e-05,
+            "seconds_per_operation": [
+              2.1956909993605224e-05,
+              2.4337329996342305e-05,
+              2.6495801997953094e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 2.432607399999931e-05,
+            "seconds_per_operation": [
+              2.194638900000001e-05,
+              2.432607399999931e-05,
+              2.648598200000052e-05
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_last": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Sample the last moving segment directly; previous segments are not evaluated.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 3.7202259998593944e-05,
+            "seconds_per_operation": [
+              3.752642999461386e-05,
+              2.2351331994286737e-05,
+              3.7202259998593944e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 3.717235499999916e-05,
+            "seconds_per_operation": [
+              3.751711699999838e-05,
+              2.2320234999998688e-05,
+              3.717235499999916e-05
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_pending": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Read before start; reuse the supplied origin Point without searching the route.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 5.024353005865123e-06,
+            "seconds_per_operation": [
+              4.959525998856406e-06,
+              7.572551003249828e-06,
+              5.024353005865123e-06
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 5.0124450000001985e-06,
+            "seconds_per_operation": [
+              4.950652999999861e-06,
+              7.561061000000535e-06,
+              5.0124450000001985e-06
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        },
+        "sample_waiting": {
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "description": "Read a declared wait; interpolate no spatial displacement and retain the waiting point.",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "median_seconds": 1.3579045997175854e-05,
+            "seconds_per_operation": [
+              1.3579045997175854e-05,
+              1.2579006994201336e-05,
+              1.4183269995555747e-05
+            ]
+          },
+          "gc_enabled_during_measurement": true,
+          "operations_per_round": 1000,
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "median_seconds": 1.356988699999917e-05,
+            "seconds_per_operation": [
+              1.356988699999917e-05,
+              1.2570322000000189e-05,
+              1.4170008000000678e-05
+            ]
+          },
+          "rounds": 3,
+          "tracemalloc_or_counter_patching_during_timing": false
+        }
+      },
+      "wait_count": 256,
+      "work_counts": {
+        "index_probes_instrumentation": "bisect on a sequence view of the same cached tuple; result cross-checked against the tuple",
+        "instrumentation_outside_timing": true,
+        "one_hundred_samples": {
+          "first": {
+            "codec_dumps_calls": 0,
+            "codec_loads_calls": 0,
+            "duration_square_root_calls": 0,
+            "index_probes": 1100,
+            "index_searches": 100,
+            "route_exports": 0,
+            "segment_constructions": 0,
+            "segment_samples": 100
+          },
+          "last": {
+            "codec_dumps_calls": 0,
+            "codec_loads_calls": 0,
+            "duration_square_root_calls": 0,
+            "index_probes": 1000,
+            "index_searches": 100,
+            "route_exports": 0,
+            "segment_constructions": 0,
+            "segment_samples": 100
+          }
+        },
+        "one_route_construction": {
+          "codec_dumps_calls": 1280,
+          "codec_loads_calls": 0,
+          "duration_square_root_calls": 768,
+          "index_probes": 0,
+          "index_searches": 0,
+          "route_exports": 0,
+          "segment_constructions": 1024,
+          "segment_samples": 0
+        },
+        "scope": "implementation counters for this revision, not a public performance contract"
+      }
+    }
+  ],
+  "reproduce": "python3 benchmarks/c04c2_routes.py --builds 1 --samples 1000 --rounds 3",
+  "source_sha256": {
+    "benchmarks/c04c2_routes.py": "a6144dcddc8e7dfda34c9601fdf44d7f2df2ddd5b4b6e0a4b546160ac8f2cb0b",
+    "noyau/_wire.py": "690cd25cd2a959c527604133dcd844768809394b0947146c067f5c4e2db25696",
+    "noyau/codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+    "noyau/contracts.py": "cd0048314fb037c2242faa62a1f4ab292f4b93a74430782a58f5ebc1455fa3d5",
+    "noyau/locomotion.py": "dd56efc97630171230fdcc09081dee5e3996d69ded4e2d87fcbab5c16ac7569f",
+    "noyau/routes.py": "d8ff742d00238d7a0988890454b8a40dd666dd979c7898f712f8625f6226d740",
+    "noyau/spatial.py": "d724d4787703ec197695bd76f216f81548dec80b992e03d99900db66246c97ce",
+    "noyau/temporal.py": "22ca09523756bd1758041f664d42e9772d50a5e09c33c18ab1f7d0cdc268a235",
+    "noyau/values.py": "fea4dd0a7948b6a907abe32f7788b8410015c266c7e19cebf4ba4b385e8b050c"
+  },
+  "sources_unchanged_during_measurement": true
+}
