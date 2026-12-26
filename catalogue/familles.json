@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.3",
+  "schema_version": "0.4",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -63,13 +63,20 @@
       "temporal_contract": "defines temporal contract",
       "runtime_import_dependencies": "not fixed; capability ports first",
       "implementation": {
-        "increment": "C01a",
-        "version": "0.1.0a1",
-        "paths": [
-          "noyau/temporal.py"
+        "increments": [
+          "C01a",
+          "C01c"
         ],
-        "scope": "Dates, durées, file de livraisons, budgets et reprise ; aucun effet métier, solveur ou conversion inter-horloges.",
-        "contract": "docs/C01A_FONDATIONS.md"
+        "version": "0.1.0a3",
+        "paths": [
+          "noyau/temporal.py",
+          "noyau/delivery.py"
+        ],
+        "scope": "Dates, durées, file de livraisons et reprise ; adaptateur facultatif vers un propriétaire, acquittement séparé et frontière temporelle explicite. Aucun solveur, calendrier ou conversion inter-horloges.",
+        "contracts": [
+          "docs/C01A_FONDATIONS.md",
+          "docs/C01C_LIVRAISON_ET_REPRISE.md"
+        ]
       }
     },
     {
@@ -378,18 +385,21 @@
       "implementation": {
         "increments": [
           "C01a",
-          "C01b"
+          "C01b",
+          "C01c"
         ],
-        "version": "0.1.0a2",
+        "version": "0.1.0a3",
         "paths": [
           "noyau/codec.py",
           "noyau/temporal.py",
-          "noyau/commands.py"
+          "noyau/commands.py",
+          "noyau/delivery.py"
         ],
-        "scope": "JSON strict borné ; instantanés individuels de la file et du propriétaire. Reprise commune, migration, compactage et stockage durable futurs.",
+        "scope": "JSON strict borné ; instantanés individuels et point de reprise file/propriétaire, y compris après traitement avant acquittement. Migration, compactage, stockage durable et plusieurs propriétaires métier restent futurs.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
-          "docs/C01B_COMMANDES.md"
+          "docs/C01B_COMMANDES.md",
+          "docs/C01C_LIVRAISON_ET_REPRISE.md"
         ]
       }
     },
@@ -438,17 +448,19 @@
       "implementation": {
         "increments": [
           "C01a",
-          "C01b"
+          "C01b",
+          "C01c"
         ],
-        "version": "0.1.0a2",
+        "version": "0.1.0a3",
         "paths": [
           "tests/",
           ".github/workflows/ci.yml"
         ],
-        "scope": "Tests de conformité abstraits des fondations, commandes, reçus et reprise. Aucun modèle physique ou social, benchmark Chromebook ni portage validé.",
+        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
-          "docs/C01B_COMMANDES.md"
+          "docs/C01B_COMMANDES.md",
+          "docs/C01C_LIVRAISON_ET_REPRISE.md"
         ]
       }
     }

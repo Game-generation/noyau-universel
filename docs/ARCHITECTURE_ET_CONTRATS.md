@@ -1,6 +1,6 @@
 # Architecture et contrats communs
 
-**Statut : proposition de conception, 26 décembre 2026.** Les signatures ci-dessous décrivent l’architecture visée. L’API expérimentale effectivement implémentée est limitée à [C01a](C01A_FONDATIONS.md) et [C01b](C01B_COMMANDES.md). Voir [les décisions](DECISIONS.md) et [l’arbre](ARBRE_DES_FAMILLES.md).
+**Statut : proposition de conception, 26 décembre 2026.** Les signatures ci-dessous décrivent l’architecture visée. L’API expérimentale effectivement implémentée est limitée à [C01a](C01A_FONDATIONS.md), [C01b](C01B_COMMANDES.md) et [C01c](C01C_LIVRAISON_ET_REPRISE.md). Voir [les décisions](DECISIONS.md) et [l’arbre](ARBRE_DES_FAMILLES.md).
 
 ## 1. L’unité de conception : une responsabilité testable
 
@@ -113,7 +113,7 @@ Exemple : construire une porte consomme une planche, du temps et éventuellement
 
 Lorsque plusieurs propriétaires devront engager un effet commun, une tranche ultérieure introduira un **coordinateur dans un seul processus** : il prendra une vue cohérente, demandera aux propriétaires de préparer leurs changements, vérifiera les préconditions de révision et de disponibilité, puis publiera l’ensemble accepté à une frontière temporelle. Les événements métier seront visibles après cet engagement. Une validation échouée ne devra laisser aucun effet partiel. La préparation proposera des réservations sans modifier la disponibilité métier ; leur acquisition et le démarrage seront engagés ensemble. D’éventuels verrous internes temporaires seront distincts et libérés en cas d’échec.
 
-**Ce coordinateur n’appartient ni à C01a ni à C01b.** La première tranche prépare puis confirme uniquement des lots de livraison dans une file d’échéances. C01b ajoute une référence facultative pour l’engagement d’un effet chez un seul propriétaire, avec état, révision et reçu publiés ensemble en mémoire. Chaque module conserve sa frontière ; leur point de reprise commun puis la coordination entre propriétaires auront leurs contrats et leurs preuves avant intégration.
+**Ce coordinateur entre propriétaires métier n’appartient pas à C01.** C01a prépare puis confirme des lots de livraison dans une file d’échéances. C01b ajoute une référence facultative pour l’engagement d’un effet chez un seul propriétaire, avec état, révision et reçu publiés ensemble en mémoire. C01c compose ces deux services en conservant une livraison traitée avant acquittement, avec validation de l’instantané commun. Ce point de reprise du protocole distingue l’effet déjà accepté de la frontière temporelle déjà acquittée. La coordination de plusieurs propriétaires métier demeure un travail séparé.
 
 Si un solveur découvre une frontière antérieure à la cible commune, le coordinateur retient la première frontière effectivement atteinte. Toute proposition allant au-delà est invalidée ou recalculée depuis la même vue engagée jusqu'à cette date. Aucun état préparé au-delà n'est publié. Une réutilisation partielle n'est admise que si le fournisseur garantit sa validité sur l'intervalle raccourci.
 

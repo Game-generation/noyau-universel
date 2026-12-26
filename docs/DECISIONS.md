@@ -31,7 +31,7 @@ D09/D10/D11 consignent les précisions du 26 décembre 2026 dans la conversation
 | P02 | F00 réduit ; ordonnanceur F01 substituable par celui de l’hôte | Autonomie réelle et intégration progressive | Affiner les contrats à partir de deux usages indépendants |
 | P03 | Python et bibliothèque standard comme première référence | Lisibilité, essais locaux, absence de dépendances lourdes | Mesurer puis porter les calculs qui le justifient |
 | P04 | Un propriétaire par fait ; commandes et engagement coordonné | Éviter doubles stocks, dépenses, effets et états contradictoires | Implémentations de stockage différentes possibles sans changer le sens |
-| P05 | Coordinateur futur dans un seul processus, après un protocole éprouvé chez un propriétaire | C01a livre une file d’échéances ; C01b un propriétaire facultatif ; leur point de reprise commun reste à construire | Distribution seulement sur besoin et protocole distincts |
+| P05 | Coordinateur futur dans un seul processus, après un protocole éprouvé chez un propriétaire | C01a livre une file d’échéances, C01b un propriétaire facultatif et C01c leur reprise commune ; la coordination de plusieurs propriétaires métier demeure distincte | Distribution seulement sur besoin et protocole distincts |
 | P06 | Profils E/N/S de reproductibilité | Séparer exactitude discrète, tolérances numériques et équivalence statistique | Chaque capacité déclare son propre domaine testé |
 | P07 | Console/import sans interface, rendu logiciel facultatif | Satisfaire la contrainte CPU ; ne pas bloquer les moteurs sur le choix graphique | Choisir le client natif après essai sur cible |
 | P08 | Fonctionnement local et hors ligne par défaut | Limiter dépendances et faciliter les tests ; aucune IA nécessaire aux effets de base | Adaptateurs réseau/IA facultatifs, sans dépendance de chargement |
@@ -58,7 +58,7 @@ Une décision de modèle ou de fidélité est enregistrée. Elle ne varie pas si
 
 ## À trancher au bon moment
 
-Avant distribution : licence et droits de réemploi. Avant stabilisation de C01 : convergence de la file et du propriétaire, politique d'accusé de réception et point de reprise cohérent. Le protocole et la rétention bornée du propriétaire restent expérimentaux. Avant optimisation : mesures réelles sur le Chromebook, dépendances adaptées à ARM64 et coût d’installation. Avant bascule d’un client : matrice de compatibilité et données non convertibles.
+Avant distribution : licence et droits de réemploi. Avant stabilisation des API C01 : retours des premières briques autonomes, mesures de coût des copies et de la rétention, compatibilité des formats et capacités nécessaires à leur évolution. La convergence file/propriétaire est fournie par C01c dans un profil borné ; elle ne stabilise pas à elle seule ces API. Avant optimisation : mesures réelles sur le Chromebook, dépendances adaptées à ARM64 et coût d’installation. Avant bascule d’un client : matrice de compatibilité et données non convertibles.
 
 Aucun choix de GPU, moteur graphique généraliste, moteur de physique externe ou service IA n’est nécessaire pour commencer C01.
 
@@ -68,7 +68,7 @@ Le 26 décembre 2026, la première tranche adopte Python 3.12 minimum, les ident
 
 La file d’échéances expose une préparation sans mutation et une confirmation vérifiée sur sa propre révision. Cette confirmation signifie livraison par la file, pas engagement d’un effet chez un consommateur. Les enregistrements annulés et livrés restent mémorisés dans des limites déclarées ; le prototype refuse la saturation plutôt que d’effacer silencieusement les identités déjà utilisées. Les choix détaillés et les limites sont dans [C01a](C01A_FONDATIONS.md).
 
-Ces choix ont le statut d’API expérimentale `0.1.0a1`, pas de standard définitif ni de validation sur Chromebook. C01 reste en cours. Les briques applicatives et les deux projets clients restent différés selon D10.
+Ces choix ont été introduits dans l’API expérimentale `0.1.0a1`, sans statut de standard définitif ni de validation sur Chromebook. Les tranches suivantes de C01 sont décrites ci-dessous. Les briques applicatives et les deux projets clients restent différés selon D10.
 
 ## Choix d’implémentation expérimentaux de C01b
 
@@ -80,7 +80,19 @@ Le choix d'une rétention finie sans éviction évite de promettre une déduplic
 
 La reprise vérifie le manifeste du modèle, l'état courant et la cohérence structurelle des reçus. Les fonctions sont fournies par l'hôte et ne sont pas sérialisées. Leurs versions déclarées ne prouvent ni leur pureté ni leur identité effective ; l'instantané ne reconstitue pas les états historiques. L'atomicité se limite à un propriétaire en mémoire, avec appels sérialisés par l'hôte. L'accusé de livraison dans la file C01a, les entrées/sorties externes et les autres propriétaires ne participent pas à cet engagement.
 
-Ces limites motivent la tranche suivante [C01c](PLAN_AVANCEMENT.md) : établir une frontière de reprise commune avant d'introduire des couplages plus larges. Les contrats et les cas d'usage restent abstraits conformément à D10. Voir [C01b](C01B_COMMANDES.md) pour l'API et les erreurs distinguées.
+Ces limites ont motivé la tranche [C01c](C01C_LIVRAISON_ET_REPRISE.md) : établir une frontière de reprise commune avant d'introduire des couplages plus larges. Les contrats et les cas d'usage restent abstraits conformément à D10. Voir [C01b](C01B_COMMANDES.md) pour l'API et les erreurs distinguées.
+
+## Choix d’implémentation expérimentaux de C01c
+
+La tranche `0.1.0a3` compose une file et un seul propriétaire métier, sans modifier leurs contrats autonomes. La composition clone des états initiaux vierges et possède ensuite ses états privés. Une commande complète est figée dès la planification, y compris sa révision attendue. Un identifiant associe exactement une échéance à une commande ; le traitement ne corrige jamais silencieusement une précondition devenue périmée.
+
+Deux opérations explicites sont conservées : traiter puis acquitter. Cette séparation permet d'éprouver une véritable reprise après acceptation, avant confirmation de la livraison. Au plus un résultat est en cours. Les acceptations restent chez le propriétaire ; les refus sont conservés par la composition. Un refus est terminal pour cette livraison après acquittement : une autre tentative utilise une nouvelle identité. Les erreurs de protocole et exceptions restent des échecs sans publication, et ne sont pas transformées en refus ordinaires.
+
+La publication porte sur un ensemble cohérent de protocole. Pendant l'en-cours, l'état peut inclure l'effet d'une échéance dont le temps n'est pas encore acquitté. Les lectures exposent les deux informations ; elles ne présentent pas cet état comme un état global à la seule date du curseur de la file. L'acquittement avance seulement jusqu'à l'échéance ; une avance sans événement est une opération distincte, refusée si une échéance doit être traitée ou si un résultat attend son acquittement.
+
+Les imports vérifient les liens entre commandes, résultats, statuts et révisions en plus des sous-instantanés. Avant publication d'un résultat, la composition valide aussi le document qui existera après son acquittement. Les autres mutations étant bloquées pendant cet en-cours, cette vérification prévient un effet engagé dont l'acquittement serait rendu impossible par le budget JSON commun. Une enveloppe de budget distincte réserve également l'allongement des statuts et compteurs de la file dans le document composé. Elle ne représente pas un état importable. Cette réserve permet encore d'annuler une entrée ou d'avancer sur un intervalle vide après la dernière admission possible ; elle ne promet pas qu'un futur résultat métier arbitraire tiendra dans le plafond.
+
+Ce profil est séquentiel, borné et sans éviction. Il ne garantit pas la persistance d'un fichier après arrêt brutal, la pureté du code de l'hôte ou une transaction entre plusieurs propriétaires métier. Il complète le périmètre minimal de référence C01, sans valider le coût sur Chromebook ni imposer cette composition aux autres briques.
 
 ## Corrections issues de la revue de conception
 

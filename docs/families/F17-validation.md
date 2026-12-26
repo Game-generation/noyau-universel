@@ -6,6 +6,8 @@
 
 **C01b complète cette tranche** par des cas de commandes chez un propriétaire : répétition exacte, refus, isolation, reprise, modèles incompatibles et rétention bornée. Voir [le contrat exercé](../C01B_COMMANDES.md). Ces preuves restent attachées au protocole ; elles ne valident aucun modèle physique ou social.
 
+**C01c exerce une composition minimale** : reprise entre effet et acquittement, refus conservé, contrôles croisés des instantanés, absence de saut temporel, relectures sans exécution et limites du document commun. Voir [le contrat exercé](../C01C_LIVRAISON_ET_REPRISE.md). Ces essais étendent F17.2 ; ils ne constituent ni une campagne de durabilité disque ni un benchmark Chromebook.
+
 ## 1. Responsabilité et sous-familles
 
 - **Conformité de contrat** : unités, domaines, erreurs, capacités et propriété des états.

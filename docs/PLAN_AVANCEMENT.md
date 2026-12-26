@@ -1,6 +1,6 @@
 # Plan d’avancement et critères de passage
 
-**Version documentaire 0.3 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées.
+**Version documentaire 0.4 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées.
 
 ## État présent
 
@@ -10,8 +10,10 @@
 | Plans de chaque famille, couplages et critères | Décrits ; à éprouver par les premières implémentations |
 | Fondations Python C01a | Prototype `0.1.0a1` : valeurs, dates, file et reprise ; voir [périmètre exact](C01A_FONDATIONS.md) |
 | Commandes et propriétaire C01b | Prototype `0.1.0a2` : protocole, refus, résultats acceptés et reprise chez un propriétaire ; voir [périmètre exact](C01B_COMMANDES.md) |
-| Moteurs de domaine et API stables | À développer ; C01 reste en cours jusqu’à la convergence file/propriétaire |
-| Tests de conformité exécutables | Cas abstraits de C01a et C01b ; les autres familles restent à éprouver |
+| Composition file/propriétaire C01c | Prototype `0.1.0a3` : traitement, résultat conservé, acquittement et reprise commune ; voir [périmètre exact](C01C_LIVRAISON_ET_REPRISE.md) |
+| Socle C01 | Périmètre minimal de référence couvert par C01a–c ; API expérimentale, sans coordination de plusieurs propriétaires métier |
+| Moteurs de domaine et API stables | À développer ; les premières briques autonomes pourront éprouver les contrats existants |
+| Tests de conformité exécutables | Cas abstraits de C01a, C01b et C01c ; les autres familles restent à éprouver |
 | Benchmarks et conformité multilangage | Non réalisés |
 | Mesure sur le Chromebook de Quentin | Non réalisée |
 | Migration du Germe ou du Vaisseau | Non réalisée ; versions existantes préservées |
@@ -36,12 +38,12 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 | **C00 — Cadrage** | Documents, arbre et règles de contribution | Mandat actuel | Navigation cohérente, toutes les familles ont un plan, limites et états explicites |
 | **C01a — Premières fondations** | Identités, origines déclarées, quantités exactes, dates, file d’échéances et reprise de cette file | Tranches de F00.1, F01.1–2, F15.1 et F17.1 | Cas abstraits, lectures sans effet, livraisons bornées, refus sans mutation, annulations et ordre conservés à la reprise |
 | **C01b — Commande chez un propriétaire** | Commandes, capacités, refus et reçus acceptés ; publication de l’état et de son reçu ; reprise isolée | C01a : contrats et codec seulement ; tranches F00.2/F15.1/F17.1 | Répétition exacte prioritaire, refus sans mutation, exception isolée, état/révision/reçu cohérents, saturation explicite |
-| **C01c — Convergence à éprouver** | Livraison vers un propriétaire, politique d’acquittement et point de reprise commun | C01a + C01b | Interruption entre engagement et acquittement sans double effet ; reprise de la composition ; aucun progrès temporel fictif |
+| **C01c — Livraison et reprise commune** | Une file, un propriétaire, un résultat en cours et une politique d’acquittement explicite | C01a + C01b ; tranche partielle F15.2/F17.2 | Reprise après acceptation ou refus, avant acquittement ; invariants croisés ; aucun progrès temporel fictif |
 | **C01 — Socle exécutable réduit** | Identités, quantités, commande validée, horloge et reprise d’un processus simple | F00.1–2, F01.1–2, tranche minimale F15.1/F17.1 | Lancer sans fenêtre ni réseau ; rejouer sans double effet ; refus sans mutation |
 | **C02 — Cellules et assemblage minimal** | Pièce, interfaces partagées, petit objet et assemblage statique | C01 seulement pour l’exécution temporalisée ; F02.1–2, F03.1–3, F16.1 | Même primitive dans atelier et habitat ; aucune masse de cloison doublée ; objets sous-cellule |
 | **C03 — Relations autonomes** | Liens dirigés/contextuels, événements et observations simples | F00, dates F01 ; F08.1–2, F10.1–2 ; reprise F15 minimale ou fournisseur hôte conforme | Exemple sans coordonnées, matière, physique ni UI ; réception différée et reprise conservées |
 | **C04 — Dynamique locale** | Champ, repère, appui et mouvement borné | F04.1–3 et tranche d’appui F04.4, fournisseurs de forme/masse ; C02 comme scène | Habitat posé, chute libre, poussée et rotation distingués ; domaine et erreur annoncés |
-| **C05 — Travail et ressources** | Stock, transfert, travail interrompable et produit | F03, F05.1–3, F06.1–4, transactions C01 | Réservation unique, bilan, interruption, panne et reprise sans création de matière |
+| **C05 — Travail et ressources** | Stock, transfert, travail interrompable et produit | F03, F05.1–3, F06.1–4, protocoles C01 ; réservations et coordination métier à établir dans ce lot | Réservation unique, bilan, interruption, panne et reprise sans création de matière |
 | **C06 — Compositions sociales et vivantes** | Agent simple, groupe/institution, besoin et échange abstrait | Sous-ensembles F07–F12, C03 ; C05 seulement si logistique matérielle active | Société sans carte ; droits distincts des opinions ; effectifs et comptes uniques |
 | **C07 — Génération réalisable** | Patron matériel et patron social validés puis réalisés | F13.1–3, capacités cibles disponibles | Candidat distinct de réalisation ; coût borné ; impossible distinct d’inexploré |
 | **C08 — Résolutions contrôlées** | Agrégation/raffinement dans un domaine borné | F14, F15 ; au moins deux modèles établis du domaine | Bilans, identités protégées, engagements et erreurs vérifiés ; caméra neutre |
@@ -49,13 +51,17 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 
 **C02 et C03 sont parallélisables.** C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
 
-### Portée exacte des tranches et suite de C01
+### Portée exacte des tranches de C01
 
 C01a est la première tranche de C01, pas son achèvement. Il ne livre ni commande métier transactionnelle, ni moteur de processus, ni coordinateur multi-propriétaires. Confirmer une livraison dans la file n’atteste pas l’exécution de son effet ailleurs. Les jeux clients ne sont pas modifiés.
 
 C01b ajoute un protocole chez un seul propriétaire abstrait : révision attendue, proposition, refus sans mutation, mémorisation du résultat accepté, répétition exacte et conflit d’identifiant, puis reprise de cet ensemble. Le propriétaire de référence est facultatif et sa logique de transition vient du domaine. Les refus ne sont pas mémorisés dans ce premier profil ; les reçus acceptés restent conservés sous plafond.
 
-**C01c reste à réaliser.** Il devra relier une livraison à une commande et préciser les politiques d’acceptation, de refus, d’acquittement et de reprise. C01b n’établit pas à lui seul un checkpoint atomique avec la file. La coordination transactionnelle de plusieurs propriétaires métier, le compactage de l’historique et la persistance résistante aux interruptions du stockage sont des travaux distincts, à engager selon un besoin concret.
+**C01c fournit la convergence minimale.** Une composition facultative possède les états privés d’une file et d’un propriétaire. Elle fige chaque commande dès la planification, traite une seule échéance puis conserve le résultat avant son acquittement. Le refus métier est un résultat terminal de cette livraison ; une erreur de contrat ou de transition ne l’est pas. Un point de reprise commun peut conserver l’effet accepté et la livraison non encore acquittée. Ses contrôles croisent les identités, résultats, statuts et révisions.
+
+La lecture distingue la frontière acquittée de la livraison en cours. L’acquittement s’arrête à la date de l’échéance ; une avance sans événement exige l’absence d’échéance antérieure ou égale à la cible. Les plafonds du document composé et de son état après acquittement sont vérifiés avant publication de l’effet. Une réserve couvre aussi la croissance des statuts et compteurs de la file : une saturation ne doit pas rendre impossible l’annulation par le seul allongement de son encodage. Voir [le contrat C01c](C01C_LIVRAISON_ET_REPRISE.md).
+
+Ce périmètre couvre le socle de référence C01, sans stabiliser son API ni achever les familles. La coordination transactionnelle de plusieurs propriétaires métier, le compactage de l’historique et la persistance résistante aux interruptions du stockage sont des travaux distincts, à engager selon un besoin concret. Ils ne sont pas des garanties de C01c.
 
 Les adaptations au Vaisseau et au village médiéval de gestion sont des épreuves ultérieures. Une responsabilité ne devient pas prioritaire simplement parce qu’elle facilite une démonstration de l’un de ces jeux.
 
@@ -120,4 +126,4 @@ Les performances sont comparées à une base identifiée, sur une machine identi
 
 **À différer tant qu’aucun besoin concret ne le demande :** serveur distribué, ABI exhaustive, moteur graphique GPU, éditeur universel, portage de toutes les familles, modélisation détaillée de tous les domaines scientifiques.
 
-La prochaine tranche proposée est **C01c**, dans le périmètre générique décrit ci-dessus. C02, C03 et les clients applicatifs progressent ensuite selon les capacités disponibles et les critères de passage ; aucun composant thématique n’est requis pour terminer les fondations.
+Les prochaines tranches utiles sont les premières primitives autonomes de **C02 et C03** : espace/interfaces d’une part, liens contextualisés sans carte d’autre part. Elles pourront utiliser seulement les contrats nécessaires ; la composition C01c n’est pas obligatoire pour une fonction pure. Une campagne CPU bornée doit accompagner les premiers usages pour mesurer le coût des copies et de l’historique. Les clients applicatifs viendront selon les capacités disponibles, sans accélérer artificiellement leur priorité.

@@ -1,0 +1,32 @@
+{
+  "schema": "noyau.conformance.c01c",
+  "version": 1,
+  "description": "Abstract test model: integer state in [0,9], shift by the integer payload, Reject(outside_range) otherwise. Expected view = [state, owner_revision, acknowledged_tick, pending_id, transition_calls].",
+  "commands": [
+    {"id":"a", "at":"5", "phase":"0", "revision":"0", "delta":2},
+    {"id":"b", "at":"5", "phase":"1", "revision":"1", "delta":20},
+    {"id":"c", "at":"8", "phase":"0", "revision":"1", "delta":3},
+    {"id":"d", "at":"8", "phase":"1", "revision":"2", "delta":1}
+  ],
+  "steps": [
+    {"op":"cancel", "id":"d", "cancel_status":"cancelled", "expected":[0,0,"0",null,0]},
+    {"op":"advance", "target":"100", "error":"pending_delivery", "expected":[0,0,"0",null,0]},
+    {"op":"process", "target":"100", "outcome_id":"a", "accepted":2, "expected":[2,1,"0","a",1]},
+    {"op":"advance", "target":"100", "error":"pending_acknowledgement", "expected":[2,1,"0","a",1]},
+    {"op":"restore", "expected":[2,1,"0","a",1]},
+    {"op":"process", "target":"100", "outcome_id":"a", "accepted":2, "expected":[2,1,"0","a",1]},
+    {"op":"acknowledge", "id":"a", "outcome_id":"a", "accepted":2, "expected":[2,1,"5",null,1]},
+    {"op":"acknowledge", "id":"a", "outcome_id":"a", "accepted":2, "expected":[2,1,"5",null,1]},
+    {"op":"process", "target":"100", "outcome_id":"b", "rejected":"outside_range", "expected":[2,1,"5","b",2]},
+    {"op":"restore", "expected":[2,1,"5","b",2]},
+    {"op":"process", "target":"100", "outcome_id":"b", "rejected":"outside_range", "expected":[2,1,"5","b",2]},
+    {"op":"acknowledge", "id":"b", "outcome_id":"b", "rejected":"outside_range", "expected":[2,1,"5",null,2]},
+    {"op":"process", "target":"7", "none":true, "expected":[2,1,"5",null,2]},
+    {"op":"advance", "target":"7", "expected":[2,1,"7",null,2]},
+    {"op":"process", "target":"100", "outcome_id":"c", "accepted":5, "expected":[5,2,"7","c",3]},
+    {"op":"restore", "expected":[5,2,"7","c",3]},
+    {"op":"acknowledge", "id":"c", "outcome_id":"c", "accepted":5, "expected":[5,2,"8",null,3]},
+    {"op":"process", "target":"1000000000000", "none":true, "expected":[5,2,"8",null,3]},
+    {"op":"advance", "target":"1000000000000", "expected":[5,2,"1000000000000",null,3]}
+  ]
+}

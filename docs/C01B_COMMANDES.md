@@ -1,6 +1,6 @@
 # C01b — Commandes chez un propriétaire unique
 
-**API expérimentale `0.1.0a2` — 26 décembre 2026.** Cette tranche ajoute un protocole de commande, un résultat accepté conservé et la reprise de leur propriétaire. Elle couvre des parties de F00.2, F15.1 et F17.1. **C01 reste en cours** : la livraison temporelle et l’engagement d’une commande ne forment pas encore une opération commune.
+**API expérimentale de C01b, introduite en `0.1.0a2` — 26 décembre 2026.** Cette tranche ajoute un protocole de commande, un résultat accepté conservé et la reprise de leur propriétaire. Elle couvre des parties de F00.2, F15.1 et F17.1. La livraison temporelle reste indépendante dans ce module ; [C01c](C01C_LIVRAISON_ET_REPRISE.md) fournit un adaptateur facultatif avec reprise commune.
 
 ## 1. Responsabilité et dépendances
 
@@ -136,4 +136,4 @@ Les [vecteurs JSON de conformité](../tests/fixtures/c01b-vectors.json) donnent 
 
 Cette implémentation privilégie des invariants lisibles : copies JSON, recherche dans les reçus et vérification d’un instantané complet. Ses performances sur Chromebook ne sont pas mesurées. Elle n’apporte ni stockage résistant à un arrêt brutal, ni acquittement joint avec la file C01a, ni coordination entre propriétaires.
 
-La prochaine convergence proposée, **C01c**, devra définir comment livraison, effet accepté et reprise cohérente se rejoignent : identité conservée lors d’une nouvelle livraison, résultat reconnu après interruption, moment d’acquittement et limites du point de sauvegarde commun. Cela reste à planifier et éprouver dans le [plan d’avancement](PLAN_AVANCEMENT.md). Les composants de domaine et leurs adaptations à des jeux viendront lorsque leurs propres contrats seront prêts.
+La composition [C01c](C01C_LIVRAISON_ET_REPRISE.md) relie une file et ce propriétaire : identité figée, résultat conservé avant acquittement, refus mémorisé par la composition et reprise commune vérifiée. Le module `commands` garde son autonomie et n’importe pas cet adaptateur. Le [plan d’avancement](PLAN_AVANCEMENT.md) distingue ce socle expérimental des moteurs de domaine et des adaptations à des jeux, qui viendront lorsque leurs propres contrats seront prêts.
