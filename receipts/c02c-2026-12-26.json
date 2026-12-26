@@ -1,0 +1,119 @@
+{
+  "schema": "noyau.delivery_receipt",
+  "version": 1,
+  "date": "2026-12-26",
+  "increment": "C02c",
+  "package_version": "0.1.0a10",
+  "branch": "codex/c02c-occupation-spatiale",
+  "source_baseline": {
+    "repository": "ThomasValbret/noyau-universel",
+    "commit": "d617827a7f73533fc558ea3e13160cc75d2c6f4c",
+    "tree": "5962ad2f7eae1e5c0d7090a750b05092efcefb9d",
+    "increment": "C10a"
+  },
+  "scope": "Whole-object occupancy by unions of axis-aligned volumes, immutable bounded bucket index, explicit overlap policies and known region; optional checked graphic placements with atomic validation refusals.",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "chromebook_measured": false
+  },
+  "verification": {
+    "unit_tests": {
+      "command": "python3 -B -S -m unittest discover -s tests -v",
+      "passed": 375,
+      "failed": 0,
+      "skipped": 0,
+      "previous_tests": 323,
+      "new_tests": 52,
+      "seconds": 49.137,
+      "log": "receipts/c02c-tests-2026-12-26.txt"
+    },
+    "oracles": {
+      "independent_interval_queries": 108,
+      "bucket_sizes": 3,
+      "method": "Exhaustive interval oracle using Fraction, compared to indexed floating-point results on representable inputs",
+      "manual_vectors": 9,
+      "vector_file": "tests/fixtures/c02c-vectors.json"
+    },
+    "counts": {
+      "command": "python3 -B -S benchmarks/c02c_occupancy.py --count 1000",
+      "report": "receipts/c02c-counts-2026-12-26.json",
+      "status": "passed",
+      "timing_benchmark": false
+    },
+    "packaging": {
+      "wheel": "noyau_universel-0.1.0a10-py3-none-any.whl",
+      "sha256": "f9774131c7fc2e6afd1edd864919a69d142683abb711a9905354c308d7b6ca86",
+      "size_bytes": 79045,
+      "runtime_dependencies": [],
+      "build_command": "python3 -m pip wheel . --no-deps --no-build-isolation --no-index --wheel-dir dist",
+      "cases": [
+        {
+          "case": "occupancy_and_adapter",
+          "exit_code": 0,
+          "loaded_modules": [
+            "noyau.graphics",
+            "noyau.graphics_placement",
+            "noyau.occupancy"
+          ],
+          "refusal_preserves_both_states": true,
+          "isolated": true,
+          "no_site": true
+        },
+        {
+          "case": "svg_without_occupancy",
+          "exit_code": 0,
+          "loaded_modules": [
+            "noyau.graphics",
+            "noyau.graphics_tk",
+            "noyau.graphics_view"
+          ],
+          "svg": {
+            "svg": "scene.svg",
+            "instances": 8,
+            "polygons": 30
+          }
+        }
+      ]
+    },
+    "documentation_report": "receipts/c02c-docs-2026-12-26.json",
+    "native_window": {
+      "local_run": false,
+      "reason": "No display or Xvfb in the local execution environment",
+      "command": "xvfb-run -a python3 -m noyau.graphics_tk --smoke",
+      "authority": "GitHub Actions graphics-native job attached to the committed revision",
+      "checks": [
+        "box creation by dimensions",
+        "overlap placement refusal preserves scene/index/counters",
+        "polygon selection",
+        "blocked rotation and movement preserve state",
+        "unknown domain refused even with overlap allowed",
+        "overlap policy checkbox",
+        "removal releases occupation",
+        "camera and cut preserve occupation",
+        "idle without draw loop"
+      ]
+    }
+  },
+  "source_sha256": {
+    "noyau/occupancy.py": "731e4aaca68877c4c4ef9d978ce18a144b5efc8e9a80233f2f07ea6df36066bf",
+    "noyau/graphics.py": "11f10c7ac1f41e9c644f9a0b6efe679b3cbfddefd94505939f9fc36de77ef049",
+    "noyau/graphics_placement.py": "ac7ff228434e55b6eb1ed53df2d63843dbfbac0a60ccd32347e6b0e8d740a7cb",
+    "noyau/graphics_tk.py": "a20c518f14e502d5df0aaf1e9baf1bb5faae48f5f0c86737d4650783be2ea928",
+    "tests/test_occupancy.py": "4f4834b9e5b7fb7757ee08d123e2d65f1e78f8dd999e5a64ab517fd252bb814d",
+    "tests/test_graphics_placement.py": "8957e9a41fa01329bd672b10c728d12ca45014965819e94223e2eba63e4364ff",
+    "tests/fixtures/c02c-vectors.json": "35939f799c80e4b58f690463cddb2796e1fffacf99dc641f75928a7523bedac1",
+    "benchmarks/c02c_occupancy.py": "acf1588f6b433959d41e8f984c50abe2f8349402949e267565ca3ba05f66f033"
+  },
+  "limits": [
+    "No Chromebook timing measurement",
+    "Updates still copy dictionaries of references; retained old snapshots cost memory",
+    "Queries are evaluated on demand, not memoized",
+    "Known region is a single rectangular volume per index",
+    "No swept collision or navigation: only proposed final poses are checked",
+    "No gravity, support, material, stock or construction rights",
+    "No automatic C02a conversion, persistent occupancy format or second-language implementation",
+    "Graphic adapter is synchronous and single-threaded; external scene changes require explicit synchronization"
+  ]
+}

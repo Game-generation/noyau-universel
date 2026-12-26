@@ -296,6 +296,17 @@ class Scene:
     def revision(self) -> int:
         return self._revision
 
+    def preview_boxes(self, brick: str, at=(0, 0, 0), *, turns: int = 0,
+                      scale=(1, 1, 1)) -> tuple[Box, ...]:
+        """Validate candidate geometry without changing placements or caches.
+
+        Placement adapters can check these boxes before asking the scene to
+        publish a pose. This is a geometric preview, not construction approval.
+        """
+        definition = self._catalogue.get(brick)
+        candidate = GraphicInstance("preview", brick, at, turns, scale)
+        return _derive(candidate, definition, self.grid).boxes
+
     def place(self, brick: str, at=(0, 0, 0), *, id: str | None = None,
               turns: int = 0, scale=(1, 1, 1), entity_id: str | None = None) -> GraphicInstance:
         definition = self._catalogue.get(brick)

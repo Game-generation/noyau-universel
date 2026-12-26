@@ -117,6 +117,8 @@ python3 -m noyau.graphics_tk
 
 La fenêtre propose les onglets **Briques**, **Sélection** et **Vue**. Dans Briques, saisir **X/Y/Z** puis « Créer la boîte et la choisir » définit une seule pièce et active son placement ; le clic suivant la pose. Le catalogue et les modes **Placer** et **Sélectionner** restent disponibles. Le clic place ou sélectionne ; le glissement déplace sur la grille. Dans la zone de dessin, **R** tourne, **Suppr** retire et les flèches déplacent la sélection ; ces raccourcis ne modifient pas un objet pendant la saisie de dimensions. Les boutons donnent également accès aux rotations, retraits, zooms, déplacements de vue et à la coupe.
 
+Depuis C02c, l’atelier ajoute l’onglet **Règles** : zone connue et politique de recouvrement. Un placement géométriquement refusé conserve la scène. L’API `Scene` reste utilisable seule pour la présentation libre ; `Scene.preview_boxes(...)` prépare une géométrie candidate sans modifier ses instances ni ses caches. La composition `GraphicPlacement` est détaillée dans le [guide d’occupation](C02C_OCCUPATION_SPATIALE.md).
+
 L'adaptateur demande une installation de Python disposant de **Tk** et d'un affichage utilisable. Tk est une dépendance native facultative de cette fenêtre, pas une dépendance de simulation ni un paquet Python à télécharger pour chaque brique. Le modèle et l'export restent utilisables sans ouvrir de fenêtre.
 
 ```bash
@@ -159,9 +161,9 @@ Le calcul d'empreinte emploie une tolérance de **quatre ulp** autour d'un indic
 
 ## 8. Vérification et limites de livraison
 
-**Vérification locale : 323 tests réussis, dont 40 nouveaux tests C10a**, sans dépendance de test. Les 11 exemples Python documentaires s’exécutent, le paquet s’importe en environnement isolé sans Tk ni autre famille, et l’export SVG fonctionne sans affichage. Les [reçus de livraison](../receipts/c10a-2026-12-26.json) donnent les commandes et limites. Le job `graphics-native` de la [CI](../.github/workflows/ci.yml) ouvre une vraie fenêtre Tk sous Xvfb et exerce création, placement, sélection, rotation, déplacement, caméra/coupe et retrait ; son résultat attaché au commit fait autorité pour cette recette. La validation sur le Chromebook reste à effectuer sur cet appareil.
+**Référence de livraison C10a : 323 tests réussis, dont 40 nouveaux tests C10a**, sans dépendance de test. Les 11 exemples Python documentaires s’exécutent, le paquet s’importe en environnement isolé sans Tk ni autre famille, et l’export SVG fonctionne sans affichage. Les [reçus de livraison](../receipts/c10a-2026-12-26.json) donnent les commandes et limites. Le job `graphics-native` de la [CI](../.github/workflows/ci.yml) ouvre une vraie fenêtre Tk sous Xvfb et exerce création, placement, sélection, rotation, déplacement, caméra/coupe et retrait ; son résultat attaché au commit fait autorité pour cette recette. La validation sur le Chromebook reste à effectuer sur cet appareil.
 
-Ce profil fournit une convention exploitable et une référence CPU. Il ne fournit pas un solveur de collision, une loi de gravité, une réservation d'emplacement ou un catalogue universel de contenus. L'enveloppe aide les outils ; une règle d'occupation de C02c pourra ensuite accepter ou refuser un placement selon le contexte du jeu.
+Ce profil fournit une convention exploitable et une référence CPU. Il ne fournit pas un solveur de collision, une loi de gravité, une réservation d'emplacement ou un catalogue universel de contenus. L’enveloppe aide les outils ; l’adaptateur [C02c](C02C_OCCUPATION_SPATIALE.md) accepte ou refuse désormais les placements de l’atelier selon ses formes d’occupation et sa politique.
 
 Le renderer ordonne les faces par profondeur pour cette vue simple. Des objets interpénétrés ou des compositions complexes peuvent demander un autre traitement de visibilité ; la sélection suit l'image effectivement dessinée. Le profil ne prétend pas résoudre toute géométrie 3D.
 

@@ -1,0 +1,102 @@
+{
+  "increment": "C02c",
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "instance_count": 1000,
+  "timing_benchmark": false,
+  "chromebook_measured": false,
+  "initial_storage": {
+    "items": 1000,
+    "buckets": 1000,
+    "indexed_references": 1000,
+    "large_items": 0,
+    "references": 1000,
+    "revision": 1000,
+    "coverage_computations": 1000,
+    "max_total_references": 250000
+  },
+  "local_query": {
+    "ids": [
+      "item-00000"
+    ],
+    "known": true,
+    "complete": true,
+    "reason": null,
+    "revision": 1000,
+    "candidates": 1,
+    "pair_tests": 1,
+    "bucket_visits": 1,
+    "fallback": false
+  },
+  "local_update": {
+    "coverage_computations": 1,
+    "other_records_reused": 999,
+    "old_snapshot_preserved": true,
+    "identical_update_reuses_snapshot": true,
+    "category_only_extra_coverage_computations": 0
+  },
+  "whole_region_query": {
+    "complete": true,
+    "fallback": true,
+    "result_count": 1000,
+    "candidates": 1000,
+    "pair_tests": 1000,
+    "bucket_visits": 0
+  },
+  "large_object": {
+    "dimensions_metres": [
+      10000,
+      10000,
+      100
+    ],
+    "parts": 1,
+    "items": 1,
+    "buckets": 0,
+    "indexed_references": 0,
+    "large_items": 1,
+    "references": 1,
+    "revision": 1,
+    "coverage_computations": 1,
+    "max_total_references": 250000
+  },
+  "unknown_even_when_overlap_allowed": {
+    "allowed": false,
+    "reason": "unknown_region",
+    "conflicts": [],
+    "overlap": {
+      "ids": [],
+      "known": false,
+      "complete": false,
+      "reason": "unknown_region",
+      "revision": 1000,
+      "candidates": 0,
+      "pair_tests": 0,
+      "bucket_visits": 2,
+      "fallback": false
+    }
+  },
+  "budget_even_when_overlap_allowed": {
+    "allowed": false,
+    "reason": "budget_exhausted",
+    "conflicts": [],
+    "overlap": {
+      "ids": [
+        "a"
+      ],
+      "known": true,
+      "complete": false,
+      "reason": "budget_exhausted",
+      "revision": 2,
+      "candidates": 2,
+      "pair_tests": 1,
+      "bucket_visits": 1,
+      "fallback": false
+    }
+  },
+  "limits": [
+    "snapshot updates copy dictionaries of references",
+    "retained old snapshots consume additional memory",
+    "queries examine candidate shapes; results are not memoized",
+    "no native display or frames-per-second measurement"
+  ]
+}

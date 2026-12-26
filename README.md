@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : une convention graphique utilisable, avec les fondations conservées.** Le profil C10a ajoute un catalogue de briques, des instances plaçables, leurs dimensions et emprises calculées, une vue oblique CPU et un atelier natif de manipulation. La grille de 0,5 m ne découpe pas automatiquement un grand objet ; les calculs dérivés et le dessin sont réutilisés tant que leurs entrées restent valides. C01a–e, C02a, C02b et C03a gardent leurs rôles autonomes. L’API Python `0.1.0a9` reste expérimentale et la performance sur Chromebook reste à mesurer. La [convention graphique](docs/C10A_BRIQUES_GRAPHIQUES.md) donne les choix par défaut ; le [plan](docs/PLAN_AVANCEMENT.md) distingue les capacités disponibles et futures.
+**État au 26 décembre 2026 : briques graphiques et occupation spatiale utilisables.** C10a fournit les définitions, instances et outils sur CPU ; C02c ajoute les volumes d’occupation, les requêtes de recouvrement et le contrôle de placement dans une zone connue. Un grand objet reste entier. Les règles de recouvrement sont configurables et un refus conserve la pose précédente. L’API Python `0.1.0a10` reste expérimentale ; la performance sur Chromebook reste à mesurer. La [convention graphique](docs/C10A_BRIQUES_GRAPHIQUES.md), le [guide d’occupation](docs/C02C_OCCUPATION_SPATIALE.md) et le [plan](docs/PLAN_AVANCEMENT.md) distinguent capacités disponibles et futures.
 
 ## Finalité
 
@@ -36,7 +36,7 @@ Depuis le dépôt, avec Python 3.12 ou ultérieur et Tk disponible pour la fenê
 python3 -m noyau.graphics_tk
 ```
 
-L’atelier permet de créer une boîte à ses dimensions, choisir une brique, la placer, la sélectionner, la déplacer, la tourner et la retirer. Il affiche les dimensions, le volume d’encombrement et l’emprise calculée. Un volume de **6 × 3 × 2 m reste une seule instance** : ses 72 cellules d’emprise ne sont pas 72 objets à simuler. Les représentations sont génériques ; leurs propriétés métier et leurs règles appartiennent à l’application.
+L’atelier permet de créer une boîte à ses dimensions, choisir une brique, la placer, la sélectionner, la déplacer, la tourner et la retirer. Il affiche les dimensions, le volume d’encombrement et l’emprise calculée. Un volume de **6 × 3 × 2 m reste une seule instance** : ses 72 cellules d’emprise ne sont pas 72 objets à simuler. Les représentations sont génériques ; leurs propriétés métier et leurs règles appartiennent à l’application. L’atelier vérifie désormais le placement dans sa zone connue : un recouvrement bloquant affiche le motif et laisse l’objet à sa pose précédente. L’option « Autoriser les recouvrements » change la règle de coexistence ; une zone inconnue reste refusée.
 
 La vue utilise des formes conservées et se met à jour sur modification. Elle ne contient pas une boucle qui redessine en permanence une scène immobile. Caméra, zoom et coupe restent des paramètres de présentation.
 
@@ -66,6 +66,7 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Comprendre le coût d’exécution, les budgets exacts et le compromis mémoire | [C01e : exécution et budgets](docs/C01E_EXECUTION_ET_BUDGETS.md) |
 | Adresser un lieu, convertir des coordonnées et orienter une interface | [C02a : adresses et interfaces](docs/C02A_ADRESSES_ET_INTERFACES.md) |
 | Décrire des assemblages et calculer un bilan sans double compte | [C02b : nomenclature statique](docs/C02B_NOMENCLATURE_STATIQUE.md) |
+| Vérifier une occupation et accepter ou refuser un placement | [C02c : occupation spatiale](docs/C02C_OCCUPATION_SPATIALE.md) |
 | Décrire et consulter des liens sans carte ni horloge | [C03a : liens contextualisés](docs/C03A_LIENS_CONTEXTUALISES.md) |
 | Distinguer origines, effets, frontières du modèle et historique | [Causalité et provenance](docs/CAUSALITE_ET_PROVENANCE.md) |
 | Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
@@ -88,7 +89,7 @@ Depuis la racine du dépôt, avec **Python 3.12 ou ultérieur**, les tests s’e
 python3 -m unittest discover -s tests -v
 ```
 
-Les fondations s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal`, `noyau.codec`, `noyau.commands`, `noyau.delivery`, `noyau.spatial`, `noyau.assemblies` et `noyau.relations`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md), [C01b](docs/C01B_COMMANDES.md) et [C01c](docs/C01C_LIVRAISON_ET_REPRISE.md).
+Les fondations s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal`, `noyau.codec`, `noyau.commands`, `noyau.delivery`, `noyau.spatial`, `noyau.assemblies`, `noyau.occupancy` et `noyau.relations`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md), [C01b](docs/C01B_COMMANDES.md) et [C01c](docs/C01C_LIVRAISON_ET_REPRISE.md).
 
 La file temporelle prépare et confirme des **livraisons d’échéances**. Elle n’exécute aucun callback et ne garantit pas encore l’engagement atomique d’effets chez plusieurs propriétaires. Cette frontière évite de confondre une date distribuée avec une action réellement accomplie.
 
@@ -103,6 +104,8 @@ C01e conserve en mémoire les commandes et reçus validés, avec des fragments i
 C02a sépare adresse, position, déplacement et interface. Une grille de pas configurable, par exemple 0,5 m, calcule des adresses sans allouer un monde. Les repères statiques autorisent des permutations signées d’axes et translations exactes, avec unités explicites. Deux vues d’une interface partagent son identité déclarée ; région inconnue et extérieur restent distincts. La [fiche C02a](docs/C02A_ADRESSES_ET_INTERFACES.md) détaille les transformations admises et les limites ; occupation et dynamique restent à développer.
 
 C02b décrit des instances déclarées, leurs contributions propres et leur composition. Un bilan parcourt l’union des pièces sélectionnées : plusieurs vues, une sélection répétée ou un parent sélectionné avec son enfant ne doublent aucune contribution. Une quantité manquante reste inconnue ; un total complet n’est disponible que lorsque toutes les contributions demandées sont déclarées. La [fiche C02b](docs/C02B_NOMENCLATURE_STATIQUE.md) précise les propriétés additives, les unités et les garanties du rapport. Décrire un assemblage ne constitue ni une réservation de stock ni sa fabrication.
+
+C02c fournit un index immuable de formes d’occupation en mètres, dans un repère commun et une zone connue. Une forme peut être une boîte entière ou une union de quelques boîtes qui conserve les passages vides. Les blocs de recherche sont indépendants du pas de placement ; les grands objets disposent d’un stockage compact. Une requête incomplète ou hors domaine ne peut pas valider un placement. L’adaptateur graphique prépare l’occupation et la géométrie candidates avant publication ; une modification extérieure exige une synchronisation explicite. Le [guide C02c](docs/C02C_OCCUPATION_SPATIALE.md) précise les règles, tolérances, budgets et limites.
 
 C03a fournit un index immuable de liens dirigés, typés et contextualisés. Les dimensions utilisent des échelles rationnelles définies par l’application ; lien absent, dimension non déclarée, valeur inconnue et valeur connue zéro restent distincts. Plusieurs liens identifiés peuvent relier les mêmes participants. Aucun lien inverse, avis reçu, droit ou changement temporel n’est inventé. Le [contrat et l’exemple autonome C03a](docs/C03A_LIENS_CONTEXTUALISES.md) précisent les formats, limites et ports d’intégration futurs.
 
@@ -158,7 +161,7 @@ Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bib
 ## Ordre de réalisation
 
 1. Utiliser et améliorer le profil graphique C10a à partir de manipulations concrètes ; conserver les définitions du socle derrière cette façade et mesurer sur la cible.
-2. Relier ensuite le placement à l’occupation bornée C02c. Développer séparément l’avis différé C03b ; cette capacité ne bloque pas l’usage graphique.
+2. Éprouver le placement contrôlé C02c et ses règles de coexistence sur des besoins concrets. Développer séparément l’avis différé C03b ; cette capacité ne bloque pas l’usage graphique.
 3. Ajouter gravité/appuis, stocks/transferts et travail interrompable, avec tests d’unités et de conservation.
 4. Relier des familles par des profils explicites : atelier, laboratoire, relations abstraites, société agrégée.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; établir une seconde implémentation d’un contrat réduit.

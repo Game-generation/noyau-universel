@@ -142,3 +142,14 @@ Une brique de 6 × 3 × 2 m peut rester une seule instance et un seul volume gra
 C10a réutilise les géométries et projections jusqu’à modification de leurs entrées. L’absence de changement supprime le recalcul et le dessin ; la caméra invalide les projections de sa vue. C02b conserve son calcul pur de bilan à la demande : un cache métier incrémental général n’est pas livré par cette optimisation graphique. Un mécanisme actif dont l’état évolue continue à être calculé aux échéances nécessaires.
 
 Le [contrat C10a](C10A_BRIQUES_GRAPHIQUES.md) et le [plan](PLAN_AVANCEMENT.md) deviennent les références de ce choix. Le critère de passage est une utilisation concrète du catalogue et des outils, avec vérification des calculs et du coût, pas l’égalité de toutes les images entre plateformes.
+
+
+## Application pratique C02c — occupation et placement
+
+Le lot C02c poursuit la convention graphique acceptée par Quentin. Il choisit des volumes simples en mètres et un repère déclaré, sans obliger chaque boîte à construire un registre d’unités ou une forêt de repères. Les contrats C02a restent disponibles pour transformer et convertir les entrées avant admission explicite dans ce profil flottant.
+
+L’occupation est une union bornée de boîtes : une seule représente le grand objet, plusieurs permettent de conserver une ouverture. Les cellules de placement ne sont pas des parties matérielles ; les blocs de recherche ont une taille indépendante. Les grands volumes sont stockés une fois dans un ensemble complémentaire, au lieu de matérialiser leur couverture entière.
+
+Le registre géométrique conserve les formes déclarées, y compris leurs recouvrements. Une politique de coexistence décide séparément quels recouvrements bloquent une proposition. Domaine inconnu et travail interrompu ne valent jamais disponibilité. Le contact sans pénétration est permis ; le cœur utilise une tolérance nulle par défaut, l’atelier choisit explicitement 1e-9 m.
+
+L’index immuable prépare un candidat complet avant publication ; les enregistrements et couvertures inchangés sont partagés. Les dictionnaires de références peuvent encore être copiés. L’adaptateur graphique valide sa scène candidate avant de publier le nouvel index ; une modification extérieure exige une synchronisation. Cette discipline concerne un hôte mono-thread et ne prétend pas ajouter une transaction distribuée, une réservation de stock ou un droit de construction.

@@ -77,6 +77,8 @@ Le [banc comparatif C01e](../benchmarks/c01e_comparison.py) mesure séparément 
 
 Le [relevé C10a](../receipts/c10a-changes-2026-12-26.json) et son [script](../benchmarks/c10a_changes.py) comptent les invalidations sur 1 000 instances : aucune reprojection ni dessin au repos ; une seule instance reprojetée après un déplacement local. Un adaptateur de comptage observe les appels de dessin. Ce résultat ne mesure ni la cadence de Tk ni le Chromebook. La recette native séparée ouvre réellement une fenêtre Tk sous Xvfb dans le job `graphics-native`, sans exiger d’accélération 3D.
 
+Le [relevé C02c](../receipts/c02c-counts-2026-12-26.json), produit par le [script d’occupation](../benchmarks/c02c_occupancy.py), conserve les comptes de stockage, candidats et tests de paires sur 1 000 occupations espacées. Il vérifie une couverture recalculée et 999 enregistrements partagés après modification locale, ainsi que le stockage d’un grand volume en une seule référence. Les requêtes elles-mêmes restent calculées à la demande ; les compteurs ne sont pas un benchmark de fluidité. Les [vecteurs de conformité](../tests/fixtures/c02c-vectors.json) donnent des entrées/sorties utilisables pour un futur portage, sans créer un format de sauvegarde runtime.
+
 ## 7. Preuves et intégration à l’outillage
 
 Chaque livraison conserve la version du code, les paramètres, entrées, graines/états pertinents, environnement, commandes réellement exécutées, résultats et limites. Les rapports distinguent proposé, exécuté, réussi, échoué et non testé. Les preuves historiques du Vaisseau et du Germe restent des preuves de ces instantanés ; elles ne certifient pas le nouveau noyau.
