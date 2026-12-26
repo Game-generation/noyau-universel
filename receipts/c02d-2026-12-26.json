@@ -1,0 +1,81 @@
+{
+  "increment": "C02d",
+  "date": "2026-12-26",
+  "branch": "codex/c02d-interactions-objets",
+  "base_commit": "ae0f4cdef95139ba385a1cca30e5825bb4aef1e9",
+  "version": "0.1.0a11",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "gpu_required": false
+  },
+  "source_sha256": {
+    "noyau/occupancy.py": "bd345b8e7061b023a3972986d73fe58c7f27ac7636cff703fa5105ebeb210277",
+    "noyau/motion.py": "05ea8cc3ad1801aa23807899b6cb9cadfc419bfaa2472f62b0e08a8dad1c1664",
+    "noyau/interactions.py": "2473b692dddf49510c7bc8673b9e329a8dc6626f171591c836272eeddd0496a6",
+    "noyau/graphics.py": "bfa246be92bd95cdd9704094991c370fdac3f7e2a03c0dc705eec444e9d878a7",
+    "noyau/graphics_placement.py": "c845220fd84ed297d25823150594a61fa67f3264ed3aa7c90fccaff8cb6cb524",
+    "noyau/graphics_interactions.py": "1e3d6e7d878cf8ce842a1045cda97ddf2a0502cd38726b151ae90417c0417f1e",
+    "noyau/graphics_tk.py": "983e009ecac26fd11316e1e6bb6d168a94cd64852df6df554bf67b1b52c8aee7",
+    "tests/test_motion.py": "08f14188ca5a2e69d6cbef943afb6bbdba47d102e11349d141697b3f416945ad",
+    "tests/test_interactions.py": "2dcb0191af5f0334a853425ee241b59bbc3dc6a6b7608c913dacf0c125bdc971",
+    "tests/test_graphics_interactions.py": "883921660da1f4d8c009cee076d5a2ae89339b4aa19a99aa84334404ce61dec5",
+    "tests/test_occupancy_query_tolerance.py": "982b247cfced3d004c48551f3e134a32d7b9a92fe78d7594db4a4ca525a2d81b",
+    "tests/fixtures/c02d-vectors.json": "3f92f48c22bd4df5567622bd1b802bca90a7dfbffb9089a78422e5a01e146645",
+    "benchmarks/c02d_interactions.py": "2aa5a86d17946ced5cecfc23f1f763ca812036fa3705d1dcd78745945b75d053",
+    "scripts/check_c02d_distribution.py": "2ce99875edac4e2e724e55acb40186d3bae00439389ae5c6b82f607c97fad285"
+  },
+  "local_tests": {
+    "command": "python3 -B -S -m unittest discover -s tests -v",
+    "passed": 468,
+    "seconds": 48.831,
+    "new_tests": 93,
+    "groups": {
+      "motion": 24,
+      "interactions": 38,
+      "graphics_interactions": 28,
+      "query_tolerance": 3
+    },
+    "log": "receipts/c02d-tests-2026-12-26.txt"
+  },
+  "independent_geometry_oracle": {
+    "relative_pairs": 120,
+    "index_queries": 20,
+    "bucket_sizes": 3,
+    "target_count": 24,
+    "method": "partition of critical times then direct interval overlap evaluation"
+  },
+  "conformance_vectors": {
+    "count": 12,
+    "path": "tests/fixtures/c02d-vectors.json",
+    "runtime_save_format": false
+  },
+  "cost_receipt": "receipts/c02d-costs-2026-12-26.json",
+  "package_receipt": "receipts/c02d-package-2026-12-26.json",
+  "documentation_receipt": "receipts/c02d-docs-2026-12-26.json",
+  "native_window": {
+    "local_run": false,
+    "reason": "No DISPLAY or Xvfb in local environment",
+    "command": "xvfb-run -a python3 -m noyau.graphics_tk --smoke",
+    "authority": "graphics-native GitHub Actions job attached to the published source revision",
+    "additional_scenarios": [
+      "edit per-object profiles",
+      "threshold refusal preserves state",
+      "coordinated displacement",
+      "penetration retains identities",
+      "disabled own movement",
+      "camera neutrality"
+    ]
+  },
+  "limits": [
+    "prescribed linear translations, not forces or continuous rotations",
+    "effort is a score, not consumed energy",
+    "no implicit damage, absorption, containment, stocks or material conservation",
+    "no automatic cascade of displaced objects",
+    "plans are local memory values, not persistence or a cross-owner transaction",
+    "unchanged values are reused but dictionaries and provisional snapshots are copied",
+    "trusted synchronous pure rule providers; no Python sandbox or callback runtime bound",
+    "no ARM64 or Chromebook performance qualification"
+  ]
+}

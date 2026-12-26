@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import math
 import re
+from types import MappingProxyType
 
 
 MAX_PARTS = 128
@@ -264,6 +265,25 @@ def _derive(instance: GraphicInstance, definition: Brick, grid: float) -> _Deriv
     return _Derived(definition, _pose(instance), boxes, measures)
 
 
+@dataclass(frozen=True, slots=True, init=False, eq=False)
+class ScenePatch:
+    """Locally prepared presentation changes, tied to a scene and catalogue.
+
+    This is not a deserializable command or an authorization to change a game.
+    Only ``Scene.prepare_patch`` creates supported patch values.
+    """
+
+    source: Scene
+    revision: int
+    catalogue_revision: int
+    upserts: tuple[GraphicInstance, ...]
+    removals: tuple[str, ...]
+    changed: bool
+    _instances: object
+    _cache: object
+    _seal: object
+
+
 class Scene:
     """Mutable presentation placements with immutable values and targeted caches.
 
@@ -272,7 +292,7 @@ class Scene:
     cached values. No clock, world owner, cells or physical parts are created.
     """
 
-    __slots__ = ("_catalogue", "_grid", "_instances", "_cache", "_revision", "_next_id")
+    __slots__ = ("_catalogue", "_grid", "_instances", "_cache", "_revision", "_next_id", "_patch_seal")
 
     def __init__(self, catalogue: Catalogue | None = None, grid: float = .5):
         if catalogue is not None and type(catalogue) is not Catalogue:
@@ -283,6 +303,7 @@ class Scene:
         self._cache: dict[str, _Derived] = {}
         self._revision = 0
         self._next_id = 1
+        self._patch_seal = object()
 
     @property
     def catalogue(self) -> Catalogue:
@@ -306,6 +327,68 @@ class Scene:
         definition = self._catalogue.get(brick)
         candidate = GraphicInstance("preview", brick, at, turns, scale)
         return _derive(candidate, definition, self.grid).boxes
+
+    def prepare_patch(self, *, upserts=(), removals=()) -> ScenePatch:
+        """Prepare all explicit instance edits before publishing any of them.
+
+        Changed geometry alone is derived; immutable instances and caches of
+        other objects are shared. There is one revision increment per published
+        batch, and no generated identity is consumed. Removing then adding the
+        same identity is an explicit replacement, including a change of brick.
+        """
+        if type(upserts) not in (tuple, list) or len(upserts) > MAX_INSTANCES:
+            raise ValueError("upserts require a bounded tuple or list")
+        if type(removals) not in (tuple, list) or len(removals) > MAX_INSTANCES:
+            raise ValueError("removals require a bounded tuple or list")
+        revision, catalogue_revision = self.revision, self.catalogue.revision
+        identities = set()
+        for item in upserts:
+            if type(item) is not GraphicInstance:
+                raise TypeError("upserts must contain GraphicInstance values")
+            if item.id in identities:
+                raise ValueError("duplicate upsert identity")
+            identities.add(item.id)
+        removed = tuple(_name(identity, "removed identity") for identity in removals)
+        if len(set(removed)) != len(removed):
+            raise ValueError("duplicate removal identity")
+        instances, cache = dict(self._instances), dict(self._cache)
+        for identity in removed:
+            del instances[identity]
+            cache.pop(identity, None)
+        for item in upserts:
+            definition = self.catalogue.get(item.brick)
+            cached = cache.get(item.id)
+            if cached is None or cached.definition is not definition or cached.pose != _pose(item):
+                cached = _derive(item, definition, self.grid)
+            instances[item.id] = item
+            cache[item.id] = cached
+        if len(instances) > MAX_INSTANCES:
+            raise ValueError(f"the scene is limited to {MAX_INSTANCES} placements")
+        if (self.revision, self.catalogue.revision) != (revision, catalogue_revision):
+            raise RuntimeError("scene or catalogue changed while preparing a patch")
+        patch = object.__new__(ScenePatch)
+        values = {"source": self, "revision": revision, "catalogue_revision": catalogue_revision,
+                  "upserts": tuple(upserts), "removals": removed,
+                  "changed": instances != self._instances,
+                  "_instances": MappingProxyType(instances), "_cache": MappingProxyType(cache),
+                  "_seal": self._patch_seal}
+        for name, value in values.items():
+            object.__setattr__(patch, name, value)
+        return patch
+
+    def commit_patch(self, patch: ScenePatch) -> bool:
+        """Publish a current prepared patch synchronously, with no callbacks."""
+        if type(patch) is not ScenePatch or getattr(patch, "source", None) is not self or getattr(patch, "_seal", None) is not self._patch_seal:
+            raise ValueError("patch was not prepared by this scene")
+        if (patch.revision, patch.catalogue_revision) != (self.revision, self.catalogue.revision):
+            raise RuntimeError("stale scene patch")
+        if not patch.changed:
+            return False
+        # Allocate the mutable containers before making the first assignment.
+        instances, cache = dict(patch._instances), dict(patch._cache)
+        self._instances, self._cache = instances, cache
+        self._revision += 1
+        return True
 
     def place(self, brick: str, at=(0, 0, 0), *, id: str | None = None,
               turns: int = 0, scale=(1, 1, 1), entity_id: str | None = None) -> GraphicInstance:

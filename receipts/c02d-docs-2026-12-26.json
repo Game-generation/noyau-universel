@@ -1,0 +1,44 @@
+{
+  "examples": [
+    {
+      "document": "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
+      "example": 1,
+      "status": "passed"
+    },
+    {
+      "document": "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
+      "example": 2,
+      "status": "passed"
+    },
+    {
+      "document": "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
+      "example": 3,
+      "status": "passed"
+    },
+    {
+      "document": "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
+      "example": 4,
+      "status": "passed"
+    },
+    {
+      "document": "docs/C02C_OCCUPATION_SPATIALE.md",
+      "example": 1,
+      "status": "passed"
+    },
+    {
+      "document": "docs/C02C_OCCUPATION_SPATIALE.md",
+      "example": 2,
+      "status": "passed"
+    },
+    {
+      "document": "docs/C10A_BRIQUES_GRAPHIQUES.md",
+      "example": 1,
+      "status": "passed"
+    }
+  ],
+  "python_examples_passed": 7,
+  "relative_link_targets_checked": 301,
+  "missing_targets": [],
+  "family_documents": 18,
+  "catalogue_paths_valid": true
+}

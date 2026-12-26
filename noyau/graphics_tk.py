@@ -44,6 +44,7 @@ class Workshop:
         import tkinter as tk
         from tkinter import ttk
         from .graphics_placement import GraphicPlacement
+        from .graphics_interactions import GraphicInteractions
         from .occupancy import Bounds, OccupancyIndex, OverlapPolicy
 
         self._OverlapPolicy = OverlapPolicy
@@ -52,7 +53,10 @@ class Workshop:
         # This workshop explicitly chooses its visible boxes as occupancy shapes.
         self.placement = GraphicPlacement(self.scene, OccupancyIndex(
             Bounds((-8, -8, -4), (24, 24, 16)), tolerance=1e-9))
+        self.interactions = GraphicInteractions(self.placement)
         self.last_placement_result = None
+        self.last_interaction_plan = None
+        self._profile_selection = object()
         self.viewport = demo_viewport()
         self.selected = "bloc-entier" if any(item.id == "bloc-entier" for item in self.scene.instances()) else None
         self._drag_offset = None
@@ -89,10 +93,12 @@ class Workshop:
         object_tab = ttk.Frame(tabs, padding=10)
         view_tab = ttk.Frame(tabs, padding=10)
         rules_tab = ttk.Frame(tabs, padding=10)
+        interactions_tab = ttk.Frame(tabs, padding=10)
         tabs.add(bricks_tab, text="Briques")
         tabs.add(object_tab, text="Sélection")
         tabs.add(view_tab, text="Vue")
         tabs.add(rules_tab, text="Règles")
+        tabs.add(interactions_tab, text="Interactions")
         ttk.Label(bricks_tab, text="Catalogue", font=("TkDefaultFont", 12, "bold")).pack(anchor="w")
         self.brick = tk.StringVar(value="block")
         self.catalogue_box = ttk.Combobox(bricks_tab, textvariable=self.brick, values=self.scene.catalogue.names(), state="readonly", width=25)
@@ -145,10 +151,42 @@ class Workshop:
         ttk.Button(view_tab, text="Vue initiale", command=self.reset_view).pack(fill="x", pady=3)
         ttk.Label(view_tab, text="Molette : zoom.\nBouton central : déplacer la vue.\nLa coupe ne modifie aucun objet.", style="Small.TLabel", wraplength=230, justify="left").pack(anchor="w", pady=12)
         self.allow_overlap = tk.BooleanVar(value=False)
-        self.overlap_button = ttk.Checkbutton(rules_tab, text="Autoriser les recouvrements", variable=self.allow_overlap)
+        self.overlap_button = ttk.Checkbutton(rules_tab, text="Recouvrements à la pose", variable=self.allow_overlap)
         self.overlap_button.pack(anchor="w", pady=(0, 12))
         ttk.Label(rules_tab, text="Zone connue (m)\nX et Y : −8 à 24\nZ : −4 à 16", justify="left").pack(anchor="w", pady=(0, 12))
-        ttk.Label(rules_tab, text="Le contact des faces est permis.\nUne zone inconnue reste refusée.\n\nMasquer ou couper la vue ne libère aucun emplacement.", style="Small.TLabel", wraplength=230, justify="left").pack(anchor="w")
+        ttk.Label(rules_tab, text="Placement et rotation : pose finale.\nDéplacement : trajet et interactions.\nUne zone inconnue reste refusée.\n\nMasquer ou couper la vue ne libère aucun emplacement.", style="Small.TLabel", wraplength=230, justify="left").pack(anchor="w")
+        ttk.Label(interactions_tab, text="Pendant le déplacement", font=("TkDefaultFont", 10, "bold")).pack(anchor="w")
+        self.interaction_mode = tk.StringVar(value="Bloquer")
+        self._interaction_modes = {"Bloquer": "block", "Déplacer la cible": "displace", "Pénétrer": "penetrate"}
+        ttk.Combobox(interactions_tab, textvariable=self.interaction_mode,
+                     values=tuple(self._interaction_modes), state="readonly", width=24).pack(fill="x", pady=(5, 6))
+        effort_row = ttk.Frame(interactions_tab)
+        effort_row.pack(fill="x")
+        ttk.Label(effort_row, text="Effort de jeu").pack(side="left")
+        self.interaction_effort = tk.DoubleVar(value=1.0)
+        ttk.Spinbox(effort_row, from_=0, to=1000000, increment=1, textvariable=self.interaction_effort, width=8).pack(side="right")
+        ttk.Separator(interactions_tab).pack(fill="x", pady=10)
+        ttk.Label(interactions_tab, text="Profil de l’objet sélectionné", font=("TkDefaultFont", 10, "bold")).pack(anchor="w")
+        self.profile_can_move = tk.BooleanVar(value=True)
+        ttk.Checkbutton(interactions_tab, text="Peut initier un déplacement", variable=self.profile_can_move).pack(anchor="w", pady=(4, 6))
+        profile_grid = ttk.Frame(interactions_tab)
+        profile_grid.pack(fill="x")
+        for column, title in enumerate(("Effet", "Émet", "Accepte", "Résist.")):
+            ttk.Label(profile_grid, text=title, style="Small.TLabel").grid(row=0, column=column, padx=(0, 5), sticky="w")
+        self.profile_actions, self.profile_accepts, self.profile_resistances = {}, {}, {}
+        for row, (name, label) in enumerate((("displace", "Déplacer"), ("replace", "Remplacer"), ("penetrate", "Pénétrer")), 1):
+            self.profile_actions[name] = tk.BooleanVar(value=False)
+            self.profile_accepts[name] = tk.BooleanVar(value=False)
+            self.profile_resistances[name] = tk.DoubleVar(value=0.0)
+            ttk.Label(profile_grid, text=label).grid(row=row, column=0, sticky="w", pady=2)
+            ttk.Checkbutton(profile_grid, variable=self.profile_actions[name]).grid(row=row, column=1)
+            ttk.Checkbutton(profile_grid, variable=self.profile_accepts[name]).grid(row=row, column=2)
+            ttk.Spinbox(profile_grid, from_=0, to=1000000, increment=1, width=6,
+                        textvariable=self.profile_resistances[name]).grid(row=row, column=3, sticky="e")
+        self.apply_profile_button = ttk.Button(interactions_tab, text="Appliquer à cet objet", command=self.apply_profile)
+        self.apply_profile_button.pack(fill="x", pady=(8, 4))
+        ttk.Label(interactions_tab, text="Par défaut : effort ≥ résistance.\nLe remplacement se configure en Python avec des substituts explicites.",
+                  style="Small.TLabel", wraplength=250, justify="left").pack(anchor="w", pady=(4, 0))
         ttk.Separator(panel).pack(fill="x", pady=8)
         ttk.Label(panel, text="Objet sélectionné", font=("TkDefaultFont", 12, "bold")).pack(anchor="w")
         self.details = tk.StringVar()
@@ -184,6 +222,7 @@ class Workshop:
             brick = box_brick(name, size, color="#85b9b1")
             self.scene.catalogue.define(brick)
             self.placement.synchronize()
+            self.interactions.synchronize()
         except (ValueError, self.tk.TclError) as error:
             self.status.set(f"Création refusée : {error}")
             return None
@@ -205,7 +244,41 @@ class Workshop:
             measure = self.scene.measure(item.id)
             size = " × ".join(f"{number:g}" for number in measure.size)
             self.details.set(f"{item.brick}\nID : {item.id}\nDimensions : {size} m\nEmprise : {measure.cell_count} cellules\nVolume d’encombrement : {measure.bounding_volume:g} m³\n\n1 instance ; {len(self.scene.world_boxes(item.id))} volume(s) graphique(s).\nAucune masse déduite.")
+        self._load_profile()
         return stats
+
+    def _load_profile(self, *, force=False):
+        if not force and self.selected == self._profile_selection:
+            return
+        self._profile_selection = self.selected
+        self.apply_profile_button.configure(state="normal" if self.selected is not None else "disabled")
+        if self.selected is None:
+            return
+        profile = self.interactions.profile(self.selected)
+        self.profile_can_move.set(profile.can_move)
+        for name in self.profile_actions:
+            self.profile_actions[name].set(getattr(profile, "can_" + name))
+            capability = getattr(profile, name)
+            self.profile_accepts[name].set(capability.enabled)
+            self.profile_resistances[name].set(capability.resistance)
+
+    def apply_profile(self):
+        if self.selected is None:
+            return False
+        try:
+            self.interactions.synchronize()
+            current = self.interactions.profile(self.selected)
+            changes = {"can_move": self.profile_can_move.get()}
+            for name in self.profile_actions:
+                changes["can_" + name] = self.profile_actions[name].get()
+                changes[name] = replace(getattr(current, name), enabled=self.profile_accepts[name].get(),
+                                        resistance=self.profile_resistances[name].get())
+            self.interactions.set_profile(self.selected, replace(current, **changes))
+        except (ValueError, TypeError, KeyError, RuntimeError, self.tk.TclError) as error:
+            self.status.set(f"Profil refusé : {error}")
+            return False
+        self.status.set(f"Profil appliqué à {self.selected}. Les formes et les autres objets restent inchangés.")
+        return True
 
     def click(self, event):
         self.canvas.focus_set()
@@ -217,6 +290,7 @@ class Workshop:
                 if self._refused(result):
                     return
                 item = result.instance
+                self.interactions.synchronize()
             except (ValueError, TypeError, KeyError, RuntimeError, self.tk.TclError) as error:
                 self.status.set(f"Placement refusé : {error}")
                 return
@@ -236,6 +310,7 @@ class Workshop:
 
     def _refused(self, result):
         self.last_placement_result = result
+        self.last_interaction_plan = None
         if result.accepted:
             return False
         decision = result.decision
@@ -250,16 +325,45 @@ class Workshop:
         self.status.set("Placement refusé : " + detail + ".")
         return True
 
+    def _refused_interaction(self, result):
+        self.last_interaction_plan = result
+        self.last_placement_result = None
+        if result.accepted:
+            return False
+        reasons = {"blocked_contact": "obstacle sur le trajet", "movement_disabled": "déplacement désactivé sur cet objet",
+                   "actor_capability_disabled": "cet objet ne peut pas provoquer cet effet",
+                   "target_capability_disabled": "une cible n’accepte pas cet effet",
+                   "rule_rejected": "effort insuffisant ou règle non satisfaite", "secondary_contact": "obstacle sur le trajet d’une cible",
+                   "initial_overlap": "recouvrement initial sans pénétration autorisée", "final_overlap": "recouvrement final non autorisé",
+                   "unknown_region": "hors de la zone connue", "budget_exhausted": "vérification incomplète : limite de calcul atteinte",
+                   "target_limit": "trop de cibles pour cette opération"}
+        detail = reasons.get(result.reason, result.reason)
+        if result.reason == "blocked_contact" and result.motion is not None:
+            detail += " : " + ", ".join(contact.id for contact in result.motion.contacts)
+        self.status.set("Interaction refusée : " + detail + ".")
+        return True
+
     def _edit_selected(self, **changes):
         if self.selected is None:
             return False
         try:
+            self.interactions.synchronize()
+            if set(changes) == {"at"}:
+                old = self.scene.get(self.selected)
+                delta = tuple(new - previous for new, previous in zip(changes["at"], old.at))
+                result = self.interactions.translate(self.selected, delta,
+                    mode=self._interaction_modes[self.interaction_mode.get()], effort=self.interaction_effort.get())
+                if self._refused_interaction(result):
+                    return False
+                self.render()
+                return True
             result = self.placement.update(self.selected, policy=self._placement_policy(), **changes)
-        except (ValueError, TypeError, KeyError, RuntimeError) as error:
+        except (ValueError, TypeError, KeyError, RuntimeError, self.tk.TclError) as error:
             self.status.set(f"Modification refusée : {error}")
             return False
         if self._refused(result):
             return False
+        self.interactions.synchronize()
         self.render()
         return True
 
@@ -285,6 +389,7 @@ class Workshop:
         if self.selected is not None:
             try:
                 self.placement.remove(self.selected)
+                self.interactions.synchronize()
             except (ValueError, TypeError, KeyError, RuntimeError) as error:
                 self.status.set(f"Retrait refusé : {error}")
                 return
@@ -352,8 +457,13 @@ def smoke():
             root.update()
 
         def assert_refused(before, reason):
-            assert app.last_placement_result is not None and not app.last_placement_result.accepted
-            assert app.last_placement_result.decision.reason == reason
+            if app.last_interaction_plan is not None:
+                assert not app.last_interaction_plan.accepted
+                expected = "blocked_contact" if reason == "overlap" else reason
+                assert app.last_interaction_plan.reason == expected, app.last_interaction_plan.reason
+            else:
+                assert app.last_placement_result is not None and not app.last_placement_result.accepted
+                assert app.last_placement_result.decision.reason == reason
             assert state() == before and app.placement.index is before[2]
 
         original_count = len(app.scene.instances())
@@ -448,15 +558,85 @@ def smoke():
         root.after(30, root.quit)
         root.mainloop()
         assert app.render_count == renders, "The idle window must not have a redraw loop"
+        interaction_proof = _interaction_smoke(root)
         return {"status": "ok", "native_window": True, "box_creation": True, "placement": True, "polygon_selection": True,
                 "rotation": True, "movement": True, "removal": True, "camera_does_not_mutate_scene": True,
                 "overlap_rejected_atomically": True, "blocked_rotation_preserves_state": True,
                 "blocked_move_preserves_state": True, "unknown_rejected_even_with_overlap": True,
                 "overlap_policy_controlled": True, "removal_releases_occupation": True,
                 "unchanged_draw_calls": 0, "unchanged_projected_instances": 0,
-                "large_object_instances": 1, "large_object_boxes": 1, "large_object_footprint_cells": 72}
+                "large_object_instances": 1, "large_object_boxes": 1, "large_object_footprint_cells": 72,
+                **interaction_proof}
     finally:
         root.destroy()
+
+
+def _interaction_smoke(parent):
+    """Exercise the new per-object controls in a separate small native scene."""
+    import tkinter as tk
+
+    window = tk.Toplevel(parent)
+    try:
+        scene = Scene()
+        scene.place("block", id="actor")
+        scene.place("block", at=(1, 0, 0), id="target")
+        app = Workshop(window, scene)
+        window.update()
+
+        def state():
+            return (scene.instances(), scene.revision, app.placement.index, app.interactions.world)
+
+        app.selected = "actor"
+        app.render()
+        app.profile_actions["displace"].set(True)
+        app.profile_actions["penetrate"].set(True)
+        app.apply_profile_button.invoke()
+        assert app.interactions.profile("actor").can_displace
+        app.selected = "target"
+        app.render()
+        for name in ("displace", "penetrate"):
+            app.profile_accepts[name].set(True)
+            app.profile_resistances[name].set(2)
+        app.apply_profile_button.invoke()
+        assert app.interactions.profile("target").displace.resistance == 2
+        app.selected = "actor"
+        app.render()
+        app.interaction_mode.set("Déplacer la cible")
+        app.interaction_effort.set(1)
+        before = state()
+        app.move_selected(1, 0)
+        window.update()
+        assert not app.last_interaction_plan.accepted and app.last_interaction_plan.reason == "rule_rejected"
+        assert state() == before
+        app.interaction_effort.set(2)
+        app.move_selected(1, 0)
+        window.update()
+        assert app.last_interaction_plan.accepted
+        assert scene.get("actor").at == (1, 0, 0) and scene.get("target").at == (2, 0, 0)
+        app.interaction_mode.set("Pénétrer")
+        app.move_selected(1, 0)
+        window.update()
+        assert app.last_interaction_plan.accepted
+        assert scene.get("actor").at == scene.get("target").at == (2, 0, 0)
+        assert {item.id for item in scene.instances()} == {"actor", "target"}
+        app.profile_can_move.set(False)
+        app.apply_profile_button.invoke()
+        before = state()
+        app.move_selected(0, 1)
+        window.update()
+        assert not app.last_interaction_plan.accepted and app.last_interaction_plan.reason == "movement_disabled"
+        assert state() == before
+        app.zoom(1.1)
+        app.pan(5, 3)
+        app.cut_enabled.set(True)
+        app.apply_cut()
+        window.update()
+        assert state() == before
+        return {"interaction_profiles_edited": True, "interaction_threshold_refused": True,
+                "coordinated_displacement": True, "penetration_preserves_objects": True,
+                "disabled_movement_refused": True, "interaction_camera_neutral": True}
+    finally:
+        window.destroy()
 
 
 def main(argv=None):

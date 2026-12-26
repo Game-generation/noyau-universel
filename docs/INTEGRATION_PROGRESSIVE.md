@@ -26,6 +26,16 @@ Dans l’atelier fourni, la scène est la source choisie pour les poses ; `Graph
 
 Une mutation extérieure de scène ou de catalogue rend la projection de placement périmée jusqu’à `synchronize()`. Cette opération adopte une géométrie ; elle ne délivre aucun droit de construction. Un refus, un domaine inconnu ou un budget insuffisant suspend la proposition concernée, sans empêcher les autres composants ni la consultation de fonctionner. L’état validé précédent reste disponible à ses lecteurs.
 
+### Ajouter les interactions sans figer les lois du jeu
+
+[C02d](C02D_INTERACTIONS_ET_MOUVEMENT.md) ajoute des profils par objet : capacité de mouvement propre, effets provoqués et réponses acceptées. L'application commence avec la formule commune effort/résistance, puis remplace une règle identifiée lorsque son modèle exige d'autres paramètres. L'effort de ce profil est un score ; un coût énergétique exige une réserve et son propriétaire.
+
+La demande prépare le trajet linéaire et tous ses changements avant publication. Le plan nomme sa source ; une modification de pose ou de profil l'invalide. Dans l'atelier, `GraphicInteractions` compose `GraphicPlacement`, une projection d'occupation et les profils. Les instances graphiques, l'index et les profils sont préparés ensemble. Un refus sur le deuxième objet ne laisse pas le premier déplacé.
+
+Pour un vrai jeu, le propriétaire de simulation peut utiliser `InteractionWorld` seul et projeter ensuite son état accepté dans le rendu. Le jeu doit choisir cette source au lieu de laisser l'atelier et le moteur modifier indépendamment la même position. Les substitutions de formes gardent la provenance, mais ne migrent pas automatiquement les liens, stocks ou propriétés détenus ailleurs.
+
+Une pénétration n'implique pas une blessure ou une absorption. Un remplacement n'implique pas une disparition de matière. Ces effets sont des propositions supplémentaires adressées aux propriétaires concernés ; leur engagement commun exige un protocole adéquat. Les règles personnalisées sont du code de confiance, pur par contrat : la détection d'une écriture extérieure ne constitue pas un retour arrière de cette écriture.
+
 ## 2. Séparer six responsabilités
 
 | Responsabilité | Exemple | Frontière à préserver |

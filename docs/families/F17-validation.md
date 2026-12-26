@@ -4,6 +4,8 @@
 
 **Tranches disponibles :** tests standard `unittest` des fondations C01a–e, des adresses C02a, des bilans C02b et des relations C03a. C10a ajoute les tests de géométrie, de cache et de sélection. C02c ajoute un oracle exhaustif d’occupation, des vecteurs de conformité et des refus sans effet dans la composition graphique. Une recette native distincte couvre les manipulations et refus ; voir le [plan](../PLAN_AVANCEMENT.md) et la [convention graphique](../C10A_BRIQUES_GRAPHIQUES.md). Le harnais multilangage, les scènes composées et les campagnes Chromebook restent futurs. Les tests ne sont pas une dépendance d’exécution du paquet `noyau`.
 
+[C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) ajoute les trajets continus par oracle indépendant, les profils d'interaction, les formules spécialisées et la publication préparée de plusieurs objets. Les [vecteurs](../../tests/fixtures/c02d-vectors.json), le [banc](../../benchmarks/c02d_interactions.py) et le [reçu](../../receipts/c02d-2026-12-26.json) distinguent conformité, calcul ciblé, coût observé et limites de l'hôte.
+
 **C01b complète cette tranche** par des cas de commandes chez un propriétaire : répétition exacte, refus, isolation, reprise, modèles incompatibles et rétention bornée. Voir [le contrat exercé](../C01B_COMMANDES.md). Ces preuves restent attachées au protocole ; elles ne valident aucun modèle physique ou social.
 
 **C01c exerce une composition minimale** : reprise entre effet et acquittement, refus conservé, contrôles croisés des instantanés, absence de saut temporel, relectures sans exécution et limites du document commun. Voir [le contrat exercé](../C01C_LIVRAISON_ET_REPRISE.md). Ces essais étendent F17.2 ; ils ne constituent ni une campagne de durabilité disque ni un benchmark Chromebook.

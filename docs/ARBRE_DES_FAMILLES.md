@@ -1,6 +1,6 @@
 # Arbre des familles de briques
 
-**Version documentaire 0.3 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
+**Version documentaire 0.4 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
 
 ## Comment lire l’arbre
 
@@ -83,6 +83,8 @@ La structure ci-dessous et le [catalogue JSON](../catalogue/familles.json) dési
 - **[F04 — Dynamique, champs et contacts](families/F04-dynamique.md)**
 
   - Cinématique et pose.
+
+  - Translations prescrites et rencontres continues C02d.
 
   - Champs et gravitation.
 
@@ -358,6 +360,8 @@ Ces granularités ne doivent pas être confondues. Un bloc de 6 × 3 × 2 m peut
 | Corps | F03 décrit sa matière ; F04 sa pose dynamique ; F07 ses fonctions vivantes éventuelles ; F09 ses décisions éventuelles |
 | Porte | F02 possède la connectivité ; F03 la construction ; F04 les contraintes ; F11 les droits si le profil les active |
 | Forme et placement | F16 porte l’apparence ; F02 interroge des volumes d’occupation explicitement fournis ; le profil choisit quels recouvrements bloquent ; les droits et ressources restent chez leurs propriétaires |
+| Mouvement et interaction | F04 vérifie le trajet prescrit ; F03/F06 configurent les effets provoqués ou acceptés ; C02d prépare déplacement coordonné, remplacement ou pénétration sans imposer de loi matérielle |
+| Transformation et identité | Le remplacement C02d exige des substituts et une provenance ; F03, F06 et les autres propriétaires doivent fournir séparément matière, contenance, dommage ou ressources concernés |
 | Travail | F09 choisit une intention ; F06 exécute le procédé ; le propriétaire de stock réserve et consomme |
 | Relation et connaissance | F10 détient le lien du modèle ; F08 détient ce qu’un acteur en sait ou en croit |
 | Population | F07 propose les transitions biologiques ; F11 gère la composition démographique du profil social ; une seule autorité engage les effectifs |

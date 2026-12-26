@@ -1,0 +1,52 @@
+{
+  "wheel": "noyau_universel-0.1.0a11-py3-none-any.whl",
+  "sha256": "c03aae02076a5dd7d47c7bc409b43a7b457ad1ee600b19aad18db999869a592a",
+  "size_bytes": 97733,
+  "runtime_dependencies": [],
+  "build_command": "python3 -m pip wheel . --no-deps --no-build-isolation --no-index --wheel-dir dist",
+  "verification_command": "python3 -B -S scripts/check_c02d_distribution.py dist/noyau_universel-0.1.0a11-py3-none-any.whl",
+  "cases": [
+    {
+      "case": "independent_interactions",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.interactions",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "retained_identities": 2,
+      "refusal_preserves_source": true
+    },
+    {
+      "case": "optional_graphic_adapter",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_interactions",
+        "noyau.graphics_placement",
+        "noyau.interactions",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "single_scene_revision": true,
+      "two_objects_published": true
+    },
+    {
+      "case": "svg_without_interactions",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_tk",
+        "noyau.graphics_view"
+      ],
+      "svg_generated": true,
+      "tkinter_loaded": false
+    }
+  ]
+}

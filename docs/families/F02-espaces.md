@@ -7,6 +7,8 @@ La [livraison C02a](../C02A_ADRESSES_ET_INTERFACES.md) fournit `noyau.spatial` :
 
 La [livraison C02c](../C02C_OCCUPATION_SPATIALE.md) fournit `noyau.occupancy` : formes bornées en mètres, domaine connu, index immuable et requêtes de recouvrement. Le profil flottant reçoit des coordonnées déjà normalisées ; C02a reste utile pour les transformations exactes avant conversion explicite. L’adaptateur `noyau.graphics_placement` contrôle l’atelier C10a. Réservations temporelles, navigation et dynamique restent séparées.
 
+[C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) réutilise cet index pour retrouver les rencontres d'une translation linéaire et préparer les effets autorisés par objet. Le trajet relève de la cinématique F04 ; la configuration des effets converge avec F03/F06. Les numéros de familles restent des responsabilités, sans duplication des poses ni subdivision du grand objet.
+
 ## 1. Rôle et frontières
 
 F02 répond à « où ? », « dans quel repère ? », « qu'est-ce qui est adjacent ? » et « quelles zones se recouvrent ? ». Elle expose les supports de requêtes spatiales, les frontières et la connectivité. Une cellule représente une subdivision de l'espace ; ce n'est ni un objet matériel, ni un corps rigide, ni un habitant, ni nécessairement une unité de stockage physique.

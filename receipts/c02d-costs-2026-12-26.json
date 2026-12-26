@@ -1,0 +1,225 @@
+{
+  "increment": "C02d",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "objects": 1000,
+  "chromebook_measured": false,
+  "initial_storage": {
+    "items": 1000,
+    "buckets": 999,
+    "indexed_references": 1000,
+    "large_items": 0,
+    "references": 1000,
+    "revision": 1000,
+    "coverage_computations": 1000,
+    "max_total_references": 250000
+  },
+  "blocked_crossing": {
+    "accepted": false,
+    "reason": "blocked_contact",
+    "pair_tests": 2,
+    "contacts": [
+      {
+        "id": "target",
+        "entry": 0.5,
+        "exit": 0.7083333333333334,
+        "initial_overlap": false
+      }
+    ],
+    "initial_candidates": 1,
+    "evaluations": [],
+    "changed_ids": []
+  },
+  "insufficient_effort": {
+    "accepted": false,
+    "reason": "rule_rejected",
+    "pair_tests": 2,
+    "contacts": [
+      {
+        "id": "target",
+        "entry": 0.5,
+        "exit": 0.7083333333333334,
+        "initial_overlap": false
+      }
+    ],
+    "initial_candidates": 1,
+    "evaluations": [
+      {
+        "actor_id": "actor",
+        "target_id": "target",
+        "mode": "displace",
+        "rule": "threshold/v1",
+        "effort": 1.0,
+        "resistance": 2.0,
+        "effort_scale": "game-effort/v1",
+        "allowed": false,
+        "reason": "insufficient_effort"
+      }
+    ],
+    "changed_ids": []
+  },
+  "coordinated_move": {
+    "accepted": true,
+    "reason": "allowed",
+    "pair_tests": 3,
+    "contacts": [
+      {
+        "id": "target",
+        "entry": 0.5,
+        "exit": 0.7083333333333334,
+        "initial_overlap": false
+      }
+    ],
+    "initial_candidates": 1,
+    "evaluations": [
+      {
+        "actor_id": "actor",
+        "target_id": "target",
+        "mode": "displace",
+        "rule": "threshold/v1",
+        "effort": 2.0,
+        "resistance": 2.0,
+        "effort_scale": "game-effort/v1",
+        "allowed": true,
+        "reason": "threshold_met"
+      }
+    ],
+    "changed_ids": [
+      "actor",
+      "target"
+    ]
+  },
+  "penetration": {
+    "accepted": true,
+    "reason": "allowed",
+    "pair_tests": 3,
+    "contacts": [
+      {
+        "id": "target",
+        "entry": 0.75,
+        "exit": 1.0,
+        "initial_overlap": false
+      }
+    ],
+    "initial_candidates": 1,
+    "evaluations": [
+      {
+        "actor_id": "actor",
+        "target_id": "target",
+        "mode": "penetrate",
+        "rule": "threshold/v1",
+        "effort": 2.0,
+        "resistance": 2.0,
+        "effort_scale": "game-effort/v1",
+        "allowed": true,
+        "reason": "threshold_met"
+      }
+    ],
+    "changed_ids": [
+      "actor"
+    ]
+  },
+  "explicit_replacement": {
+    "accepted": true,
+    "reason": "allowed",
+    "pair_tests": 5,
+    "contacts": [
+      {
+        "id": "target",
+        "entry": 0.5,
+        "exit": 0.7083333333333334,
+        "initial_overlap": false
+      }
+    ],
+    "initial_candidates": 1,
+    "evaluations": [
+      {
+        "actor_id": "actor",
+        "target_id": "target",
+        "mode": "replace",
+        "rule": "threshold/v1",
+        "effort": 2.0,
+        "resistance": 2.0,
+        "effort_scale": "game-effort/v1",
+        "allowed": true,
+        "reason": "threshold_met"
+      }
+    ],
+    "changed_ids": [
+      "actor",
+      "substitute",
+      "target"
+    ]
+  },
+  "secondary_refusal": {
+    "accepted": false,
+    "reason": "secondary_contact",
+    "pair_tests": 4,
+    "contacts": [
+      {
+        "id": "target",
+        "entry": 0.5,
+        "exit": 0.7083333333333334,
+        "initial_overlap": false
+      }
+    ],
+    "initial_candidates": 1,
+    "evaluations": [
+      {
+        "actor_id": "actor",
+        "target_id": "target",
+        "mode": "displace",
+        "rule": "threshold/v1",
+        "effort": 2.0,
+        "resistance": 2.0,
+        "effort_scale": "game-effort/v1",
+        "allowed": true,
+        "reason": "threshold_met"
+      }
+    ],
+    "changed_ids": []
+  },
+  "local_update": {
+    "coverage_computations": 2,
+    "unchanged_occupants_reused": 998,
+    "old_snapshot_preserved": true
+  },
+  "shared_budget": {
+    "accepted_at": 3,
+    "refused_below": 2,
+    "reason_below": "budget_exhausted"
+  },
+  "timing": {
+    "operation": "prepare coordinated move of actor and target",
+    "clock": "time.perf_counter (elapsed wall time, not process CPU time)",
+    "aggregation": "median of per-round mean durations, not median of individual latencies",
+    "rounds": 5,
+    "operations_per_round": 100,
+    "seconds_per_operation": [
+      0.0018391090400109533,
+      0.00171861914001056,
+      0.001281604329997208,
+      0.0018002800999965985,
+      0.0021343379499739966
+    ],
+    "median_seconds": 0.0018002800999965985,
+    "min_seconds": 0.001281604329997208,
+    "max_seconds": 0.0021343379499739966,
+    "scene_construction_included": false,
+    "rendering_included": false,
+    "shared_host": true
+  },
+  "python_allocation": {
+    "scope": "one prepared move, source constructed before tracing",
+    "retained_bytes": 66517,
+    "peak_bytes": 219957,
+    "process_rss_or_native_memory": false
+  },
+  "limits": [
+    "several immutable dictionary copies can be made per prepared operation",
+    "timing describes this fixed small contact workload on a shared x86_64 host",
+    "no frame-rate, ARM64 or Chromebook qualification",
+    "effort is a score, not consumed energy; no impacts or force integration"
+  ]
+}
