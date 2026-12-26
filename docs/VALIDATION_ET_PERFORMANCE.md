@@ -1,6 +1,6 @@
 # Validation, performances et admission des composants
 
-**Statut : protocole progressif.** Les tests C01a à [C01d](C01D_CORRECTIONS_ET_INSPECTION.md) portent sur des valeurs, échéances, commandes et reprises abstraites. Un banc CPU du coût de l’historique est disponible ; les mesures publiées concernent l’hôte de développement x86-64. Les scènes inter-familles ci-dessous sont futures et ne conditionnent pas la livraison de ces fondations. Aucun nombre de cellules, de citoyens ou d’images par seconde n’est garanti sur Chromebook par ce document. Voir [F17](families/F17-validation.md) et [portabilité](PORTABILITE_ET_DEPENDANCES.md).
+**Statut : protocole progressif.** Les tests C01a à [C01e](C01E_EXECUTION_ET_BUDGETS.md) portent sur des valeurs, échéances, commandes et reprises abstraites. Un banc CPU du coût de l’historique est disponible ; les mesures publiées concernent l’hôte de développement x86-64. Les scènes inter-familles ci-dessous sont futures et ne conditionnent pas la livraison de ces fondations. Aucun nombre de cellules, de citoyens ou d’images par seconde n’est garanti sur Chromebook par ce document. Voir [F17](families/F17-validation.md) et [portabilité](PORTABILITE_ET_DEPENDANCES.md).
 
 ## 1. Trois questions de validation
 
@@ -71,7 +71,9 @@ Une optimisation qui change le modèle est une nouvelle configuration, pas une a
 
 Le [banc C01](../benchmarks/c01_history.py) fait varier l’historique terminé avec une seule commande active. Ses relevés [de référence](../receipts/c01d-history-baseline-2026-12-26.json) et [C01d](../receipts/c01d-history-2026-12-26.json) distinguent chronométrage, profilage des appels et allocations Python. Ils conservent les empreintes des modules exécutés. La répétition des reconversions de reçus justifie de séparer représentation d’exécution et sauvegarde avant de choisir un index temporel ou un port natif. L’inspection légère ajoutée en C01d ne corrige pas ce coût des mutations.
 
-Le futur contrôle différentiel doit comparer les mêmes traces à la référence : résultats, erreurs, état canonique, reprise, refus sans effet et possibilité d’acquittement après publication. Pour les budgets incrémentaux, comparer aussi les décisions aux plafonds réels du codec, aux frontières UTF-8, profondeur, nœuds, taille des conteneurs et croissance des compteurs. Une baisse du coût obtenue en admettant un état non sauvegardable est un échec.
+Le [contrôle différentiel C01e](../tests/test_c01e_differential.py) compare les mêmes traces à la référence C01d figée : résultats, erreurs, état canonique, reprise, refus sans effet et possibilité d’acquittement après publication. Pour les budgets incrémentaux, comparer aussi les décisions aux plafonds réels du codec, aux frontières UTF-8, profondeur, nœuds, taille des conteneurs et croissance des compteurs. Une baisse du coût obtenue en admettant un état non sauvegardable est un échec.
+
+Le [banc comparatif C01e](../benchmarks/c01e_comparison.py) mesure séparément les cycles et les lectures, avec temps, comptes d’appels et allocations dans des passes distinctes. Le [relevé](../receipts/c01e-comparison-2026-12-26.json) porte sur les historiques 0, 8, 32 et 128 avec une seule commande active. Les caches suppriment la reconversion du contenu historique au profil constant mais augmentent la mémoire retenue. Le [rapport](C01E_EXECUTION_ET_BUDGETS.md) donne ce compromis, les coûts résiduels et les limites de la mesure. Aucun seuil chronométrique n’est imposé par la CI.
 
 ## 7. Preuves et intégration à l’outillage
 
@@ -79,4 +81,4 @@ Chaque livraison conserve la version du code, les paramètres, entrées, graines
 
 Un adaptateur **Omnitest** pourra ultérieurement lancer les commandes de conformité et de mesure. Le format de sortie et les codes de retour seront documentés ; le noyau ne dépendra pas d’Omnitest pour être importé. Aucun serveur ni campagne payante ne sont requis par ce plan.
 
-Un lot est admis lorsque son usage autonome, ses garanties et ses limites sont démontrés. Les modifications documentaires se vérifient par leurs liens et leur cohérence. Les changements de contrat reçoivent des cas négatifs et positifs, les mutations un contrôle d’absence d’effet partiel et de rejeu, les échéances une reprise au point critique, les optimisations une comparaison à leur témoin. Le [reçu C01d](../receipts/c01d-2026-12-26.json) distingue les tests exécutés et les travaux restant à faire.
+Un lot est admis lorsque son usage autonome, ses garanties et ses limites sont démontrés. Les modifications documentaires se vérifient par leurs liens et leur cohérence. Les changements de contrat reçoivent des cas négatifs et positifs, les mutations un contrôle d’absence d’effet partiel et de rejeu, les échéances une reprise au point critique, les optimisations une comparaison à leur témoin. Le [reçu C01e](../receipts/c01e-2026-12-26.json) distingue les tests exécutés et les travaux restant à faire.

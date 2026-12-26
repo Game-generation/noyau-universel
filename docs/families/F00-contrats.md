@@ -4,6 +4,8 @@
 
 **Tranches disponibles :** C01a fournit les identités opaques, origines déclarées, rationnels bornés, unités linéaires et diagnostics ; voir [son API](../C01A_FONDATIONS.md). C01b fournit les enveloppes de commande, capacités et reçus avec un propriétaire de référence facultatif ; voir [son API](../C01B_COMMANDES.md). F00.1 et F00.2 restent partiels : pas de vecteurs, d’intervalles, de négociation générale des capacités ou de coordination multi-propriétaires. F00.3 (dont aléatoire) et F00.4 restent à réaliser.
 
+**C01d–e consolident les tranches existantes :** valeurs canoniques et reçus indexés, avec partage immuable lors des écritures et comparaison à la référence. Le propriétaire reste indépendant du temps. Voir [C01d](../C01D_CORRECTIONS_ET_INSPECTION.md) et [C01e](../C01E_EXECUTION_ET_BUDGETS.md).
+
 ## Sous-familles et granularité
 
 - **Identités et références** : identifiant persistant, espace de noms, génération locale, référence typée, période d’existence, alias de présentation.

@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.5",
+  "schema_version": "0.6",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -27,19 +27,21 @@
         "increments": [
           "C01a",
           "C01b",
-          "C01d"
+          "C01d",
+          "C01e"
         ],
-        "version": "0.1.0a4",
+        "version": "0.1.0a5",
         "paths": [
           "noyau/contracts.py",
           "noyau/values.py",
           "noyau/commands.py"
         ],
-        "scope": "Identités, origine, rationnels bornés, unités linéaires ; commandes, capacités et reçus chez un propriétaire facultatif. F00 reste partiel ; aucune négociation générale ni transaction multipropriétaire. C01d ferme les admissions de sous-types non portables et expose le quota de reçus.",
+        "scope": "Identités, origine, rationnels bornés, unités linéaires ; commandes, capacités et reçus chez un propriétaire facultatif. F00 reste partiel ; aucune négociation générale ni transaction multipropriétaire. C01d ferme les admissions de sous-types non portables et expose le quota de reçus. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
-          "docs/C01D_CORRECTIONS_ET_INSPECTION.md"
+          "docs/C01D_CORRECTIONS_ET_INSPECTION.md",
+          "docs/C01E_EXECUTION_ET_BUDGETS.md"
         ]
       }
     },
@@ -68,18 +70,20 @@
         "increments": [
           "C01a",
           "C01c",
-          "C01d"
+          "C01d",
+          "C01e"
         ],
-        "version": "0.1.0a4",
+        "version": "0.1.0a5",
         "paths": [
           "noyau/temporal.py",
           "noyau/delivery.py"
         ],
-        "scope": "Dates, durées, file de livraisons et reprise ; adaptateur facultatif vers un propriétaire, acquittement séparé et frontière temporelle explicite. Aucun solveur, calendrier ou conversion inter-horloges. C01d renforce les bornes de révision et fournit une inspection pure de la prochaine échéance.",
+        "scope": "Dates, durées, file de livraisons et reprise ; adaptateur facultatif vers un propriétaire, acquittement séparé et frontière temporelle explicite. Aucun solveur, calendrier ou conversion inter-horloges. C01d renforce les bornes de révision et fournit une inspection pure de la prochaine échéance. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01C_LIVRAISON_ET_REPRISE.md",
-          "docs/C01D_CORRECTIONS_ET_INSPECTION.md"
+          "docs/C01D_CORRECTIONS_ET_INSPECTION.md",
+          "docs/C01E_EXECUTION_ET_BUDGETS.md"
         ]
       }
     },
@@ -391,21 +395,24 @@
           "C01a",
           "C01b",
           "C01c",
-          "C01d"
+          "C01d",
+          "C01e"
         ],
-        "version": "0.1.0a4",
+        "version": "0.1.0a5",
         "paths": [
           "noyau/codec.py",
           "noyau/temporal.py",
           "noyau/commands.py",
-          "noyau/delivery.py"
+          "noyau/delivery.py",
+          "noyau/_wire.py"
         ],
-        "scope": "JSON strict borné ; instantanés individuels et point de reprise file/propriétaire, y compris après traitement avant acquittement. Migration, compactage, stockage durable et plusieurs propriétaires métier restent futurs. C01d contrôle les révisions compatibles avec la rétention complète ; schémas filaires v1 conservés.",
+        "scope": "JSON strict borné ; instantanés individuels et point de reprise file/propriétaire, y compris après traitement avant acquittement. Migration, compactage, stockage durable et plusieurs propriétaires métier restent futurs. C01d contrôle les révisions compatibles avec la rétention complète ; schémas filaires v1 conservés. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
           "docs/C01C_LIVRAISON_ET_REPRISE.md",
-          "docs/C01D_CORRECTIONS_ET_INSPECTION.md"
+          "docs/C01D_CORRECTIONS_ET_INSPECTION.md",
+          "docs/C01E_EXECUTION_ET_BUDGETS.md"
         ]
       }
     },
@@ -456,20 +463,23 @@
           "C01a",
           "C01b",
           "C01c",
-          "C01d"
+          "C01d",
+          "C01e"
         ],
-        "version": "0.1.0a4",
+        "version": "0.1.0a5",
         "paths": [
           "tests/",
           ".github/workflows/ci.yml",
-          "benchmarks/c01_history.py"
+          "benchmarks/c01_history.py",
+          "benchmarks/c01e_comparison.py"
         ],
-        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64.",
+        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
           "docs/C01C_LIVRAISON_ET_REPRISE.md",
-          "docs/C01D_CORRECTIONS_ET_INSPECTION.md"
+          "docs/C01D_CORRECTIONS_ET_INSPECTION.md",
+          "docs/C01E_EXECUTION_ET_BUDGETS.md"
         ]
       }
     }

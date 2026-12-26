@@ -1,6 +1,6 @@
 # Plan d’avancement et critères de passage
 
-**Version documentaire 0.5 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d et la réduction des premières tranches de C02/C03.
+**Version documentaire 0.6 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
 
 ## État présent
 
@@ -12,10 +12,11 @@
 | Commandes et propriétaire C01b | Prototype `0.1.0a2` : protocole, refus, résultats acceptés et reprise chez un propriétaire ; voir [périmètre exact](C01B_COMMANDES.md) |
 | Composition file/propriétaire C01c | Prototype `0.1.0a3` : traitement, résultat conservé, acquittement et reprise commune ; voir [périmètre exact](C01C_LIVRAISON_ET_REPRISE.md) |
 | Correction et inspection C01d | Prototype `0.1.0a4` vérifié : valeurs canoniques, bornes de révision à l’import et lecture de progression ; [contrat et preuves](C01D_CORRECTIONS_ET_INSPECTION.md) |
-| Socle C01 | Périmètre minimal de référence couvert par C01a–d ; API expérimentale, sans coordination de plusieurs propriétaires métier |
+| Exécution et budgets C01e | Prototype `0.1.0a5` vérifié : copies privées par partage immuable, index de reçus, budgets composés exacts et comparaison à C01d ; [preuves et compromis mémoire](C01E_EXECUTION_ET_BUDGETS.md) |
+| Socle C01 | Périmètre minimal de référence couvert par C01a–e ; API expérimentale, sans coordination de plusieurs propriétaires métier |
 | Moteurs de domaine et API stables | À développer ; les premières briques autonomes pourront éprouver les contrats existants |
-| Tests de conformité exécutables | 145 tests locaux C01a–d, dont un oracle de 72 scénarios direct/reprise ; les autres familles restent à éprouver |
-| Mesures CPU | Relevés de la revue et banc borné C01d sur hôte Linux x86-64 partagé ; reconversions croissantes avec l’historique ; aucune qualification ARM64 |
+| Tests de conformité exécutables | 194 tests locaux C01a–e, dont un oracle de 72 scénarios direct/reprise et des parcours différentiels contre C01d figé ; les autres familles restent à éprouver |
+| Mesures CPU | Banc comparatif C01d/C01e, historique 0/8/32/128 sur hôte Linux x86-64 partagé ; temps, appels et allocations séparés ; aucune qualification ARM64 |
 | Conformité multilangage | Non réalisée |
 | Mesure sur le Chromebook de Quentin | Non réalisée |
 | Migration du Germe ou du Vaisseau | Non réalisée ; versions existantes préservées |
@@ -43,6 +44,7 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 | **C01c — Livraison et reprise commune** | Une file, un propriétaire, un résultat en cours et une politique d’acquittement explicite | C01a + C01b ; tranche partielle F15.2/F17.2 | Reprise après acceptation ou refus, avant acquittement ; invariants croisés ; aucun progrès temporel fictif |
 | **C01d — Corrections et inspection** | Admission de valeurs canoniques, bornes de révision des reprises et vue de progression sans exécuter de règle métier | C01a–c ; contre-exemples de la revue | Identité locale/filaire cohérente ; révisions hors bornes refusées ; prochaine entrée et blocage observables ; lecture sans effet |
 | **C01 — Socle exécutable réduit** | Identités, quantités, commande validée, horloge et reprise d’un processus simple | F00.1–2, F01.1–2, tranche minimale F15.1/F17.1 | Lancer sans fenêtre ni réseau ; rejouer sans double effet ; refus sans mutation |
+| **C01e — Exécution et budgets** | Valeurs réutilisées, copies privées, fragments immuables et budgets exacts | C01d figé comme témoin ; aucun domaine supplémentaire | Résultats/erreurs/sauvegardes comparés ; ancien contenu non reconverti au profil constant ; import exhaustif ; compromis CPU/mémoire mesuré |
 | **C02a — Adresses et interfaces** | Adresse dans un espace, changement de repère, deux vues orientées d’une interface unique | Types F00 ; tranches statiques F02.1–2 | Deux vues retrouvent la même frontière ; transformation aller-retour ; espace inconnu distinct de l’extérieur |
 | **C02b — Nomenclature statique** | Références de pièces uniques, composition et bilan pur | F03.1 et tranche statique F03.3 ; liaison F02 seulement si placement demandé | Une pièce référencée depuis deux faces n’est pas comptée deux fois ; cycle de composition refusé ; bilan sans stock ni ordonnanceur |
 | **C02c — Occupation bornée** | Empreinte sous-cellule et multi-cellule, requête de recouvrement | C02a ; tranche géométrique de F02.3 | Index comparé à une recherche exhaustive ; tolérances et régions inconnues explicites ; aucun droit de construction implicite |
@@ -75,14 +77,14 @@ Ce périmètre couvre le socle de référence C01, sans stabiliser son API ni ac
 
 La [mesure indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/COUT.md) trouve des reconstructions et encodages répétés du passé, y compris avec une seule échéance active. Ce coût doit être traité avant de présenter la composition comme utilisable dans une boucle fréquente. Une fonction pure de C02a ou C03a peut être développée indépendamment ; elle n’est pas tenue de passer par cette composition.
 
-La prochaine optimisation du socle suivra des critères distincts :
+[C01e](C01E_EXECUTION_ET_BUDGETS.md) réalise la première séparation de l’exécution et de la sauvegarde. Les critères suivants restent ceux de ses évolutions :
 
 1. Conserver un témoin au comportement identifié et comparer résultats, erreurs et instantanés canoniques après chaque opération, y compris les reprises avant acquittement.
 2. Séparer représentation d’exécution et format de sauvegarde. Réutiliser les valeurs immuables et valider les liens modifiés ; garder la validation intégrale à l’import et dans les comparaisons. Une commande supplémentaire ne devrait plus reconvertir chaque reçu ancien.
 3. Vérifier tout calcul incrémental de budget contre le codec réel : octets UTF-8, nœuds, profondeur, taille des conteneurs, chiffres des compteurs, changement de statut et résultat en attente. L’admission doit encore garantir l’acquittement sous les mêmes plafonds.
 4. Mesurer séparément historique terminé, échéances actives, annulations et taille des contenus avant de choisir un index temporel. Un index de tri seul ne résout pas la reconstruction du passé.
 
-Ce programme est un travail à réaliser, pas un gain déjà livré. Les seuils de latence acceptables seront fixés par le profil client et mesurés sur la cible. Le compactage reste une évolution distincte : il devra définir le sort d’un ancien identifiant et de son reçu ; effacer le passé pour accélérer une mesure ne vaut pas conservation du contrat de rejeu.
+Les trois premiers critères sont exercés par C01e : références figées, comparaisons de parcours et bornes de budgets. Le quatrième reste à élargir : le banc publié fait varier l’historique terminé avec une seule commande active et des contenus simples. Les reconversions historiques sont supprimées sur le chemin courant, mais les copies et agrégations de références restent proportionnelles à l’historique ; les caches augmentent la mémoire retenue. Les seuils de latence acceptables seront fixés par le profil client et mesurés sur la cible. Le compactage reste une évolution distincte : il devra définir le sort d’un ancien identifiant et de son reçu ; effacer le passé pour accélérer une mesure ne vaut pas conservation du contrat de rejeu.
 
 ### Limites des premières preuves spatiales et relationnelles
 
@@ -153,4 +155,4 @@ Les performances sont comparées à une base identifiée, sur une machine identi
 
 **À différer tant qu’aucun besoin concret ne le demande :** serveur distribué, ABI exhaustive, moteur graphique GPU, éditeur universel, portage de toutes les familles, modélisation détaillée de tous les domaines scientifiques.
 
-C01d est vérifié dans son périmètre. La priorité suivante du socle est de corriger le coût structurel avant un usage fréquent de la composition temporelle. Les premières primitives autonomes de **C02a et C03a** peuvent avancer séparément : espace/interfaces d’une part, liens contextualisés sans carte d’autre part. Elles utiliseront seulement les contrats nécessaires. Les preuves plus larges C02b–c et C03b s’ajoutent après ces capacités élémentaires ; les clients applicatifs viennent selon les capacités disponibles, sans accélérer artificiellement leur priorité.
+C01e est vérifié dans son périmètre et traite les reconversions historiques. La prochaine mesure du socle doit couvrir la mémoire, les échéances actives et les contenus du profil client, puis la cible ARM64 ; elle ne bloque pas une fonction autonome sans ordonnanceur. Les premières primitives autonomes de **C02a et C03a** peuvent avancer séparément : espace/interfaces d’une part, liens contextualisés sans carte d’autre part. Elles utiliseront seulement les contrats nécessaires. Les preuves plus larges C02b–c et C03b s’ajoutent après ces capacités élémentaires ; les clients applicatifs viennent selon les capacités disponibles, sans accélérer artificiellement leur priorité.

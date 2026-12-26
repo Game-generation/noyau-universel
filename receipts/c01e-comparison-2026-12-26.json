@@ -1,0 +1,1426 @@
+{
+  "schema": "noyau.c01e_comparison",
+  "version": 1,
+  "recorded_at_utc": "2026-12-26T03:06:12.410021+00:00",
+  "reference": {
+    "repository": "ThomasValbret/noyau-universel",
+    "commit": "639e2d6876c0185403ff593fb70b7eb85ec63223",
+    "purpose": "Frozen behavioral reference for C01e differential tests, excluded from runtime package",
+    "files_sha256": {
+      "__init__.py": "066e4ab33a61009e01660ac8121cf943dd6de0ef6b18c2f110c0562488876c04",
+      "codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+      "commands.py": "3aa3c2a495d023d5088b63615f64c151c16dda0885140289eb8ed4276d928bfe",
+      "contracts.py": "cd0048314fb037c2242faa62a1f4ab292f4b93a74430782a58f5ebc1455fa3d5",
+      "delivery.py": "cf61a10769b3fe56a353d8b5ab7b3594c1ebef8093aecf5bfa06229f78d17612",
+      "temporal.py": "b025b2fcbba10d22ce66a4b0c7260ac7230a73f8e22b56e75eab266af0bf15bd",
+      "values.py": "fea4dd0a7948b6a907abe32f7788b8410015c266c7e19cebf4ba4b385e8b050c"
+    }
+  },
+  "candidate": {
+    "package_version": "0.1.0a5",
+    "files_sha256": {
+      "__init__.py": "f4193ddf1febd4a209317e5d939fb983cfe87ab9173f6c588647db729875f1b8",
+      "_wire.py": "690cd25cd2a959c527604133dcd844768809394b0947146c067f5c4e2db25696",
+      "codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+      "commands.py": "f2295ffbaa5e0f28e89973cbd49112ce4fd59b340c6e644127f530af9793dd61",
+      "contracts.py": "cd0048314fb037c2242faa62a1f4ab292f4b93a74430782a58f5ebc1455fa3d5",
+      "delivery.py": "3baeb913fb4e3cc530ded2e0bb7833ba62a39c27a2ddb649cff5007724aa73a1",
+      "temporal.py": "22ca09523756bd1758041f664d42e9772d50a5e09c33c18ab1f7d0cdc268a235",
+      "values.py": "fea4dd0a7948b6a907abe32f7788b8410015c266c7e19cebf4ba4b385e8b050c"
+    }
+  },
+  "script_sha256": "7ca26e951fc85299c7099dd87d2706ef3c3c13caab1b76714e5a783b60348fbb",
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "implementation": "cpython",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 9,
+    "cpu_affinity_count": 9,
+    "pythonhashseed": "0",
+    "no_site": true,
+    "dont_write_bytecode": true,
+    "gc_enabled_during_measurement": true,
+    "wall_clock": {
+      "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-09
+    },
+    "cpu_clock": {
+      "implementation": "clock_gettime(CLOCK_PROCESS_CPUTIME_ID)",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-09
+    },
+    "shared_host": true,
+    "chromebook_measured": false
+  },
+  "limits": {
+    "codec": {
+      "c01d": {
+        "MAX_BYTES": 1048576,
+        "MAX_DEPTH": 32,
+        "MAX_ITEMS": 16384,
+        "MAX_STRING_BYTES": 65536,
+        "MAX_NODES": 65536
+      },
+      "c01e": {
+        "MAX_BYTES": 1048576,
+        "MAX_DEPTH": 32,
+        "MAX_ITEMS": 16384,
+        "MAX_STRING_BYTES": 65536,
+        "MAX_NODES": 65536
+      }
+    },
+    "max_receipts": "1024",
+    "max_entries": "1024",
+    "instant_limit": "1024"
+  },
+  "method": {
+    "model": "Pure nonnegative integer counter; each accepted command increments by one",
+    "history": "H accepted and acknowledged commands; one new command at tick H+1",
+    "cycle": [
+      "schedule",
+      "process_next",
+      "acknowledge"
+    ],
+    "query_progress": "One pending due command; no outstanding acknowledgement; ready status",
+    "prefix_mode": "import-reference",
+    "independent_public_prefixes_verified": [
+      0,
+      8
+    ],
+    "samples_per_point": 7,
+    "warmup_cycles_per_point_and_implementation": 1,
+    "warmup_progress_reads_per_point_and_implementation": 1,
+    "gc_collection_before_each_timed_sample": true,
+    "input_creation_restore_export_checks_outside_measured_operations": true,
+    "time_call_counts_and_allocations_are_separate_passes": true,
+    "timing_samples_are_raw_batch_ns": true,
+    "timing_overhead_subtracted": false,
+    "function_counts": "Inclusive Python calls during one operation, observed with sys.setprofile",
+    "memory": {
+      "enabled": true,
+      "samples": 3,
+      "tool": "tracemalloc, one frame",
+      "retained": "Traced allocations after restore or operation and full gc.collect",
+      "peak": "Peak during one operation after reset_peak; restore peak excluded",
+      "excluded": "Imports, model, input command and checkpoint exist before tracing",
+      "retained_includes": "Restored runtime structures and any still-live restoration allocations",
+      "probe_overhead_subtracted": false,
+      "probe_overhead": "Small measurement integers may contribute to retained bytes",
+      "not_process_rss": true
+    },
+    "scope": "Small-history CPU diagnostic; no game workload or hardware qualification",
+    "timing_threshold": null
+  },
+  "results": [
+    {
+      "history": 0,
+      "prefix_setup": {
+        "reference_prefix": "public_api",
+        "candidate_prefix": "public_api"
+      },
+      "prefix_utf8_bytes": 1007,
+      "prefix_sha256": "d1fcce2f3767b94d1f5fe6a9df7c68b8cbde8063152460de89d4615157312552",
+      "snapshots_equal_before_and_after": true,
+      "cycle": {
+        "operations_per_timed_sample": 1,
+        "implementation_order_per_sample": [
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ]
+        ],
+        "reference_over_candidate_wall_median_ratio": 4.640402206883374,
+        "implementations": {
+          "c01d": {
+            "wall_raw_ns": [
+              9755313,
+              11409009,
+              11611769,
+              9304946,
+              9352346,
+              10162484,
+              9908739
+            ],
+            "cpu_raw_ns": [
+              9742311,
+              11393544,
+              11602644,
+              9296689,
+              9343859,
+              10151950,
+              9899305
+            ],
+            "wall_per_operation_median_ns": 9908739.0,
+            "cpu_per_operation_median_ns": 9899305.0,
+            "calls_per_operation": {
+              "codec.loads": 61,
+              "codec.dumps": 47,
+              "Command.from_wire": 8,
+              "ScheduledRecord.to_wire": 18,
+              "AcceptedReceipt.to_wire": 9
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 2136,
+                  "retained_after_bytes": 10319,
+                  "operation_peak_bytes": 90989,
+                  "extra_peak_above_before_bytes": 88853,
+                  "net_retained_change_bytes": 8183
+                },
+                {
+                  "retained_before_bytes": 2052,
+                  "retained_after_bytes": 8815,
+                  "operation_peak_bytes": 90305,
+                  "extra_peak_above_before_bytes": 88253,
+                  "net_retained_change_bytes": 6763
+                },
+                {
+                  "retained_before_bytes": 2367,
+                  "retained_after_bytes": 8704,
+                  "operation_peak_bytes": 90910,
+                  "extra_peak_above_before_bytes": 88543,
+                  "net_retained_change_bytes": 6337
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 2136,
+                "retained_after_bytes": 8815,
+                "operation_peak_bytes": 90910,
+                "extra_peak_above_before_bytes": 88543,
+                "net_retained_change_bytes": 6763
+              }
+            }
+          },
+          "c01e": {
+            "wall_raw_ns": [
+              2364528,
+              2135319,
+              1620637,
+              2355305,
+              1829627,
+              1809097,
+              2832380
+            ],
+            "cpu_raw_ns": [
+              2303632,
+              2087611,
+              1609341,
+              2345964,
+              1821595,
+              1802577,
+              2819988
+            ],
+            "wall_per_operation_median_ns": 2135319.0,
+            "cpu_per_operation_median_ns": 2087611.0,
+            "calls_per_operation": {
+              "codec.loads": 9,
+              "codec.dumps": 6,
+              "Command.from_wire": 1,
+              "ScheduledRecord.to_wire": 0,
+              "AcceptedReceipt.to_wire": 1
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 16740,
+                  "retained_after_bytes": 35100,
+                  "operation_peak_bytes": 82666,
+                  "extra_peak_above_before_bytes": 65926,
+                  "net_retained_change_bytes": 18360
+                },
+                {
+                  "retained_before_bytes": 16509,
+                  "retained_after_bytes": 34815,
+                  "operation_peak_bytes": 82637,
+                  "extra_peak_above_before_bytes": 66128,
+                  "net_retained_change_bytes": 18306
+                },
+                {
+                  "retained_before_bytes": 16509,
+                  "retained_after_bytes": 35078,
+                  "operation_peak_bytes": 82388,
+                  "extra_peak_above_before_bytes": 65879,
+                  "net_retained_change_bytes": 18569
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 16509,
+                "retained_after_bytes": 35078,
+                "operation_peak_bytes": 82637,
+                "extra_peak_above_before_bytes": 65926,
+                "net_retained_change_bytes": 18360
+              }
+            }
+          }
+        }
+      },
+      "query_progress": {
+        "operations_per_timed_sample": 100,
+        "implementation_order_per_sample": [
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ]
+        ],
+        "reference_over_candidate_wall_median_ratio": 44.181715854790774,
+        "implementations": {
+          "c01d": {
+            "wall_raw_ns": [
+              9950611,
+              12325064,
+              16546690,
+              12016538,
+              11532231,
+              13629669,
+              13021324
+            ],
+            "cpu_raw_ns": [
+              9940506,
+              12314712,
+              16531566,
+              12002028,
+              11521764,
+              13617732,
+              13008553
+            ],
+            "wall_per_operation_median_ns": 123250.64,
+            "cpu_per_operation_median_ns": 123147.12,
+            "calls_per_operation": {
+              "codec.loads": 1,
+              "codec.dumps": 1,
+              "Command.from_wire": 1,
+              "ScheduledRecord.to_wire": 0,
+              "AcceptedReceipt.to_wire": 0
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 3301,
+                  "retained_after_bytes": 3629,
+                  "operation_peak_bytes": 11152,
+                  "extra_peak_above_before_bytes": 7851,
+                  "net_retained_change_bytes": 328
+                },
+                {
+                  "retained_before_bytes": 3237,
+                  "retained_after_bytes": 3615,
+                  "operation_peak_bytes": 10882,
+                  "extra_peak_above_before_bytes": 7645,
+                  "net_retained_change_bytes": 378
+                },
+                {
+                  "retained_before_bytes": 3251,
+                  "retained_after_bytes": 3579,
+                  "operation_peak_bytes": 11102,
+                  "extra_peak_above_before_bytes": 7851,
+                  "net_retained_change_bytes": 328
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 3251,
+                "retained_after_bytes": 3615,
+                "operation_peak_bytes": 11102,
+                "extra_peak_above_before_bytes": 7851,
+                "net_retained_change_bytes": 328
+              }
+            }
+          },
+          "c01e": {
+            "wall_raw_ns": [
+              317810,
+              223170,
+              233395,
+              278963,
+              356337,
+              225553,
+              313313
+            ],
+            "cpu_raw_ns": [
+              309239,
+              213988,
+              225245,
+              267578,
+              346645,
+              218745,
+              303911
+            ],
+            "wall_per_operation_median_ns": 2789.63,
+            "cpu_per_operation_median_ns": 2675.78,
+            "calls_per_operation": {
+              "codec.loads": 0,
+              "codec.dumps": 0,
+              "Command.from_wire": 0,
+              "ScheduledRecord.to_wire": 0,
+              "AcceptedReceipt.to_wire": 0
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 29815,
+                  "retained_after_bytes": 29879,
+                  "operation_peak_bytes": 30943,
+                  "extra_peak_above_before_bytes": 1128,
+                  "net_retained_change_bytes": 64
+                },
+                {
+                  "retained_before_bytes": 29651,
+                  "retained_after_bytes": 29715,
+                  "operation_peak_bytes": 30779,
+                  "extra_peak_above_before_bytes": 1128,
+                  "net_retained_change_bytes": 64
+                },
+                {
+                  "retained_before_bytes": 29871,
+                  "retained_after_bytes": 29935,
+                  "operation_peak_bytes": 30999,
+                  "extra_peak_above_before_bytes": 1128,
+                  "net_retained_change_bytes": 64
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 29815,
+                "retained_after_bytes": 29879,
+                "operation_peak_bytes": 30943,
+                "extra_peak_above_before_bytes": 1128,
+                "net_retained_change_bytes": 64
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "history": 8,
+      "prefix_setup": {
+        "reference_prefix": "public_api",
+        "candidate_prefix": "public_api"
+      },
+      "prefix_utf8_bytes": 11348,
+      "prefix_sha256": "eb90628a820a8e8570540306237dc991803d01e78fdd63b7067175d6b7f1a93c",
+      "snapshots_equal_before_and_after": true,
+      "cycle": {
+        "operations_per_timed_sample": 1,
+        "implementation_order_per_sample": [
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ]
+        ],
+        "reference_over_candidate_wall_median_ratio": 33.30158237077938,
+        "implementations": {
+          "c01d": {
+            "wall_raw_ns": [
+              65554303,
+              79301251,
+              66680158,
+              56850506,
+              77437932,
+              57171860,
+              68716652
+            ],
+            "cpu_raw_ns": [
+              65545290,
+              79292060,
+              66668748,
+              56842012,
+              77414521,
+              57164512,
+              68707167
+            ],
+            "wall_per_operation_median_ns": 66680158.0,
+            "cpu_per_operation_median_ns": 66668748.0,
+            "calls_per_operation": {
+              "codec.loads": 477,
+              "codec.dumps": 215,
+              "Command.from_wire": 80,
+              "ScheduledRecord.to_wire": 178,
+              "AcceptedReceipt.to_wire": 121
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 23659,
+                  "retained_after_bytes": 44781,
+                  "operation_peak_bytes": 264711,
+                  "extra_peak_above_before_bytes": 241052,
+                  "net_retained_change_bytes": 21122
+                },
+                {
+                  "retained_before_bytes": 23357,
+                  "retained_after_bytes": 43295,
+                  "operation_peak_bytes": 266166,
+                  "extra_peak_above_before_bytes": 242809,
+                  "net_retained_change_bytes": 19938
+                },
+                {
+                  "retained_before_bytes": 21951,
+                  "retained_after_bytes": 43604,
+                  "operation_peak_bytes": 265342,
+                  "extra_peak_above_before_bytes": 243391,
+                  "net_retained_change_bytes": 21653
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 23357,
+                "retained_after_bytes": 43604,
+                "operation_peak_bytes": 265342,
+                "extra_peak_above_before_bytes": 242809,
+                "net_retained_change_bytes": 21122
+              }
+            }
+          },
+          "c01e": {
+            "wall_raw_ns": [
+              2002312,
+              2329256,
+              1674307,
+              1560098,
+              1646196,
+              3222287,
+              3142710
+            ],
+            "cpu_raw_ns": [
+              1993571,
+              2321238,
+              1667067,
+              1515782,
+              1636481,
+              3213363,
+              3133364
+            ],
+            "wall_per_operation_median_ns": 2002312.0,
+            "cpu_per_operation_median_ns": 1993571.0,
+            "calls_per_operation": {
+              "codec.loads": 9,
+              "codec.dumps": 6,
+              "Command.from_wire": 1,
+              "ScheduledRecord.to_wire": 0,
+              "AcceptedReceipt.to_wire": 1
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 167317,
+                  "retained_after_bytes": 184042,
+                  "operation_peak_bytes": 232471,
+                  "extra_peak_above_before_bytes": 65154,
+                  "net_retained_change_bytes": 16725
+                },
+                {
+                  "retained_before_bytes": 169334,
+                  "retained_after_bytes": 186224,
+                  "operation_peak_bytes": 234909,
+                  "extra_peak_above_before_bytes": 65575,
+                  "net_retained_change_bytes": 16890
+                },
+                {
+                  "retained_before_bytes": 168638,
+                  "retained_after_bytes": 185838,
+                  "operation_peak_bytes": 234011,
+                  "extra_peak_above_before_bytes": 65373,
+                  "net_retained_change_bytes": 17200
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 168638,
+                "retained_after_bytes": 185838,
+                "operation_peak_bytes": 234011,
+                "extra_peak_above_before_bytes": 65373,
+                "net_retained_change_bytes": 16890
+              }
+            }
+          }
+        }
+      },
+      "query_progress": {
+        "operations_per_timed_sample": 100,
+        "implementation_order_per_sample": [
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ]
+        ],
+        "reference_over_candidate_wall_median_ratio": 40.91573096302165,
+        "implementations": {
+          "c01d": {
+            "wall_raw_ns": [
+              95996824,
+              12553654,
+              9631030,
+              16093973,
+              13220200,
+              28086857,
+              12221443
+            ],
+            "cpu_raw_ns": [
+              95986246,
+              12545976,
+              9620580,
+              16083260,
+              13212095,
+              28074463,
+              12210587
+            ],
+            "wall_per_operation_median_ns": 132202.0,
+            "cpu_per_operation_median_ns": 132120.95,
+            "calls_per_operation": {
+              "codec.loads": 1,
+              "codec.dumps": 1,
+              "Command.from_wire": 1,
+              "ScheduledRecord.to_wire": 0,
+              "AcceptedReceipt.to_wire": 0
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 29613,
+                  "retained_after_bytes": 29721,
+                  "operation_peak_bytes": 37244,
+                  "extra_peak_above_before_bytes": 7631,
+                  "net_retained_change_bytes": 108
+                },
+                {
+                  "retained_before_bytes": 26719,
+                  "retained_after_bytes": 26890,
+                  "operation_peak_bytes": 34413,
+                  "extra_peak_above_before_bytes": 7694,
+                  "net_retained_change_bytes": 171
+                },
+                {
+                  "retained_before_bytes": 24705,
+                  "retained_after_bytes": 24921,
+                  "operation_peak_bytes": 32188,
+                  "extra_peak_above_before_bytes": 7483,
+                  "net_retained_change_bytes": 216
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 26719,
+                "retained_after_bytes": 26890,
+                "operation_peak_bytes": 34413,
+                "extra_peak_above_before_bytes": 7631,
+                "net_retained_change_bytes": 171
+              }
+            }
+          },
+          "c01e": {
+            "wall_raw_ns": [
+              323108,
+              238192,
+              348946,
+              289028,
+              263370,
+              672405,
+              434904
+            ],
+            "cpu_raw_ns": [
+              313626,
+              230833,
+              343400,
+              281418,
+              254949,
+              664707,
+              426083
+            ],
+            "wall_per_operation_median_ns": 3231.08,
+            "cpu_per_operation_median_ns": 3136.26,
+            "calls_per_operation": {
+              "codec.loads": 0,
+              "codec.dumps": 0,
+              "Command.from_wire": 0,
+              "ScheduledRecord.to_wire": 0,
+              "AcceptedReceipt.to_wire": 0
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 179716,
+                  "retained_after_bytes": 179780,
+                  "operation_peak_bytes": 180844,
+                  "extra_peak_above_before_bytes": 1128,
+                  "net_retained_change_bytes": 64
+                },
+                {
+                  "retained_before_bytes": 180996,
+                  "retained_after_bytes": 181060,
+                  "operation_peak_bytes": 182124,
+                  "extra_peak_above_before_bytes": 1128,
+                  "net_retained_change_bytes": 64
+                },
+                {
+                  "retained_before_bytes": 181954,
+                  "retained_after_bytes": 182018,
+                  "operation_peak_bytes": 183082,
+                  "extra_peak_above_before_bytes": 1128,
+                  "net_retained_change_bytes": 64
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 180996,
+                "retained_after_bytes": 181060,
+                "operation_peak_bytes": 182124,
+                "extra_peak_above_before_bytes": 1128,
+                "net_retained_change_bytes": 64
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "history": 32,
+      "prefix_setup": {
+        "reference_prefix": "imported_candidate_checkpoint",
+        "candidate_prefix": "public_api"
+      },
+      "prefix_utf8_bytes": 42542,
+      "prefix_sha256": "8fd8a0d477b01e82ff62e343603de768d17cb65cf33a9ad17ca233a3aa10759f",
+      "snapshots_equal_before_and_after": true,
+      "cycle": {
+        "operations_per_timed_sample": 1,
+        "implementation_order_per_sample": [
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ]
+        ],
+        "reference_over_candidate_wall_median_ratio": 104.00876281247113,
+        "implementations": {
+          "c01d": {
+            "wall_raw_ns": [
+              285079859,
+              172825198,
+              235524102,
+              251427442,
+              356780039,
+              533357857,
+              266882013
+            ],
+            "cpu_raw_ns": [
+              285044692,
+              172817691,
+              235488746,
+              251416115,
+              356741339,
+              533111656,
+              266856664
+            ],
+            "wall_per_operation_median_ns": 266882013.0,
+            "cpu_per_operation_median_ns": 266856664.0,
+            "calls_per_operation": {
+              "codec.loads": 1725,
+              "codec.dumps": 719,
+              "Command.from_wire": 296,
+              "ScheduledRecord.to_wire": 658,
+              "AcceptedReceipt.to_wire": 457
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 82588,
+                  "retained_after_bytes": 99427,
+                  "operation_peak_bytes": 753647,
+                  "extra_peak_above_before_bytes": 671059,
+                  "net_retained_change_bytes": 16839
+                },
+                {
+                  "retained_before_bytes": 79510,
+                  "retained_after_bytes": 99268,
+                  "operation_peak_bytes": 752203,
+                  "extra_peak_above_before_bytes": 672693,
+                  "net_retained_change_bytes": 19758
+                },
+                {
+                  "retained_before_bytes": 78764,
+                  "retained_after_bytes": 99450,
+                  "operation_peak_bytes": 753252,
+                  "extra_peak_above_before_bytes": 674488,
+                  "net_retained_change_bytes": 20686
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 79510,
+                "retained_after_bytes": 99427,
+                "operation_peak_bytes": 753252,
+                "extra_peak_above_before_bytes": 672693,
+                "net_retained_change_bytes": 19758
+              }
+            }
+          },
+          "c01e": {
+            "wall_raw_ns": [
+              3995742,
+              1650763,
+              2596872,
+              2565957,
+              3832641,
+              2346051,
+              2155079
+            ],
+            "cpu_raw_ns": [
+              1505957,
+              1640106,
+              2587213,
+              2556988,
+              3825993,
+              2335088,
+              2144115
+            ],
+            "wall_per_operation_median_ns": 2565957.0,
+            "cpu_per_operation_median_ns": 2335088.0,
+            "calls_per_operation": {
+              "codec.loads": 9,
+              "codec.dumps": 6,
+              "Command.from_wire": 1,
+              "ScheduledRecord.to_wire": 0,
+              "AcceptedReceipt.to_wire": 1
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 612505,
+                  "retained_after_bytes": 628732,
+                  "operation_peak_bytes": 678972,
+                  "extra_peak_above_before_bytes": 66467,
+                  "net_retained_change_bytes": 16227
+                },
+                {
+                  "retained_before_bytes": 615455,
+                  "retained_after_bytes": 631287,
+                  "operation_peak_bytes": 681015,
+                  "extra_peak_above_before_bytes": 65560,
+                  "net_retained_change_bytes": 15832
+                },
+                {
+                  "retained_before_bytes": 612421,
+                  "retained_after_bytes": 628445,
+                  "operation_peak_bytes": 678173,
+                  "extra_peak_above_before_bytes": 65752,
+                  "net_retained_change_bytes": 16024
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 612505,
+                "retained_after_bytes": 628732,
+                "operation_peak_bytes": 678972,
+                "extra_peak_above_before_bytes": 65752,
+                "net_retained_change_bytes": 16024
+              }
+            }
+          }
+        }
+      },
+      "query_progress": {
+        "operations_per_timed_sample": 100,
+        "implementation_order_per_sample": [
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ]
+        ],
+        "reference_over_candidate_wall_median_ratio": 30.06600565824489,
+        "implementations": {
+          "c01d": {
+            "wall_raw_ns": [
+              12014623,
+              11118286,
+              12529617,
+              9703931,
+              14244485,
+              19177151,
+              13826066
+            ],
+            "cpu_raw_ns": [
+              12007626,
+              11107990,
+              12520328,
+              9694230,
+              14217509,
+              19165539,
+              13812597
+            ],
+            "wall_per_operation_median_ns": 125296.17,
+            "cpu_per_operation_median_ns": 125203.28,
+            "calls_per_operation": {
+              "codec.loads": 1,
+              "codec.dumps": 1,
+              "Command.from_wire": 1,
+              "ScheduledRecord.to_wire": 0,
+              "AcceptedReceipt.to_wire": 0
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 84793,
+                  "retained_after_bytes": 84901,
+                  "operation_peak_bytes": 92467,
+                  "extra_peak_above_before_bytes": 7674,
+                  "net_retained_change_bytes": 108
+                },
+                {
+                  "retained_before_bytes": 80826,
+                  "retained_after_bytes": 80830,
+                  "operation_peak_bytes": 88396,
+                  "extra_peak_above_before_bytes": 7570,
+                  "net_retained_change_bytes": 4
+                },
+                {
+                  "retained_before_bytes": 79368,
+                  "retained_after_bytes": 79490,
+                  "operation_peak_bytes": 87056,
+                  "extra_peak_above_before_bytes": 7688,
+                  "net_retained_change_bytes": 122
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 80826,
+                "retained_after_bytes": 80830,
+                "operation_peak_bytes": 88396,
+                "extra_peak_above_before_bytes": 7674,
+                "net_retained_change_bytes": 108
+              }
+            }
+          },
+          "c01e": {
+            "wall_raw_ns": [
+              310119,
+              693406,
+              459721,
+              326143,
+              295328,
+              416737,
+              1431030
+            ],
+            "cpu_raw_ns": [
+              300086,
+              682263,
+              450690,
+              316480,
+              287086,
+              408416,
+              1419819
+            ],
+            "wall_per_operation_median_ns": 4167.37,
+            "cpu_per_operation_median_ns": 4084.16,
+            "calls_per_operation": {
+              "codec.loads": 0,
+              "codec.dumps": 0,
+              "Command.from_wire": 0,
+              "ScheduledRecord.to_wire": 0,
+              "AcceptedReceipt.to_wire": 0
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 622715,
+                  "retained_after_bytes": 622779,
+                  "operation_peak_bytes": 623843,
+                  "extra_peak_above_before_bytes": 1128,
+                  "net_retained_change_bytes": 64
+                },
+                {
+                  "retained_before_bytes": 624930,
+                  "retained_after_bytes": 624994,
+                  "operation_peak_bytes": 626058,
+                  "extra_peak_above_before_bytes": 1128,
+                  "net_retained_change_bytes": 64
+                },
+                {
+                  "retained_before_bytes": 623524,
+                  "retained_after_bytes": 623588,
+                  "operation_peak_bytes": 624652,
+                  "extra_peak_above_before_bytes": 1128,
+                  "net_retained_change_bytes": 64
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 623524,
+                "retained_after_bytes": 623588,
+                "operation_peak_bytes": 624652,
+                "extra_peak_above_before_bytes": 1128,
+                "net_retained_change_bytes": 64
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "history": 128,
+      "prefix_setup": {
+        "reference_prefix": "imported_candidate_checkpoint",
+        "candidate_prefix": "public_api"
+      },
+      "prefix_utf8_bytes": 167547,
+      "prefix_sha256": "134cfe52518b2b830260e1f3eac1841978178d8dd0bc5b6d479614a2c756d0aa",
+      "snapshots_equal_before_and_after": true,
+      "cycle": {
+        "operations_per_timed_sample": 1,
+        "implementation_order_per_sample": [
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ]
+        ],
+        "reference_over_candidate_wall_median_ratio": 295.261087809934,
+        "implementations": {
+          "c01d": {
+            "wall_raw_ns": [
+              943995132,
+              1099605438,
+              1040597321,
+              1178997019,
+              1229131061,
+              1237848547,
+              951534173
+            ],
+            "cpu_raw_ns": [
+              943066318,
+              1098292426,
+              1039516978,
+              1178668565,
+              1229109706,
+              1237827685,
+              951515160
+            ],
+            "wall_per_operation_median_ns": 1099605438.0,
+            "cpu_per_operation_median_ns": 1098292426.0,
+            "calls_per_operation": {
+              "codec.loads": 6717,
+              "codec.dumps": 2735,
+              "Command.from_wire": 1160,
+              "ScheduledRecord.to_wire": 2578,
+              "AcceptedReceipt.to_wire": 1801
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 245510,
+                  "retained_after_bytes": 250809,
+                  "operation_peak_bytes": 2703060,
+                  "extra_peak_above_before_bytes": 2457550,
+                  "net_retained_change_bytes": 5299
+                },
+                {
+                  "retained_before_bytes": 243990,
+                  "retained_after_bytes": 250948,
+                  "operation_peak_bytes": 2703008,
+                  "extra_peak_above_before_bytes": 2459018,
+                  "net_retained_change_bytes": 6958
+                },
+                {
+                  "retained_before_bytes": 245760,
+                  "retained_after_bytes": 250907,
+                  "operation_peak_bytes": 2704037,
+                  "extra_peak_above_before_bytes": 2458277,
+                  "net_retained_change_bytes": 5147
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 245510,
+                "retained_after_bytes": 250907,
+                "operation_peak_bytes": 2703060,
+                "extra_peak_above_before_bytes": 2458277,
+                "net_retained_change_bytes": 5299
+              }
+            }
+          },
+          "c01e": {
+            "wall_raw_ns": [
+              5366920,
+              1874774,
+              3724180,
+              3328214,
+              3892659,
+              4080708,
+              2753770
+            ],
+            "cpu_raw_ns": [
+              5342035,
+              1864951,
+              3713266,
+              3319210,
+              3879092,
+              4063115,
+              2744407
+            ],
+            "wall_per_operation_median_ns": 3724180.0,
+            "cpu_per_operation_median_ns": 3713266.0,
+            "calls_per_operation": {
+              "codec.loads": 9,
+              "codec.dumps": 6,
+              "Command.from_wire": 1,
+              "ScheduledRecord.to_wire": 0,
+              "AcceptedReceipt.to_wire": 1
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 2339440,
+                  "retained_after_bytes": 2354854,
+                  "operation_peak_bytes": 2415026,
+                  "extra_peak_above_before_bytes": 75586,
+                  "net_retained_change_bytes": 15414
+                },
+                {
+                  "retained_before_bytes": 2339977,
+                  "retained_after_bytes": 2354960,
+                  "operation_peak_bytes": 2415644,
+                  "extra_peak_above_before_bytes": 75667,
+                  "net_retained_change_bytes": 14983
+                },
+                {
+                  "retained_before_bytes": 2338454,
+                  "retained_after_bytes": 2353532,
+                  "operation_peak_bytes": 2413960,
+                  "extra_peak_above_before_bytes": 75506,
+                  "net_retained_change_bytes": 15078
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 2339440,
+                "retained_after_bytes": 2354854,
+                "operation_peak_bytes": 2415026,
+                "extra_peak_above_before_bytes": 75586,
+                "net_retained_change_bytes": 15078
+              }
+            }
+          }
+        }
+      },
+      "query_progress": {
+        "operations_per_timed_sample": 100,
+        "implementation_order_per_sample": [
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ],
+          [
+            "c01e",
+            "c01d"
+          ],
+          [
+            "c01d",
+            "c01e"
+          ]
+        ],
+        "reference_over_candidate_wall_median_ratio": 21.835392867339706,
+        "implementations": {
+          "c01d": {
+            "wall_raw_ns": [
+              11423854,
+              13613101,
+              9206845,
+              24419677,
+              14142705,
+              10192910,
+              20075170
+            ],
+            "cpu_raw_ns": [
+              11411421,
+              13605008,
+              9196560,
+              24411836,
+              14128016,
+              10182816,
+              20065986
+            ],
+            "wall_per_operation_median_ns": 136131.01,
+            "cpu_per_operation_median_ns": 136050.08,
+            "calls_per_operation": {
+              "codec.loads": 1,
+              "codec.dumps": 1,
+              "Command.from_wire": 1,
+              "ScheduledRecord.to_wire": 0,
+              "AcceptedReceipt.to_wire": 0
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 246825,
+                  "retained_after_bytes": 246843,
+                  "operation_peak_bytes": 254154,
+                  "extra_peak_above_before_bytes": 7329,
+                  "net_retained_change_bytes": 18
+                },
+                {
+                  "retained_before_bytes": 245058,
+                  "retained_after_bytes": 245120,
+                  "operation_peak_bytes": 252687,
+                  "extra_peak_above_before_bytes": 7629,
+                  "net_retained_change_bytes": 62
+                },
+                {
+                  "retained_before_bytes": 247067,
+                  "retained_after_bytes": 247030,
+                  "operation_peak_bytes": 254341,
+                  "extra_peak_above_before_bytes": 7274,
+                  "net_retained_change_bytes": -37
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 246825,
+                "retained_after_bytes": 246843,
+                "operation_peak_bytes": 254154,
+                "extra_peak_above_before_bytes": 7329,
+                "net_retained_change_bytes": 18
+              }
+            }
+          },
+          "c01e": {
+            "wall_raw_ns": [
+              496594,
+              500159,
+              623442,
+              735498,
+              689850,
+              760344,
+              465529
+            ],
+            "cpu_raw_ns": [
+              489918,
+              489697,
+              612720,
+              724256,
+              678958,
+              752317,
+              458060
+            ],
+            "wall_per_operation_median_ns": 6234.42,
+            "cpu_per_operation_median_ns": 6127.2,
+            "calls_per_operation": {
+              "codec.loads": 0,
+              "codec.dumps": 0,
+              "Command.from_wire": 0,
+              "ScheduledRecord.to_wire": 0,
+              "AcceptedReceipt.to_wire": 0
+            },
+            "python_allocations": {
+              "samples": [
+                {
+                  "retained_before_bytes": 2352009,
+                  "retained_after_bytes": 2352073,
+                  "operation_peak_bytes": 2353137,
+                  "extra_peak_above_before_bytes": 1128,
+                  "net_retained_change_bytes": 64
+                },
+                {
+                  "retained_before_bytes": 2351672,
+                  "retained_after_bytes": 2351736,
+                  "operation_peak_bytes": 2352800,
+                  "extra_peak_above_before_bytes": 1128,
+                  "net_retained_change_bytes": 64
+                },
+                {
+                  "retained_before_bytes": 2351339,
+                  "retained_after_bytes": 2351403,
+                  "operation_peak_bytes": 2352467,
+                  "extra_peak_above_before_bytes": 1128,
+                  "net_retained_change_bytes": 64
+                }
+              ],
+              "median": {
+                "retained_before_bytes": 2351672,
+                "retained_after_bytes": 2351736,
+                "operation_peak_bytes": 2352800,
+                "extra_peak_above_before_bytes": 1128,
+                "net_retained_change_bytes": 64
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

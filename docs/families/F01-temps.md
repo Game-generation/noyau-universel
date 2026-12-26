@@ -6,6 +6,8 @@
 
 **Composition C01c disponible :** un adaptateur facultatif relie cette file à un propriétaire de commandes, avec un résultat en cours et acquittement explicite. L’acquittement n’avance que jusqu’à la date de l’échéance ; le saut d’un intervalle vide est séparé. La reprise conserve les quotas de la file et vérifie aussi la correspondance avec les effets acceptés ou refusés. Voir [le contrat](../C01C_LIVRAISON_ET_REPRISE.md). Il ne s’agit pas d’un coordinateur de solveurs ou de plusieurs domaines métier.
 
+**C01d–e consolident ce protocole :** bornes de révision des reprises, inspection de progression et réutilisation des données validées. Les budgets du document et de la réserve restent contrôlés avant publication. Voir [C01d](../C01D_CORRECTIONS_ET_INSPECTION.md) et [C01e](../C01E_EXECUTION_ET_BUDGETS.md).
+
 ## Sous-familles
 
 - **Horloges** : domaine, époque, tic rationnel, instant, durée et comparaison.
