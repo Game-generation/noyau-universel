@@ -19,7 +19,7 @@ Un mois n’est pas une durée fixe par définition. « Au début du mois suivan
 
 ## 2. Référence d’échange et granularité
 
-Un instant échangé porte `clock_id`, `epoch_id` et un compte entier de tics. Chaque horloge déclare une durée rationnelle de tic en secondes lorsque cette conversion a un sens. Une durée abstraite de tour peut aussi rester dans son propre domaine. Les bornes des entiers, les règles de débordement et d’arrondi sont spécifiées avant un port natif.
+Dans le contrat C01, un instant échangé porte `clock_id` et un compte entier de tics. La définition `Clock` associe cet identifiant à une époque et, lorsque cette conversion a un sens, à une durée rationnelle de tic en secondes. L’hôte doit associer un identifiant à une seule définition dans une composition : réutiliser le même identifiant avec une autre époque ou un autre quantum ne rend pas les instants compatibles. Le contrôle des définitions lors du raccordement de fournisseurs est une capacité à établir ; aucun registre mondial n’est requis. Une durée abstraite de tour peut rester dans son propre domaine. Les bornes des entiers, les règles de débordement et d’arrondi sont spécifiées avant un port natif.
 
 **Premier profil proposé : 120 tics par seconde pour la coordination d’un petit jeu animé.** Il permet des multiples de 30 et 60 Hz. Il ne prouve ni qu’un moteur doit calculer à 120 Hz, ni que cette résolution convient à toute physique.
 
@@ -39,7 +39,11 @@ Deux événements ayant la même date ne sont pas nécessairement simultanés da
 
 Quand l’intention du modèle exige une véritable décision simultanée, tous les participants lisent le même état validé ; leurs propositions sont arbitrées ensemble. Le tri d’événements n’est alors pas un substitut à cette règle.
 
-Un événement créé à la date courante appartient à une phase ultérieure, ou à un groupe atomique déjà en préparation. Il ne revient pas modifier une phase passée. Une chaîne d’événements instantanés a une limite déclarée et une erreur diagnostiquable. Les commandes en retard sont rejetées, reportées ou rejouées selon une politique choisie ; elles ne sont pas antidatées sans trace.
+**Ordre livré dans C01.** Une nouvelle entrée à la date courante peut rester dans la phase courante avec un rang ultérieur. Une phase strictement antérieure à celle déjà atteinte est refusée. Ainsi, après l’acquittement de A en `(5, 0)`, l’hôte peut encore planifier B en `(5, 0)` : son rang le place après A. La frontière acquittée à 5 n’atteste donc pas la fermeture du tic 5. Une lecture de progression distingue l’absence momentanée d’entrée, le prochain travail connu et un résultat attendant son acquittement.
+
+**Fermeture de production.** Une file momentanément vide ne prouve pas que tous les producteurs ont fini d’émettre pour cette date ou cette phase. Un profil qui exige une fermeture doit définir qui peut encore produire, qui annonce sa fin et quel instant devient irrévocable. Cette politique n’est pas fournie par C01. La convention « tout nouvel effet à date égale passe à la phase suivante » peut être choisie par une composition ; elle n’est pas la règle actuelle de la file et ne doit pas interdire implicitement des événements simultanés déjà planifiés.
+
+Une chaîne d’événements instantanés a une limite déclarée et une erreur diagnostiquable. Elle ne revient pas modifier une phase passée. Le traitement unitaire de C01c laisse à l’hôte la possibilité d’intercaler une conséquence : si A en phase 0 produit C en phase 1 et que B attend en phase 2, C doit passer avant B. Une future optimisation par lots devra conserver cette possibilité ou déclarer un autre contrat de simultanéité. Les commandes en retard sont rejetées, reportées ou rejouées selon une politique choisie ; elles ne sont pas antidatées sans trace.
 
 La documentation de [SimPy sur l’ordonnancement](https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html) montre l’importance d’un départage stable lorsque plusieurs événements partagent une date. Notre politique de phases et de transactions reste propre à ce projet ; SimPy n’est pas imposé comme moteur.
 
@@ -63,7 +67,7 @@ Une dynamique chaotique ou un procédé avec des entrées inconnues ne peut pas 
 
 | Mode | Conditions | Coût et limite |
 | --- | --- | --- |
-| Événements discrets | État constant ou évolution calculable jusqu’à une échéance | Dépend du nombre d’événements, pas du nombre de tics vides |
+| Événements discrets | État constant ou évolution calculable jusqu’à une échéance | Ne nécessite pas de visiter chaque tic vide ; le coût dépend aussi de l’état conservé et de son traitement par le fournisseur |
 | Intégration continue | Variables évolutives et erreurs bornées | Sous-pas nécessaires ; stabilité et seuils contrôlés |
 | Évolution agrégée | Modèle de cohorte ou de zone, pertes de détail déclarées | Peut gagner beaucoup de temps, sans garantir la même trajectoire individuelle |
 

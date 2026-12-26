@@ -14,7 +14,7 @@ from typing import Callable
 
 from . import codec
 from .contracts import (
-    ContractError, Origin, StableId, checked_int, parse_integer, require_fields,
+    ContractError, Origin, StableId, checked_id, checked_int, parse_integer, require_fields,
 )
 
 
@@ -29,12 +29,6 @@ class TransitionError(RuntimeError):
     def __init__(self, code: str, message: str):
         super().__init__(message)
         self.code = code
-
-
-def _identity(value: object, name: str) -> StableId:
-    if not isinstance(value, StableId):
-        raise ContractError("invalid_id", f"{name} requires a stable identifier")
-    return value
 
 
 def _record(value: object, schema: str, fields: set[str]) -> dict:
@@ -59,12 +53,12 @@ class Command:
     def __init__(self, id: StableId, target: StableId, capability: StableId,
                  capability_version: int, expected_revision: int,
                  payload: object, origin: Origin):
-        _identity(id, "command.id")
-        _identity(target, "command.target")
-        _identity(capability, "command.capability")
+        checked_id(id, "command.id")
+        checked_id(target, "command.target")
+        checked_id(capability, "command.capability")
         checked_int(capability_version, "capability_version", 1)
         checked_int(expected_revision, "expected_revision", 0)
-        if not isinstance(origin, Origin):
+        if type(origin) is not Origin:
             raise ContractError("invalid_origin", "A command requires its declared origin")
         payload_json = codec.dumps(payload)
         for field, value in (("id", id), ("target", target), ("capability", capability),
@@ -192,7 +186,7 @@ class Capability:
     transition: Callable[[object, Command], Accept | Reject]
 
     def __post_init__(self) -> None:
-        _identity(self.id, "capability.id")
+        checked_id(self.id, "capability.id")
         checked_int(self.version, "capability.version", 1)
         if not callable(self.transition):
             raise ContractError("invalid_transition", "A capability requires a callable transition")
@@ -209,7 +203,7 @@ class OwnerModel:
     validate_state: Callable[[object], None]
 
     def __post_init__(self) -> None:
-        _identity(self.id, "model.id")
+        checked_id(self.id, "model.id")
         checked_int(self.version, "model.version", 1)
         if type(self.capabilities) not in (tuple, list) or len(self.capabilities) > MAX_CAPABILITIES:
             raise ContractError("invalid_capabilities", "Capabilities require a bounded list or tuple")
@@ -232,7 +226,7 @@ class OwnerModel:
                 "capabilities": [capability.manifest() for capability in self.capabilities]}
 
     def capability(self, id: StableId, version: int) -> Capability:
-        _identity(id, "capability.id")
+        checked_id(id, "capability.id")
         checked_int(version, "capability.version", 1)
         candidates = [cap for cap in self.capabilities if cap.id == id]
         if not candidates:
@@ -294,10 +288,10 @@ class CommandOwner:
 
     def __init__(self, id: StableId, model: OwnerModel, initial_state: object,
                  initial_origin: Origin, *, max_receipts: int = 1024):
-        _identity(id, "owner.id")
+        checked_id(id, "owner.id")
         if type(model) is not OwnerModel:
             raise ContractError("invalid_model", "An owner requires an OwnerModel")
-        if not isinstance(initial_origin, Origin):
+        if type(initial_origin) is not Origin:
             raise ContractError("invalid_origin", "An initial state requires its declared origin")
         checked_int(max_receipts, "max_receipts", 1, MAX_RECEIPTS)
         data_json = codec.dumps(initial_state)
@@ -320,11 +314,16 @@ class CommandOwner:
     def revision(self) -> int:
         return self._committed.revision
 
+    @property
+    def remaining_receipts(self) -> int:
+        """Unused retained-receipt slots; other admission limits still apply."""
+        return self._max_receipts - len(self._committed.receipts)
+
     def query(self) -> object:
         return codec.loads(self._committed.data_json)
 
     def receipt(self, command_id: StableId) -> AcceptedReceipt | None:
-        _identity(command_id, "command_id")
+        checked_id(command_id, "command_id")
         return next((row for row in self._committed.receipts if row.command.id == command_id), None)
 
     def _snapshot(self, state: _Committed) -> dict:

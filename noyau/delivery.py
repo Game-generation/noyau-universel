@@ -14,17 +14,12 @@ from dataclasses import dataclass
 
 from . import codec
 from .commands import AcceptedReceipt, Command, CommandOwner, OwnerModel, Reject
-from .contracts import ContractError, INT64_MAX, StableId, checked_int, parse_integer, require_fields
+from .contracts import (ContractError, INT64_MAX, StableId, checked_int,
+                        parse_integer, require_fields, checked_id as _identity)
 from .temporal import Clock, EventQueue, Instant, ScheduledItem, ScheduledRecord
 
 
 COMMAND_KIND = StableId("noyau", "scheduled-command-v1")
-
-
-def _identity(value: object, name: str) -> StableId:
-    if not isinstance(value, StableId):
-        raise ContractError("invalid_id", f"{name} requires a stable identifier")
-    return value
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,7 +34,7 @@ class DeliveryOutcome:
 
     def __post_init__(self) -> None:
         _identity(self.command_id, "command_id")
-        if not isinstance(self.at, Instant):
+        if type(self.at) is not Instant:
             raise ContractError("invalid_time", "A delivery outcome requires its scheduled instant")
         if type(self.result) not in (AcceptedReceipt, Reject):
             raise ContractError("invalid_outcome", "Expected an accepted receipt or explicit refusal")
@@ -134,7 +129,7 @@ class ScheduledCommands:
 
     @staticmethod
     def _target(state: _Committed, target: Instant) -> None:
-        if not isinstance(target, Instant):
+        if type(target) is not Instant:
             raise ContractError("invalid_time", "Target requires an instant")
         if target.clock_id != state.queue.clock.id:
             raise ContractError("clock_mismatch", "Target belongs to another clock")
@@ -183,8 +178,67 @@ class ScheduledCommands:
                 "pending_outcome": (None if state.pending_command_id is None
                                     else self._outcome(state, state.pending_command_id))}
 
+    def query_progress(self, target: Instant | None = None) -> dict:
+        """Inspect the next delivery and known protocol blockers, without effects.
+
+        This is a local read view, not a wire schema or a promise of domain
+        acceptance. It scans retained queue entries once and decodes at most
+        the next command. It never exports history, copies domain state or
+        executes a transition. ``ready`` only means that the checks described
+        here found no blocker; domain callbacks and candidate-size validation
+        can still refuse or fail when processing is attempted.
+
+        Precedence: target validation raises; an in-flight result then requires
+        acknowledgement (or lies after target); otherwise no entry, an entry
+        after target, the current tick quota, command revision, receipt quota
+        and queue-revision exhaustion are checked in that order. No status
+        closes a phase or guarantees that a producer will not subsequently
+        schedule more work.
+        """
+        state = self._committed
+        if target is not None:
+            self._target(state, target)
+        entry = state.queue.next_record()
+        next_entry = None if entry is None else {
+            "command_id": entry.item.id, "at": entry.item.at,
+            "phase": entry.item.phase, "rank": entry.rank,
+        }
+        status, blocker = "empty", None
+        if state.pending_command_id is not None:
+            status, blocker = "awaiting_acknowledgement", "pending_acknowledgement"
+            if target is not None and entry.item.at.ticks > target.ticks:
+                status, blocker = "blocked", "pending_after_target"
+        elif entry is not None:
+            if target is not None and entry.item.at.ticks > target.ticks:
+                status = "not_due"
+            elif (entry.item.at.ticks == state.queue.now.ticks
+                  and state.queue.instant_remaining == 0):
+                status, blocker = "blocked", "instant_limit"
+            else:
+                command = Command.from_wire(entry.item.payload)
+                if command.expected_revision != state.owner.revision:
+                    status, blocker = "blocked", "stale_revision"
+                elif state.owner.remaining_receipts == 0:
+                    status, blocker = "blocked", "capacity_exceeded"
+                elif state.queue.revision == INT64_MAX:
+                    status, blocker = "blocked", "integer_range"
+                else:
+                    status = "ready"
+        return {"status": status, "blocker": blocker, "next": next_entry,
+                "pending_command_id": state.pending_command_id,
+                "queue_revision": state.queue.revision,
+                "owner_revision": state.owner.revision,
+                "acknowledged_until": state.queue.now}
+
     def _check_links(self, state: _Committed) -> None:
         records = sorted(self._records(state.queue), key=lambda row: row.order)
+        # Unlike the standalone queue, this adapter acknowledges one entry at
+        # a time. An in-flight result has not contributed an acknowledgement.
+        minimum_revision = (len(records)
+                            + sum(row.status == "cancelled" for row in records)
+                            + sum(row.status == "delivered" for row in records))
+        if not minimum_revision <= state.queue.revision <= minimum_revision + state.queue.now.ticks:
+            raise ContractError("invalid_state", "Queue revision is incompatible with individual acknowledgements")
         receipts = {receipt.command.id: receipt for receipt in (
             AcceptedReceipt.from_wire(row) for row in state.owner.export_state()["receipts"]
         )}

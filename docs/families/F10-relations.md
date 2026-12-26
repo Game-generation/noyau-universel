@@ -21,13 +21,13 @@ La primitive est **un lien typé et contextualisé d'une source vers une cible**
 
 | Élément | Nécessaire | Optionnel |
 | --- | --- | --- |
-| Lien | Identifiant, source, cible, type, contexte, état temporel | Dimensions, justificatifs, visibilité |
+| Lien | Identifiant, source, cible, type et contexte | Dimensions, justificatifs, visibilité ; état temporel si le profil date l’existence du lien |
 | Dimension | Identifiant sémantique, domaine de valeurs, règle d'interprétation | Décroissance, seuils, saturation, incertitude |
 | Interaction | Identifiant, participants, type, instant, phase et résultat | Ressource échangée, témoins, canal, durée |
 | Mise à jour | Règle et version, événements utilisés, état précédent attendu | Décomposition lisible des facteurs, réversibilité |
 | Engagement informel | Participants, contenu, condition de satisfaction | Date limite, mémoire du service, importance subjective |
 
-Un profil peut utiliser des catégories sans score, plusieurs valeurs distinctes ou un état discret. Une « amitié » unique ne constitue pas un champ obligatoire. Un lien familial ou un partenariat peut exister avec des dimensions affectives inconnues ; le modèle ne doit pas inventer leur valeur pour accepter le lien.
+Un profil peut utiliser des catégories sans score, plusieurs valeurs distinctes ou un état discret. Une « amitié » unique ne constitue pas un champ obligatoire. Un lien familial ou un partenariat peut exister avec des dimensions affectives inconnues ; le modèle ne doit pas inventer leur valeur pour accepter le lien. Une dimension inconnue reste distincte d’une dimension connue égale à zéro, et ces deux états restent distincts de l’absence de lien.
 
 Les entités participantes peuvent être des identifiants externes. Le moteur relationnel ne demande pas que chaque participant soit une instance d'agent F09, un corps F07 ou un habitant détaillé de F11.
 
@@ -77,11 +77,15 @@ La granularité peut varier par contexte : relation suivie entre deux personnes,
 
 | Lot | Livrable | Dépendances d'entrée | Critères de passage |
 | --- | --- | --- | --- |
-| **F10.1** | Liens dirigés, contextes et requêtes parcimonieuses | F00 | A vers B distinct de B vers A ; participant sans agent ni carte ; valeur absente acceptée |
-| **F10.2** | Interactions et mises à jour paramétrées | F10.1, contrat F01 | Réapplication sans double effet ; règle versionnée ; effet attribuable à un événement |
+| **F10.1** | Liens dirigés, contextes et requêtes parcimonieuses | Types F00 seulement ; aucune horloge ni file obligatoire | A vers B distinct de B vers A ; participant sans agent ni carte ; dimension inconnue distincte de zéro et de l’absence de lien |
+| **F10.2** | Interactions et mises à jour paramétrées | F10.1 ; contrat F01 si effets datés ; F08.2 seulement si réception simulée | Réapplication sans double effet ; règle versionnée ; effet attribuable à un événement ; connaissance et existence du lien séparées |
 | **F10.3** | Durées, seuils et engagements informels | F10.2 | Décroissance indépendante du rendu ; échéance au bon instant ; engagement terminé une seule fois |
 | **F10.4** | Réputation et interactions collectives | F10.2, port F08 si diffusion simulée | Témoins filtrés ; rumeur distincte du fait ; coût mesuré selon participants réellement concernés |
 | **F10.5** | Couplages institutionnels et économiques | F10.3, ports F11/F12 | Sentiment distinct du droit ; échec du transfert sans effet « cadeau réalisé » ; retrait d'un port détecté |
+
+**Première preuve C03a.** Deux participants externes, deux contextes et un lien dirigé suffisent. Consulter A vers B dans un contexte ne crée ni B vers A ni une valeur dans l’autre contexte. Ajouter un lien de valeur connue zéro, puis une dimension explicitement inconnue, permet de vérifier que ces cas restent discernables après échange de données. Le test ne charge pas de carte, de file d’événements, de modèle d’agent ou de module d’information.
+
+**Preuve suivante C03b.** Ajouter une notification différée avec la tranche utile de F08.2 et une règle explicite de F10.2. L’état d’un lien ne doit pas se propager aux connaissances d’un destinataire avant la réception. Reprendre pendant le transit puis répéter la livraison vérifie les engagements temporels. Réputation collective, droits institutionnels et économie restent des couplages ultérieurs, sans devenir des prérequis à la primitive relationnelle.
 
 Les tests comprennent relations asymétriques, contextes contradictoires, interaction interrompue, événement dupliqué, participants devenus indisponibles, plusieurs sources de réputation et sauvegarde avant une échéance. Un exemple avec trois participants doit montrer qu'une information privée ne devient pas automatiquement collective.
 

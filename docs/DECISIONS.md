@@ -58,7 +58,7 @@ Une décision de modèle ou de fidélité est enregistrée. Elle ne varie pas si
 
 ## À trancher au bon moment
 
-Avant distribution : licence et droits de réemploi. Avant stabilisation des API C01 : retours des premières briques autonomes, mesures de coût des copies et de la rétention, compatibilité des formats et capacités nécessaires à leur évolution. La convergence file/propriétaire est fournie par C01c dans un profil borné ; elle ne stabilise pas à elle seule ces API. Avant optimisation : mesures réelles sur le Chromebook, dépendances adaptées à ARM64 et coût d’installation. Avant bascule d’un client : matrice de compatibilité et données non convertibles.
+Avant distribution : licence et droits de réemploi. Avant stabilisation des API C01 : retours des premières briques autonomes, mesures de coût des copies et de la rétention, compatibilité des formats et capacités nécessaires à leur évolution. La convergence file/propriétaire est fournie par C01c dans un profil borné ; elle ne stabilise pas à elle seule ces API. Avant annonce d’un budget de confort sur Chromebook : mesures réelles sur cette cible, dépendances adaptées à ARM64 et coût d’installation. Le profilage de la référence et les corrections algorithmiques peuvent commencer sur l’hôte de développement ; leurs résultats restent distincts de cette qualification. Avant bascule d’un client : matrice de compatibilité et données non convertibles.
 
 Aucun choix de GPU, moteur graphique généraliste, moteur de physique externe ou service IA n’est nécessaire pour commencer C01.
 
@@ -90,7 +90,7 @@ Deux opérations explicites sont conservées : traiter puis acquitter. Cette sé
 
 La publication porte sur un ensemble cohérent de protocole. Pendant l'en-cours, l'état peut inclure l'effet d'une échéance dont le temps n'est pas encore acquitté. Les lectures exposent les deux informations ; elles ne présentent pas cet état comme un état global à la seule date du curseur de la file. L'acquittement avance seulement jusqu'à l'échéance ; une avance sans événement est une opération distincte, refusée si une échéance doit être traitée ou si un résultat attend son acquittement.
 
-Les imports vérifient les liens entre commandes, résultats, statuts et révisions en plus des sous-instantanés. Avant publication d'un résultat, la composition valide aussi le document qui existera après son acquittement. Les autres mutations étant bloquées pendant cet en-cours, cette vérification prévient un effet engagé dont l'acquittement serait rendu impossible par le budget JSON commun. Une enveloppe de budget distincte réserve également l'allongement des statuts et compteurs de la file dans le document composé. Elle ne représente pas un état importable. Cette réserve permet encore d'annuler une entrée ou d'avancer sur un intervalle vide après la dernière admission possible ; elle ne promet pas qu'un futur résultat métier arbitraire tiendra dans le plafond.
+Les imports vérifient les liens entre commandes, résultats, statuts et révisions en plus des sous-instantanés. Avant publication d'un résultat, la composition valide aussi le document qui existera après son acquittement. Les autres mutations étant bloquées pendant cet en-cours, cette vérification prévient un effet engagé dont l'acquittement serait rendu impossible par le budget JSON commun. Une enveloppe de budget distincte réserve également l'allongement des statuts et compteurs de la file dans le document composé. Elle ne représente pas un état importable. Du point de vue du budget JSON, cette réserve permet encore d'annuler une entrée ou d'avancer sur un intervalle vide après la dernière admission possible ; elle ne promet pas qu'un futur résultat métier arbitraire tiendra dans le plafond.
 
 Ce profil est séquentiel, borné et sans éviction. Il ne garantit pas la persistance d'un fichier après arrêt brutal, la pureté du code de l'hôte ou une transaction entre plusieurs propriétaires métier. Il complète le périmètre minimal de référence C01, sans valider le coût sur Chromebook ni imposer cette composition aux autres briques.
 
@@ -99,3 +99,18 @@ Ce profil est séquentiel, borné et sans éviction. Il ne garantit pas la persi
 La revue de ce lot a précisé : lecture sans avance implicite ; recalcul des propositions quand une frontière est détectée plus tôt ; acquisition des réservations seulement à l’engagement ; fournisseurs minimaux pour éprouver l’autonomie ; protection de l’ordre causal lors d’arrondis ; compression ludique compatible avec énergie et puissance ; politique mécanique pour les changements de masse ; différence entre congestion simulée et charge CPU ; différence entre transaction immédiate atomique et opération métier durable.
 
 Ces corrections sont des améliorations des contrats, pas des bugs déjà corrigés dans un moteur existant.
+
+
+## Traitement de la critique indépendante — C01d
+
+La [branche de critique](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) examine la référence C01c `f66fe49`. Ses observations ont été confrontées au code ; elles ne sont pas toutes assimilées à des défauts ni automatiquement adoptées comme de nouvelles demandes de Quentin. Le [compte rendu C01d](C01D_CORRECTIONS_ET_INSPECTION.md) distingue corrections, comportements conservés et travaux futurs.
+
+La version expérimentale `0.1.0a4` exige les types de valeurs canoniques exacts aux frontières. La classe Python ne fait pas partie du format d'identité ; accepter un sous-type dont l'égalité diffère après restauration créait un défaut de déduplication et de reprise. Le refus explicite conserve le sens du contrat sans effacer silencieusement une spécialisation locale. Les schémas filaires restent en version 1. Un historique ambigu n'est ni fusionné ni réparé par supposition.
+
+L'import contrôle les bornes nécessaires de révision propres à l'historique complet. La composition ajoute la contribution de chaque acquittement individuel. Ces contrôles renforcent la cohérence structurelle ; ils ne prouvent pas l'authenticité d'une histoire métier.
+
+L'inspection de progression est pure et n'exporte pas l'historique. Elle expose la prochaine entrée et les blocages connus. Une frontière acquittée, une absence momentanée d'entrée et une phase dont tous les producteurs ont terminé sont trois faits distincts. La file conserve l'ordre `(tic, phase, rang)` ; la convention de clôture reste à la composition hôte qui en a besoin.
+
+Les mesures confirment un coût lié aux reconversions répétées de l'historique. Ce chemin reste le témoin de comportement avant optimisation de l'exécution et des budgets. La rétention sans éviction, les plafonds du codec et le refus explicite de saturation sont conservés. Augmenter des plafonds ou oublier des reçus ne résoudrait pas les garanties de coût et de rejeu. Aucun débit Chromebook n'est annoncé.
+
+Les lots C02/C03 sont réduits à des preuves autonomes : adresse et interface ; nomenclature statique ; occupation explicite ; lien dirigé avec inconnu distinct de zéro ; puis notification différée. Les dépendances de transactions et d'horloge deviennent conditionnelles aux capacités qui en ont réellement besoin. Un propriétaire doit couvrir l'invariant qu'il engage ; une seule révision universelle et deux transferts locaux successifs ne constituent pas une solution générale de coordination.

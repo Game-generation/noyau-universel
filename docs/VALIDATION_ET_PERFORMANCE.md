@@ -1,6 +1,6 @@
 # Validation, performances et admission des composants
 
-**Statut : protocole progressif.** Les tests de [C01a](C01A_FONDATIONS.md) portent sur des valeurs et échéances abstraites. Les scènes inter-familles ci-dessous sont futures et ne conditionnent pas la livraison de ces fondations. Aucun nombre de cellules, de citoyens ou d’images par seconde n’est garanti sur Chromebook par ce document. Voir [F17](families/F17-validation.md) et [portabilité](PORTABILITE_ET_DEPENDANCES.md).
+**Statut : protocole progressif.** Les tests C01a à [C01d](C01D_CORRECTIONS_ET_INSPECTION.md) portent sur des valeurs, échéances, commandes et reprises abstraites. Un banc CPU du coût de l’historique est disponible ; les mesures publiées concernent l’hôte de développement x86-64. Les scènes inter-familles ci-dessous sont futures et ne conditionnent pas la livraison de ces fondations. Aucun nombre de cellules, de citoyens ou d’images par seconde n’est garanti sur Chromebook par ce document. Voir [F17](families/F17-validation.md) et [portabilité](PORTABILITE_ET_DEPENDANCES.md).
 
 ## 1. Trois questions de validation
 
@@ -69,10 +69,14 @@ L’ordre proposé est : réduire le travail inutile ; améliorer les index et l
 
 Une optimisation qui change le modèle est une nouvelle configuration, pas une accélération transparente. Les résultats avec agrégation de population ne sont pas comparés à un modèle individuel comme s’il s’agissait du même calcul.
 
+Le [banc C01](../benchmarks/c01_history.py) fait varier l’historique terminé avec une seule commande active. Ses relevés [de référence](../receipts/c01d-history-baseline-2026-12-26.json) et [C01d](../receipts/c01d-history-2026-12-26.json) distinguent chronométrage, profilage des appels et allocations Python. Ils conservent les empreintes des modules exécutés. La répétition des reconversions de reçus justifie de séparer représentation d’exécution et sauvegarde avant de choisir un index temporel ou un port natif. L’inspection légère ajoutée en C01d ne corrige pas ce coût des mutations.
+
+Le futur contrôle différentiel doit comparer les mêmes traces à la référence : résultats, erreurs, état canonique, reprise, refus sans effet et possibilité d’acquittement après publication. Pour les budgets incrémentaux, comparer aussi les décisions aux plafonds réels du codec, aux frontières UTF-8, profondeur, nœuds, taille des conteneurs et croissance des compteurs. Une baisse du coût obtenue en admettant un état non sauvegardable est un échec.
+
 ## 7. Preuves et intégration à l’outillage
 
 Chaque livraison conserve la version du code, les paramètres, entrées, graines/états pertinents, environnement, commandes réellement exécutées, résultats et limites. Les rapports distinguent proposé, exécuté, réussi, échoué et non testé. Les preuves historiques du Vaisseau et du Germe restent des preuves de ces instantanés ; elles ne certifient pas le nouveau noyau.
 
 Un adaptateur **Omnitest** pourra ultérieurement lancer les commandes de conformité et de mesure. Le format de sortie et les codes de retour seront documentés ; le noyau ne dépendra pas d’Omnitest pour être importé. Aucun serveur ni campagne payante ne sont requis par ce plan.
 
-Un lot est admis lorsque son usage autonome, ses garanties et ses limites sont démontrés. Il n’est pas nécessaire d’ajouter une campagne exhaustive à une modification documentaire ; pour le présent lot, la vérification porte sur les liens, l’inventaire, la cohérence des plans et la publication des documents.
+Un lot est admis lorsque son usage autonome, ses garanties et ses limites sont démontrés. Les modifications documentaires se vérifient par leurs liens et leur cohérence. Les changements de contrat reçoivent des cas négatifs et positifs, les mutations un contrôle d’absence d’effet partiel et de rejeu, les échéances une reprise au point critique, les optimisations une comparaison à leur témoin. Le [reçu C01d](../receipts/c01d-2026-12-26.json) distingue les tests exécutés et les travaux restant à faire.

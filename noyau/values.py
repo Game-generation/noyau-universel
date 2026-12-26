@@ -19,6 +19,7 @@ from .contracts import (
     ContractError,
     INT64_MAX,
     StableId,
+    checked_id,
     checked_int,
     parse_integer,
     require_fields,
@@ -76,8 +77,8 @@ class Unit:
     scale: Fraction = Fraction(1)
 
     def __post_init__(self) -> None:
-        if not isinstance(self.id, StableId) or not isinstance(self.dimension, StableId):
-            raise ContractError("invalid_unit", "A unit requires unit and dimension identifiers")
+        checked_id(self.id, "unit.id", code="invalid_unit")
+        checked_id(self.dimension, "unit.dimension", code="invalid_unit")
         scale = _exact_fraction(self.scale, "scale")
         if scale <= 0:
             raise ContractError("invalid_scale", "A unit scale must be strictly positive")
@@ -103,8 +104,8 @@ class Unit:
 
 
 def _compatible_units(source: Unit, target: object) -> Unit:
-    if not isinstance(target, Unit):
-        raise ContractError("invalid_unit", "Conversion requires an explicit Unit")
+    if type(source) is not Unit or type(target) is not Unit:
+        raise ContractError("invalid_unit", "Conversion requires exact Unit values")
     if source.id == target.id and source != target:
         raise ContractError("unit_conflict", "One unit identity has conflicting definitions")
     if source.dimension != target.dimension:
@@ -119,31 +120,34 @@ class Quantity:
     Admissible application ranges (for example a nonnegative amount) belong to
     the consuming capability. Addition and subtraction retain the left unit.
     No implicit conversion from a float, bool or another numeric class occurs.
+    Unit and Quantity subclasses are likewise outside this portable contract.
     """
 
     value: Fraction
     unit: Unit
 
     def __post_init__(self) -> None:
-        if not isinstance(self.unit, Unit):
-            raise ContractError("invalid_unit", "A quantity requires an explicit Unit")
+        if type(self.unit) is not Unit:
+            raise ContractError("invalid_unit", "A quantity requires an exact Unit")
         object.__setattr__(self, "value", _exact_fraction(self.value, "value"))
 
     def convert_to(self, unit: Unit) -> Quantity:
+        if type(self) is not Quantity:
+            raise ContractError("invalid_quantity", "Conversion requires an exact Quantity")
         target = _compatible_units(self.unit, unit)
         return Quantity(self.value * self.unit.scale / target.scale, target)
 
     def __add__(self, other: Quantity) -> Quantity:
-        if not isinstance(other, Quantity):
-            raise ContractError("invalid_quantity", "Addition requires another Quantity")
+        if type(self) is not Quantity or type(other) is not Quantity:
+            raise ContractError("invalid_quantity", "Addition requires exact Quantity values")
         _compatible_units(self.unit, other.unit)
         # Do not publish or bound an intermediate converted quantity: an exact
         # cancellation can make the final result representable.
         return Quantity(self.value + other.value * other.unit.scale / self.unit.scale, self.unit)
 
     def __sub__(self, other: Quantity) -> Quantity:
-        if not isinstance(other, Quantity):
-            raise ContractError("invalid_quantity", "Subtraction requires another Quantity")
+        if type(self) is not Quantity or type(other) is not Quantity:
+            raise ContractError("invalid_quantity", "Subtraction requires exact Quantity values")
         _compatible_units(self.unit, other.unit)
         return Quantity(self.value - other.value * other.unit.scale / self.unit.scale, self.unit)
 

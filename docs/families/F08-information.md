@@ -17,7 +17,7 @@ F08 ne possède pas la température physique d'une salle : F04 ou F05 peut la po
 
 ## 2. Granularité minimale et données
 
-La primitive est **une assertion située, attribuée à une source et datée**. Elle peut concerner un objet, une personne, un lieu, une règle ou une proposition abstraite. Une application n'ayant besoin que de messages peut utiliser cette sous-famille sans moteur de croyance ni mémoire individuelle détaillée.
+La primitive est **une assertion située, attribuée à une source**, datée lorsque le profil le demande. Elle peut concerner un objet, une personne, un lieu, une règle ou une proposition abstraite. Une application n'ayant besoin que de messages peut utiliser cette sous-famille sans moteur de croyance ni mémoire individuelle détaillée.
 
 | Élément | Nécessaire | Optionnel |
 | --- | --- | --- |
@@ -78,10 +78,14 @@ Les résumés agrégés d'une population peuvent conserver une distribution de c
 | Lot | Livrable | Dépendances d'entrée | Critères de passage |
 | --- | --- | --- | --- |
 | **F08.1** | Assertions, provenance, observables et vues par détenteur | F00 ; contrat de temps si données datées | Inconnu distinct de faux ; références stables ; une vue ne révèle aucun champ non autorisé |
-| **F08.2** | Messages, délai, livraison et duplication contrôlée | F08.1 et F01 | Réception tardive ; sauvegarde en transit ; accusé dupliqué sans double effet |
+| **F08.2** | Messages, délai, livraison et duplication contrôlée | Tranche assertion de F08.1, dates F01 ; reprise minimale F15 ou fournisseur hôte conforme si état en transit | Réception tardive ; sauvegarde en transit ; accusé dupliqué sans double effet |
 | **F08.3** | Jugements contradictoires et politiques de révision | F08.1–2 | Deux sources incompatibles conservées ; correction traçable ; absence de confiance numérique acceptée |
 | **F08.4** | Mémoire, rétention et rappel borné | F08.3 ; port F15 facultatif | Oubli reproductible ; provenance du résumé ; limites mémoire observables |
 | **F08.5** | Adaptateurs de perception et de transmission | Ports F02/F06/F09/F10/F11 selon exemple | Exécution autonome inchangée ; erreur claire si le profil exige un port manquant |
+
+**Convergence progressive avec les relations.** C03a valide un lien statique de F10.1 sans F08. L’étape C03b ajoute une assertion et un avis à réception différée ; elle n’exige ni perception physique, ni moteur de croyance, ni institution complète. Son scénario sépare la date du fait, l’émission et la réception, recharge un message en transit et répète sa livraison sans appliquer deux fois l’effet promis. Une réception ne modifie un lien que si une règle relationnelle déclarée la prend en compte.
+
+La diffusion d’une information ne suit pas le bilan d’un transfert matériel : l’émetteur peut conserver ce qu’il sait après réception par le destinataire. Ce sont deux invariants de domaine distincts, même si les deux opérations réutilisent une enveloppe datée ou un protocole de résultat. Le noyau commun ne doit pas les confondre.
 
 Les tests doivent couvrir l'ordre des messages, la livraison après expiration, un destinataire supprimé, une contradiction, une tentative d'écriture du monde par une mémoire et la lecture répétée d'un même état. Une simulation relancée avec le même journal doit reproduire les informations effectivement reçues, dans le profil déterministe annoncé.
 

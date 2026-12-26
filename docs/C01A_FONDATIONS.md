@@ -37,7 +37,7 @@ python3 -m pip install --no-build-isolation --no-deps .
 
 `StableId(namespace, value)` est une valeur immuable. L’espace de noms comporte 1 à 64 caractères ASCII, commence par une lettre minuscule et accepte ensuite lettres minuscules, chiffres, point, tiret et souligné. La valeur comporte 1 à 128 caractères ASCII, commence par une lettre ou un chiffre et accepte ensuite lettres, chiffres, point, tiret, souligné et deux-points.
 
-Sa représentation est `{"namespace":"sample","value":"A-12"}`. L’égalité porte sur ces deux champs. Un nom affiché, une position ou un index ne remplace pas l’identité. Le type ne génère pas d’IDs et ne garantit pas leur unicité globale : leur allocation et leur non-réattribution appartiennent au fournisseur.
+Sa représentation est `{"namespace":"sample","value":"A-12"}`. Entre valeurs canoniques de type exact `StableId`, l’égalité porte sur ces deux champs. Depuis [C01d](C01D_CORRECTIONS_ET_INSPECTION.md), les consommateurs refusent les sous-classes Python : la classe locale ne doit pas introduire une distinction perdue par ce format. Les valeurs imbriquées suivent la même politique. Un nom affiché, une position ou un index ne remplace pas l’identité. Le type ne génère pas d’IDs et ne garantit pas leur unicité globale : leur allocation et leur non-réattribution appartiennent au fournisseur.
 
 `Origin(kind, source, cause)` identifie une origine sans embarquer un historique récursif. `source` et `cause` sont des `StableId`. Les valeurs de `kind` sont :
 
@@ -74,6 +74,8 @@ assert (converted - Quantity(8, base)).value == -2
 ```
 
 L’addition et la soustraction gardent l’unité de gauche et convertissent explicitement dans leur calcul. L’égalité des objets reste **structurelle** : convertir avant de comparer des quantités exprimées dans des unités distinctes. Les décalages d’origine, l’algèbre dimensionnelle, les vecteurs, les tolérances et les flottants appartiennent à de futures capacités.
+
+À proximité des bornes, changer l’unité de sortie peut changer la représentabilité du résultat. Un futur bilan devra choisir son unité de restitution et son accumulateur avant d’appliquer la borne contractuelle. Une permutation de sommes publiées avec des unités de gauche différentes n’est pas une garantie de cette API.
 
 Les schémas `noyau.unit` et `noyau.quantity`, version entière `1`, encodent les rationnels sous la forme `{"numerator":"3","denominator":"2"}`. Les écritures doivent déjà être réduites. `"01"`, `"+1"`, `"-0"` et les dénominateurs nuls sont refusés.
 

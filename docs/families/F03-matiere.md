@@ -52,6 +52,8 @@ L'interface conceptuelle sépare `describe(definition)`, `inspect(instance, revi
 
 `propose_assembly(plan, supplied_parts)` valide les pièces, les attaches, la contenance et les quantités. L'opération ne crée pas gratuitement les pièces manquantes. Un préfabriqué peut instancier une dotation de scénario, mais cette création porte alors un type « apport initial » et une provenance distincts d'une fabrication.
 
+La tranche statique précède ce protocole de construction : elle décrit une nomenclature et calcule un bilan sur des instances déjà déclarées. Une référence depuis une face ou une case n’ajoute pas une nouvelle pièce au bilan. Valider une description ne consomme aucun stock et ne prouve pas que l’assemblage a été construit. Le passage de description à réalisation exige une opération distincte, avec les pièces fournies et son point d’engagement.
+
 `split_lot` et `merge_lots` annoncent les propriétés préservées et les conditions de compatibilité. On ne fusionne pas deux produits de qualités différentes en supprimant silencieusement leur différence. Une réservation retire une quantité de la disponibilité pour les autres consommateurs, sans faire disparaître la matière du bilan total.
 
 Les résultats comprennent des erreurs structurées : quantité insuffisante, capacité dépassée, unité incompatible, version périmée, définition inconnue ou assemblage invalide. Les événements `StockChanged`, `ObjectCreated`, `AssemblyChanged` et `MaterialStateChanged` donnent la provenance et les variations effectivement appliquées.
@@ -84,13 +86,17 @@ Les contrats sérialisés n'exposent ni pointeur Python ni représentation inter
 | Lot | Livrable | Dépendances | Critères d'acceptation |
 | --- | --- | --- | --- |
 | **F03.1 — Définitions et quantités** | Schémas de propriétés, unités, lots, révisions et validations | F00 | Valeur absente distincte de zéro ; rejet d'unités incompatibles ; division/réunion conservent les quantités |
-| **F03.2 — Stocks transactionnels** | Réservation, transfert et capacité | F03.1 ; transactions du socle | Deux consommateurs concurrents ne dépensent pas la même unité ; reprise idempotente ; annulation rend la réservation disponible |
-| **F03.3 — Objets et assemblages** | Instances, attaches, nomenclatures et agrégation | F03.1–2 ; F02 facultatif | Démontage/remontage sans duplication ; sous-objet suivi ; masse parent/enfants cohérente |
+| **F03.2 — Stocks transactionnels** | Magasin local, capacité, puis réservation et transfert | F03.1 ; propriétaire local C01b ou contrat hôte équivalent ; coordination distincte si plusieurs propriétaires | Débit et crédit locaux indivisibles ; deux consommateurs ne dépensent pas la même unité ; reprise idempotente ; annulation libère la disponibilité sans modifier le total physique |
+| **F03.3 — Objets et assemblages** | Nomenclatures statiques et bilan pur, puis opérations sur les instances | F03.1 pour la description ; F03.2 seulement si prélèvement/réservation ; F02 seulement si placement | Références physiques uniques, cycles de composition hiérarchique refusés, masse parent/enfants cohérente ; démontage/remontage sans duplication lors de l’ajout des mutations |
 | **F03.4 — Matériaux spécialisés** | Premières lois mécaniques et thermiques sélectionnées par capacité | F03.3 ; F04/F05 dans les recettes de preuve | Loi manquante ou hors domaine explicitement rejetée ; propriétés constantes et tabulées testables sans rendu |
 | **F03.5 — Préfabriqués et substitutions** | Plans paramétrés, ports exposés et remplacements de composants | F03.3–4 ; F13 facultatif | Caisson SF et atelier médiéval construits à partir des mêmes primitives ; substitution de matériau respecte les capacités requises |
 
+**Première preuve C02b.** Deux vues d’une interface référencent une même pièce, puis un assemblage référence cette pièce et une seconde. Le calcul pur retrouve la masse et la composition déclarées sans double compte ; une référence cyclique est rejetée. Cette preuve ne dépend ni de F03.2 ni d’une file d’événements. Elle distingue une pièce partagée par plusieurs vues d’une pièce possédée plusieurs fois.
+
+**Engagement ultérieur.** Un magasin local peut regrouper les emplacements dont le transfert doit rester indivisible. Réservation, prélèvement, transit et livraison seront ensuite testés à leurs frontières : la réservation réduit la disponibilité, le transit conserve une autorité unique et une reprise ne répète pas le débit. Deux commandes acceptées successivement par des propriétaires différents ne constituent pas une garantie d’atomicité. C05 doit établir la coordination qu’exige effectivement son exemple avant de revendiquer une construction transactionnelle distribuée.
+
 ## 9. Scènes et limites
 
-Le premier ensemble de preuves associera un panneau métallique, une poutre en bois, un contenant, un conduit et un assemblage doté d'une porte. Une recette de jeu remplacera ensuite un matériau sans modifier le code des primitives. Une simulation abstraite utilisera uniquement des lots et des stocks.
+Les premières preuves utilisent des pièces aux propriétés déclarées et une nomenclature abstraite. Les matériaux nommés, contenants, conduits et assemblages équipés s’ajouteront selon les capacités disponibles. Une recette de jeu pourra ensuite remplacer un matériau sans modifier le code des primitives ; une simulation abstraite pourra se limiter aux lots et stocks. Aucun équipement propre à un univers n’est requis pour valider la famille.
 
 La bibliothèque n'impose ni chimie exhaustive, ni rupture réaliste de tout matériau, ni modèle moléculaire. Les lois retenues annoncent leur domaine et leurs simplifications. L'objectif est la cohérence des quantités et la spécialisation contrôlée ; une couleur « acier » ne suffit pas à justifier une résistance mécanique.

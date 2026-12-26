@@ -88,12 +88,16 @@ Chaque requête coûteuse accepte une limite de travail ou retourne une continua
 | --- | --- | --- | --- |
 | **F02.1 — Adresses et repères** | Types d'adresse, transformations, unités et conventions | F00 ; horodatage F01 si dynamique | Aller-retour entre repères dans une tolérance annoncée ; rejet des cycles et mélanges d'espaces ; cas 2D et 3D |
 | **F02.2 — Cellules et interfaces** | Grille clairsemée, graphe de lieux, frontières uniques | F02.1 | Même interface vue depuis deux cellules ; régions absentes explicites ; subdivision sans duplication de surface |
-| **F02.3 — Occupation et requêtes** | Empreintes, réservations, voisinages et index | F02.2 | Objet sous-cellule et objet multi-cellule ; conflits atomiques ; comparaison index/requête exhaustive sur petits cas |
+| **F02.3 — Occupation et requêtes** | D’abord empreintes et recouvrements ; réservations et modifications ensuite | F02.2 ; protocole d’engagement seulement pour réserver ou modifier | Objet sous-cellule et multi-cellule ; requête indexée comparée à une recherche exhaustive ; conflits atomiques exigés lors de l’ajout des mutations |
 | **F02.4 — Navigation et invalidation** | Contrat de trajet, prédicats et révisions | F02.3 ; F01 pour réservations datées | Porte modifiée en route ; reprise sans téléportation ; accès social facultatif ; coût borné sur scène de référence |
 | **F02.5 — Espaces connectés** | Passage entre repères et supports ; adapter de scène | F02.4 ; F04/F14 seulement dans les recettes concernées | Pièce médiévale, caisson du Germe et intérieur de véhicule mobile utilisent les mêmes contrats sans branchement sur le nom du jeu |
 
+**Première preuve C02a.** Ne livrer que l’adresse, la transformation statique entre repères et les deux vues orientées d’une même interface. Une grille, une forme et un index ne deviennent obligatoires que lorsqu’une opération les réclame. Ce premier essai utilise deux régions abstraites et ne demande ni masse, ni moteur de mouvement, ni rendu.
+
+**Preuve d’occupation C02c.** Revendiquer qu’un élément fin traverse une ou plusieurs cellules exige la tranche géométrique de F02.3 ; F02.1–2 seules ne suffisent pas. Comparer les recouvrements indexés à un parcours exhaustif des mêmes formes sur de petits cas, avec limites et tolérances explicites. Une version en grille de 1 m et une version de 0,5 m doivent conserver les objets suivis ; le nombre de références de couverture peut changer. Le statut inconnu d’une région reste distinct d’un espace libre. Les réservations datées et la construction sont des preuves ultérieures.
+
 ## 9. Scènes de preuve et limites
 
-Une salle médiévale possède un mur, une porte et un conduit étroit ; un habitat spatial ajoute des repères mobiles et des orientations d'appui. Une simulation commerciale sans géométrie emploie trois lieux et des liaisons. Ces scènes doivent pouvoir tester F02 indépendamment d'un moteur graphique.
+La première scène abstraite comporte deux régions, une frontière et ses deux vues. La preuve d’occupation ajoute une ouverture et un élément fin. Une simulation sans géométrie peut ensuite employer trois lieux et leurs liaisons. Les adaptations à une salle médiévale ou à un habitat mobile viendront lorsque leurs capacités seront disponibles ; elles ne sont pas des livrables initiaux. Toutes ces preuves doivent pouvoir fonctionner sans moteur graphique.
 
 L'objectif initial n'est ni un maillage universel, ni une navigation de foule exhaustive, ni un solveur de terrain déformable. Un fournisseur incompatible doit être refusé clairement. Le choix de 0,5 m est une hypothèse ergonomique à évaluer ; la scène et la physique ne sont pas limitées à cette précision.
