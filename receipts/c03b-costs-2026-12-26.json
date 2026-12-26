@@ -1,0 +1,1407 @@
+{
+  "increment": "C03b",
+  "generated_at_utc": "2026-12-26T06:27:01.007184+00:00",
+  "source_sha256": {
+    "noyau/information.py": "74486ae48f98ceb8290a3d73f311467f5a4e071735783e80cf3bf25700e89cd1",
+    "noyau/information_delivery.py": "da9e696a09f3a483d7c69d860177ad37358c82947e9c9eaeae88d6944738ca79",
+    "noyau/information_relations.py": "017a2f6ed3a132a039a9bcd833921e1d540a3cfab9accb3c7f18759de99b4109",
+    "noyau/relations.py": "db445939e59a02296a22c4a8a543784552884f5e3ea1256aadbb27c6a9494470",
+    "noyau/temporal.py": "22ca09523756bd1758041f664d42e9772d50a5e09c33c18ab1f7d0cdc268a235",
+    "noyau/commands.py": "f2295ffbaa5e0f28e89973cbd49112ce4fd59b340c6e644127f530af9793dd61",
+    "noyau/contracts.py": "cd0048314fb037c2242faa62a1f4ab292f4b93a74430782a58f5ebc1455fa3d5",
+    "noyau/values.py": "fea4dd0a7948b6a907abe32f7788b8410015c266c7e19cebf4ba4b385e8b050c",
+    "noyau/codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+    "noyau/_wire.py": "690cd25cd2a959c527604133dcd844768809394b0947146c067f5c4e2db25696",
+    "benchmarks/c03b_information.py": "d161ae3e645c77b3c553e2d37c871af3852af08a06dd85159b29b42ab77e067e"
+  },
+  "reproduce": "python3 benchmarks/c03b_information.py --repeats 3 --rounds 3 --reads 10000",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "shared_host": true,
+    "chromebook_measured": false,
+    "gpu_used": false
+  },
+  "fixture": {
+    "histories": [
+      0,
+      8,
+      32
+    ],
+    "scope": "one receiver, one queue, one optional effect",
+    "inbox_and_receipt_and_queue_capacities": 128,
+    "relation_index_cardinality_in_both_profiles": 3,
+    "timed_notice_and_assertion_built_before_timing": true,
+    "pending_reception_checkpoint_restored_separately_for_every_timed_call": true,
+    "setup_excluded_from_all_timings_except_explicit_restore_operation": true,
+    "full_state_and_receipt_publication_included_in_mutation_timings": true,
+    "read_batch_history": "the indicated history, without the additional pending notice",
+    "instrumented_read_history": "the indicated history plus the one newly received notice"
+  },
+  "cases": [
+    {
+      "history_received_count": 0,
+      "effect_profile": "no_effect",
+      "relation_links_in_data": 3,
+      "relation_delta_if_enabled": {
+        "numerator": "1",
+        "denominator": "10"
+      },
+      "checkpoint_bytes_utf8": {
+        "before_admission": 3264,
+        "pending_one_notice": 4705,
+        "after_reception": 7435
+      },
+      "timing": {
+        "admit_new_notice": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.0012857956656565268,
+              0.0010134230008892093,
+              0.0010963620006805286
+            ],
+            "median_seconds": 0.0010963620006805286,
+            "min_seconds": 0.0010134230008892093,
+            "max_seconds": 0.0012857956656565268
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.0012824450000000025,
+              0.0010106376666666657,
+              0.0010938446666666584
+            ],
+            "median_seconds": 0.0010938446666666584,
+            "min_seconds": 0.0010106376666666657,
+            "max_seconds": 0.0012824450000000025
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": false,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "receive_one_due_notice": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.012502246332587674,
+              0.017141304999919765,
+              0.008328092000738252
+            ],
+            "median_seconds": 0.012502246332587674,
+            "min_seconds": 0.008328092000738252,
+            "max_seconds": 0.017141304999919765
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.012499565333333332,
+              0.013297541666666671,
+              0.00830088966666668
+            ],
+            "median_seconds": 0.012499565333333332,
+            "min_seconds": 0.00830088966666668,
+            "max_seconds": 0.013297541666666671
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": false,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "received_view": {
+          "rounds": 3,
+          "operations_per_round": 10000,
+          "operation": "received() returns the same immutable tuple; no traversal or content decoding",
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              4.09755994041916e-08,
+              4.036270038341172e-08,
+              4.065710018039681e-08
+            ],
+            "median_seconds": 4.065710018039681e-08,
+            "min_seconds": 4.036270038341172e-08,
+            "max_seconds": 4.09755994041916e-08
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              4.027380000000136e-08,
+              3.958979999998391e-08,
+              4.0008400000002275e-08
+            ],
+            "median_seconds": 4.0008400000002275e-08,
+            "min_seconds": 3.958979999998391e-08,
+            "max_seconds": 4.027380000000136e-08
+          },
+          "same_stream_during_read_batch": true,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "restore_pending_checkpoint": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.01174080766698656,
+              0.011062006999660904,
+              0.010956143332199039
+            ],
+            "median_seconds": 0.011062006999660904,
+            "min_seconds": 0.010956143332199039,
+            "max_seconds": 0.01174080766698656
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.011738208666666639,
+              0.011059003666666603,
+              0.01095258199999997
+            ],
+            "median_seconds": 0.011059003666666603,
+            "min_seconds": 0.01095258199999997,
+            "max_seconds": 0.011738208666666639
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": "operation is restore itself",
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        }
+      },
+      "instrumented_work_counts": {
+        "admission": {
+          "codec_dumps_calls": 1,
+          "codec_loads_calls": 2,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "new_notices_scheduled": 1,
+          "new_notices_received": 0,
+          "rank": 0,
+          "same_received_tuple": true
+        },
+        "reception": {
+          "codec_dumps_calls": 21,
+          "codec_loads_calls": 15,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "new_notices_received": 1,
+          "previous_received_notice_objects_reused": 0,
+          "previous_received_notice_definitions_unchanged": true,
+          "changed_relation_links": [],
+          "effect_status": "none",
+          "owner_revision_increment": 1,
+          "simulated_received_at": {
+            "clock_id": {
+              "namespace": "benchmark",
+              "value": "clock"
+            },
+            "ticks": "2"
+          }
+        },
+        "unchanged_read_view": {
+          "codec_dumps_calls": 0,
+          "codec_loads_calls": 0,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "reads": 1000,
+          "same_tuple_each_read": true
+        },
+        "restore_pending_checkpoint": {
+          "codec_dumps_calls": 16,
+          "codec_loads_calls": 9,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "received_count": 0,
+          "pending_notice_received": false,
+          "pending_notice_has_receipt": false
+        }
+      },
+      "python_allocation": {
+        "admit_new_notice": {
+          "scope": "one admission, updated stream and returned rank retained; source stream already exists",
+          "retained_increment_bytes": 45496,
+          "peak_increment_bytes": 47208,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        },
+        "receive_one_due_notice": {
+          "scope": "one reception, updated stream and returned receipt retained; source stream already exists",
+          "retained_increment_bytes": 101047,
+          "peak_increment_bytes": 102991,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        },
+        "restore_pending_checkpoint": {
+          "scope": "one restored stream retained; decoded checkpoint already exists",
+          "retained_increment_bytes": 116679,
+          "peak_increment_bytes": 126872,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        }
+      }
+    },
+    {
+      "history_received_count": 0,
+      "effect_profile": "relation_delta",
+      "relation_links_in_data": 3,
+      "relation_delta_if_enabled": {
+        "numerator": "1",
+        "denominator": "10"
+      },
+      "checkpoint_bytes_utf8": {
+        "before_admission": 3814,
+        "pending_one_notice": 5255,
+        "after_reception": 9189
+      },
+      "timing": {
+        "admit_new_notice": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.002521577667115101,
+              0.0011256289993373987,
+              0.0019363350002095103
+            ],
+            "median_seconds": 0.0019363350002095103,
+            "min_seconds": 0.0011256289993373987,
+            "max_seconds": 0.002521577667115101
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.0025196026666666573,
+              0.00112327866666669,
+              0.0019336520000000264
+            ],
+            "median_seconds": 0.0019336520000000264,
+            "min_seconds": 0.00112327866666669,
+            "max_seconds": 0.0025196026666666573
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": false,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "receive_one_due_notice": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.02043039633281296,
+              0.033164161667324756,
+              0.028610130333011814
+            ],
+            "median_seconds": 0.028610130333011814,
+            "min_seconds": 0.02043039633281296,
+            "max_seconds": 0.033164161667324756
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.020421599000000068,
+              0.0331621016666667,
+              0.028606491666666695
+            ],
+            "median_seconds": 0.028606491666666695,
+            "min_seconds": 0.020421599000000068,
+            "max_seconds": 0.0331621016666667
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": false,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "received_view": {
+          "rounds": 3,
+          "operations_per_round": 10000,
+          "operation": "received() returns the same immutable tuple; no traversal or content decoding",
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              3.827859982266091e-08,
+              3.7067900120746346e-08,
+              4.4244499440537765e-08
+            ],
+            "median_seconds": 3.827859982266091e-08,
+            "min_seconds": 3.7067900120746346e-08,
+            "max_seconds": 4.4244499440537765e-08
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              3.729839999997431e-08,
+              3.640010000003358e-08,
+              4.3419499999997056e-08
+            ],
+            "median_seconds": 3.729839999997431e-08,
+            "min_seconds": 3.640010000003358e-08,
+            "max_seconds": 4.3419499999997056e-08
+          },
+          "same_stream_during_read_batch": true,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "restore_pending_checkpoint": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.016082187665839836,
+              0.019028730666226085,
+              0.018010988334329642
+            ],
+            "median_seconds": 0.018010988334329642,
+            "min_seconds": 0.016082187665839836,
+            "max_seconds": 0.019028730666226085
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.01607938733333336,
+              0.01902575399999999,
+              0.018006636666666687
+            ],
+            "median_seconds": 0.018006636666666687,
+            "min_seconds": 0.01607938733333336,
+            "max_seconds": 0.01902575399999999
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": "operation is restore itself",
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        }
+      },
+      "instrumented_work_counts": {
+        "admission": {
+          "codec_dumps_calls": 1,
+          "codec_loads_calls": 2,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "new_notices_scheduled": 1,
+          "new_notices_received": 0,
+          "rank": 0,
+          "same_received_tuple": true
+        },
+        "reception": {
+          "codec_dumps_calls": 78,
+          "codec_loads_calls": 21,
+          "effect_callbacks": 1,
+          "data_validations": 1,
+          "new_notices_received": 1,
+          "previous_received_notice_objects_reused": 0,
+          "previous_received_notice_definitions_unchanged": true,
+          "changed_relation_links": [
+            "primary"
+          ],
+          "effect_status": "accepted",
+          "owner_revision_increment": 1,
+          "simulated_received_at": {
+            "clock_id": {
+              "namespace": "benchmark",
+              "value": "clock"
+            },
+            "ticks": "2"
+          }
+        },
+        "unchanged_read_view": {
+          "codec_dumps_calls": 0,
+          "codec_loads_calls": 0,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "reads": 1000,
+          "same_tuple_each_read": true
+        },
+        "restore_pending_checkpoint": {
+          "codec_dumps_calls": 41,
+          "codec_loads_calls": 11,
+          "effect_callbacks": 0,
+          "data_validations": 1,
+          "received_count": 0,
+          "pending_notice_received": false,
+          "pending_notice_has_receipt": false
+        }
+      },
+      "python_allocation": {
+        "admit_new_notice": {
+          "scope": "one admission, updated stream and returned rank retained; source stream already exists",
+          "retained_increment_bytes": 45496,
+          "peak_increment_bytes": 47208,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        },
+        "receive_one_due_notice": {
+          "scope": "one reception, updated stream and returned receipt retained; source stream already exists",
+          "retained_increment_bytes": 121098,
+          "peak_increment_bytes": 131444,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        },
+        "restore_pending_checkpoint": {
+          "scope": "one restored stream retained; decoded checkpoint already exists",
+          "retained_increment_bytes": 117540,
+          "peak_increment_bytes": 130609,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        }
+      }
+    },
+    {
+      "history_received_count": 8,
+      "effect_profile": "no_effect",
+      "relation_links_in_data": 3,
+      "relation_delta_if_enabled": {
+        "numerator": "1",
+        "denominator": "10"
+      },
+      "checkpoint_bytes_utf8": {
+        "before_admission": 36746,
+        "pending_one_notice": 38192,
+        "after_reception": 40933
+      },
+      "timing": {
+        "admit_new_notice": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.0015629426658658,
+              0.0016602000008181979,
+              0.0014419970005595435
+            ],
+            "median_seconds": 0.0015629426658658,
+            "min_seconds": 0.0014419970005595435,
+            "max_seconds": 0.0016602000008181979
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.0015605579999999897,
+              0.0016572550000000241,
+              0.001439007666666825
+            ],
+            "median_seconds": 0.0015605579999999897,
+            "min_seconds": 0.001439007666666825,
+            "max_seconds": 0.0016572550000000241
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": false,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "receive_one_due_notice": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.04148271966550965,
+              0.03495802233373979,
+              0.03713864733435912
+            ],
+            "median_seconds": 0.03713864733435912,
+            "min_seconds": 0.03495802233373979,
+            "max_seconds": 0.04148271966550965
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.041406594666666706,
+              0.03495530533333321,
+              0.03712312733333315
+            ],
+            "median_seconds": 0.03712312733333315,
+            "min_seconds": 0.03495530533333321,
+            "max_seconds": 0.041406594666666706
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": false,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "received_view": {
+          "rounds": 3,
+          "operations_per_round": 10000,
+          "operation": "received() returns the same immutable tuple; no traversal or content decoding",
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              7.395439970423467e-08,
+              6.831200007582083e-08,
+              4.838160020881332e-08
+            ],
+            "median_seconds": 6.831200007582083e-08,
+            "min_seconds": 4.838160020881332e-08,
+            "max_seconds": 7.395439970423467e-08
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              7.315370000000599e-08,
+              6.738110000004127e-08,
+              4.74554999999377e-08
+            ],
+            "median_seconds": 6.738110000004127e-08,
+            "min_seconds": 4.74554999999377e-08,
+            "max_seconds": 7.315370000000599e-08
+          },
+          "same_stream_during_read_batch": true,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "restore_pending_checkpoint": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.12998356799895797,
+              0.1602699530000488,
+              0.11956740200063602
+            ],
+            "median_seconds": 0.12998356799895797,
+            "min_seconds": 0.11956740200063602,
+            "max_seconds": 0.1602699530000488
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.12997501300000014,
+              0.16025776966666663,
+              0.11956566299999978
+            ],
+            "median_seconds": 0.12997501300000014,
+            "min_seconds": 0.11956566299999978,
+            "max_seconds": 0.16025776966666663
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": "operation is restore itself",
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        }
+      },
+      "instrumented_work_counts": {
+        "admission": {
+          "codec_dumps_calls": 1,
+          "codec_loads_calls": 2,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "new_notices_scheduled": 1,
+          "new_notices_received": 0,
+          "rank": 8,
+          "same_received_tuple": true
+        },
+        "reception": {
+          "codec_dumps_calls": 61,
+          "codec_loads_calls": 31,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "new_notices_received": 1,
+          "previous_received_notice_objects_reused": 8,
+          "previous_received_notice_definitions_unchanged": true,
+          "changed_relation_links": [],
+          "effect_status": "none",
+          "owner_revision_increment": 1,
+          "simulated_received_at": {
+            "clock_id": {
+              "namespace": "benchmark",
+              "value": "clock"
+            },
+            "ticks": "82"
+          }
+        },
+        "unchanged_read_view": {
+          "codec_dumps_calls": 0,
+          "codec_loads_calls": 0,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "reads": 1000,
+          "same_tuple_each_read": true
+        },
+        "restore_pending_checkpoint": {
+          "codec_dumps_calls": 216,
+          "codec_loads_calls": 129,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "received_count": 8,
+          "pending_notice_received": false,
+          "pending_notice_has_receipt": false
+        }
+      },
+      "python_allocation": {
+        "admit_new_notice": {
+          "scope": "one admission, updated stream and returned rank retained; source stream already exists",
+          "retained_increment_bytes": 46481,
+          "peak_increment_bytes": 48193,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        },
+        "receive_one_due_notice": {
+          "scope": "one reception, updated stream and returned receipt retained; source stream already exists",
+          "retained_increment_bytes": 210509,
+          "peak_increment_bytes": 231752,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        },
+        "restore_pending_checkpoint": {
+          "scope": "one restored stream retained; decoded checkpoint already exists",
+          "retained_increment_bytes": 603729,
+          "peak_increment_bytes": 713978,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        }
+      }
+    },
+    {
+      "history_received_count": 8,
+      "effect_profile": "relation_delta",
+      "relation_links_in_data": 3,
+      "relation_delta_if_enabled": {
+        "numerator": "1",
+        "denominator": "10"
+      },
+      "checkpoint_bytes_utf8": {
+        "before_admission": 46925,
+        "pending_one_notice": 48371,
+        "after_reception": 52317
+      },
+      "timing": {
+        "admit_new_notice": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.0017923346652726953,
+              0.0008925740015304958,
+              0.0020006930014157356
+            ],
+            "median_seconds": 0.0017923346652726953,
+            "min_seconds": 0.0008925740015304958,
+            "max_seconds": 0.0020006930014157356
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.001788984000000345,
+              0.0008903589999995631,
+              0.001998094666666598
+            ],
+            "median_seconds": 0.001788984000000345,
+            "min_seconds": 0.0008903589999995631,
+            "max_seconds": 0.001998094666666598
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": false,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "receive_one_due_notice": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.033369465333331995,
+              0.03292752199922688,
+              0.03208867400098825
+            ],
+            "median_seconds": 0.03292752199922688,
+            "min_seconds": 0.03208867400098825,
+            "max_seconds": 0.033369465333331995
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.033367436666666826,
+              0.032924999666666586,
+              0.03208596333333288
+            ],
+            "median_seconds": 0.032924999666666586,
+            "min_seconds": 0.03208596333333288,
+            "max_seconds": 0.033367436666666826
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": false,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "received_view": {
+          "rounds": 3,
+          "operations_per_round": 10000,
+          "operation": "received() returns the same immutable tuple; no traversal or content decoding",
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              7.832289993530139e-08,
+              7.955870023579337e-08,
+              4.071020011906512e-08
+            ],
+            "median_seconds": 7.832289993530139e-08,
+            "min_seconds": 4.071020011906512e-08,
+            "max_seconds": 7.955870023579337e-08
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              7.766839999998609e-08,
+              7.891220000004751e-08,
+              4.0127599999983945e-08
+            ],
+            "median_seconds": 7.766839999998609e-08,
+            "min_seconds": 4.0127599999983945e-08,
+            "max_seconds": 7.891220000004751e-08
+          },
+          "same_stream_during_read_batch": true,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "restore_pending_checkpoint": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.11590914999881836,
+              0.12277774000055312,
+              0.11312158833364568
+            ],
+            "median_seconds": 0.11590914999881836,
+            "min_seconds": 0.11312158833364568,
+            "max_seconds": 0.12277774000055312
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.11589769066666673,
+              0.12277015133333317,
+              0.11311524666666688
+            ],
+            "median_seconds": 0.11589769066666673,
+            "min_seconds": 0.11311524666666688,
+            "max_seconds": 0.12277015133333317
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": "operation is restore itself",
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        }
+      },
+      "instrumented_work_counts": {
+        "admission": {
+          "codec_dumps_calls": 1,
+          "codec_loads_calls": 2,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "new_notices_scheduled": 1,
+          "new_notices_received": 0,
+          "rank": 8,
+          "same_received_tuple": true
+        },
+        "reception": {
+          "codec_dumps_calls": 118,
+          "codec_loads_calls": 37,
+          "effect_callbacks": 1,
+          "data_validations": 1,
+          "new_notices_received": 1,
+          "previous_received_notice_objects_reused": 8,
+          "previous_received_notice_definitions_unchanged": true,
+          "changed_relation_links": [
+            "primary"
+          ],
+          "effect_status": "accepted",
+          "owner_revision_increment": 1,
+          "simulated_received_at": {
+            "clock_id": {
+              "namespace": "benchmark",
+              "value": "clock"
+            },
+            "ticks": "82"
+          }
+        },
+        "unchanged_read_view": {
+          "codec_dumps_calls": 0,
+          "codec_loads_calls": 0,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "reads": 1000,
+          "same_tuple_each_read": true
+        },
+        "restore_pending_checkpoint": {
+          "codec_dumps_calls": 241,
+          "codec_loads_calls": 131,
+          "effect_callbacks": 0,
+          "data_validations": 1,
+          "received_count": 8,
+          "pending_notice_received": false,
+          "pending_notice_has_receipt": false
+        }
+      },
+      "python_allocation": {
+        "admit_new_notice": {
+          "scope": "one admission, updated stream and returned rank retained; source stream already exists",
+          "retained_increment_bytes": 46073,
+          "peak_increment_bytes": 47785,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        },
+        "receive_one_due_notice": {
+          "scope": "one reception, updated stream and returned receipt retained; source stream already exists",
+          "retained_increment_bytes": 236125,
+          "peak_increment_bytes": 260042,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        },
+        "restore_pending_checkpoint": {
+          "scope": "one restored stream retained; decoded checkpoint already exists",
+          "retained_increment_bytes": 736564,
+          "peak_increment_bytes": 850493,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        }
+      }
+    },
+    {
+      "history_received_count": 32,
+      "effect_profile": "no_effect",
+      "relation_links_in_data": 3,
+      "relation_delta_if_enabled": {
+        "numerator": "1",
+        "denominator": "10"
+      },
+      "checkpoint_bytes_utf8": {
+        "before_admission": 137635,
+        "pending_one_notice": 139087,
+        "after_reception": 141840
+      },
+      "timing": {
+        "admit_new_notice": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.0020702963326281556,
+              0.0019299686682643369,
+              0.0010950800012021016
+            ],
+            "median_seconds": 0.0019299686682643369,
+            "min_seconds": 0.0010950800012021016,
+            "max_seconds": 0.0020702963326281556
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.0020664993333336192,
+              0.0019260976666662561,
+              0.001091858333333325
+            ],
+            "median_seconds": 0.0019260976666662561,
+            "min_seconds": 0.001091858333333325,
+            "max_seconds": 0.0020664993333336192
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": false,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "receive_one_due_notice": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.08726790166595795,
+              0.08792779299983522,
+              0.12400117299936635
+            ],
+            "median_seconds": 0.08792779299983522,
+            "min_seconds": 0.08726790166595795,
+            "max_seconds": 0.12400117299936635
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.0872573006666677,
+              0.0879205746666661,
+              0.12398990499999958
+            ],
+            "median_seconds": 0.0879205746666661,
+            "min_seconds": 0.0872573006666677,
+            "max_seconds": 0.12398990499999958
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": false,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "received_view": {
+          "rounds": 3,
+          "operations_per_round": 10000,
+          "operation": "received() returns the same immutable tuple; no traversal or content decoding",
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              5.8865099708782506e-08,
+              4.111879970878363e-08,
+              6.116150034358724e-08
+            ],
+            "median_seconds": 5.8865099708782506e-08,
+            "min_seconds": 4.111879970878363e-08,
+            "max_seconds": 6.116150034358724e-08
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              5.789699999994014e-08,
+              4.025080000005232e-08,
+              6.01152999998078e-08
+            ],
+            "median_seconds": 5.789699999994014e-08,
+            "min_seconds": 4.025080000005232e-08,
+            "max_seconds": 6.01152999998078e-08
+          },
+          "same_stream_during_read_batch": true,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "restore_pending_checkpoint": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.6534505736684272,
+              0.7700094410004871,
+              0.5499422026672013
+            ],
+            "median_seconds": 0.6534505736684272,
+            "min_seconds": 0.5499422026672013,
+            "max_seconds": 0.7700094410004871
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.6526736770000005,
+              0.7641217156666672,
+              0.5472106046666667
+            ],
+            "median_seconds": 0.6526736770000005,
+            "min_seconds": 0.5472106046666667,
+            "max_seconds": 0.7641217156666672
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": "operation is restore itself",
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        }
+      },
+      "instrumented_work_counts": {
+        "admission": {
+          "codec_dumps_calls": 1,
+          "codec_loads_calls": 2,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "new_notices_scheduled": 1,
+          "new_notices_received": 0,
+          "rank": 32,
+          "same_received_tuple": true
+        },
+        "reception": {
+          "codec_dumps_calls": 181,
+          "codec_loads_calls": 79,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "new_notices_received": 1,
+          "previous_received_notice_objects_reused": 32,
+          "previous_received_notice_definitions_unchanged": true,
+          "changed_relation_links": [],
+          "effect_status": "none",
+          "owner_revision_increment": 1,
+          "simulated_received_at": {
+            "clock_id": {
+              "namespace": "benchmark",
+              "value": "clock"
+            },
+            "ticks": "322"
+          }
+        },
+        "unchanged_read_view": {
+          "codec_dumps_calls": 0,
+          "codec_loads_calls": 0,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "reads": 1000,
+          "same_tuple_each_read": true
+        },
+        "restore_pending_checkpoint": {
+          "codec_dumps_calls": 816,
+          "codec_loads_calls": 489,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "received_count": 32,
+          "pending_notice_received": false,
+          "pending_notice_has_receipt": false
+        }
+      },
+      "python_allocation": {
+        "admit_new_notice": {
+          "scope": "one admission, updated stream and returned rank retained; source stream already exists",
+          "retained_increment_bytes": 49010,
+          "peak_increment_bytes": 50722,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        },
+        "receive_one_due_notice": {
+          "scope": "one reception, updated stream and returned receipt retained; source stream already exists",
+          "retained_increment_bytes": 530320,
+          "peak_increment_bytes": 650819,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        },
+        "restore_pending_checkpoint": {
+          "scope": "one restored stream retained; decoded checkpoint already exists",
+          "retained_increment_bytes": 2047242,
+          "peak_increment_bytes": 2312843,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        }
+      }
+    },
+    {
+      "history_received_count": 32,
+      "effect_profile": "relation_delta",
+      "relation_links_in_data": 3,
+      "relation_delta_if_enabled": {
+        "numerator": "1",
+        "denominator": "10"
+      },
+      "checkpoint_bytes_utf8": {
+        "before_admission": 176756,
+        "pending_one_notice": 178208,
+        "after_reception": 182169
+      },
+      "timing": {
+        "admit_new_notice": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.0015876003356728081,
+              0.002151379667338915,
+              0.0018710553316244234
+            ],
+            "median_seconds": 0.0018710553316244234,
+            "min_seconds": 0.0015876003356728081,
+            "max_seconds": 0.002151379667338915
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.0015843300000000227,
+              0.0021322070000001267,
+              0.0018667730000008949
+            ],
+            "median_seconds": 0.0018667730000008949,
+            "min_seconds": 0.0015843300000000227,
+            "max_seconds": 0.0021322070000001267
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": false,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "receive_one_due_notice": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.12927751433259496,
+              0.14216949866628661,
+              0.15502625533311706
+            ],
+            "median_seconds": 0.14216949866628661,
+            "min_seconds": 0.12927751433259496,
+            "max_seconds": 0.15502625533311706
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.12923502066666734,
+              0.1420942459999992,
+              0.1548580253333327
+            ],
+            "median_seconds": 0.1420942459999992,
+            "min_seconds": 0.12923502066666734,
+            "max_seconds": 0.1548580253333327
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": false,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "received_view": {
+          "rounds": 3,
+          "operations_per_round": 10000,
+          "operation": "received() returns the same immutable tuple; no traversal or content decoding",
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              5.5684399558231236e-08,
+              4.6681469975737857e-07,
+              3.9561500307172534e-08
+            ],
+            "median_seconds": 5.5684399558231236e-08,
+            "min_seconds": 3.9561500307172534e-08,
+            "max_seconds": 4.6681469975737857e-07
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              5.500879999971175e-08,
+              4.651088999999331e-07,
+              3.849020000004089e-08
+            ],
+            "median_seconds": 5.500879999971175e-08,
+            "min_seconds": 3.849020000004089e-08,
+            "max_seconds": 4.651088999999331e-07
+          },
+          "same_stream_during_read_batch": true,
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "restore_pending_checkpoint": {
+          "rounds": 3,
+          "operations_per_round": 3,
+          "aggregation": "median of per-round mean durations, not latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.6670776353348629,
+              0.5159608876686738,
+              0.46061328299886856
+            ],
+            "median_seconds": 0.5159608876686738,
+            "min_seconds": 0.46061328299886856,
+            "max_seconds": 0.6670776353348629
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.6592634133333325,
+              0.5148535679999972,
+              0.46014929766667007
+            ],
+            "median_seconds": 0.5148535679999972,
+            "min_seconds": 0.46014929766667007,
+            "max_seconds": 0.6592634133333325
+          },
+          "each_mutating_call_starts_from_same_checkpoint": true,
+          "fixture_restore_included": "operation is restore itself",
+          "gc_enabled_during_measurement": true,
+          "assertions_and_instrumentation_included": false,
+          "notice_construction_included": false,
+          "checkpoint_json_decode_or_io_included": false,
+          "tracemalloc_enabled_during_timing": false
+        }
+      },
+      "instrumented_work_counts": {
+        "admission": {
+          "codec_dumps_calls": 1,
+          "codec_loads_calls": 2,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "new_notices_scheduled": 1,
+          "new_notices_received": 0,
+          "rank": 32,
+          "same_received_tuple": true
+        },
+        "reception": {
+          "codec_dumps_calls": 238,
+          "codec_loads_calls": 85,
+          "effect_callbacks": 1,
+          "data_validations": 1,
+          "new_notices_received": 1,
+          "previous_received_notice_objects_reused": 32,
+          "previous_received_notice_definitions_unchanged": true,
+          "changed_relation_links": [
+            "primary"
+          ],
+          "effect_status": "accepted",
+          "owner_revision_increment": 1,
+          "simulated_received_at": {
+            "clock_id": {
+              "namespace": "benchmark",
+              "value": "clock"
+            },
+            "ticks": "322"
+          }
+        },
+        "unchanged_read_view": {
+          "codec_dumps_calls": 0,
+          "codec_loads_calls": 0,
+          "effect_callbacks": 0,
+          "data_validations": 0,
+          "reads": 1000,
+          "same_tuple_each_read": true
+        },
+        "restore_pending_checkpoint": {
+          "codec_dumps_calls": 841,
+          "codec_loads_calls": 491,
+          "effect_callbacks": 0,
+          "data_validations": 1,
+          "received_count": 32,
+          "pending_notice_received": false,
+          "pending_notice_has_receipt": false
+        }
+      },
+      "python_allocation": {
+        "admit_new_notice": {
+          "scope": "one admission, updated stream and returned rank retained; source stream already exists",
+          "retained_increment_bytes": 49112,
+          "peak_increment_bytes": 50824,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        },
+        "receive_one_due_notice": {
+          "scope": "one reception, updated stream and returned receipt retained; source stream already exists",
+          "retained_increment_bytes": 556279,
+          "peak_increment_bytes": 678817,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        },
+        "restore_pending_checkpoint": {
+          "scope": "one restored stream retained; decoded checkpoint already exists",
+          "retained_increment_bytes": 2545879,
+          "peak_increment_bytes": 2936273,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false,
+          "preexisting_checkpoint_and_input_stream_allocations_included": false
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Elapsed time and process CPU time are separate local observations on a shared x86_64 host; ARM64 and Chromebook were not measured.",
+    "Three rounds of three mutations/restorations by default are bounded observations, not latency percentiles or a throughput guarantee.",
+    "Mutating operations start from fresh copies of the exact same checkpoint; restoration and setup are excluded from mutation timings.",
+    "The explicit restore measurement includes validation and cache rebuilding from an existing plain JSON object, not file I/O or JSON text decoding.",
+    "Both profiles retain a three-link relation index; the effect profile also carries rule metadata and traces, so their difference is not a pure callback microbenchmark.",
+    "Only received() returns the reused tuple without JSON conversions; query_state(), notice.content and export_state() have different costs.",
+    "Mutation still copies owner JSON state, validates the retained inbox, rebuilds relation indices when enabled, and copies reference mappings. No O(changed objects) total-update claim is made.",
+    "JSON counters observe calls to codec.dumps/loads, not every lower-level encoder or immutable-wire budget operation.",
+    "Callback and JSON instrumentation uses separate executions, excluded from timing; a restored pending message never invokes its effect or enters the received view.",
+    "Tracemalloc observes new Python allocations while the operation's output remains alive; preexisting input allocations, native memory and RSS are excluded.",
+    "The benchmark has no rendering, network, disk persistence, multi-owner transaction, spatial agent or game loop."
+  ]
+}

@@ -1,9 +1,9 @@
 # F10 — Relations et interactions
 
-**Statut : première tranche statique C03a implémentée, API expérimentale ; extensions proposées.** Cette famille ne propose pas une théorie universelle des relations humaines. Elle fournit des représentations et mécanismes configurables, testables séparément des autres domaines.
+**Statut : lien statique C03a et effet facultatif de réception C03b implémentés, API expérimentale ; extensions proposées.** Cette famille ne propose pas une théorie universelle des relations humaines. Elle fournit des représentations et mécanismes configurables, testables séparément des autres domaines.
 
 
-La [livraison C03a](../C03A_LIENS_CONTEXTUALISES.md) fournit `noyau.relations` : liens dirigés/contextualisés, échelles exactes et index immuable. Elle distingue lien absent, dimension non déclarée, valeur inconnue et zéro connu ; elle admet plusieurs liens identifiés entre les mêmes participants. Les 27 tests et vecteurs portables vérifient son autonomie sans espace, horloge ou agent. L’existence datée, les interactions, l’évolution et les engagements décrits ci-dessous restent futurs.
+La [livraison C03a](../C03A_LIENS_CONTEXTUALISES.md) fournit `noyau.relations` : liens dirigés/contextualisés, échelles exactes et index immuable. Elle distingue lien absent, dimension non déclarée, valeur inconnue et zéro connu ; elle admet plusieurs liens identifiés entre les mêmes participants. Les 27 tests et vecteurs portables vérifient son autonomie sans espace, horloge ou agent. L’extension [C03b](../C03B_AVIS_DIFFERES.md), dans `noyau.information_relations`, ajoute une règle explicite de delta à une dimension connue d’un lien désigné. Son contexte filtre l’assertion ; ses participants et le lien cible ne sont pas déduits de l’émetteur. Une dimension absente ou inconnue, une échelle incompatible ou une valeur hors bornes refuse l’effet, tout en conservant la réception. L’existence datée, les interactions générales, la décroissance et les engagements décrits ci-dessous restent futurs.
 
 ## 1. Responsabilité et arbre des sous-familles
 
@@ -88,7 +88,7 @@ La granularité peut varier par contexte : relation suivie entre deux personnes,
 
 **Première preuve C03a.** Deux participants externes, deux contextes et un lien dirigé suffisent. Consulter A vers B dans un contexte ne crée ni B vers A ni une valeur dans l’autre contexte. Ajouter un lien de valeur connue zéro, puis une dimension explicitement inconnue, permet de vérifier que ces cas restent discernables après échange de données. Le test ne charge pas de carte, de file d’événements, de modèle d’agent ou de module d’information.
 
-**Preuve suivante C03b.** Ajouter une notification différée avec la tranche utile de F08.2 et une règle explicite de F10.2. L’état d’un lien ne doit pas se propager aux connaissances d’un destinataire avant la réception. Reprendre pendant le transit puis répéter la livraison vérifie les engagements temporels. Réputation collective, droits institutionnels et économie restent des couplages ultérieurs, sans devenir des prérequis à la primitive relationnelle.
+**Preuve livrée C03b.** Le [guide et ses exemples](../C03B_AVIS_DIFFERES.md) ajoutent une notification différée avec la tranche utile de F08.2 et une règle explicite de F10.2. L’état d’un lien ne doit pas se propager aux connaissances d’un destinataire avant la réception. Reprendre pendant le transit puis répéter la livraison vérifie les engagements temporels. Réputation collective, droits institutionnels et économie restent des couplages ultérieurs, sans devenir des prérequis à la primitive relationnelle.
 
 Les tests comprennent relations asymétriques, contextes contradictoires, interaction interrompue, événement dupliqué, participants devenus indisponibles, plusieurs sources de réputation et sauvegarde avant une échéance. Un exemple avec trois participants doit montrer qu'une information privée ne devient pas automatiquement collective.
 

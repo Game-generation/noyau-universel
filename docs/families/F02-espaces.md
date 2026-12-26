@@ -9,6 +9,8 @@ La [livraison C02c](../C02C_OCCUPATION_SPATIALE.md) fournit `noyau.occupancy` : 
 
 [C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) réutilise cet index pour retrouver les rencontres d'une translation linéaire et préparer les effets autorisés par objet. Le trajet relève de la cinématique F04 ; la configuration des effets converge avec F03/F06. Les numéros de familles restent des responsabilités, sans duplication des poses ni subdivision du grand objet.
 
+**Suite prévue après C03b : C04c — Déplacements prescrits dans le temps.** Les règles coordonnées/temps appartiennent à F04.A et F01. F02 leur fournit, si nécessaire, un repère, une vue d’occupation ou un parcours ; il ne choisit pas leur vitesse et ne conserve pas une deuxième position. La première règle doit fonctionner avec un segment donné, sans attendre la navigation F02.4. Voir le [découpage C04c](../PLAN_AVANCEMENT.md).
+
 ## 1. Rôle et frontières
 
 F02 répond à « où ? », « dans quel repère ? », « qu'est-ce qui est adjacent ? » et « quelles zones se recouvrent ? ». Elle expose les supports de requêtes spatiales, les frontières et la connectivité. Une cellule représente une subdivision de l'espace ; ce n'est ni un objet matériel, ni un corps rigide, ni un habitant, ni nécessairement une unité de stockage physique.
@@ -100,6 +102,8 @@ Chaque requête coûteuse accepte une limite de travail ou retourne une continua
 | **F02.5 — Espaces connectés** | Passage entre repères et supports ; adapter de scène | F02.4 ; F04/F14 seulement dans les recettes concernées | Pièce médiévale, caisson du Germe et intérieur de véhicule mobile utilisent les mêmes contrats sans branchement sur le nom du jeu |
 
 **Première preuve C02a.** Ne livrer que l’adresse, la transformation statique entre repères et les deux vues orientées d’une même interface. Une grille, une forme et un index ne deviennent obligatoires que lorsqu’une opération les réclame. Ce premier essai utilise deux régions abstraites et ne demande ni masse, ni moteur de mouvement, ni rendu.
+
+**Raccord futur à C04c.** Distinguer une suite de points déjà fournie, son exécution datée et la recherche d’un chemin. Le contrôle spatial vérifie les portions effectivement demandées, y compris les obstacles entre deux positions consultées. Si une porte ou une région change, les dépendances concernées sont invalidées ; le fournisseur de déplacement choisit explicitement arrêt, refus ou nouvelle demande de parcours. Un chemin périmé n’est jamais une autorisation de téléportation. La réservation temporelle d’une zone et les arbitrages entre mobiles feront l’objet d’un contrat propre.
 
 **Preuve d’occupation C02c.** Revendiquer qu’un élément fin traverse une ou plusieurs cellules exige la tranche géométrique de F02.3 ; F02.1–2 seules ne suffisent pas. Comparer les recouvrements indexés à un parcours exhaustif des mêmes formes sur de petits cas, avec limites et tolérances explicites. Une version en grille de 1 m et une version de 0,5 m doivent conserver les objets suivis ; le nombre de références de couverture peut changer. Le statut inconnu d’une région reste distinct d’un espace libre. Les réservations datées et la construction sont des preuves ultérieures.
 

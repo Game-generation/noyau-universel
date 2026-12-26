@@ -1,0 +1,143 @@
+{
+  "schema": "noyau.c03b_vectors",
+  "version": 1,
+  "description": "Handwritten portable notice scenarios. This fixture is not a checkpoint format. Ticks and revisions are decimal strings; scalar values are reduced numerator/positive-denominator strings. Each inbox has one recipient, one logical clock and an optional explicit relation-delta rule. All assertions have kind report and context work; notices address recipient b. Relation bounds are inclusive [-2, 2].",
+  "expected_columns": ["received_notice_ids", "acknowledged_ticks", "owner_revision", "reading_status", "reading_value"],
+  "cases": [
+    {
+      "name": "three-dates-and-transit-checkpoint",
+      "relation": null,
+      "notices": [{"id": "n", "assertion": "fact", "fact": "2", "emission": "5", "reception": "12", "phase": "0", "content": true}],
+      "steps": [
+        {"op": "deliver", "target": "11", "result": null, "expected": [[], "0", "0", null, null]},
+        {"op": "restore", "expected": [[], "0", "0", null, null]},
+        {"op": "deliver", "target": "30", "result": "n", "at": "12", "effect": "none", "expected": [["n"], "12", "1", null, null]},
+        {"op": "deliver", "target": "30", "result": null, "expected": [["n"], "12", "1", null, null]},
+        {"op": "advance", "target": "30", "expected": [["n"], "30", "1", null, null]}
+      ]
+    },
+    {
+      "name": "arrival-order-differs-from-emission-order",
+      "relation": null,
+      "notices": [
+        {"id": "slow", "assertion": "older", "fact": "0", "emission": "1", "reception": "30", "phase": "0", "content": "old-report"},
+        {"id": "fast", "assertion": "newer", "fact": "2", "emission": "5", "reception": "10", "phase": "0", "content": "new-report"}
+      ],
+      "steps": [
+        {"op": "deliver", "target": "100", "result": "fast", "at": "10", "effect": "none", "expected": [["fast"], "10", "1", null, null]},
+        {"op": "restore", "expected": [["fast"], "10", "1", null, null]},
+        {"op": "deliver", "target": "100", "result": "slow", "at": "30", "effect": "none", "expected": [["fast", "slow"], "30", "2", null, null]}
+      ]
+    },
+    {
+      "name": "same-date-phase-then-insertion-rank",
+      "relation": null,
+      "notices": [
+        {"id": "z", "assertion": "fz", "fact": "0", "emission": "1", "reception": "5", "phase": "2", "content": "z"},
+        {"id": "b", "assertion": "fb", "fact": "0", "emission": "1", "reception": "5", "phase": "0", "content": "b"},
+        {"id": "a", "assertion": "fa", "fact": "0", "emission": "1", "reception": "5", "phase": "0", "content": "a"}
+      ],
+      "steps": [
+        {"op": "deliver", "target": "5", "result": "b", "at": "5", "effect": "none", "expected": [["b"], "5", "1", null, null]},
+        {"op": "restore", "expected": [["b"], "5", "1", null, null]},
+        {"op": "deliver", "target": "5", "result": "a", "at": "5", "effect": "none", "expected": [["b", "a"], "5", "2", null, null]},
+        {"op": "deliver", "target": "5", "result": "z", "at": "5", "effect": "none", "expected": [["b", "a", "z"], "5", "3", null, null]}
+      ]
+    },
+    {
+      "name": "exact-delta-and-repeated-delivery-identity",
+      "relation": {"state": "known", "value": "1/2", "delta": "1/3"},
+      "notices": [{"id": "n", "assertion": "fact", "fact": "2", "emission": "5", "reception": "12", "phase": "0", "content": "report"}],
+      "steps": [
+        {"op": "deliver", "target": "11", "result": null, "expected": [[], "0", "0", "known", "1/2"]},
+        {"op": "deliver", "target": "12", "result": "n", "at": "12", "effect": "accepted", "expected": [["n"], "12", "1", "known", "5/6"]},
+        {"op": "restore", "expected": [["n"], "12", "1", "known", "5/6"]},
+        {"op": "reschedule", "id": "n", "rank": "0", "expected": [["n"], "12", "1", "known", "5/6"]},
+        {"op": "deliver", "target": "20", "result": null, "expected": [["n"], "12", "1", "known", "5/6"]}
+      ]
+    },
+    {
+      "name": "unknown-value-is-not-zero",
+      "relation": {"state": "unknown", "value": null, "delta": "1/3"},
+      "notices": [{"id": "n", "assertion": "fact", "fact": "2", "emission": "5", "reception": "12", "phase": "0", "content": "report"}],
+      "steps": [
+        {"op": "deliver", "target": "12", "result": "n", "at": "12", "effect": "refused", "refusal": "unknown_dimension", "expected": [["n"], "12", "1", "unknown", null]},
+        {"op": "restore", "expected": [["n"], "12", "1", "unknown", null]}
+      ]
+    },
+    {
+      "name": "undeclared-dimension-is-not-created",
+      "relation": {"state": "undeclared", "value": null, "delta": "1/3"},
+      "notices": [{"id": "n", "assertion": "fact", "fact": "2", "emission": "5", "reception": "12", "phase": "0", "content": "report"}],
+      "steps": [
+        {"op": "deliver", "target": "12", "result": "n", "at": "12", "effect": "refused", "refusal": "undeclared_dimension", "expected": [["n"], "12", "1", "undeclared", null]}
+      ]
+    },
+    {
+      "name": "missing-link-is-not-created",
+      "relation": {"state": "missing_link", "value": null, "delta": "1/3"},
+      "notices": [{"id": "n", "assertion": "fact", "fact": "2", "emission": "5", "reception": "12", "phase": "0", "content": "report"}],
+      "steps": [
+        {"op": "deliver", "target": "12", "result": "n", "at": "12", "effect": "refused", "refusal": "missing_link", "expected": [["n"], "12", "1", "missing_link", null]}
+      ]
+    },
+    {
+      "name": "out-of-bounds-effect-refused-with-reception",
+      "relation": {"state": "known", "value": "2/1", "delta": "1/3"},
+      "notices": [{"id": "n", "assertion": "fact", "fact": "2", "emission": "5", "reception": "12", "phase": "0", "content": "report"}],
+      "steps": [
+        {"op": "deliver", "target": "12", "result": "n", "at": "12", "effect": "refused", "refusal": "value_out_of_range", "expected": [["n"], "12", "1", "known", "2/1"]},
+        {"op": "reschedule", "id": "n", "rank": "0", "expected": [["n"], "12", "1", "known", "2/1"]},
+        {"op": "deliver", "target": "12", "result": null, "expected": [["n"], "12", "1", "known", "2/1"]}
+      ]
+    },
+    {
+      "name": "distinct-notices-sharing-one-assertion",
+      "relation": {"state": "known", "value": "1/2", "delta": "1/3"},
+      "notices": [
+        {"id": "first", "assertion": "fact", "fact": "2", "emission": "5", "reception": "12", "phase": "0", "content": "same-report"},
+        {"id": "second", "assertion": "fact", "fact": "2", "emission": "6", "reception": "14", "phase": "0", "content": "same-report"}
+      ],
+      "steps": [
+        {"op": "deliver", "target": "30", "result": "first", "at": "12", "effect": "accepted", "expected": [["first"], "12", "1", "known", "5/6"]},
+        {"op": "restore", "expected": [["first"], "12", "1", "known", "5/6"]},
+        {"op": "deliver", "target": "30", "result": "second", "at": "14", "effect": "accepted", "expected": [["first", "second"], "14", "2", "known", "7/6"]}
+      ]
+    },
+    {
+      "name": "cancelled-notice-never-enters-received-view",
+      "relation": null,
+      "notices": [
+        {"id": "cancelled", "assertion": "fa", "fact": "0", "emission": "1", "reception": "5", "phase": "0", "content": "private"},
+        {"id": "kept", "assertion": "fb", "fact": "2", "emission": "3", "reception": "10", "phase": "0", "content": "public"}
+      ],
+      "steps": [
+        {"op": "advance", "target": "6", "error": "pending_delivery", "expected": [[], "0", "0", null, null]},
+        {"op": "cancel", "id": "cancelled", "status": "cancelled", "expected": [[], "0", "0", null, null]},
+        {"op": "restore", "expected": [[], "0", "0", null, null]},
+        {"op": "advance", "target": "6", "expected": [[], "6", "0", null, null]},
+        {"op": "deliver", "target": "30", "result": "kept", "at": "10", "effect": "none", "expected": [["kept"], "10", "1", null, null]}
+      ]
+    },
+    {
+      "name": "contradictory-contents-remain-distinct-assertions",
+      "relation": null,
+      "notices": [
+        {"id": "yes", "assertion": "positive", "fact": "2", "emission": "5", "reception": "12", "phase": "0", "content": {"available": true}},
+        {"id": "no", "assertion": "negative", "fact": "2", "emission": "6", "reception": "14", "phase": "0", "content": {"available": false}}
+      ],
+      "steps": [
+        {"op": "deliver", "target": "30", "result": "yes", "at": "12", "effect": "none", "expected": [["yes"], "12", "1", null, null]},
+        {"op": "deliver", "target": "30", "result": "no", "at": "14", "effect": "none", "expected": [["yes", "no"], "14", "2", null, null]},
+        {"op": "restore", "expected": [["yes", "no"], "14", "2", null, null]}
+      ]
+    },
+    {
+      "name": "reception-before-emission-is-not-admitted",
+      "relation": null,
+      "notices": [{"id": "early", "assertion": "fact", "fact": "2", "emission": "5", "reception": "4", "phase": "0", "content": true}],
+      "construction_error": "invalid_chronology",
+      "steps": []
+    }
+  ]
+}

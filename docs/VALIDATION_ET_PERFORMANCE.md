@@ -117,6 +117,16 @@ Les cinq séries de mille préparations partent du même état déjà construit.
 
 Le [reçu](../receipts/c05a-2026-12-26.json), les [exemples et liens vérifiés](../receipts/c05a-docs-2026-12-26.json) et le [paquet isolé](../receipts/c05a-package-2026-12-26.json) conservent les preuves de livraison. L’import du stock ne charge aucune autre famille, y compris la mécanique désormais disponible dans le même paquet.
 
+## Information reçue et effets C03b
+
+Les [tests de valeurs et d’inbox](../tests/test_information.py), [de livraison](../tests/test_information_delivery.py) et [d’effet relationnel](../tests/test_information_relations.py) couvrent les trois dates, l’absence de révélation avant réception, les refus d’effet et les échecs sans publication partielle. Des sauvegardes volontairement incohérentes éprouvent les liens entre avis, file, état reçu, commande et résultat. La comparaison canonique distingue notamment `1` et `true` dans le manifeste d’une règle.
+
+Les [douze vecteurs C03b](../tests/fixtures/c03b-vectors.json) sont écrits à la main. Leur [oracle](../tests/test_information_vectors.py) calcule l’ordre par dates/phases/rangs et les valeurs rationnelles sur des enregistrements bruts, puis compare les scénarios avec et sans reprises intermédiaires. Les contradictions d’assertions distinctes sont conservées ; une identité d’assertion ne change pas de définition dans l’historique local.
+
+Le [banc C03b](../benchmarks/c03b_information.py) et son [relevé](../receipts/c03b-costs-2026-12-26.json) font varier 0, 8 et 32 réceptions conservées. Admission, réception, lecture et restauration sont mesurées séparément, avec et sans effet relationnel. Chaque opération mutante part d’une restauration fraîche hors chronométrage ; la restauration a sa propre mesure. Les compteurs de callbacks/JSON et les allocations Python sont relevés dans des passes séparées des horloges murale et CPU. Les lectures immuables `received()` réutilisent leurs valeurs ; la validation d’une réception et la reprise parcourent encore l’historique. Ces mesures n’imposent aucun seuil chronométrique à la CI et ne qualifient pas le Chromebook.
+
+Les [exemples exécutés](../receipts/c03b-docs-2026-12-26.json), le [paquet isolé](../receipts/c03b-package-2026-12-26.json) et le [reçu](../receipts/c03b-2026-12-26.json) fixent les preuves du lot. Les imports de l’information sans relations/espace et de C03a sans information sont vérifiés séparément. Le parcours graphique historique reste couvert par la CI ; aucune interface de communication ou de locomotion n’est ajoutée à l’atelier.
+
 ## 7. Preuves et intégration à l’outillage
 
 Chaque livraison conserve la version du code, les paramètres, entrées, graines/états pertinents, environnement, commandes réellement exécutées, résultats et limites. Les rapports distinguent proposé, exécuté, réussi, échoué et non testé. Les preuves historiques du Vaisseau et du Germe restent des preuves de ces instantanés ; elles ne certifient pas le nouveau noyau.
