@@ -114,3 +114,14 @@ L'inspection de progression est pure et n'exporte pas l'historique. Elle expose 
 Les mesures confirment un coût lié aux reconversions répétées de l'historique. Ce chemin reste le témoin de comportement avant optimisation de l'exécution et des budgets. La rétention sans éviction, les plafonds du codec et le refus explicite de saturation sont conservés. Augmenter des plafonds ou oublier des reçus ne résoudrait pas les garanties de coût et de rejeu. Aucun débit Chromebook n'est annoncé.
 
 Les lots C02/C03 sont réduits à des preuves autonomes : adresse et interface ; nomenclature statique ; occupation explicite ; lien dirigé avec inconnu distinct de zéro ; puis notification différée. Les dépendances de transactions et d'horloge deviennent conditionnelles aux capacités qui en ont réellement besoin. Un propriétaire doit couvrir l'invariant qu'il engage ; une seule révision universelle et deux transferts locaux successifs ne constituent pas une solution générale de coordination.
+
+
+## Exécution et budgets — C01e
+
+Le 26 décembre 2026, Quentin autorise la fusion des lots vérifiés. Les PR 1 à 4 sont fusionnées dans cet ordre sur `main` ; la branche de critique reste intacte. La suite du travail conserve l’objectif de bibliothèque générale et les preuves abstraites.
+
+La version `0.1.0a5` sépare l’exécution de la reconstruction de sauvegarde. Les commandes, reçus et fragments immuables sont réutilisés ; leurs contributions exactes contrôlent les budgets du document complet et de sa réserve. Les caches sont reconstruits en isolation depuis les données importées, et publiés seulement après validation exhaustive de l’ensemble. L’index des commandes attend aussi le contrôle croisé final avant sa construction. Un dépassement de budget repasse par le codec historique pour conserver le diagnostic prioritaire. Le futur acquittement est toujours essayé avant publication de l’effet.
+
+Le choix répond au coût de reconversion mesuré, sans modifier les plafonds, la rétention ni les schémas v1. Il consomme davantage de mémoire retenue pour réduire le travail CPU et les reconstructions temporaires. Copies de références, parcours et tris subsistent ; aucun temps constant global ni débit Chromebook n’est annoncé. Les données dérivées ne sont pas sérialisées et ne constituent pas une nouvelle API publique.
+
+La référence C01d est figée uniquement dans les tests. Les 194 tests et le banc CPU/mémoire sont décrits dans [C01e](C01E_EXECUTION_ET_BUDGETS.md). C02a et C03a restent les prochaines preuves autonomes ; elles ne sont pas obligées d’employer un propriétaire de commande ou un ordonnanceur.

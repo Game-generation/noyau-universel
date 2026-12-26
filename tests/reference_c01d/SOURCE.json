@@ -1,0 +1,14 @@
+{
+  "repository": "ThomasValbret/noyau-universel",
+  "commit": "639e2d6876c0185403ff593fb70b7eb85ec63223",
+  "purpose": "Frozen behavioral reference for C01e differential tests, excluded from runtime package",
+  "files_sha256": {
+    "__init__.py": "066e4ab33a61009e01660ac8121cf943dd6de0ef6b18c2f110c0562488876c04",
+    "codec.py": "bf243cc966adb1386c421c3844dd20060ff024f02a9aa6c8de726360425ab761",
+    "commands.py": "3aa3c2a495d023d5088b63615f64c151c16dda0885140289eb8ed4276d928bfe",
+    "contracts.py": "cd0048314fb037c2242faa62a1f4ab292f4b93a74430782a58f5ebc1455fa3d5",
+    "delivery.py": "cf61a10769b3fe56a353d8b5ab7b3594c1ebef8093aecf5bfa06229f78d17612",
+    "temporal.py": "b025b2fcbba10d22ce66a4b0c7260ac7230a73f8e22b56e75eab266af0bf15bd",
+    "values.py": "fea4dd0a7948b6a907abe32f7788b8410015c266c7e19cebf4ba4b385e8b050c"
+  }
+}

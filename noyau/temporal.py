@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from . import codec
+from ._wire import Node, array_node, freeze, limits, object_node
 from .contracts import (
     ContractError, INT64_MAX, Origin, StableId, checked_int,
     parse_integer, require_fields, checked_id as _identity,
@@ -244,14 +245,35 @@ class DeliveryBatch:
             raise ContractError("invalid_batch", "Unknown delivery stop reason")
 
 
+@dataclass(frozen=True, slots=True)
+class _RecordWire:
+    """Shared immutable item/rank plus normal and reserved status wrappers."""
+
+    item: Node
+    rank: Node
+    value: Node
+    bound: Node
+
+
+def _record_wire(record: ScheduledRecord, previous: _RecordWire | None = None) -> _RecordWire:
+    item = freeze(record.item.to_wire()) if previous is None else previous.item
+    rank = freeze(str(record.rank)) if previous is None else previous.rank
+    bound = (object_node((("item", item), ("rank", rank), ("status", freeze("cancelled"))))
+             if previous is None else previous.bound)
+    value = (bound if record.status == "cancelled" else
+             object_node((("item", item), ("rank", rank), ("status", freeze(record.status)))))
+    return _RecordWire(item, rank, value, bound)
+
+
 class EventQueue:
     """Single-owner queue with explicit preview/commit and complete history.
 
     Records (including cancelled and delivered ones) are retained for ID
     consistency, within ``max_entries`` and the codec's document limit.
     Capacity exhaustion is an error, never silent loss of deduplication.
-    This prototype sorts pending records and validates its complete snapshot
-    before a mutation: its costs are bounded by retained history, not time span.
+    Pending records are still sorted and dictionaries copied on mutation.
+    Immutable wire fragments avoid reconverting retained payloads; aggregate
+    budgets preserve the complete snapshot limit without exporting its tree.
     It is deliberately single-threaded; hosts must serialize its mutations.
     """
 
@@ -273,7 +295,18 @@ class EventQueue:
         self._delivered_at_tick = 0
         self._next_rank = 0
         self._entries: dict[StableId, ScheduledRecord] = {}
-        self._check_capacity(self._entries)
+        self._wire_entries: dict[StableId, _RecordWire] = {}
+        self._wire_header = tuple((key, freeze(value)) for key, value in (
+            ("schema", self.SCHEMA), ("version", self.VERSION),
+            ("id", self._id.to_wire()), ("clock", self._clock.to_wire()),
+            ("max_entries", str(self._max_entries)), ("instant_limit", str(self._instant_limit)),
+        ))
+        self._wire_state = self._build_wire(self._wire_entries)
+        self._wire_bound = self._build_wire(self._wire_entries, bound=True)
+        self._wire_bound.check()
+        # A current document can fit a changed profile while its reservation
+        # does not. Only full capacity checks can renew this fork guarantee.
+        self._capacity_limits = limits()
 
     @property
     def id(self) -> StableId:
@@ -313,6 +346,47 @@ class EventQueue:
     def next_boundary(self) -> Instant | None:
         record = self.next_record()
         return None if record is None else record.item.at
+
+    def _fork(self) -> EventQueue:
+        """Private runtime copy; all mutable maps are replaced on write.
+
+        A changed codec profile deliberately uses the old import boundary.
+        Under a stable profile, already checked state and wire nodes can be
+        shared without running payload parsers or rebuilding historical rows.
+        """
+        if self._capacity_limits != limits():
+            return EventQueue.from_state(self.export_state())
+        result = EventQueue.__new__(EventQueue)
+        result.__dict__.update(self.__dict__)
+        return result
+
+    def _iter_records(self):
+        """Private immutable-record iterator in retained rank order."""
+        return iter(self._entries.values())
+
+    def _wire_snapshot(self, bound: bool = False) -> Node:
+        """Private already-aggregated checkpoint or future-control budget."""
+        return self._wire_bound if bound else self._wire_state
+
+    def _build_wire(self, entries: dict[StableId, _RecordWire], *,
+                    revision: int | None = None, next_rank: int | None = None,
+                    batch: DeliveryBatch | None = None, bound: bool = False) -> Node:
+        now = self._now if batch is None else batch.reached
+        return object_node((*self._wire_header,
+            ("revision", freeze(str(INT64_MAX if bound else
+                                   self._revision if revision is None else revision))),
+            ("next_rank", freeze(str(INT64_MAX if bound else
+                                    self._next_rank if next_rank is None else next_rank))),
+            ("now", freeze({"clock_id": now.clock_id.to_wire(),
+                            "ticks": str(INT64_MAX if bound else now.ticks)})),
+            ("phase", freeze(str(INT64_MAX if bound else
+                                self._phase if batch is None else batch.phase))),
+            ("cursor_rank", freeze(str(INT64_MAX if bound else
+                                      self._cursor_rank if batch is None else batch.cursor_rank))),
+            ("delivered_at_tick", freeze(str(INT64_MAX if bound else
+                                            self._delivered_at_tick if batch is None else batch.delivered_at_tick))),
+            ("records", array_node(row.bound if bound else row.value for row in entries.values())),
+        ))
 
     def _snapshot(self, *, entries: dict | None = None, revision: int | None = None,
                   next_rank: int | None = None, batch: DeliveryBatch | None = None) -> dict:
@@ -365,9 +439,16 @@ class EventQueue:
         next_rank = checked_int(self._next_rank + 1, "next_rank", 0)
         record = ScheduledRecord(item, self._next_rank, "pending")
         candidate = {**self._entries, item.id: record}
-        self._check_capacity(candidate)
-        self._entries = candidate
+        if self._capacity_limits != limits():
+            self._check_capacity(candidate)
+        wire_entries = {**self._wire_entries, item.id: _record_wire(record)}
+        wire_bound = self._build_wire(wire_entries, bound=True)
+        wire_bound.check()
+        wire_state = self._build_wire(wire_entries, revision=revision, next_rank=next_rank)
+        self._entries, self._wire_entries = candidate, wire_entries
+        self._wire_state, self._wire_bound = wire_state, wire_bound
         self._revision, self._next_rank = revision, next_rank
+        self._capacity_limits = limits()
         return record.rank
 
     def cancel(self, item_id: StableId) -> str:
@@ -378,9 +459,15 @@ class EventQueue:
         if existing.status != "pending":
             return existing.status
         revision = checked_int(self._revision + 1, "revision", 0)
-        candidate = {**self._entries, item_id: ScheduledRecord(existing.item, existing.rank, "cancelled")}
-        codec.dumps(self._snapshot(entries=candidate, revision=revision))
+        record = ScheduledRecord(existing.item, existing.rank, "cancelled")
+        candidate = {**self._entries, item_id: record}
+        if self._capacity_limits != limits():
+            codec.dumps(self._snapshot(entries=candidate, revision=revision))
+        wire_entries = {**self._wire_entries, item_id: _record_wire(record, self._wire_entries[item_id])}
+        wire_state = self._build_wire(wire_entries, revision=revision)
+        wire_state.check()
         self._entries, self._revision = candidate, revision
+        self._wire_entries, self._wire_state = wire_entries, wire_state
         return "cancelled"
 
     def preview_until(self, target: Instant, limit: int) -> DeliveryBatch:
@@ -431,8 +518,15 @@ class EventQueue:
         candidate = self._entries.copy()
         for record in batch.records:
             candidate[record.item.id] = ScheduledRecord(record.item, record.rank, "delivered")
-        codec.dumps(self._snapshot(entries=candidate, revision=revision, batch=batch))
+        if self._capacity_limits != limits():
+            codec.dumps(self._snapshot(entries=candidate, revision=revision, batch=batch))
+        wire_entries = self._wire_entries.copy()
+        for record in batch.records:
+            wire_entries[record.item.id] = _record_wire(candidate[record.item.id], wire_entries[record.item.id])
+        wire_state = self._build_wire(wire_entries, revision=revision, batch=batch)
+        wire_state.check()
         self._entries, self._revision = candidate, revision
+        self._wire_entries, self._wire_state = wire_entries, wire_state
         self._now, self._phase = batch.reached, batch.phase
         self._cursor_rank, self._delivered_at_tick = batch.cursor_rank, batch.delivered_at_tick
 
@@ -509,5 +603,11 @@ class EventQueue:
         )
         if (queue._phase, queue._cursor_rank) != cursor:
             raise ContractError("invalid_state", "Phase cursor does not match deliveries")
+        # Import remains a full validation boundary. Only after all history
+        # checks are satisfied are immutable runtime fragments reconstructed.
         queue._check_capacity(queue._entries)
+        queue._wire_entries = {key: _record_wire(entry) for key, entry in queue._entries.items()}
+        queue._wire_state = queue._build_wire(queue._wire_entries)
+        queue._wire_bound = queue._build_wire(queue._wire_entries, bound=True)
+        queue._capacity_limits = limits()
         return queue

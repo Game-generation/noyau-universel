@@ -10,9 +10,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import re
-from typing import Callable
+from types import MappingProxyType
+from typing import Callable, Iterator, Mapping
 
 from . import codec
+from ._wire import Node, array_node, freeze, limits as _codec_limits, object_node
 from .contracts import (
     ContractError, Origin, StableId, checked_id, checked_int, parse_integer, require_fields,
 )
@@ -266,6 +268,11 @@ class _Committed:
     data_json: str
     revision: int
     receipts: tuple[AcceptedReceipt, ...]
+    receipt_index: Mapping[StableId, AcceptedReceipt]
+    state_wire: Node
+    receipt_wires: tuple[Node, ...]
+    snapshot_wire: Node
+    codec_limits: tuple[int, ...]
 
 
 class CommandOwner:
@@ -284,7 +291,8 @@ class CommandOwner:
 
     SCHEMA = "noyau.command_owner"
     VERSION = WIRE_VERSION
-    __slots__ = ("_id", "_model", "_initial_origin", "_max_receipts", "_committed", "_applying")
+    __slots__ = ("_id", "_model", "_initial_origin", "_max_receipts", "_committed",
+                 "_applying", "_wire_header")
 
     def __init__(self, id: StableId, model: OwnerModel, initial_state: object,
                  initial_origin: Origin, *, max_receipts: int = 1024):
@@ -298,9 +306,15 @@ class CommandOwner:
         _validate_state(model, data_json)
         self._id, self._model = id, model
         self._initial_origin, self._max_receipts = initial_origin, max_receipts
-        self._committed = _Committed(data_json, 0, ())
+        self._wire_header = tuple((key, freeze(value)) for key, value in (
+            ("schema", self.SCHEMA), ("version", self.VERSION),
+            ("id", self._id.to_wire()), ("model", self._model.manifest()),
+            ("initial_origin", self._initial_origin.to_wire()),
+            ("max_receipts", str(self._max_receipts)),
+        ))
+        self._committed = self._make_committed(data_json, 0, (), MappingProxyType({}), ())
         self._applying = False
-        codec.dumps(self._snapshot(self._committed))
+        self._committed.snapshot_wire.check()
 
     @property
     def id(self) -> StableId:
@@ -324,15 +338,58 @@ class CommandOwner:
 
     def receipt(self, command_id: StableId) -> AcceptedReceipt | None:
         checked_id(command_id, "command_id")
-        return next((row for row in self._committed.receipts if row.command.id == command_id), None)
+        return self._committed.receipt_index.get(command_id)
 
-    def _snapshot(self, state: _Committed) -> dict:
+    def _snapshot_parts(self, data_json: str, revision: int,
+                        receipts: tuple[AcceptedReceipt, ...]) -> dict:
+        """Complete reference export, including public payload validations."""
         return {"schema": self.SCHEMA, "version": self.VERSION,
                 "id": self._id.to_wire(), "model": self._model.manifest(),
                 "initial_origin": self._initial_origin.to_wire(),
-                "max_receipts": str(self._max_receipts), "revision": str(state.revision),
-                "state": codec.loads(state.data_json),
-                "receipts": [receipt.to_wire() for receipt in state.receipts]}
+                "max_receipts": str(self._max_receipts), "revision": str(revision),
+                "state": codec.loads(data_json),
+                "receipts": [receipt.to_wire() for receipt in receipts]}
+
+    def _snapshot(self, state: _Committed) -> dict:
+        return self._snapshot_parts(state.data_json, state.revision, state.receipts)
+
+    def _make_committed(self, data_json: str, revision: int,
+                        receipts: tuple[AcceptedReceipt, ...],
+                        receipt_index: Mapping[StableId, AcceptedReceipt],
+                        receipt_wires: tuple[Node, ...], *, state_wire: Node | None = None) -> _Committed:
+        if state_wire is None:
+            state_wire = freeze(codec.loads(data_json))
+        snapshot_wire = object_node((*self._wire_header,
+                                     ("revision", freeze(str(revision))),
+                                     ("state", state_wire),
+                                     ("receipts", array_node(receipt_wires))))
+        return _Committed(data_json, revision, receipts, receipt_index, state_wire,
+                          receipt_wires, snapshot_wire, _codec_limits())
+
+    def _wire_snapshot(self, state: _Committed | None = None) -> Node:
+        """Internal immutable snapshot; explicit public exports remain fresh."""
+        return (self._committed if state is None else state).snapshot_wire
+
+    def _iter_receipts(self) -> Iterator[AcceptedReceipt]:
+        """Read the immutable published sequence without reconstructing records."""
+        return iter(self._committed.receipts)
+
+    def _fork(self) -> CommandOwner:
+        """Private copy-on-write branch, with no transition or historical export.
+
+        Fragments and accepted values are immutable; the receipt index is a
+        read-only mapping whose underlying dictionary is never modified. The
+        next successful write replaces the entire committed value. A changed
+        codec profile retains the original export/import validation path.
+        """
+        if _codec_limits() != self._committed.codec_limits:
+            return CommandOwner.from_state(self.export_state(), self._model)
+        fork = CommandOwner.__new__(CommandOwner)
+        for field in ("_id", "_model", "_initial_origin", "_max_receipts",
+                      "_committed", "_wire_header"):
+            setattr(fork, field, getattr(self, field))
+        fork._applying = False
+        return fork
 
     def apply(self, command: Command) -> AcceptedReceipt | Reject:
         if self._applying:
@@ -365,8 +422,19 @@ class CommandOwner:
             _validate_state(self._model, decision._state_json)
             revision = checked_int(current.revision + 1, "revision", 0)
             receipt = AcceptedReceipt(command, current.revision, revision, decision.result)
-            candidate = _Committed(decision._state_json, revision, current.receipts + (receipt,))
-            codec.dumps(self._snapshot(candidate))
+            receipts = current.receipts + (receipt,)
+            # Dynamic profile changes are uncommon but observable in the
+            # reference. Preserve getter ordering and complete validation at
+            # the original admission point; exact replay remains prioritary.
+            if _codec_limits() != current.codec_limits:
+                codec.dumps(self._snapshot_parts(decision._state_json, revision, receipts))
+            receipt_wire = freeze(receipt.to_wire())
+            index = MappingProxyType({**current.receipt_index, command.id: receipt})
+            candidate = self._make_committed(
+                decision._state_json, revision, receipts, index,
+                current.receipt_wires + (receipt_wire,),
+            )
+            candidate.snapshot_wire.check()
             self._committed = candidate
             return receipt
         finally:
@@ -409,7 +477,14 @@ class CommandOwner:
             identities.add(command.id)
             receipts.append(receipt)
         owner = cls(owner_id, model, row["state"], initial_origin, max_receipts=maximum)
-        candidate = _Committed(owner._committed.data_json, revision, tuple(receipts))
-        codec.dumps(owner._snapshot(candidate))
+        frozen_receipts = tuple(receipts)
+        snapshot = owner._snapshot_parts(owner._committed.data_json, revision, frozen_receipts)
+        codec.dumps(snapshot)
+        candidate = owner._make_committed(
+            owner._committed.data_json, revision, frozen_receipts,
+            MappingProxyType({receipt.command.id: receipt for receipt in receipts}),
+            tuple(freeze(data) for data in snapshot["receipts"]),
+            state_wire=owner._committed.state_wire,
+        )
         owner._committed = candidate
         return owner

@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État au 26 décembre 2026 : fondations expérimentales C01a à C01d.** Le cadrage couvre 18 familles ; le code fournit des identités, origines déclarées, quantités exactes, horloges, échéances, commandes et résultats conservés. Une composition facultative relie une file à un propriétaire d’état, avec reprise entre traitement et acquittement. C01d répond à la critique indépendante : identités canoniques, contrôles de reprise renforcés et lecture pure de progression. L’API Python `0.1.0a4` reste révisable. Les mutations reconvertissent encore l’historique ; les mesures CPU publiées ne qualifient pas un usage intensif ni le Chromebook. Les moteurs de domaine, les applications et le portage restent à développer. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue les tranches livrées des contrats proposés.
+**État au 26 décembre 2026 : fondations expérimentales C01a à C01e.** Le cadrage couvre 18 familles ; le code fournit des identités, origines déclarées, quantités exactes, horloges, échéances, commandes et résultats conservés. Une composition facultative relie une file à un propriétaire d’état, avec reprise entre traitement et acquittement. Après les corrections de C01d, C01e réutilise les données validées en mémoire et leurs contributions aux budgets de sauvegarde. Les 194 tests comprennent une comparaison avec la référence C01d figée. L’API Python `0.1.0a5` reste révisable. Les mesures CPU et mémoire documentent le gain et son coût en cache sur l’hôte x86-64 ; le Chromebook reste à mesurer. Les moteurs de domaine, les applications et le portage restent à développer. La [feuille de route](docs/PLAN_AVANCEMENT.md) distingue les tranches livrées des contrats proposés.
 
 ## Finalité
 
@@ -38,6 +38,7 @@ Ce dépôt construit les composants. Un éditeur de monde, un jeu complet, une c
 | Exécuter une commande sans double effet chez un propriétaire d’état | [API C01b](docs/C01B_COMMANDES.md) |
 | Relier échéance, résultat et acquittement avec une reprise commune | [API C01c](docs/C01C_LIVRAISON_ET_REPRISE.md) |
 | Comprendre les corrections de la critique et inspecter le prochain travail | [C01d : corrections, inspection et suite](docs/C01D_CORRECTIONS_ET_INSPECTION.md) |
+| Comprendre le coût d’exécution, les budgets exacts et le compromis mémoire | [C01e : exécution et budgets](docs/C01E_EXECUTION_ET_BUDGETS.md) |
 | Distinguer origines, effets, frontières du modèle et historique | [Causalité et provenance](docs/CAUSALITE_ET_PROVENANCE.md) |
 | Relier plusieurs rythmes et avancer sans sauter les conséquences | [Temps et causalité](docs/TEMPS_ET_CAUSALITE.md) |
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
@@ -68,6 +69,8 @@ Le propriétaire de référence facultatif de C01b publie ensemble son état, sa
 C01c ajoute une composition qui possède ses copies de la file et du propriétaire. Elle conserve au plus une livraison traitée en attente d’acquittement, avec son acceptation ou son refus. Une reprise retrouve ce résultat sans réexécuter la transition. La date de la livraison en cours et la frontière déjà acquittée restent distinctes dans les lectures ; une avance sans échéance est explicite. Ce protocole ne constitue ni une transaction entre plusieurs propriétaires métier ni un stockage résistant à un arrêt brutal.
 
 C01d fournit `query_progress(target=None)` pour lire la prochaine identité, sa date, sa phase, son rang et un éventuel blocage de protocole, sans exécuter de règle métier. Les types de valeurs canoniques sont exigés aux frontières : une sous-classe Python ne crée pas implicitement une nouvelle identité portable. Le [compte rendu de la critique](docs/C01D_CORRECTIONS_ET_INSPECTION.md) précise les corrections, les limites conservées et le banc de coût reproductible.
+
+C01e conserve en mémoire les commandes et reçus validés, avec des fragments immuables pour contrôler les budgets sans reconvertir le passé. Les exports publics restent des copies fraîches et les imports gardent leur validation complète. Les schémas restent en version 1. Cette optimisation réduit le travail CPU au prix de mémoire supplémentaire ; les parcours et copies de références restent liés à la taille de l’historique. Le [rapport C01e](docs/C01E_EXECUTION_ET_BUDGETS.md) fournit le protocole, les mesures et leurs limites.
 
 ## Les 18 familles
 
@@ -120,7 +123,7 @@ L’exécution et les tests n’ont aucune dépendance externe. La construction 
 
 ## Ordre de réalisation
 
-1. Consolider le petit contrat commun et l’exécution temporelle sauvegardable ; dissocier exécution et sérialisation avant un usage fréquent, avec comparaison à la référence.
+1. Maintenir les garanties du socle C01a–e ; mesurer les coûts résiduels et le compromis mémoire sur les profils clients, avec comparaison à la référence.
 2. Construire séparément adresses/interfaces, nomenclature statique puis occupation ; en parallèle, éprouver un lien dirigé/contextuel sans espace ni ordonnanceur, avant la notification différée.
 3. Ajouter gravité/appuis, stocks/transferts et travail interrompable, avec tests d’unités et de conservation.
 4. Relier des familles par des profils explicites : atelier, laboratoire, relations abstraites, société agrégée.

@@ -1,12 +1,14 @@
 # F17 — Validation, conformité et observabilité
 
-**Statut : proposition d'outillage et plan.** F17 accompagne le développement des composants. Ce n'est pas une dépendance d'exécution obligatoire de chaque jeu. Aucun résultat de performance ou test moteur n'est revendiqué par cette fiche.
+**Statut : proposition d'outillage et plan.** F17 accompagne le développement des composants. Ce n'est pas une dépendance d'exécution obligatoire de chaque jeu. Les mesures disponibles portent sur le socle abstrait indiqué ci-dessous, sans qualifier les futurs moteurs de domaine.
 
 **Tranche C01a disponible :** tests standard `unittest` des fondations, cas abstraits de reprise et entrées invalides ; voir [périmètre et vérification](../C01A_FONDATIONS.md). Le harnais multilangage, les scènes composées et les campagnes Chromebook restent futurs. Les tests ne sont pas une dépendance d’exécution du paquet `noyau`.
 
 **C01b complète cette tranche** par des cas de commandes chez un propriétaire : répétition exacte, refus, isolation, reprise, modèles incompatibles et rétention bornée. Voir [le contrat exercé](../C01B_COMMANDES.md). Ces preuves restent attachées au protocole ; elles ne valident aucun modèle physique ou social.
 
 **C01c exerce une composition minimale** : reprise entre effet et acquittement, refus conservé, contrôles croisés des instantanés, absence de saut temporel, relectures sans exécution et limites du document commun. Voir [le contrat exercé](../C01C_LIVRAISON_ET_REPRISE.md). Ces essais étendent F17.2 ; ils ne constituent ni une campagne de durabilité disque ni un benchmark Chromebook.
+
+**C01d–e étendent les preuves :** critique indépendante, oracle de parcours, référence C01d figée, comparaison des résultats/diagnostics/sauvegardes et mesures CPU/mémoire séparées. La suite atteint 194 tests. Le banc historique 0/8/32/128 concerne l’hôte x86-64 ; aucune qualification Chromebook. Voir [C01e](../C01E_EXECUTION_ET_BUDGETS.md).
 
 ## 1. Responsabilité et sous-familles
 

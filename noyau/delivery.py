@@ -10,13 +10,16 @@ must be serialized, as in the underlying components.
 from __future__ import annotations
 
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from types import MappingProxyType
+from typing import Mapping
 
 from . import codec
 from .commands import AcceptedReceipt, Command, CommandOwner, OwnerModel, Reject
 from .contracts import (ContractError, INT64_MAX, StableId, checked_int,
                         parse_integer, require_fields, checked_id as _identity)
 from .temporal import Clock, EventQueue, Instant, ScheduledItem, ScheduledRecord
+from ._wire import Node, array_node, freeze, limits, object_node
 
 
 COMMAND_KIND = StableId("noyau", "scheduled-command-v1")
@@ -65,6 +68,11 @@ class _Committed:
     owner: CommandOwner
     refusals: tuple[_Refusal, ...]
     pending_command_id: StableId | None
+    commands: Mapping[StableId, Command]
+    refusal_index: Mapping[StableId, _Refusal]
+    refusal_wire: Node
+    refusal_wires: tuple[Node, ...]
+    codec_limits: tuple[int, ...]
 
 
 class ScheduledCommands:
@@ -83,7 +91,7 @@ class ScheduledCommands:
 
     SCHEMA = "noyau.scheduled_commands"
     VERSION = 1
-    __slots__ = ("_id", "_model", "_committed", "_mutating")
+    __slots__ = ("_id", "_model", "_committed", "_mutating", "_wire_header")
 
     def __init__(self, id: StableId, queue: EventQueue, owner: CommandOwner):
         self._id = _identity(id, "composition.id")
@@ -93,9 +101,13 @@ class ScheduledCommands:
         if queue.revision != 0 or queue.now.ticks != 0 or queue_state["records"] or owner.revision != 0:
             raise ContractError("nonempty_components", "New composition requires fresh components")
         self._model, self._mutating = owner.model, False
+        self._wire_header = tuple((key, freeze(value)) for key, value in (
+            ("schema", self.SCHEMA), ("version", self.VERSION), ("id", self._id.to_wire()),
+        ))
         candidate = _Committed(EventQueue.from_state(queue_state),
-                               CommandOwner.from_state(owner.export_state(), self._model), (), None)
-        self._check_candidate(candidate)
+                               CommandOwner.from_state(owner.export_state(), self._model), (), None,
+                               MappingProxyType({}), MappingProxyType({}), array_node(()), (), limits())
+        self._check_candidate(candidate, exhaustive=True)
         self._committed = candidate
 
     @property
@@ -143,6 +155,16 @@ class ScheduledCommands:
                 "pending_command_id": (None if state.pending_command_id is None
                                        else state.pending_command_id.to_wire())}
 
+    def _wire_snapshot(self, state: _Committed, *, bound: bool = False) -> Node:
+        """Compose already validated fragments; no historical JSON conversion."""
+        return object_node((*self._wire_header,
+            ("queue", state.queue._wire_snapshot(bound)),
+            ("owner", state.owner._wire_snapshot()),
+            ("refusals", state.refusal_wire),
+            ("pending_command_id", freeze(None if state.pending_command_id is None
+                                         else state.pending_command_id.to_wire())),
+        ))
+
     @staticmethod
     def _outcome(state: _Committed, command_id: StableId) -> DeliveryOutcome | None:
         entry = state.queue.query(command_id)
@@ -152,7 +174,7 @@ class ScheduledCommands:
         if receipt is not None:
             result, revision = receipt, receipt.after_revision
         else:
-            refusal = next((row for row in state.refusals if row.command_id == command_id), None)
+            refusal = state.refusal_index.get(command_id)
             if refusal is None:
                 return None
             result, revision = refusal.result, refusal.owner_revision
@@ -182,8 +204,8 @@ class ScheduledCommands:
         """Inspect the next delivery and known protocol blockers, without effects.
 
         This is a local read view, not a wire schema or a promise of domain
-        acceptance. It scans retained queue entries once and decodes at most
-        the next command. It never exports history, copies domain state or
+        acceptance. It scans retained queue entries once and reads a cached
+        immutable command. It never exports history, copies domain state or
         executes a transition. ``ready`` only means that the checks described
         here found no blocker; domain callbacks and candidate-size validation
         can still refuse or fail when processing is attempted.
@@ -215,7 +237,8 @@ class ScheduledCommands:
                   and state.queue.instant_remaining == 0):
                 status, blocker = "blocked", "instant_limit"
             else:
-                command = Command.from_wire(entry.item.payload)
+                command = (Command.from_wire(entry.item.payload)
+                           if state.codec_limits != limits() else state.commands[entry.item.id])
                 if command.expected_revision != state.owner.revision:
                     status, blocker = "blocked", "stale_revision"
                 elif state.owner.remaining_receipts == 0:
@@ -231,6 +254,11 @@ class ScheduledCommands:
                 "acknowledged_until": state.queue.now}
 
     def _check_links(self, state: _Committed) -> None:
+        """Full import verifier; runtime transitions preserve these links locally.
+
+        A changed codec profile deliberately restores the previous conversion
+        order, including payload getter checks before the aggregate budgets.
+        """
         records = sorted(self._records(state.queue), key=lambda row: row.order)
         # Unlike the standalone queue, this adapter acknowledges one entry at
         # a time. An in-flight result has not contributed an acknowledgement.
@@ -239,9 +267,9 @@ class ScheduledCommands:
                             + sum(row.status == "delivered" for row in records))
         if not minimum_revision <= state.queue.revision <= minimum_revision + state.queue.now.ticks:
             raise ContractError("invalid_state", "Queue revision is incompatible with individual acknowledgements")
-        receipts = {receipt.command.id: receipt for receipt in (
-            AcceptedReceipt.from_wire(row) for row in state.owner.export_state()["receipts"]
-        )}
+        receipt_values = (AcceptedReceipt.from_wire(row)
+                          for row in state.owner.export_state()["receipts"])
+        receipts = {receipt.command.id: receipt for receipt in receipt_values}
         refusals = {row.command_id: row for row in state.refusals}
         if len(refusals) != len(state.refusals):
             raise ContractError("invalid_state", "A delivery has duplicate refusal records")
@@ -298,14 +326,14 @@ class ScheduledCommands:
         entry = state.queue.query(command_id)
         if entry is None:
             raise ContractError("invalid_state", "The pending delivery is absent")
-        queue = EventQueue.from_state(state.queue.export_state())
+        queue = state.queue._fork()
         batch = queue.preview_until(entry.item.at, 1)
         if len(batch.records) != 1 or batch.records[0].item.id != command_id:
             raise ContractError("invalid_state", "The pending delivery cannot be acknowledged")
         queue.commit(batch)
-        return _Committed(queue, state.owner, state.refusals, None)
+        return replace(state, queue=queue, pending_command_id=None)
 
-    def _check_candidate(self, state: _Committed) -> None:
+    def _check_legacy_candidate(self, state: _Committed) -> None:
         self._check_links(state)
         codec.dumps(self._snapshot(state))
         # A codec budget only, not an importable history. Reserve the queue's
@@ -325,9 +353,21 @@ class ScheduledCommands:
             self._check_links(after)
             codec.dumps(self._snapshot(after))
 
+    def _check_candidate(self, state: _Committed, *, exhaustive: bool = False) -> None:
+        if exhaustive or state.codec_limits != limits():
+            self._check_legacy_candidate(state)
+            return
+        self._wire_snapshot(state).check()
+        self._wire_snapshot(state, bound=True).check()
+        if state.pending_command_id is not None:
+            # Keep the original guarantee: before publishing an effect, its
+            # exact acknowledgement must fit and satisfy the queue protocol.
+            after = self._after_acknowledgement(state)
+            self._wire_snapshot(after).check()
+
     def _publish(self, state: _Committed) -> None:
         self._check_candidate(state)
-        self._committed = state
+        self._committed = replace(state, codec_limits=limits())
 
     def schedule(self, command: Command, at: Instant, phase: int = 0) -> int:
         with self._mutation():
@@ -340,9 +380,15 @@ class ScheduledCommands:
             self._model.capability(command.capability, command.capability_version)
             item = ScheduledItem(command.id, at, phase, command.target, COMMAND_KIND,
                                  command.to_wire(), command.origin)
-            queue = EventQueue.from_state(current.queue.export_state())
+            queue = current.queue._fork()
             rank = queue.schedule(item)
-            self._publish(_Committed(queue, current.owner, current.refusals, None))
+            commands = current.commands
+            if command.id not in commands:
+                # Canonicalise the new envelope once; processing never has to
+                # decode this or earlier commands again under a stable profile.
+                cached = Command.from_wire(item.payload)
+                commands = MappingProxyType({**commands, command.id: cached})
+            self._publish(replace(current, queue=queue, commands=commands))
             return rank
 
     def process_next(self, target: Instant) -> DeliveryOutcome | None:
@@ -365,13 +411,26 @@ class ScheduledCommands:
                 if batch.reason == "instant_limit":
                     raise ContractError("instant_limit", "The logical instant delivery budget is exhausted")
                 return None
-            command = Command.from_wire(batch.records[0].item.payload)
-            owner = CommandOwner.from_state(current.owner.export_state(), self._model)
+            entry = batch.records[0]
+            command = (Command.from_wire(entry.item.payload)
+                       if current.codec_limits != limits() else current.commands[entry.item.id])
+            owner = current.owner._fork()
             decision = owner.apply(command)
             refusals = current.refusals
+            refusal_index = current.refusal_index
+            refusal_wire = current.refusal_wire
+            refusal_wires = current.refusal_wires
             if type(decision) is Reject:
-                refusals += (_Refusal(command.id, owner.revision, decision),)
-            candidate = _Committed(current.queue, owner, refusals, command.id)
+                refusal = _Refusal(command.id, owner.revision, decision)
+                refusals += (refusal,)
+                refusal_index = MappingProxyType({**refusal_index, command.id: refusal})
+                # Only the new refusal is converted. Old fragments remain
+                # immutable; the array wrapper accounts for each occurrence.
+                refusal_wires += (freeze(refusal.to_wire()),)
+                refusal_wire = array_node(refusal_wires)
+            candidate = replace(current, owner=owner, refusals=refusals,
+                                pending_command_id=command.id, refusal_index=refusal_index,
+                                refusal_wire=refusal_wire, refusal_wires=refusal_wires)
             self._publish(candidate)
             return self._outcome(candidate, command.id)
 
@@ -393,9 +452,9 @@ class ScheduledCommands:
             _identity(command_id, "command_id")
             current = self._committed
             self._idle(current)
-            queue = EventQueue.from_state(current.queue.export_state())
+            queue = current.queue._fork()
             result = queue.cancel(command_id)
-            self._publish(_Committed(queue, current.owner, current.refusals, None))
+            self._publish(replace(current, queue=queue))
             return result
 
     def advance_to(self, target: Instant) -> Instant:
@@ -407,9 +466,9 @@ class ScheduledCommands:
             boundary = current.queue.next_boundary()
             if boundary is not None and boundary.ticks <= target.ticks:
                 raise ContractError("pending_delivery", "A due delivery prevents advancing the frontier")
-            queue = EventQueue.from_state(current.queue.export_state())
+            queue = current.queue._fork()
             queue.commit(queue.preview_until(target, 1))
-            self._publish(_Committed(queue, current.owner, current.refusals, None))
+            self._publish(replace(current, queue=queue))
             return queue.now
 
     def export_state(self) -> dict:
@@ -433,6 +492,9 @@ class ScheduledCommands:
         composition = cls.__new__(cls)
         composition._id = StableId.from_wire(row["id"])
         composition._model, composition._mutating = model, False
+        composition._wire_header = tuple((key, freeze(value)) for key, value in (
+            ("schema", cls.SCHEMA), ("version", cls.VERSION), ("id", composition._id.to_wire()),
+        ))
         queue = EventQueue.from_state(row["queue"])
         owner = CommandOwner.from_state(row["owner"], model)
         refusals = []
@@ -442,7 +504,14 @@ class ScheduledCommands:
                                     parse_integer(data["owner_revision"], "owner_revision", 0),
                                     Reject.from_wire(data["result"])))
         pending = None if row["pending_command_id"] is None else StableId.from_wire(row["pending_command_id"])
-        candidate = _Committed(queue, owner, tuple(refusals), pending)
-        composition._check_candidate(candidate)
-        composition._committed = candidate
+        refusal_wires = tuple(freeze(refusal.to_wire()) for refusal in refusals)
+        candidate = _Committed(queue, owner, tuple(refusals), pending, MappingProxyType({}),
+                               MappingProxyType({refusal.command_id: refusal for refusal in refusals}),
+                               array_node(refusal_wires), refusal_wires, limits())
+        composition._check_candidate(candidate, exhaustive=True)
+        # Rebuild private indexes only after the exhaustive historical
+        # admission order has accepted the checkpoint and all cross-links.
+        commands = MappingProxyType({entry.item.id: Command.from_wire(entry.item.payload)
+                                     for entry in queue._iter_records()})
+        composition._committed = replace(candidate, commands=commands)
         return composition

@@ -4,6 +4,8 @@
 
 **Tranches disponibles :** codec JSON exact borné et export/import versionné d’une file d’échéances dans [C01a](../C01A_FONDATIONS.md), puis état et reçus de commandes d’un propriétaire dans [C01b](../C01B_COMMANDES.md). [C01c](../C01C_LIVRAISON_ET_REPRISE.md) ajoute un point de reprise commun, y compris entre traitement et acquittement, avec contrôles des correspondances entre file et résultats. Cela couvre des parties de F15.1–2 ; la composition de plusieurs propriétaires métier, un journal durable, les migrations et la résistance aux interruptions de stockage restent à développer.
 
+**C01e sépare les caches d’exécution du format sauvegardé :** les index et fragments immuables sont reconstruits en isolation depuis les données importées, et publiés seulement après validation exhaustive de l’ensemble. Les schémas restent en version 1, les exports sont des copies fraîches et les budgets incluent toujours le futur acquittement. Voir [le rapport](../C01E_EXECUTION_ET_BUDGETS.md).
+
 ## 1. Responsabilité et sous-familles
 
 - **Export et import** : enveloppes versionnées, données des composants, références et définitions.
