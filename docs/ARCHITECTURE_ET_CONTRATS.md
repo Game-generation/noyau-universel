@@ -1,10 +1,10 @@
 # Architecture et contrats communs
 
-**Statut : proposition de conception, 26 décembre 2026.** Les signatures ci-dessous décrivent l’architecture visée. L’API expérimentale effectivement implémentée est limitée à [C01a](C01A_FONDATIONS.md), [C01b](C01B_COMMANDES.md) et [C01c](C01C_LIVRAISON_ET_REPRISE.md). Voir [les décisions](DECISIONS.md) et [l’arbre](ARBRE_DES_FAMILLES.md).
+**Statut : proposition de conception, 26 décembre 2026.** Les signatures ci-dessous décrivent l’architecture visée. Les capacités expérimentales effectivement implémentées sont recensées dans le [plan d’avancement](PLAN_AVANCEMENT.md) ; le [profil graphique C10a](C10A_BRIQUES_GRAPHIQUES.md) donne une façade pratique sans imposer ces opérations conceptuelles à chaque forme. Voir [les décisions](DECISIONS.md) et [l’arbre](ARBRE_DES_FAMILLES.md).
 
 ## 1. L’unité de conception : une responsabilité testable
 
-Une brique possède un rôle assez petit pour être testée seule, assez complet pour être utile à une application. Un vecteur, une cellule ou un seuil est une primitive ; une recherche de chemin, une loi d’évolution ou un contrat d’échange est un processus ; un habitat est un assemblage. Les trois ont leur place, sans exiger la même forme de classe.
+Une brique possède un rôle assez petit pour être testée seule, assez complet pour être utile à une application. Un vecteur, une cellule ou un seuil est une primitive ; une recherche de chemin, une loi d’évolution ou un contrat d’échange est un processus ; un habitat peut être décrit comme un objet agrégé ou comme un assemblage, selon le contrat utile. Les trois ont leur place, sans exiger la même forme de classe.
 
 On distingue cinq niveaux :
 
@@ -15,6 +15,8 @@ On distingue cinq niveaux :
 | Opérateur | Transformation contrôlée d’entrées en sorties | Projection, intégration, tri, dégradation |
 | Service | Frontière utilisable par un client | Réserver un stock, interroger un passage, proposer une action |
 | Composition | Assemblage choisi de services et de règles | Atelier avec production, relation de travail et institution |
+
+Dans C10a, la définition graphique est une ressource partagée, l’instance graphique porte une identité de présentation et la vue possède ses caches. La cellule de grille est une adresse : elle ne crée pas une entité. L’objet métier, lorsqu’il existe, garde sa propre identité et ses propriétés ; un lien explicite relie son apparence à cet objet. Ni l’emprise ni le nombre de formes dessinées n’imposent la décomposition matérielle.
 
 Une famille regroupe des responsabilités proches. Elle ne doit pas devenir une classe `UniversalEntity` avec masse, croyances et dettes sur chaque cellule. Les composants peuvent employer tableaux, graphes, structures spécialisées ou objets selon leurs coûts. L’architecture n’impose ni ECS global, ni héritage universel, ni base de données unique.
 

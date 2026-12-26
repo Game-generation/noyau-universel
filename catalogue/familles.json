@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.9",
+  "schema_version": "0.10",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -466,21 +466,38 @@
       "title": "Présentation et adaptateurs",
       "group": "Intégration et outillage",
       "document": "docs/families/F16-presentation.md",
-      "status": "specified_not_implemented",
-      "primitive": "Projection de lecture ou traduction de commande",
+      "status": "partially_implemented_experimental",
+      "primitive": "Définition graphique réutilisable, instance affichée et vue ; projection datée seulement pour un fournisseur qui l’exige",
       "subfamilies": [
+        "Définitions et catalogues graphiques",
+        "Instances, poses et liaisons métier facultatives",
+        "Vues, projections spatiales et lectures du monde",
         "Console et inspection",
-        "Projections 2D et 3D",
         "Rendu logiciel et animation",
         "Interactions et commandes",
         "Adaptateurs natifs et clients web",
         "Accessibilité et dégradation visuelle"
       ],
-      "contract_dependencies": [
-        "F00"
+      "contract_dependencies": [],
+      "temporal_contract": "Optional: provider date/revision for time-dependent facts; static graphic resources need no clock",
+      "runtime_import_dependencies": [
+        "C10a graphics and projection use only stdlib; tkinter is optional for the native window"
       ],
-      "temporal_contract": "F01 when time-dependent; host scheduler permitted",
-      "runtime_import_dependencies": "not fixed; capability ports first"
+      "implementation": {
+        "increments": [
+          "C10a"
+        ],
+        "version": "0.1.0a9",
+        "paths": [
+          "noyau/graphics.py",
+          "noyau/graphics_view.py",
+          "noyau/graphics_tk.py"
+        ],
+        "scope": "Profil C10a : catalogue, grands volumes sans subdivision en cellules, poses en mètres, dimensions/emprises dérivées, caches par instance et vue, projection oblique, sélection et atelier natif CPU. Lien métier facultatif ; aucune propriété physique implicite.",
+        "contracts": [
+          "docs/C10A_BRIQUES_GRAPHIQUES.md"
+        ]
+      }
     },
     {
       "id": "F17",
@@ -512,16 +529,17 @@
           "C01e",
           "C03a",
           "C02a",
-          "C02b"
+          "C02b",
+          "C10a"
         ],
-        "version": "0.1.0a8",
+        "version": "0.1.0a9",
         "paths": [
           "tests/",
           ".github/workflows/ci.yml",
           "benchmarks/c01_history.py",
           "benchmarks/c01e_comparison.py"
         ],
-        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation.",
+        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
@@ -530,7 +548,8 @@
           "docs/C01E_EXECUTION_ET_BUDGETS.md",
           "docs/C03A_LIENS_CONTEXTUALISES.md",
           "docs/C02A_ADRESSES_ET_INTERFACES.md",
-          "docs/C02B_NOMENCLATURE_STATIQUE.md"
+          "docs/C02B_NOMENCLATURE_STATIQUE.md",
+          "docs/C10A_BRIQUES_GRAPHIQUES.md"
         ]
       }
     }

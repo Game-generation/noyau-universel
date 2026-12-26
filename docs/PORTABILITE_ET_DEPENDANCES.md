@@ -166,3 +166,12 @@ Sources consultées le 26 décembre 2026. Elles documentent des possibilités te
 - **S7 — SQLite :** [SQLite Is Transactional](https://www.sqlite.org/transactional.html).
 - **S8 — Qt :** [QRasterWindow](https://doc.qt.io/qt-6/qrasterwindow.html), rendu raster sur CPU.
 - **S9 — Python :** [time.perf_counter_ns](https://docs.python.org/3/library/time.html#time.perf_counter_ns), mesure de durée d'exécution.
+
+
+## Adaptateur graphique C10a
+
+La convention d’usage est désormais fournie par [C10a](C10A_BRIQUES_GRAPHIQUES.md). Les définitions, placements, mesures, projections et exports SVG utilisent seulement Python et sa bibliothèque standard. L’atelier natif ajoute le module optionnel `tkinter` et Tcl/Tk fournis par la distribution Python ou le système ; il n’ajoute aucune dépendance pip au paquet. Les autres familles restent importables sans Tk.
+
+`python3 -m tkinter` permet de vérifier la disponibilité de cette interface sur la machine. La [documentation Python officielle](https://docs.python.org/3/library/tkinter.html) précise le caractère optionnel du module et le rôle de Tcl/Tk. Canvas conserve des objets de dessin modifiables ; ses opérations sont documentées dans le [manuel Tk](https://www.tcl-lang.org/man/tcl8.6/TkCmd/canvas.htm). L’atelier emploie ce chemin natif sans OpenGL ni service externe. Un affichage graphique reste nécessaire pour la fenêtre ; l’export SVG et les tests de projection fonctionnent sans affichage.
+
+Les coordonnées de présentation sont des flottants finis et les pixels peuvent être arrondis. Ce profil visuel ne promet pas une image identique sur chaque plateforme. Le moteur faisant autorité conserve ses garanties propres ; son adaptateur convertit explicitement les valeurs utiles à la présentation. Porter ce profil demande de conserver mètres, axes, ancrages, dimensions et règles d’invalidation, sans reproduire les classes Python ou l’organisation de Tk.

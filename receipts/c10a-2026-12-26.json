@@ -1,0 +1,161 @@
+{
+  "schema": "noyau.delivery_receipt",
+  "version": 1,
+  "date": "2026-12-26",
+  "increment": "C10a",
+  "package_version": "0.1.0a9",
+  "branch": "codex/c10a-convention-graphique",
+  "source_baseline": {
+    "repository": "ThomasValbret/noyau-universel",
+    "commit": "76e95422cfa4ad3b4152ca4bd7a4d2cb111a973a",
+    "tree": "90985908366ecc29977a8aefc386ebd41be0c2e9",
+    "increment": "C02b"
+  },
+  "scope": "Practical CPU graphic convention: reusable definitions, whole-object instances, placement grid, cached measurements and views, native tools and SVG export; no implicit material model.",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "chromebook_measured": false
+  },
+  "verification": {
+    "unit_tests": {
+      "command": "python3 -B -S -m unittest discover -s tests -v",
+      "passed": 323,
+      "failed": 0,
+      "skipped": 0,
+      "previous_tests": 283,
+      "new_tests": 40,
+      "seconds": 76.277,
+      "log": "receipts/c10a-tests-2026-12-26.txt"
+    },
+    "additional_validation": {
+      "reason": "Extra invalid-color cases added to an existing test after the suite was started",
+      "passed": 1,
+      "log": "receipts/c10a-color-validation-2026-12-26.txt"
+    },
+    "changes": {
+      "command": "python3 -B -S benchmarks/c10a_changes.py --count 1000",
+      "report": "receipts/c10a-changes-2026-12-26.json",
+      "status": "passed",
+      "native_canvas": false
+    },
+    "packaging": {
+      "wheel": "noyau_universel-0.1.0a9-py3-none-any.whl",
+      "sha256": "9ea1af3a3b059e5ad9fb30788256b031de3c69930d26dbc59423f86303aae2a5",
+      "size_bytes": 69208,
+      "runtime_dependencies": [],
+      "build_command": "python3 -m pip wheel . --no-deps --no-build-isolation --no-index --wheel-dir dist",
+      "exit_code": 0,
+      "package_version": "0.1.0a9",
+      "loaded_modules": [
+        "noyau",
+        "noyau.graphics",
+        "noyau.graphics_tk",
+        "noyau.graphics_view"
+      ],
+      "tkinter_loaded": false,
+      "isolated": true,
+      "no_site": true,
+      "whole_object_cells": 72
+    },
+    "documentation": {
+      "examples": [
+        {
+          "document": "docs/C01A_FONDATIONS.md",
+          "example": 1,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C01A_FONDATIONS.md",
+          "example": 2,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C01B_COMMANDES.md",
+          "example": 1,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C01C_LIVRAISON_ET_REPRISE.md",
+          "example": 1,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C01D_CORRECTIONS_ET_INSPECTION.md",
+          "example": 1,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C02A_ADRESSES_ET_INTERFACES.md",
+          "example": 1,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C02A_ADRESSES_ET_INTERFACES.md",
+          "example": 2,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C02A_ADRESSES_ET_INTERFACES.md",
+          "example": 3,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C02B_NOMENCLATURE_STATIQUE.md",
+          "example": 1,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C03A_LIENS_CONTEXTUALISES.md",
+          "example": 1,
+          "exit_code": 0
+        },
+        {
+          "document": "docs/C10A_BRIQUES_GRAPHIQUES.md",
+          "example": 1,
+          "exit_code": 0
+        }
+      ],
+      "broken_local_links_or_examples": []
+    },
+    "native_window": {
+      "local_run": false,
+      "reason": "No display or Xvfb in the local execution environment",
+      "command": "xvfb-run -a python3 -m noyau.graphics_tk --smoke",
+      "authority": "GitHub Actions graphics-native job attached to the committed revision",
+      "checks": [
+        "box creation by dimensions",
+        "placement by canvas event",
+        "visible polygon selection",
+        "rotation",
+        "movement",
+        "view/cut preserve scene",
+        "removal",
+        "idle without draw loop"
+      ]
+    },
+    "preview": {
+      "svg": "docs/assets/c10a-apercu.svg",
+      "png": "docs/assets/c10a-apercu.png",
+      "source": "Same CPU drawing plan as the native adapter; not a screenshot of a native window",
+      "python_runtime_image_dependency": false
+    }
+  },
+  "source_sha256": {
+    "noyau/graphics.py": "7ee04e78dd75de17b2300436c7f4a2c282d8d27da5986810eb6589066e01da64",
+    "noyau/graphics_view.py": "bb2f081c02c6ca342f7fcfa67804c8fd556955a24ee92942cb3b0807b13f729a",
+    "noyau/graphics_tk.py": "23579f5a5245ec7176b027891f211c3c411615e0e87cb113933109520d78e407",
+    "tests/test_graphics.py": "75ba9494a5d4852c2fe1d37dd1c3eddb9a24d6a3cbe55ac5d70c2519ec7f1cc9",
+    "tests/test_graphics_view.py": "f8961cb8cdaf35edb1811222af5b991e4e4b9124fe31969a4f6429e74ec08a50",
+    "benchmarks/c10a_changes.py": "e068c1ba2cc09b8cc8380b848cd8ea3ad0586664fa07bf8dafb0cc3abd5fa173"
+  },
+  "limits": [
+    "No Chromebook timing measurement",
+    "Painter sorting does not solve general intersecting 3D visibility",
+    "Changed scenes may scan references and sort cached faces",
+    "Bounding volume is not material volume or mass",
+    "No physics, occupancy enforcement or universal incremental business cache",
+    "No portable graphic serialization format is introduced"
+  ]
+}

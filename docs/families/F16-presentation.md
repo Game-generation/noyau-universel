@@ -1,6 +1,6 @@
 # F16 — Présentation, interaction et adaptateurs d'application
 
-**Statut : proposition de conception et plan.** Cette famille rend les états observables et traduit les intentions de l'utilisateur en commandes. Elle ne contient pas les règles du monde. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [le temps](../TEMPS_ET_CAUSALITE.md) et [l'exécution CPU](../PORTABILITE_ET_DEPENDANCES.md).
+**Statut : premier profil graphique C10a implémenté, API expérimentale ; extensions proposées.** Cette famille rend les états observables et traduit les intentions de l'utilisateur en commandes. Elle ne contient pas les règles du monde. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [le temps](../TEMPS_ET_CAUSALITE.md) et [l'exécution CPU](../PORTABILITE_ET_DEPENDANCES.md).
 
 ## 1. Responsabilité et sous-familles
 
@@ -17,17 +17,22 @@ L'identité graphique d'un univers, ses textes, palettes et ressources appartien
 
 ## 2. Primitive et données
 
-La primitive est **une projection datée d'un fait observé**, reliée à son identité et sa révision. Elle peut être une ligne de texte, une forme spatiale ou une arête de relation. Une vue complète assemble ces projections sans devenir une autre sauvegarde du monde.
+Une **définition graphique** décrit une ressource réutilisable : primitives locales, dimensions, apparence et ancrage. Une **instance graphique** choisit cette définition et lui donne une position, une orientation et, si nécessaire, une référence vers une identité métier. La **vue** choisit caméra, coupe et sélection.
 
-| Élément | Nécessaire | Optionnel |
+La définition antérieure de **projection datée d’un fait observé** est conservée pour son rôle précis : représenter un état fourni par une simulation. La date ou la révision se rattache à ce fournisseur lorsqu’elle est nécessaire ; elle n’est pas obligatoire pour afficher une brique statique. La présentation ne devient pas une seconde sauvegarde des stocks ou des relations.
+
+| Élément | Nécessaire | Conditionnel ou optionnel |
 | --- | --- | --- |
-| Vue | Date logique, révision ou cohérence de groupe, champs exposés | Niveau de détail et provenance |
-| Élément affiché | Identité cible ou valeur, type de représentation | Style, icône, géométrie, étiquette |
-| Interaction | Commande visée, paramètres, cible et préconditions | Prévisualisation et confirmation propre au jeu |
-| Animation | État visuel source/cible et durée de présentation | Courbe d'interpolation, effets cosmétiques |
-| Filtre | Critères et portée de lecture | Point de vue d'un acteur, niveau d'accès d'un outil |
+| Définition graphique | Nom, formes locales, dimensions, apparence par défaut | Ancrages spécialisés, variantes, textures |
+| Instance graphique | Définition, identité d’affichage, pose | Identité métier référencée, état visuel |
+| Vue | Projection, caméra, sélection | Coupe, filtres, informations de cohérence du fournisseur |
+| Projection d’un fait | Identité ou valeur exposée, cohérence de la lecture | Date, révision, provenance selon le moteur branché |
+| Interaction métier | Commande visée et cible | Préconditions et révision attendue selon le port |
+| Animation | États visuels et durée de présentation | Interpolation et effets cosmétiques |
 
-Une pose affichée peut interpoler deux états connus. Elle ne remplace jamais la pose physique utilisée pour une collision ou un test d'accès. Une sélection réalisée sur une ancienne vue produit une commande avec une révision attendue ; le moteur peut la refuser si la situation a changé.
+Le [profil C10a](../C10A_BRIQUES_GRAPHIQUES.md) donne un catalogue et une façade directement utilisables. Il n’exige pas de construire une horloge, un propriétaire de commandes ou un registre d’unités pour dessiner une forme.
+
+Une pose affichée peut interpoler deux états connus. Elle ne remplace jamais la pose physique utilisée pour une collision ou un test d'accès. Lorsqu’une action métier est demandée depuis une ancienne vue, l’adaptateur transmet la révision attendue si le port concerné l’exige ; le moteur peut refuser l’action si la situation a changé. La sélection seule reste un état de présentation.
 
 ## 3. Autorité et invariants
 
@@ -60,19 +65,20 @@ F16 doit fonctionner avec un fichier de vues d'exemple ou un fournisseur factice
 
 ## 6. CPU, granularité visuelle et limites
 
-La première présentation est textuelle. Une seconde utilise des formes simples, coupes et mises à jour des seules régions modifiées. Les détails hors vue peuvent être omis du dessin sans être retirés de la simulation. Une cellule de 0,5 m n'impose ni un objet graphique par cellule ni l'affichage permanent de toutes ses faces.
+Le profil graphique par défaut C10a est livré avec des volumes simples, une vue oblique, une coupe et des outils de manipulation. La console reste un adaptateur possible, sans être un passage obligatoire avant le graphique. Les détails hors vue peuvent être omis du dessin sans être retirés de la simulation. Une cellule de 0,5 m n'impose ni un objet graphique par cellule ni l'affichage permanent de toutes ses faces.
 
-Le rendu raster natif est une option documentée dans le guide de portabilité, à tester sur le Chromebook. La disponibilité des paquets et la cadence restent inconnues tant qu'elles n'ont pas été mesurées. Un moteur GPU externe peut être branché par une autre application ; aucune dépendance GPU ne remonte vers les composants.
+Le premier adaptateur natif utilise Canvas Tk et ses objets de dessin conservés ; l’export SVG fonctionne sans fenêtre. Tk est une dépendance système du seul adaptateur graphique. Le parcours et les limites sont décrits dans C10a et dans le guide de portabilité, à vérifier sur le Chromebook. La disponibilité des paquets et la cadence restent inconnues tant qu'elles n'ont pas été mesurées. Un moteur GPU externe peut être branché par une autre application ; aucune dépendance GPU ne remonte vers les composants.
 
-Les caches de vues, textures et géométries sont bornés et invalidés par révision. Les graphes sociaux affichent une sélection utile au lieu d'imposer tous les liens à l'écran. Les mêmes limites valent pour un navigateur : l'existence d'un client web ne garantit pas une consommation faible.
+C10a conserve la géométrie dérivée par instance et les polygones projetés par vue. Sans modification, il ne reprojecte ni ne redessine. Une modification de pose ou de définition invalide les instances concernées ; caméra, zoom ou coupe invalident la vue. Un parcours ou un tri de références peut subsister lors d’une modification. Les futurs caches de textures auront leurs propres limites. Les graphes sociaux affichent une sélection utile au lieu d'imposer tous les liens à l'écran. Les mêmes limites valent pour un navigateur : l'existence d'un client web ne garantit pas une consommation faible.
 
 ## 7. Plan de développement
 
 | Lot | Livrable | Dépendances | Critères de passage |
 | --- | --- | --- | --- |
+| **F16.0 — C10a** | Catalogue graphique, instances, mesures, vue CPU et manipulation | Aucune autre famille obligatoire ; liens métier facultatifs | Grand objet unique, calculs dérivés conservés, sélection visible et manipulation native |
 | **F16.1** | Projections versionnées et console locale | F00 ; port d'un composant | Lecture sans mutation ; commande refusée clairement si périmée ; aucune dépendance graphique |
-| **F16.2** | Vues spatiales et abstraites CPU | F16.1 ; un port spatial et un port relationnel | Coupe et filtrage neutres ; caches bornés ; charge mesurée |
-| **F16.3** | Animation et interactions cohérentes | F16.2 ; contrat temporel F01 | Même histoire avec plusieurs cadences de rendu ; sélection sur ancienne vue contrôlée |
+| **F16.2** | Vues spatiales et abstraites CPU | F16.0 ou fournisseur graphique ; port spatial ou relationnel seulement selon la vue | Coupe et filtrage neutres ; caches bornés ; charge mesurée |
+| **F16.3** | Animation et interactions cohérentes | F16.2 ; dates et états temporels seulement pour les animations qui les utilisent | Même histoire avec plusieurs cadences de rendu ; sélection sur ancienne vue contrôlée |
 | **F16.4** | Adaptateurs hôtes et relecture | F16.3 ; F15/F17 selon usage | Console et client graphique utilisent les mêmes contrats ; moteur autonome sans client |
 
-Les scènes de recette sont une pièce médiévale, un caisson de colonie et un réseau relationnel sans carte. L'objectif est une lecture et une interaction utiles sur CPU, sans imposer la même représentation visuelle à chaque famille.
+La première recette est un petit catalogue générique de formes plaçables, dont un volume de 6 × 3 × 2 m conservé en une seule instance. Une pièce médiévale, un caisson de colonie et un réseau relationnel restent des épreuves d’intégration ultérieures. L'objectif est une lecture et une interaction utiles sur CPU, sans imposer la même représentation visuelle à chaque famille.

@@ -1,6 +1,6 @@
 # Arbre des familles de briques
 
-**Version documentaire 0.1 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
+**Version documentaire 0.2 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
 
 ## Comment lire l’arbre
 
@@ -304,9 +304,13 @@ La structure ci-dessous et le [catalogue JSON](../catalogue/familles.json) dési
 
 - **[F16 — Présentation et adaptateurs](families/F16-presentation.md)**
 
-  - Console et inspection.
+  - Définitions et catalogues graphiques.
 
-  - Projections 2D et 3D.
+  - Instances, poses et liaisons métier facultatives.
+
+  - Vues, projections spatiales et lectures du monde.
+
+  - Console et inspection.
 
   - Rendu logiciel et animation.
 
@@ -344,7 +348,7 @@ La structure ci-dessous et le [catalogue JSON](../catalogue/familles.json) dési
 | Spatiale ou temporelle | Comment l’état est adressé et calculé | Grille configurable ; dates entières ; sous-pas d’intégration |
 | Informatique | Comment l’état est stocké ou traité en lots | Tableau, graphe parcimonieux, chunk, événement agrégé |
 
-Ces granularités ne doivent pas être confondues. Un tuyau de faible diamètre peut traverser une cellule de 0,5 m sans voxelisation centimétrique. Un événement social peut avoir une date précise sans recalculer la société à chaque tic. Un million de personnes d’une cohorte ne nécessite pas automatiquement un million d’objets en mémoire.
+Ces granularités ne doivent pas être confondues. Un bloc de 6 × 3 × 2 m peut rester une seule pièce et une seule instance graphique, avec une emprise de 72 cellules calculée sans les matérialiser. Un tuyau de faible diamètre peut traverser une cellule de 0,5 m sans voxelisation centimétrique. Un événement social peut avoir une date précise sans recalculer la société à chaque tic. Un million de personnes d’une cohorte ne nécessite pas automatiquement un million d’objets en mémoire.
 
 ## Frontières qui évitent les doublons
 

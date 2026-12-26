@@ -1,0 +1,6 @@
+test_invalid_nonfinite_and_nonpositive_values_have_explicit_errors (tests.test_graphics.GraphicsTests.test_invalid_nonfinite_and_nonpositive_values_have_explicit_errors) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

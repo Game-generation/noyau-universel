@@ -10,6 +10,14 @@ La préparation consiste à définir des frontières utiles, puis à fournir une
 
 L'application reste responsable de son univers, de ses règles de jeu, du scénario et des capacités qu'elle active. La bibliothèque apporte des mécanismes configurables. Une collection de modules dans un même processus suffit au départ : la modularité n'exige ni serveur, ni réseau, ni microservices.
 
+## Commencer par le profil graphique fourni
+
+Le [profil C10a](C10A_BRIQUES_GRAPHIQUES.md) permet d’afficher et manipuler des briques avant de brancher une simulation complète. Le catalogue contient les définitions graphiques ; la scène contient leurs instances et leurs poses ; la vue possède sa caméra et sa sélection. Une référence métier facultative relie une instance visible à l’objet faisant autorité.
+
+La grille de placement de 0,5 m ne décompose pas l’objet. Un outil paramétrique peut produire un bloc entier, calculer son encombrement et son emprise, puis conserver ce résultat. Lorsqu’on branche C02b, l’identité et les propriétés de la pièce restent dans sa nomenclature. Modifier une couleur n’y change aucune masse ; modifier un contenu ne reconstruit pas nécessairement la géométrie ; déplacer la caméra ne change aucun état métier.
+
+Pour un client de jeu, les opérations de manipulation du banc graphique deviennent des intentions vers les ports du jeu. Après acceptation, l’application met à jour la projection. Le banc de recette manipule seulement sa scène de présentation : ses placements ne constituent pas une autorisation de construction ni une dépense de ressources.
+
 ## 2. Séparer six responsabilités
 
 | Responsabilité | Exemple | Frontière à préserver |
