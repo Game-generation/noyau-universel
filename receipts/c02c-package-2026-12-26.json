@@ -1,0 +1,35 @@
+{
+  "wheel": "noyau_universel-0.1.0a10-py3-none-any.whl",
+  "sha256": "f9774131c7fc2e6afd1edd864919a69d142683abb711a9905354c308d7b6ca86",
+  "size_bytes": 79045,
+  "runtime_dependencies": [],
+  "build_command": "python3 -m pip wheel . --no-deps --no-build-isolation --no-index --wheel-dir dist",
+  "cases": [
+    {
+      "case": "occupancy_and_adapter",
+      "exit_code": 0,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_placement",
+        "noyau.occupancy"
+      ],
+      "refusal_preserves_both_states": true,
+      "isolated": true,
+      "no_site": true
+    },
+    {
+      "case": "svg_without_occupancy",
+      "exit_code": 0,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_tk",
+        "noyau.graphics_view"
+      ],
+      "svg": {
+        "svg": "scene.svg",
+        "instances": 8,
+        "polygons": 30
+      }
+    }
+  ]
+}

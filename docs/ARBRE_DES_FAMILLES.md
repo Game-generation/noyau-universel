@@ -1,6 +1,6 @@
 # Arbre des familles de briques
 
-**Version documentaire 0.2 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
+**Version documentaire 0.3 — 26 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
 
 ## Comment lire l’arbre
 
@@ -357,6 +357,7 @@ Ces granularités ne doivent pas être confondues. Un bloc de 6 × 3 × 2 m peut
 | Graphe | Structure de données possible partout ; un graphe spatial, un réseau de flux et un lien social gardent leurs lois et schémas propres |
 | Corps | F03 décrit sa matière ; F04 sa pose dynamique ; F07 ses fonctions vivantes éventuelles ; F09 ses décisions éventuelles |
 | Porte | F02 possède la connectivité ; F03 la construction ; F04 les contraintes ; F11 les droits si le profil les active |
+| Forme et placement | F16 porte l’apparence ; F02 interroge des volumes d’occupation explicitement fournis ; le profil choisit quels recouvrements bloquent ; les droits et ressources restent chez leurs propriétaires |
 | Travail | F09 choisit une intention ; F06 exécute le procédé ; le propriétaire de stock réserve et consomme |
 | Relation et connaissance | F10 détient le lien du modèle ; F08 détient ce qu’un acteur en sait ou en croit |
 | Population | F07 propose les transitions biologiques ; F11 gère la composition démographique du profil social ; une seule autorité engage les effectifs |

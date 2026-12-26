@@ -43,16 +43,23 @@ class Workshop:
         # Loading the package, its geometry or the SVG exporter never loads Tk.
         import tkinter as tk
         from tkinter import ttk
+        from .graphics_placement import GraphicPlacement
+        from .occupancy import Bounds, OccupancyIndex, OverlapPolicy
 
+        self._OverlapPolicy = OverlapPolicy
         self.root, self.tk = root, tk
         self.scene = demo_scene() if scene is None else scene
+        # This workshop explicitly chooses its visible boxes as occupancy shapes.
+        self.placement = GraphicPlacement(self.scene, OccupancyIndex(
+            Bounds((-8, -8, -4), (24, 24, 16)), tolerance=1e-9))
+        self.last_placement_result = None
         self.viewport = demo_viewport()
         self.selected = "bloc-entier" if any(item.id == "bloc-entier" for item in self.scene.instances()) else None
         self._drag_offset = None
         self._pan_start = None
         self.render_count = 0
         root.title("Noyau — Atelier de briques graphiques")
-        root.geometry("1280x760")
+        root.geometry("1180x700")
         root.minsize(820, 620)
         root.configure(background="#111b24")
         style = ttk.Style(root)
@@ -68,7 +75,7 @@ class Workshop:
         header = ttk.Frame(root, padding=(18, 14))
         header.pack(fill="x")
         ttk.Label(header, text="BRIQUES GRAPHIQUES", style="Title.TLabel").pack(anchor="w")
-        ttk.Label(header, text="Une définition, plusieurs instances · Grille de 0,5 m · Calculs à la modification", style="Small.TLabel").pack(anchor="w", pady=(4, 0))
+        ttk.Label(header, text=f"Une définition, plusieurs instances · Grille de {self.scene.grid:g} m · Placement contrôlé", style="Small.TLabel").pack(anchor="w", pady=(4, 0))
         body = ttk.Frame(root, padding=(12, 0, 12, 8))
         body.pack(fill="both", expand=True)
         self.canvas = tk.Canvas(body, width=1000, height=620, highlightthickness=0, background=self.viewport.background)
@@ -81,9 +88,11 @@ class Workshop:
         bricks_tab = ttk.Frame(tabs, padding=10)
         object_tab = ttk.Frame(tabs, padding=10)
         view_tab = ttk.Frame(tabs, padding=10)
+        rules_tab = ttk.Frame(tabs, padding=10)
         tabs.add(bricks_tab, text="Briques")
         tabs.add(object_tab, text="Sélection")
         tabs.add(view_tab, text="Vue")
+        tabs.add(rules_tab, text="Règles")
         ttk.Label(bricks_tab, text="Catalogue", font=("TkDefaultFont", 12, "bold")).pack(anchor="w")
         self.brick = tk.StringVar(value="block")
         self.catalogue_box = ttk.Combobox(bricks_tab, textvariable=self.brick, values=self.scene.catalogue.names(), state="readonly", width=25)
@@ -110,7 +119,7 @@ class Workshop:
         ttk.Label(object_tab, text="Modifier la sélection", font=("TkDefaultFont", 12, "bold")).pack(anchor="w", pady=(0, 8))
         self.rotate_button = ttk.Button(object_tab, text="Tourner de 90°   [R]", command=self.rotate)
         self.rotate_button.pack(fill="x", pady=3)
-        self.move_x_button = ttk.Button(object_tab, text="Déplacer X + 0,5 m   [→]", command=lambda: self.move_selected(self.scene.grid, 0))
+        self.move_x_button = ttk.Button(object_tab, text=f"Déplacer X + {self.scene.grid:g} m   [→]", command=lambda: self.move_selected(self.scene.grid, 0))
         self.move_x_button.pack(fill="x", pady=3)
         self.delete_button = ttk.Button(object_tab, text="Retirer   [Suppr]", command=self.remove_selected)
         self.delete_button.pack(fill="x", pady=3)
@@ -135,6 +144,11 @@ class Workshop:
         cut.bind("<Return>", lambda event: self.apply_cut())
         ttk.Button(view_tab, text="Vue initiale", command=self.reset_view).pack(fill="x", pady=3)
         ttk.Label(view_tab, text="Molette : zoom.\nBouton central : déplacer la vue.\nLa coupe ne modifie aucun objet.", style="Small.TLabel", wraplength=230, justify="left").pack(anchor="w", pady=12)
+        self.allow_overlap = tk.BooleanVar(value=False)
+        self.overlap_button = ttk.Checkbutton(rules_tab, text="Autoriser les recouvrements", variable=self.allow_overlap)
+        self.overlap_button.pack(anchor="w", pady=(0, 12))
+        ttk.Label(rules_tab, text="Zone connue (m)\nX et Y : −8 à 24\nZ : −4 à 16", justify="left").pack(anchor="w", pady=(0, 12))
+        ttk.Label(rules_tab, text="Le contact des faces est permis.\nUne zone inconnue reste refusée.\n\nMasquer ou couper la vue ne libère aucun emplacement.", style="Small.TLabel", wraplength=230, justify="left").pack(anchor="w")
         ttk.Separator(panel).pack(fill="x", pady=8)
         ttk.Label(panel, text="Objet sélectionné", font=("TkDefaultFont", 12, "bold")).pack(anchor="w")
         self.details = tk.StringVar()
@@ -169,6 +183,7 @@ class Workshop:
             name = f"boite-libre-{index}"
             brick = box_brick(name, size, color="#85b9b1")
             self.scene.catalogue.define(brick)
+            self.placement.synchronize()
         except (ValueError, self.tk.TclError) as error:
             self.status.set(f"Création refusée : {error}")
             return None
@@ -198,8 +213,11 @@ class Workshop:
             try:
                 z = self.plane.get()
                 x, y, _ = self.viewport.ground_point(event.x, event.y, z)
-                item = self.scene.place(self.brick.get(), at=(snap(x, self.scene.grid), snap(y, self.scene.grid), z))
-            except (ValueError, KeyError, self.tk.TclError) as error:
+                result = self.placement.place(self.brick.get(), at=(snap(x, self.scene.grid), snap(y, self.scene.grid), z), policy=self._placement_policy())
+                if self._refused(result):
+                    return
+                item = result.instance
+            except (ValueError, TypeError, KeyError, RuntimeError, self.tk.TclError) as error:
                 self.status.set(f"Placement refusé : {error}")
                 return
             self.selected = item.id
@@ -213,30 +231,63 @@ class Workshop:
                 self._drag_offset = (item.at[0] - x, item.at[1] - y)
         self.render()
 
+    def _placement_policy(self):
+        return self._OverlapPolicy(allow_all=self.allow_overlap.get())
+
+    def _refused(self, result):
+        self.last_placement_result = result
+        if result.accepted:
+            return False
+        decision = result.decision
+        if decision.reason == "overlap":
+            detail = "recouvrement avec " + ", ".join(decision.conflicts)
+        elif decision.reason == "unknown_region":
+            detail = "hors de la zone connue"
+        elif decision.reason == "budget_exhausted":
+            detail = "vérification incomplète : limite de calcul atteinte"
+        else:
+            detail = decision.reason
+        self.status.set("Placement refusé : " + detail + ".")
+        return True
+
+    def _edit_selected(self, **changes):
+        if self.selected is None:
+            return False
+        try:
+            result = self.placement.update(self.selected, policy=self._placement_policy(), **changes)
+        except (ValueError, TypeError, KeyError, RuntimeError) as error:
+            self.status.set(f"Modification refusée : {error}")
+            return False
+        if self._refused(result):
+            return False
+        self.render()
+        return True
+
     def drag(self, event):
         if self.mode.get() != "select" or self.selected is None or self._drag_offset is None:
             return
         item = self.scene.get(self.selected)
         x, y, _ = self.viewport.ground_point(event.x, event.y, item.at[2])
-        self.scene.update(item.id, at=(snap(x + self._drag_offset[0], self.scene.grid),
-                                      snap(y + self._drag_offset[1], self.scene.grid), item.at[2]))
-        self.render()
+        self._edit_selected(at=(snap(x + self._drag_offset[0], self.scene.grid),
+                                snap(y + self._drag_offset[1], self.scene.grid), item.at[2]))
 
     def rotate(self):
         if self.selected is not None:
             item = self.scene.get(self.selected)
-            self.scene.update(item.id, turns=(item.turns + 1) % 4)
-            self.render()
+            self._edit_selected(turns=(item.turns + 1) % 4)
 
     def move_selected(self, dx, dy):
         if self.selected is not None:
             item = self.scene.get(self.selected)
-            self.scene.update(item.id, at=(item.at[0] + dx, item.at[1] + dy, item.at[2]))
-            self.render()
+            self._edit_selected(at=(item.at[0] + dx, item.at[1] + dy, item.at[2]))
 
     def remove_selected(self):
         if self.selected is not None:
-            self.scene.remove(self.selected)
+            try:
+                self.placement.remove(self.selected)
+            except (ValueError, TypeError, KeyError, RuntimeError) as error:
+                self.status.set(f"Retrait refusé : {error}")
+                return
             self.selected, self._drag_offset = None, None
             self.render()
 
@@ -289,6 +340,22 @@ def smoke():
     try:
         app = Workshop(root)
         root.update()
+
+        def state():
+            return (app.scene.instances(), app.scene.revision, app.placement.index,
+                    app.scene._next_id, app.placement._next_id)
+
+        def click_world(point):
+            px, py = app.viewport.project(point)
+            assert 0 < px < app.viewport.width and 0 < py < app.viewport.height
+            app.canvas.event_generate("<Button-1>", x=round(px), y=round(py))
+            root.update()
+
+        def assert_refused(before, reason):
+            assert app.last_placement_result is not None and not app.last_placement_result.accepted
+            assert app.last_placement_result.decision.reason == reason
+            assert state() == before and app.placement.index is before[2]
+
         original_count = len(app.scene.instances())
         large = app.scene.measure("bloc-entier")
         assert large.cell_count == 72 and large.bounding_volume == 36
@@ -299,10 +366,12 @@ def smoke():
         assert created_brick.startswith("boite-libre-") and app.mode.get() == "place"
         assert len(definition.parts) == 1 and definition.parts[0].size == (6, 3, 2)
         assert len(app.scene.instances()) == original_count
-        px, py = app.viewport.project((6, 5.5, 0))
-        assert 0 < px < app.viewport.width and 0 < py < app.viewport.height
-        app.canvas.event_generate("<Button-1>", x=round(px), y=round(py))
-        root.update()
+
+        before = state()
+        click_world((1, 1, 0))
+        assert_refused(before, "overlap")
+        assert "bloc-entier" in app.last_placement_result.decision.conflicts
+        click_world((6, 5.5, 0))
         placed = app.selected
         assert placed is not None and len(app.scene.instances()) == original_count + 1
         assert app.scene.get(placed).brick == created_brick
@@ -316,24 +385,61 @@ def smoke():
         app.canvas.event_generate("<ButtonRelease-1>", x=px, y=py)
         root.update()
         assert app.selected == placed, (app.selected, placed)
+
+        # A quarter turn is a checked placement, not an unconditional edit.
+        blocker = app.placement.place("block", at=(4, 8, 0), id="smoke-blocker")
+        assert blocker.accepted
+        app.render()
+        before = state()
+        app.rotate_button.invoke()
+        root.update()
+        assert_refused(before, "overlap")
+        assert "smoke-blocker" in app.last_placement_result.decision.conflicts
+        app.placement.remove("smoke-blocker")
         old = app.scene.get(placed)
         app.rotate_button.invoke()
         root.update()
         assert app.scene.get(placed).turns == (old.turns + 1) % 4
+        before = state()
+        app.move_selected(-4, -5.5)
+        root.update()
+        assert_refused(before, "overlap")
         app.move_x_button.invoke()
         root.update()
         assert app.scene.get(placed).at[0] == old.at[0] + app.scene.grid
-        before_view = app.scene.instances()
+
+        # Opting into overlap never turns an unknown area into a known one.
+        app.overlap_button.invoke()
+        before = state()
+        app.move_selected(100, 0)
+        root.update()
+        assert_refused(before, "unknown_region")
+        app.mode.set("place")
+        app.brick.set("block")
+        click_world((1, 1, 0))
+        overlap_id = app.selected
+        assert overlap_id != placed and app.last_placement_result.accepted
+        app.delete_button.invoke()
+        assert all(item.id != overlap_id for item in app.scene.instances())
+        app.overlap_button.invoke()
+        assert not app.allow_overlap.get()
+        app.selected = placed
+        app.mode.set("select")
+        app.render()
+
+        before_view = state()
         app.zoom_button.invoke()
         app.pan(5, 3)
         app.cut_enabled.set(True)
         app.cut_height.set(.5)
         app.apply_cut()
         root.update()
-        assert app.scene.instances() == before_view
+        assert state() == before_view and app.placement.index is before_view[2]
+        freed = app.placement.index.get(placed)
         app.delete_button.invoke()
         root.update()
         assert len(app.scene.instances()) == original_count and all(item.id != placed for item in app.scene.instances())
+        assert app.placement.index.check(freed).allowed
         items = app.canvas.find_all()
         stable = app.renderer.update(app.scene, app.viewport, app.selected)
         assert stable.projected_instances == stable.draw_calls == 0
@@ -344,6 +450,9 @@ def smoke():
         assert app.render_count == renders, "The idle window must not have a redraw loop"
         return {"status": "ok", "native_window": True, "box_creation": True, "placement": True, "polygon_selection": True,
                 "rotation": True, "movement": True, "removal": True, "camera_does_not_mutate_scene": True,
+                "overlap_rejected_atomically": True, "blocked_rotation_preserves_state": True,
+                "blocked_move_preserves_state": True, "unknown_rejected_even_with_overlap": True,
+                "overlap_policy_controlled": True, "removal_releases_occupation": True,
                 "unchanged_draw_calls": 0, "unchanged_projected_instances": 0,
                 "large_object_instances": 1, "large_object_boxes": 1, "large_object_footprint_cells": 72}
     finally:

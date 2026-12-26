@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.10",
+  "schema_version": "0.11",
   "kind": "documentation_catalogue",
   "date": "2026-12-26",
   "project": "Noyau Universel Indépendant",
@@ -107,20 +107,30 @@
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
       "runtime_import_dependencies": [
-        "F00 contracts, quantities and codec only"
+        "C02a: F00 contracts, quantities and codec",
+        "C02c: stdlib only; coordinates normalized by its host"
       ],
       "implementation": {
         "increments": [
-          "C02a"
+          "C02a",
+          "C02c"
         ],
-        "version": "0.1.0a7",
+        "version": "0.1.0a10",
         "paths": [
-          "noyau/spatial.py"
+          "noyau/spatial.py",
+          "noyau/occupancy.py"
         ],
-        "scope": "Adresses abstraites/de cellules, points et vecteurs, repères orthogonaux statiques 2D/3D exacts, grille facultative sans allocation et vues orientées d’interfaces déclarées. Pas d’occupation, mouvement, trajet ni déduplication géométrique.",
+        "scope": "C02a : adresses, repères orthogonaux exacts et interfaces déclarées. C02c : volumes entiers en mètres, union de boîtes, domaine connu, index immuable parcimonieux, grands volumes en repli borné, recouvrements et politiques de placement. Pas de navigation, collision continue, réservation temporelle ni droit implicite.",
         "contracts": [
-          "docs/C02A_ADRESSES_ET_INTERFACES.md"
+          "docs/C02A_ADRESSES_ET_INTERFACES.md",
+          "docs/C02C_OCCUPATION_SPATIALE.md"
         ]
+      },
+      "dependencies_by_increment": {
+        "C02a": [
+          "F00"
+        ],
+        "C02c": []
       }
     },
     {
@@ -481,21 +491,32 @@
       "contract_dependencies": [],
       "temporal_contract": "Optional: provider date/revision for time-dependent facts; static graphic resources need no clock",
       "runtime_import_dependencies": [
-        "C10a graphics and projection use only stdlib; tkinter is optional for the native window"
+        "C10a model, projection and SVG: stdlib only",
+        "C02c placement adapter: graphics and occupancy only",
+        "Native workshop: optional tkinter plus the selected placement adapter"
       ],
       "implementation": {
         "increments": [
-          "C10a"
+          "C10a",
+          "C02c"
         ],
-        "version": "0.1.0a9",
+        "version": "0.1.0a10",
         "paths": [
           "noyau/graphics.py",
           "noyau/graphics_view.py",
-          "noyau/graphics_tk.py"
+          "noyau/graphics_tk.py",
+          "noyau/graphics_placement.py"
         ],
-        "scope": "Profil C10a : catalogue, grands volumes sans subdivision en cellules, poses en mètres, dimensions/emprises dérivées, caches par instance et vue, projection oblique, sélection et atelier natif CPU. Lien métier facultatif ; aucune propriété physique implicite.",
+        "scope": "Profil C10a : catalogue, grands volumes sans subdivision en cellules, poses en mètres, dimensions/emprises dérivées, caches par instance et vue, projection oblique, sélection et atelier natif CPU. Lien métier facultatif ; aucune propriété physique implicite. C02c ajoute une composition facultative de placement contrôlé, avec refus sans effet et synchronisation explicite ; l’export SVG reste autonome.",
         "contracts": [
-          "docs/C10A_BRIQUES_GRAPHIQUES.md"
+          "docs/C10A_BRIQUES_GRAPHIQUES.md",
+          "docs/C02C_OCCUPATION_SPATIALE.md"
+        ]
+      },
+      "dependencies_by_increment": {
+        "C10a": [],
+        "C02c_adapter": [
+          "F02"
         ]
       }
     },
@@ -530,16 +551,20 @@
           "C03a",
           "C02a",
           "C02b",
-          "C10a"
+          "C10a",
+          "C02c"
         ],
-        "version": "0.1.0a9",
+        "version": "0.1.0a10",
         "paths": [
           "tests/",
           ".github/workflows/ci.yml",
           "benchmarks/c01_history.py",
-          "benchmarks/c01e_comparison.py"
+          "benchmarks/c01e_comparison.py",
+          "benchmarks/c10a_changes.py",
+          "benchmarks/c02c_occupancy.py",
+          "tests/fixtures/c02c-vectors.json"
         ],
-        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook.",
+        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun modèle physique/social, benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook. C02c ajoute un oracle exhaustif rationnel sur plusieurs tailles de blocs, neuf vecteurs de conformité, des compteurs de stockage/travail et les refus atomiques de l’atelier. Les images par seconde sur Chromebook restent non mesurées.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
@@ -549,7 +574,8 @@
           "docs/C03A_LIENS_CONTEXTUALISES.md",
           "docs/C02A_ADRESSES_ET_INTERFACES.md",
           "docs/C02B_NOMENCLATURE_STATIQUE.md",
-          "docs/C10A_BRIQUES_GRAPHIQUES.md"
+          "docs/C10A_BRIQUES_GRAPHIQUES.md",
+          "docs/C02C_OCCUPATION_SPATIALE.md"
         ]
       }
     }

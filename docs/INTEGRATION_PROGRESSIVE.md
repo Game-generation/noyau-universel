@@ -18,6 +18,14 @@ La grille de placement de 0,5 m ne décompose pas l’objet. Un outil paramétri
 
 Pour un client de jeu, les opérations de manipulation du banc graphique deviennent des intentions vers les ports du jeu. Après acceptation, l’application met à jour la projection. Le banc de recette manipule seulement sa scène de présentation : ses placements ne constituent pas une autorisation de construction ni une dépense de ressources.
 
+### Relier le contrôle d’occupation
+
+[C02c](C02C_OCCUPATION_SPATIALE.md) permet d’interroger des volumes dans une zone connue, puis d’appliquer une politique de coexistence. Le choix de forme est explicite : une apparence, une enveloppe et un volume effectivement occupé peuvent être différents.
+
+Dans l’atelier fourni, la scène est la source choisie pour les poses ; `GraphicPlacement` conserve un index dérivé, prépare le candidat puis publie seulement après validation. Si une application possède déjà une position faisant autorité dans un autre moteur, elle alimente l’index depuis ce fournisseur et envoie les intentions d’interface à ce propriétaire. Elle ne laisse pas le rendu entretenir une seconde position concurrente.
+
+Une mutation extérieure de scène ou de catalogue rend la projection de placement périmée jusqu’à `synchronize()`. Cette opération adopte une géométrie ; elle ne délivre aucun droit de construction. Un refus, un domaine inconnu ou un budget insuffisant suspend la proposition concernée, sans empêcher les autres composants ni la consultation de fonctionner. L’état validé précédent reste disponible à ses lecteurs.
+
 ## 2. Séparer six responsabilités
 
 | Responsabilité | Exemple | Frontière à préserver |

@@ -175,3 +175,14 @@ La convention d’usage est désormais fournie par [C10a](C10A_BRIQUES_GRAPHIQUE
 `python3 -m tkinter` permet de vérifier la disponibilité de cette interface sur la machine. La [documentation Python officielle](https://docs.python.org/3/library/tkinter.html) précise le caractère optionnel du module et le rôle de Tcl/Tk. Canvas conserve des objets de dessin modifiables ; ses opérations sont documentées dans le [manuel Tk](https://www.tcl-lang.org/man/tcl8.6/TkCmd/canvas.htm). L’atelier emploie ce chemin natif sans OpenGL ni service externe. Un affichage graphique reste nécessaire pour la fenêtre ; l’export SVG et les tests de projection fonctionnent sans affichage.
 
 Les coordonnées de présentation sont des flottants finis et les pixels peuvent être arrondis. Ce profil visuel ne promet pas une image identique sur chaque plateforme. Le moteur faisant autorité conserve ses garanties propres ; son adaptateur convertit explicitement les valeurs utiles à la présentation. Porter ce profil demande de conserver mètres, axes, ancrages, dimensions et règles d’invalidation, sans reproduire les classes Python ou l’organisation de Tk.
+
+
+## Occupation C02c et adaptation des repères
+
+`noyau.occupancy` utilise uniquement la bibliothèque standard ; il ne charge ni F00/C02a, ni Tk, ni le modèle graphique. Son profil utilise des coordonnées flottantes finies en mètres, dans un repère nommé, et une tolérance de recouvrement explicite. Pour exploiter des données exactes C02a, l’hôte transforme d’abord les coordonnées vers ce repère, convertit les unités en mètres, puis réalise la conversion numérique vers ce profil. Cette conversion n’altère pas les sources exactes.
+
+`noyau.graphics_placement` est une composition facultative de C10a et C02c. Son profil déclare le choix des boîtes graphiques comme formes d’occupation ; l’application peut employer le cœur avec d’autres formes sans importer cette composition. La fenêtre Tk reste l’unique dépendance native facultative du parcours fourni.
+
+Un portage conserve les bornes, le contact, la tolérance, le domaine connu, l’exclusion de l’objet déplacé, les catégories de coexistence et la distinction résultat complet/incomplet. Les blocs de recherche et les structures de stockage peuvent changer tant que les mêmes requêtes respectent ces règles. Aucun format persistant d’occupation ni second langage n’est livré dans cette tranche.
+
+Les [neuf vecteurs C02c](../tests/fixtures/c02c-vectors.json) sont des entrées/sorties de conformité écrites à la main. Ils préparent le portage des conventions de contact, tolérance, ouverture, hauteur, domaine et espace libre ; leur format de test ne constitue pas un format de sauvegarde du registre.

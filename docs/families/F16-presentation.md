@@ -1,6 +1,6 @@
 # F16 — Présentation, interaction et adaptateurs d'application
 
-**Statut : premier profil graphique C10a implémenté, API expérimentale ; extensions proposées.** Cette famille rend les états observables et traduit les intentions de l'utilisateur en commandes. Elle ne contient pas les règles du monde. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [le temps](../TEMPS_ET_CAUSALITE.md) et [l'exécution CPU](../PORTABILITE_ET_DEPENDANCES.md).
+**Statut : profil graphique C10a et adaptateur de placement C02c implémentés, API expérimentale ; extensions proposées.** Cette famille rend les états observables et traduit les intentions de l'utilisateur en commandes. Elle ne contient pas les règles du monde. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [le temps](../TEMPS_ET_CAUSALITE.md) et [l'exécution CPU](../PORTABILITE_ET_DEPENDANCES.md).
 
 ## 1. Responsabilité et sous-familles
 
@@ -33,6 +33,8 @@ La définition antérieure de **projection datée d’un fait observé** est con
 Le [profil C10a](../C10A_BRIQUES_GRAPHIQUES.md) donne un catalogue et une façade directement utilisables. Il n’exige pas de construire une horloge, un propriétaire de commandes ou un registre d’unités pour dessiner une forme.
 
 Une pose affichée peut interpoler deux états connus. Elle ne remplace jamais la pose physique utilisée pour une collision ou un test d'accès. Lorsqu’une action métier est demandée depuis une ancienne vue, l’adaptateur transmet la révision attendue si le port concerné l’exige ; le moteur peut refuser l’action si la situation a changé. La sélection seule reste un état de présentation.
+
+Le contrôle optionnel de placement [C02c](../C02C_OCCUPATION_SPATIALE.md) prépare les formes d’occupation candidates avant publication. Le profil de l’atelier choisit explicitement les boîtes graphiques ; un autre client peut fournir une forme métier différente. Les refus gardent la pose précédente. Le contrôle de fraîcheur de l’adaptateur évite de consulter un index ancien après une modification extérieure.
 
 ## 3. Autorité et invariants
 

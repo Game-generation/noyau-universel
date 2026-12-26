@@ -1,6 +1,6 @@
 # Plan d’avancement et critères de passage
 
-**Version documentaire 0.10 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
+**Version documentaire 0.11 — 26 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
 
 ## État présent
 
@@ -18,8 +18,9 @@
 | Nomenclature statique C02b | Prototype `0.1.0a8` : instances, composition exclusive, vues multiples et bilan exact/incomplet ; [contrat et exemple](C02B_NOMENCLATURE_STATIQUE.md) |
 | Liens contextualisés C03a | Prototype `0.1.0a6` : multigraphe immuable, dimensions rationnelles et quatre états ; [contrat et exemple autonome](C03A_LIENS_CONTEXTUALISES.md) |
 | Profil graphique C10a | Prototype `0.1.0a9` : catalogue, instances, mesures, projection CPU conservée et atelier natif ; [convention et usage](C10A_BRIQUES_GRAPHIQUES.md) |
+| Occupation et placement C02c | Prototype `0.1.0a10` : formes entières, index partagé, recouvrements bornés, domaine connu et contrôle de l’atelier ; [contrat et usage](C02C_OCCUPATION_SPATIALE.md) |
 | Moteurs de domaine et API stables | F02, F03 et F10 disposent de leurs premières tranches statiques ; les évolutions, autres domaines et API stables restent à développer |
-| Tests de conformité exécutables | 323 tests locaux réussis : 283 tests antérieurs conservés et 40 tests C10a ; recette native séparée dans le job CI `graphics-native` ; voir le reçu de chaque livraison |
+| Tests de conformité exécutables | 375 tests locaux réussis : 323 tests antérieurs conservés et 52 nouveaux tests C02c ; recette native enrichie dans le job CI `graphics-native` ; voir le reçu de chaque livraison |
 | Mesures CPU | Banc comparatif C01d/C01e, historique 0/8/32/128 sur hôte Linux x86-64 partagé ; temps, appels et allocations séparés ; aucune qualification ARM64 |
 | Conformité multilangage | Non réalisée |
 | Mesure sur le Chromebook de Quentin | Non réalisée |
@@ -56,7 +57,7 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 | **C02a — Adresses et interfaces** | Adresse dans un espace, changement de repère, deux vues orientées d’une interface unique | Types F00 ; tranches statiques F02.1–2 | Deux vues retrouvent la même frontière ; transformation aller-retour ; espace inconnu distinct de l’extérieur |
 | **C02b — Nomenclature statique** | Références de pièces uniques, composition et bilan pur | F03.1 et tranche statique F03.3 ; liaison F02 seulement si placement demandé | Une pièce référencée depuis deux faces n’est pas comptée deux fois ; cycle de composition refusé ; bilan sans stock ni ordonnanceur |
 | **C10a — Briques graphiques utilisables** | Catalogue par défaut, grand objet unique, mesures, vue oblique CPU et manipulations | Présentation autonome ; lien métier facultatif | Choisir, placer, sélectionner, déplacer, tourner et retirer ; état inchangé sans recalcul/dessin ; modification locale ciblée ; vraie recette native |
-| **C02c — Occupation bornée** | Empreinte sous-cellule et multi-cellule, requête de recouvrement | C02a ; tranche géométrique de F02.3 | Index comparé à une recherche exhaustive ; tolérances et régions inconnues explicites ; aucun droit de construction implicite |
+| **C02c — Occupation bornée** | Formes entières, requêtes de recouvrement, règles de coexistence et contrôle de placement | Coordonnées normalisées en mètres dans un repère ; C02a seulement pour les conversions nécessaires ; C10a pour l’adaptateur fourni | Oracle exhaustif ; ouverture préservée ; grands objets sans allocation dense ; inconnu/budget distincts de libre ; refus sans mutation ; aucun droit de construction implicite |
 | **C03a — Lien autonome** | Lien dirigé, type et contexte ; dimension inconnue distincte de zéro | Types F00 et F10.1 | Exemple sans horloge, file, espace, matière ni UI ; A vers B distinct de B vers A ; lecture sans effet |
 | **C03b — Avis différé** | Émission, réception et effet relationnel explicitement séparés | C03a ; tranches assertion/livraison de F08.1–2, tranche F10.2 ; dates F01 et reprise minimale F15 ou fournisseur hôte conforme | Réception différée, répétition et reprise en transit ; aucune révélation avant réception |
 | **C04 — Dynamique locale** | Champ, repère, appui et mouvement borné | F04.1–3 et tranche d’appui F04.4, fournisseurs de forme/masse ; tranches C02 utiles comme scène | Corps soutenu, chute libre, poussée et rotation distingués ; domaine et erreur annoncés |
@@ -76,6 +77,7 @@ Une branche et une PR portent une capacité vérifiable, ses tests, son contrat 
 | C02a — Adresses et interfaces | `codex/c02a-adresses-interfaces` | Code, contrat et 32 tests livrés ; types F00 seulement |
 | C02b — Nomenclature statique | `codex/c02b-nomenclature-statique` | Code, contrat et 30 tests livrés ; types F00 seulement |
 | C10a — Convention graphique | `codex/c10a-convention-graphique` | Profil pratique, modèle de présentation, cache de vue et atelier CPU natif |
+| C02c — Occupation spatiale | `codex/c02c-occupation-spatiale` | Index autonome et adaptateur de placement contrôlé ; préservation des grands objets et des vides |
 
 **C02 et C03 sont parallélisables.** Leurs sous-tranches sont des livraisons distinctes : le lien statique de C03a n’attend pas C03b ; l’adresse de C02a n’attend pas la construction. Le profil graphique C10a devient une capacité disponible par défaut pour les usages spatiaux. Les autres familles restent utilisables sans interface ; le graphique ne doit pas attendre une horloge ou un moteur relationnel. C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
 
@@ -175,4 +177,4 @@ Les performances sont comparées à une base identifiée, sur une machine identi
 
 **À différer tant qu’aucun besoin concret ne le demande :** serveur distribué, ABI exhaustive, moteur graphique GPU, éditeur universel, portage de toutes les familles, modélisation détaillée de tous les domaines scientifiques.
 
-C01e est vérifié dans son périmètre et traite les reconversions historiques. La prochaine mesure du socle doit couvrir la mémoire, les échéances actives et les contenus du profil client, puis la cible ARM64 ; elle ne bloque pas une fonction autonome sans ordonnanceur. **C02a, C02b et C03a sont disponibles** : adresses et interfaces, nomenclature statique, puis liens contextualisés sans carte. C10a ajoute une première convention graphique utilisable. Les prochains travaux concernent l’occupation C02c et l’avis différé C03b, séparément ; les clients applicatifs viennent selon les capacités disponibles.
+C01e est vérifié dans son périmètre et traite les reconversions historiques. La prochaine mesure du socle doit couvrir la mémoire, les échéances actives et les contenus du profil client, puis la cible ARM64 ; elle ne bloque pas une fonction autonome sans ordonnanceur. **C02a, C02b et C03a sont disponibles** : adresses et interfaces, nomenclature statique, puis liens contextualisés sans carte. C10a ajoute une première convention graphique utilisable. C02c relie désormais l’occupation au placement. L’avis différé C03b reste une suite autonome ; navigation, réservations, forces et stocks se développent selon leurs contrats propres, sans devenir prérequis du placement graphique.

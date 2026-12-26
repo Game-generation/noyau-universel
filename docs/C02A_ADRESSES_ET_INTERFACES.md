@@ -352,6 +352,8 @@ exhaustive de toute implémentation future.
 
 Les prochaines tranches doivent conserver ces limites de responsabilité :
 
+La [tranche C02c](C02C_OCCUPATION_SPATIALE.md) est désormais disponible comme profil d’occupation en mètres, sans modifier ce contrat exact. La conversion depuis C02a reste explicite chez l’hôte.
+
 1. **Géométrie et occupation C02c** : formes, empreintes, recouvrement, interfaces
    géométriques et preuves de conservation entre résolutions. Les adresses de
    C02a deviennent des références ; elles ne deviennent pas des corps physiques.

@@ -1,9 +1,11 @@
 # F02 — Espaces, topologies et référentiels
 
-**Statut : première tranche statique C02a implémentée, API expérimentale ; extensions proposées.** Le contrat C02a ci-dessous précise la partie disponible ; les autres capacités et lots restent un plan de développement. Cette famille peut servir à une carte de cases, à un bâtiment, à un réseau de lieux abstraits ou à un espace continu. Elle ne contient aucune règle propre au Vaisseau ou au Germe.
+**Statut : tranches statiques C02a et C02c implémentées, API expérimentale ; extensions proposées.** Les contrats associés précisent la partie disponible ; les autres capacités et lots restent un plan de développement. Cette famille peut servir à une carte de cases, à un bâtiment, à un réseau de lieux abstraits ou à un espace continu. Elle ne contient aucune règle propre au Vaisseau ou au Germe.
 
 
-La [livraison C02a](../C02A_ADRESSES_ET_INTERFACES.md) fournit `noyau.spatial` : adresses abstraites ou de cellules, points/vecteurs, transformations orthogonales statiques exactes et interfaces à deux vues. La grille est facultative et ne stocke aucune cellule. Les 32 tests comprennent un oracle de matrices et des vecteurs portables. L’identité canonique d’une interface est déclarée par l’hôte : détecter automatiquement deux faces géométriquement identiques reste un travail ultérieur, comme l’occupation et la navigation.
+La [livraison C02a](../C02A_ADRESSES_ET_INTERFACES.md) fournit `noyau.spatial` : adresses abstraites ou de cellules, points/vecteurs, transformations orthogonales statiques exactes et interfaces à deux vues. La grille est facultative et ne stocke aucune cellule. Les 32 tests comprennent un oracle de matrices et des vecteurs portables. L’identité canonique d’une interface est déclarée par l’hôte : détecter automatiquement deux faces géométriquement identiques reste un travail ultérieur, comme la navigation.
+
+La [livraison C02c](../C02C_OCCUPATION_SPATIALE.md) fournit `noyau.occupancy` : formes bornées en mètres, domaine connu, index immuable et requêtes de recouvrement. Le profil flottant reçoit des coordonnées déjà normalisées ; C02a reste utile pour les transformations exactes avant conversion explicite. L’adaptateur `noyau.graphics_placement` contrôle l’atelier C10a. Réservations temporelles, navigation et dynamique restent séparées.
 
 ## 1. Rôle et frontières
 
@@ -27,7 +29,7 @@ Ces branches sont des capacités ; elles ne justifient pas sept paquets obligato
 
 La primitive minimale est une **adresse dans un espace identifié**. Selon le fournisseur, cette adresse est un identifiant de lieu, un tuple entier de cellule, ou une position continue associée à un repère. Deux adresses numériquement égales dans des espaces différents ne sont pas égales.
 
-Pour le premier profil de construction tridimensionnelle, la proposition est une grille de **0,5 m de côté**, configurable à la création de l'espace. Une tuile de 1 m occupe alors plusieurs cellules ; un caisson de 6 m est un assemblage. Un conduit de 5 cm peut traverser une cellule par une géométrie et des ports propres, sans réduire la grille entière à 5 cm. En trois dimensions, réduire chaque longueur de cellule de moitié multiplie par huit le nombre de cellules d'un même volume rempli : le raffinement global n'est donc pas le mécanisme de détail par défaut.
+Le profil graphique fourni emploie une grille de placement de **0,5 m de côté**, configurable à la création de la scène. Une tuile de 1 m occupe alors plusieurs cellules ; un caisson de 6 m peut rester une pièce entière. Une composition détaillée n’est ajoutée que si son usage la demande. Un conduit de 5 cm peut traverser une cellule par une géométrie et des ports propres, sans réduire la grille entière à 5 cm. En trois dimensions, réduire chaque longueur de cellule de moitié multiplie par huit le nombre de cellules d'un même volume rempli : le raffinement global n'est donc pas le mécanisme de détail par défaut.
 
 Une frontière séparant deux cellules possède une identité canonique unique. Chaque cellule peut en consulter une vue orientée, mais la surface, son épaisseur et sa matière ne sont pas comptées deux fois. Une interface extérieure référence une limite explicite ; l'absence de cellule chargée ne signifie pas automatiquement « vide extérieur ».
 
@@ -77,7 +79,7 @@ F02 n'a pas besoin d'une boucle permanente. Une carte statique répond à des re
 | F11 — Société | Prédicat de droit d'accès | Si une règle sociale limite le passage ; distinction entre porte fermée et passage interdit |
 | F13/F14 | Propositions spatiales et changements de résolution | Seulement via les mêmes validations que les commandes ordinaires |
 
-Les dépendances dures minimales concernent les types F00. F01 devient nécessaire pour les capacités datées ; aucune famille sociale ou matérielle n'est nécessaire pour interroger un graphe statique.
+C02a emploie les types F00. C02c emploie seulement la bibliothèque standard et une convention de coordonnées explicitement normalisées ; il ne charge ni ordonnanceur ni rendu. Les capacités datées utilisent les contrats temporels nécessaires ou leur fournisseur hôte. Aucune famille sociale ou matérielle ne devient obligatoire pour une requête statique.
 
 ## 7. Mise en œuvre sur CPU
 
@@ -91,7 +93,7 @@ Chaque requête coûteuse accepte une limite de travail ou retourne une continua
 | --- | --- | --- | --- |
 | **F02.1 — Adresses et repères** | Types d'adresse, transformations, unités et conventions | F00 ; horodatage F01 si dynamique | Aller-retour entre repères dans une tolérance annoncée ; rejet des cycles et mélanges d'espaces ; cas 2D et 3D |
 | **F02.2 — Cellules et interfaces** | Grille clairsemée, graphe de lieux, frontières uniques | F02.1 | Même interface vue depuis deux cellules ; régions absentes explicites ; subdivision sans duplication de surface |
-| **F02.3 — Occupation et requêtes** | D’abord empreintes et recouvrements ; réservations et modifications ensuite | F02.2 ; protocole d’engagement seulement pour réserver ou modifier | Objet sous-cellule et multi-cellule ; requête indexée comparée à une recherche exhaustive ; conflits atomiques exigés lors de l’ajout des mutations |
+| **F02.3 — Occupation et requêtes** | C02c : formes, index et contrôle de placement ; réservations ensuite | Repère commun et coordonnées normalisées ; C02a si conversion nécessaire ; C10a seulement pour l’adaptateur graphique | Sous-cellule et grands objets ; oracle exhaustif ; résultats partiels explicites ; refus préservant scène et index |
 | **F02.4 — Navigation et invalidation** | Contrat de trajet, prédicats et révisions | F02.3 ; F01 pour réservations datées | Porte modifiée en route ; reprise sans téléportation ; accès social facultatif ; coût borné sur scène de référence |
 | **F02.5 — Espaces connectés** | Passage entre repères et supports ; adapter de scène | F02.4 ; F04/F14 seulement dans les recettes concernées | Pièce médiévale, caisson du Germe et intérieur de véhicule mobile utilisent les mêmes contrats sans branchement sur le nom du jeu |
 
@@ -103,4 +105,4 @@ Chaque requête coûteuse accepte une limite de travail ou retourne une continua
 
 La première scène abstraite comporte deux régions, une frontière et ses deux vues. La preuve d’occupation ajoute une ouverture et un élément fin. Une simulation sans géométrie peut ensuite employer trois lieux et leurs liaisons. Les adaptations à une salle médiévale ou à un habitat mobile viendront lorsque leurs capacités seront disponibles ; elles ne sont pas des livrables initiaux. Toutes ces preuves doivent pouvoir fonctionner sans moteur graphique.
 
-L'objectif initial n'est ni un maillage universel, ni une navigation de foule exhaustive, ni un solveur de terrain déformable. Un fournisseur incompatible doit être refusé clairement. Le choix de 0,5 m est une hypothèse ergonomique à évaluer ; la scène et la physique ne sont pas limitées à cette précision.
+L'objectif initial n'est ni un maillage universel, ni une navigation de foule exhaustive, ni un solveur de terrain déformable. Un fournisseur incompatible doit être refusé clairement. Le choix de 0,5 m est la convention de placement fournie, à évaluer sur les usages ; les formes d’occupation et la physique ne sont pas limitées à cette précision.

@@ -1,0 +1,539 @@
+{
+  "profile": "metric-aabb-union-v1",
+  "purpose": "Hand-written conformance examples for future implementations; not a runtime save format",
+  "units": "metres",
+  "contact": "positive interior overlap on all axes, greater than the declared tolerance",
+  "cases": [
+    {
+      "name": "face-contact",
+      "known_bounds": [
+        [
+          -3,
+          -3,
+          -3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "tolerance": 0,
+      "occupants": [
+        {
+          "id": "one",
+          "parts": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          ]
+        }
+      ],
+      "query_parts": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": {
+        "ids": [],
+        "known": true,
+        "complete": true,
+        "reason": null
+      }
+    },
+    {
+      "name": "positive-interior-overlap",
+      "known_bounds": [
+        [
+          -3,
+          -3,
+          -3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "tolerance": 0,
+      "occupants": [
+        {
+          "id": "one",
+          "parts": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          ]
+        }
+      ],
+      "query_parts": [
+        [
+          [
+            0.75,
+            0.25,
+            0
+          ],
+          [
+            1.25,
+            0.75,
+            0.5
+          ]
+        ]
+      ],
+      "expected": {
+        "ids": [
+          "one"
+        ],
+        "known": true,
+        "complete": true,
+        "reason": null
+      }
+    },
+    {
+      "name": "opening-clear-gap",
+      "known_bounds": [
+        [
+          -3,
+          -3,
+          -3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "tolerance": 0,
+      "occupants": [
+        {
+          "id": "opening",
+          "parts": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0.125,
+                0.125,
+                2
+              ]
+            ],
+            [
+              [
+                0.875,
+                0,
+                0
+              ],
+              [
+                1,
+                0.125,
+                2
+              ]
+            ],
+            [
+              [
+                0.125,
+                0,
+                1.875
+              ],
+              [
+                0.875,
+                0.125,
+                2
+              ]
+            ]
+          ]
+        }
+      ],
+      "query_parts": [
+        [
+          [
+            0.25,
+            0.02,
+            0.2
+          ],
+          [
+            0.75,
+            0.1,
+            1.6
+          ]
+        ]
+      ],
+      "expected": {
+        "ids": [],
+        "known": true,
+        "complete": true,
+        "reason": null
+      }
+    },
+    {
+      "name": "opening-post",
+      "known_bounds": [
+        [
+          -3,
+          -3,
+          -3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "tolerance": 0,
+      "occupants": [
+        {
+          "id": "opening",
+          "parts": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0.125,
+                0.125,
+                2
+              ]
+            ],
+            [
+              [
+                0.875,
+                0,
+                0
+              ],
+              [
+                1,
+                0.125,
+                2
+              ]
+            ],
+            [
+              [
+                0.125,
+                0,
+                1.875
+              ],
+              [
+                0.875,
+                0.125,
+                2
+              ]
+            ]
+          ]
+        }
+      ],
+      "query_parts": [
+        [
+          [
+            0.05,
+            0.02,
+            1
+          ],
+          [
+            0.2,
+            0.1,
+            1.1
+          ]
+        ]
+      ],
+      "expected": {
+        "ids": [
+          "opening"
+        ],
+        "known": true,
+        "complete": true,
+        "reason": null
+      }
+    },
+    {
+      "name": "subcell-negative-coordinates",
+      "known_bounds": [
+        [
+          -3,
+          -3,
+          -3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "tolerance": 0,
+      "occupants": [
+        {
+          "id": "thin",
+          "parts": [
+            [
+              [
+                -1.25,
+                0.01,
+                0.01
+              ],
+              [
+                1.25,
+                0.02,
+                0.02
+              ]
+            ]
+          ]
+        }
+      ],
+      "query_parts": [
+        [
+          [
+            -0.2,
+            0.012,
+            0.012
+          ],
+          [
+            0.2,
+            0.018,
+            0.018
+          ]
+        ]
+      ],
+      "expected": {
+        "ids": [
+          "thin"
+        ],
+        "known": true,
+        "complete": true,
+        "reason": null
+      }
+    },
+    {
+      "name": "separate-height",
+      "known_bounds": [
+        [
+          -3,
+          -3,
+          -3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "tolerance": 0,
+      "occupants": [
+        {
+          "id": "one",
+          "parts": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          ]
+        }
+      ],
+      "query_parts": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": {
+        "ids": [],
+        "known": true,
+        "complete": true,
+        "reason": null
+      }
+    },
+    {
+      "name": "unknown-outside-domain",
+      "known_bounds": [
+        [
+          -3,
+          -3,
+          -3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "tolerance": 0,
+      "occupants": [
+        {
+          "id": "one",
+          "parts": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          ]
+        }
+      ],
+      "query_parts": [
+        [
+          [
+            2.5,
+            0,
+            0
+          ],
+          [
+            3.5,
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": {
+        "ids": [],
+        "known": false,
+        "complete": false,
+        "reason": "unknown_region"
+      }
+    },
+    {
+      "name": "declared-overlap-tolerance",
+      "known_bounds": [
+        [
+          -3,
+          -3,
+          -3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "tolerance": 0.01,
+      "occupants": [
+        {
+          "id": "one",
+          "parts": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          ]
+        }
+      ],
+      "query_parts": [
+        [
+          [
+            0.995,
+            0,
+            0
+          ],
+          [
+            1.995,
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": {
+        "ids": [],
+        "known": true,
+        "complete": true,
+        "reason": null
+      }
+    },
+    {
+      "name": "known-empty-space",
+      "known_bounds": [
+        [
+          -3,
+          -3,
+          -3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "tolerance": 0,
+      "occupants": [],
+      "query_parts": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": {
+        "ids": [],
+        "known": true,
+        "complete": true,
+        "reason": null
+      }
+    }
+  ]
+}
