@@ -191,7 +191,10 @@ class SpatialRouteExecution:
         copy = _copy_execution(controller)
         if type(metre) is not Unit or copy.state.position.unit != metre:
             raise ContractError("unit_mismatch", "Declare the same metre unit as the route position")
-        actor = world.index.get(actor_id)
+        try:
+            actor = world.index.get(actor_id)
+        except KeyError:
+            raise ContractError("unknown_actor", "The attached occupant must exist") from None
         if anchor is None:
             anchor = SpatialAnchor(copy.state.position, actor)
         if type(anchor) is not SpatialAnchor or anchor.occupant.id != actor.id:
@@ -236,7 +239,11 @@ class SpatialRouteExecution:
         if world is before.world:
             return before
         expected = self._anchor.project(before.position)
-        if world.index.frame != expected.frame or world.index.get(expected.id) != expected:
+        try:
+            actual = world.index.get(expected.id)
+        except KeyError:
+            raise ContractError("pose_mismatch", "World update cannot remove the attached occupant") from None
+        if world.index.frame != expected.frame or actual != expected:
             raise ContractError("pose_mismatch", "World update cannot relocate or replace the attached occupant")
         revision = checked_int(before.revision + 1, "spatial_execution.revision", 0)
         self._state = SpatialExecutionState(before.execution, world, revision)

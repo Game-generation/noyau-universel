@@ -1,0 +1,45 @@
+{
+  "lot": "C04c.4",
+  "version": "0.1.0a19",
+  "base": "273dbb34c5741b9a95aca6bf5848807bb62d6031",
+  "first_validation": {
+    "head": "5d387e48caed3b6d1ff8a94f46c907c8953ea342",
+    "run": 51988144150,
+    "run_url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/51988144150",
+    "jobs": [
+      {
+        "id": 160739908147,
+        "name": "contracts (3.12)",
+        "conclusion": "success",
+        "tests": 804
+      },
+      {
+        "id": 160739908055,
+        "name": "contracts (3.13)",
+        "conclusion": "success"
+      },
+      {
+        "id": 160739907693,
+        "name": "graphics-native",
+        "conclusion": "success"
+      }
+    ],
+    "scope": "Premier raccord avec 25 tests nouveaux. Job 3.12 : journal Ran 804 tests in 25.977s, OK. Job natif : contrôle de non-régression de l'atelier existant."
+  },
+  "final_validation": {
+    "source": "https://github.com/ThomasValbret/noyau-universel/pull/21/checks",
+    "scope": "Les tests supplémentaires et les modifications de ce commit nécessitent la validation CI du nouveau SHA ; aucun résultat anticipé."
+  },
+  "added_tests": [
+    "oracle de 96 scènes dyadiques 2D/3D, deux cadences d'avance",
+    "refus d'acteur absent ou retiré",
+    "rencontre rationnelle tardive",
+    "exécution de l'exemple documentaire"
+  ],
+  "limits": [
+    "Pas de tests locaux sur cette intervention : accès Git direct indisponible dans le conteneur ; validation distante par GitHub Actions.",
+    "Pas de mesure CPU/ARM64 ni de garantie de performance.",
+    "Pas de nouveau format de sauvegarde global ni de raccord Tk du contrôleur.",
+    "Profil bloquant sur obstacles stationnaires pendant la préparation."
+  ]
+}

@@ -1,6 +1,6 @@
 # F04 — Dynamique, champs, contacts et contraintes
 
-**Statut : cinématique C02d, mécanique C04a, appui C04b et segments/parcours/exécution C04c.1–3 disponibles ; admission des parcours et contacts généraux encore proposés, 26 décembre 2026.** La famille regroupe des modèles physiques sélectionnables, avec leur domaine de validité. Elle vise une cohérence utile au jeu et à la simulation ; elle ne promet pas un réalisme universel. Le fonctionnement de base utilise le CPU et ne dépend d'aucun moteur graphique.
+**Statut : cinématique C02d, mécanique C04a, appui C04b et segments/parcours/exécution/admission C04c.1–4 disponibles ; contacts généraux encore proposés, 26 décembre 2026.** La famille regroupe des modèles physiques sélectionnables, avec leur domaine de validité. Elle vise une cohérence utile au jeu et à la simulation ; elle ne promet pas un réalisme universel. Le fonctionnement de base utilise le CPU et ne dépend d'aucun moteur graphique.
 
 [C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) fournit le contrôle continu d'une translation de boîtes et les rencontres associées. Son paramètre de parcours va de 0 à 1 sans horloge imposée. La règle commune d'interaction compare un score d'effort et une résistance ; elle peut être spécialisée. Déplacement coordonné, remplacement et pénétration sont des effets configurables, sans impulsion, gravité ou dommage déduit. Ce profil utilisable ne constitue pas l'intégrateur ni le solveur de contacts décrits plus loin.
 
@@ -10,7 +10,7 @@
 
 **C04c.1 — Segment prescrit daté est livré après C03b.** [`noyau.locomotion`](../../noyau/locomotion.py) fournit une règle de durée et une règle de vitesse maximale, avec position analytique à la date demandée. Ce calcul exact 2D/3D n’exige ni masse, force, agent, occupation ni affichage. Il ne publie aucune pose. Le [guide C04c.1](../C04C1_DEPLACEMENTS_DATES.md) précise le profil. [C04c.2](../C04C2_PARCOURS_ET_ATTENTES.md) compose ces segments en parcours fournis et attentes, avec règle commune ou par étape. Lecture directe et export facultatif ne demandent ni journal ni position autoritaire.
 
-[C04c.3](../C04C3_EXECUTION_ET_INTERRUPTION.md) ajoute un contrôleur facultatif pour exécuter ce parcours avec démarrage, pause, reprise, arrêt et remplacement de consigne. Il publie ensemble position et progression, distingue date courante et temps consommé, et réutilise le parcours lors d’une reprise. L’état courant suffit en mémoire ; un adaptateur séparé permet sa conservation. L’admission du trajet reste C04c.4 dans le [plan commun](../PLAN_AVANCEMENT.md).
+[C04c.3](../C04C3_EXECUTION_ET_INTERRUPTION.md) ajoute un contrôleur facultatif pour exécuter ce parcours avec démarrage, pause, reprise, arrêt et remplacement de consigne. Il publie ensemble position et progression, distingue date courante et temps consommé, et réutilise le parcours lors d’une reprise. L’état courant suffit en mémoire ; un adaptateur séparé permet sa conservation. [C04c.4](../C04C4_ADMISSION_SPATIALE.md) fournit le raccord bloquant facultatif, par portions réellement traversées, avec occupation dérivée d’une ancre et budget partagé.
 
 ## 1. Rôle et frontières
 
@@ -24,7 +24,7 @@ Le choix de modèle est explicite : trajectoire prescrite, point matériel, corp
 
 - **F04.A — Cinématique** : pose ; vitesse ; accélération ; orientation ; trajectoire prescrite ; contraintes de validité.
 - **F04.A1 — Trajet linéaire livré par C02d** : translation de volumes entiers ; rencontres continues ; contrôle des positions finales publiées ; budget et domaine explicites. Les mouvements courbes, rotations et changements de forme continus suivent leurs propres contrats.
-- **F04.A2 — Déplacement daté C04c** : C04c.1 livre le segment à durée ou vitesse maximale ; C04c.2 les parcours et attentes fournis ; C04c.3 l’exécution interruptible, avec position unique et export de reprise facultatif. Le raccord au contrôle C02d reste C04c.4. La sélection autonome de destination appartient à F09 et la recherche de parcours à F02.
+- **F04.A2 — Déplacement daté C04c** : C04c.1 livre le segment à durée ou vitesse maximale ; C04c.2 les parcours et attentes fournis ; C04c.3 l’exécution interruptible, avec position unique et export de reprise facultatif. C04c.4 raccorde l’exécution au contrôle continu C02d dans le profil bloquant. La sélection autonome de destination appartient à F09 et la recherche de parcours à F02.
 - **F04.B — Champs** : champ uniforme ; gravitation centrale ; champs composés ; échantillonnage spatial ; domaines et frontières.
 - **F04.C — Référentiels accélérés** : accélération de l'origine ; rotation ; vitesse angulaire ; accélération angulaire ; effets inertiels ; transformations cohérentes.
 - **F04.D — Forces et impulsions** : force appliquée ; point d'application ; couple ; impulsion ; modèle d'actionneur ; réaction et source d'énergie éventuelle.
@@ -112,13 +112,13 @@ Un profil choisit les itérations, tolérances, limites et ordre de résolution.
 | Lot | Livrable | Dépendances | Critères d'acceptation |
 | --- | --- | --- | --- |
 | **F04.1 — Champs et cinématique** | Vecteurs dimensionnés, poses datées, champs uniformes et centraux simples | F00 ; repères F02 ou fournisseur équivalent | Champ et changement de repère cohérents ; erreurs hors domaine explicites ; aucun affichage requis |
-| **F04.1a — Locomotion prescrite (C04c.1–3 livrés)** | Segment daté, parcours fourni et exécution interruptible facultative | Types spatiaux C02a, dates/durées F01 et codec F00 pour l’échange ; C02d seulement pour le futur raccord | Coins et bornes respectés ; pause sans progression ; reprise sans reconstruction ; position/progression publiées ensemble ; préparation périmée refusée ; conservation choisie |
+| **F04.1a — Locomotion prescrite (C04c.1–4 livrés)** | Segment daté, parcours fourni, exécution interruptible et admission bloquante facultative | Types spatiaux C02a, dates/durées F01 et codec F00 pour l’échange ; C02d seulement pour le raccord choisi | Coins et bornes respectés ; pause sans progression ; reprise sans reconstruction ; position/progression publiées ensemble ; préparation périmée refusée ; conservation choisie |
 | **F04.2 — Référentiels et intégration** | Accélération de repère, rotation, points matériels et sous-pas | F04.1 ; F01 | Chute libre versus habitat posé ; rotation avec vitesse relative non nulle ; convergence temporelle mesurée |
 | **F04.3 — Corps et contraintes simples** | Masse, inertie, forces, couples et fixations | F04.2 ; F03 ou données explicites | Force sans couple, couple sans translation, rotation normalisée ; bilan de travail et dissipation annoncés |
 | **F04.4 — Contacts et appuis** | Premières formes, contacts, frottement et sommeil | F04.3 ; port de requêtes spatiales, fourni par F02 ou l'hôte | Chute sur un plan, repos stable à tolérance, glissement configuré, réveil sur support changé ; aucun passage de paroi dans le domaine testé |
 | **F04.5 — Extensions et migration** | Adaptateurs Vaisseau/Germe ; sélection d'un premier modèle spécialisé | F04.1–4 et contrats de migration | Scènes SF et médiévales ; comparaison aux preuves historiques ; divergences expliquées ; aucune équivalence globale revendiquée sans test |
 
-### Conventions livrées en C04c.1–3 et extensions suivantes
+### Conventions livrées en C04c.1–4 et extensions suivantes
 
 Un mobile peut conserver son identité et sa taille entière chez l’hôte. Le plan pur conserve les points de départ et de destination, la date de départ et une règle immuable. `DurationRule` impose des tics logiques ; `SpeedRule` fournit une vitesse euclidienne maximale dans l’unité des coordonnées par seconde, avec quantum temporel déclaré. La durée est arrondie au premier tic respectant cette limite, puis le segment est parcouru uniformément. Une attente est un segment nul de durée positive. C04c.2 fournit les étapes explicites `MoveTo` et `WaitFor` et les compose dans l’ordre choisi. Accélération prescrite, rotations et locomotion liée au terrain viendront avec leurs preuves.
 
@@ -130,7 +130,7 @@ Le parcours C04c.2 prépare ses segments et leurs bornes temporelles une fois ; 
 
 C04c.3 conserve un état courant sans imposer de reçus ni de propriétaire C01 complet. Ses plans préparés sont locaux à une instance et deviennent périmés après une autre mutation ; ils ne sont pas des commandes réseau portables. L’export facultatif de l’exécution ajoute la position, les dates, le mode et le temps consommé nécessaires à une reprise locale. Un jeu peut aussi ne garder que position et date, puis redémarrer sans l’ancienne intention. Aucun de ces choix ne restaure à lui seul une scène ou les effets d’un autre domaine.
 
-Le contrôle d’occupation reste facultatif, mais obligatoire pour un profil qui le déclare. Dans ce cas, le calcul analytique ne permet pas de sauter un obstacle : chaque portion avancée doit être vérifiée par C02d ou un fournisseur conforme, avec ses budgets. Ce raccord appartient encore à C04c.4 ; le contrôleur C04c.3 ne constitue pas un profil avec obstacles. Fatigue, coût énergétique, permissions, recherche de chemin et évitement entre mobiles ne sont pas déduits d’une vitesse ; ils se branchent ultérieurement par des règles et propriétaires explicites.
+Le contrôle d’occupation reste facultatif, mais obligatoire pour un profil qui le déclare. Dans ce cas, le calcul analytique ne permet pas de sauter un obstacle : chaque portion avancée doit être vérifiée par C02d ou un fournisseur conforme, avec ses budgets. Ce raccord est livré par C04c.4 : il refuse tout le pas en cas de blocage ou de preuve incomplète. Le contrôleur C04c.3 seul ne constitue pas un profil avec obstacles. Fatigue, coût énergétique, permissions, recherche de chemin et évitement entre mobiles ne sont pas déduits d’une vitesse ; ils se branchent ultérieurement par des règles et propriétaires explicites.
 
 ## 9. Références et limites
 

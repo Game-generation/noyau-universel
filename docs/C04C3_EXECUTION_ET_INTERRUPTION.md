@@ -287,6 +287,6 @@ Si le jeu possède déjà la position autoritaire, il peut continuer d’utilise
 
 L’avance utilise le parcours et ses bornes déjà préparés, sans rejouer les tics ou reconstruire les étapes à chaque reprise. Lire un état ne calcule aucun nouvel échantillon. Un hôte qui conserve d’anciens états ou plans peut maintenir leurs parcours en mémoire : la libération à l’arrivée ou à l’arrêt concerne les références de l’état courant. Le fonctionnement courant n’exporte pas globalement le contrôleur ; la validation locale des petits segments C04c.1 reste celle du lot précédent. Aucun résultat de performance sur Chromebook, ARM64 ou dans un autre langage n’est déduit de ces choix.
 
-**C04c.4 reste la prochaine étape** : contrôler les portions réellement parcourues avec le fournisseur spatial retenu, en conservant l’unique position et une publication cohérente en cas de refus. C04c.3 ne vérifie pas qu’un passage est libre, n’évite pas une foule, ne consomme pas d’énergie et ne branche pas encore ce contrôleur dans l’atelier graphique existant.
+**C04c.4 fournit un adaptateur facultatif** pour contrôler les portions réellement parcourues avec le profil bloquant C02d, en conservant l’unique position et une publication cohérente en cas de refus. C04c.3 ne vérifie pas qu’un passage est libre, n’évite pas une foule, ne consomme pas d’énergie et ne branche pas encore ce contrôleur dans l’atelier graphique existant.
 
 Pour le raccord spatial facultatif, voir [C04c.4](C04C4_ADMISSION_SPATIALE.md). Le contrôleur pur conserve son contrat sans contrôle d'obstacle.
