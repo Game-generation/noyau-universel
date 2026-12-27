@@ -130,3 +130,64 @@ ORDRE(type, params, t) :
   délai = délai_poste × (1 + stress) × état_module
   si t < t_courant + délai : rejeté ; sinon mis en file
 ```
+
+---
+
+## 17. Formules de référence (contrats exécutables)
+
+Ces opérateurs sont donnés comme contrats : toute implémentation doit produire les mêmes ordres de grandeur. Les constantes entre crochets sont des conventions du jeu client.
+
+```
+# Cinématique
+acc_propre(m, F) = F / m                      # m fond avec le debit d'ergol
+energie_impact(m, v_rel) = ½ · m · v_rel²
+dv_total = VOL · reserve                      # VOL: constante de volume du client
+
+# Détection
+force_jet(P_mw) = clamp(sqrt(P_mw / P_REPERE), bornes)
+solution(vues, parallaxe) = 1 - Π(1 - chance_i · precision_i/1000)   # passifs plafonnent sans distance
+viser(sol) = TIR_FLOU + (TIR_NET - TIR_FLOU) · sol/ECHELLE            # ~0,8..1,2
+percer(gene, d) = gene · d² / (d² + PERCEE²)                            # brouillage percé de près
+
+# Dégâts
+elan_missile(m, v) = min(2, 0,5 + 0,5 · (m_sec/m_ref) · (v/v_ref)²)    # têtes "contact"
+elan_obus(v_obus, v_rapprochement) = clamp(((v_obus + v_rapp)/v_obus)², 0.25, 2)
+degats_bataille = points_catalogue × TAUX                             # TAUX: conversion client (ex. 0,35/0,62)
+
+# Toucher
+chance_toucher(arme, distance, v_travers_cible, esquive_cible, gene)
+  = base(arme, distance) × f(v_travers) × (1 - esquive) × (1 - gene)
+    × (500 + aisance_poste/2)/1000 × pointage × viser(solution)/1000
+  esquive_cible = min(1, acc_cible · k)        # cible qui accélère = dure à toucher
+
+# Défense en couches, par missile et par ordre d'arrivée
+resoudre_impact(missile):
+  pour couche dans [brouillage, leurres, antimissiles, tir_rapproche]:
+    si couche disponible et test_couche(ECM, ECCM, ARRETE[famille], competence): return DETOURNE/DETRUIT
+  return LEAKER -> impact
+
+# Piratage, par pas de combat
+pression += intrusion_adverse
+resistance = force_cyber_defense + firewall + bonus_protections_materielles
+si pression > resistance: appliquer_effet(cible = matrice[niveau]); niveau += 1
+perte_drones = Σ perte[mission_drone] si liaisons non protegees
+
+# Ordres en pause tactique (jamais d'ordre instantané)
+ORDRE(pupitre, cle, valeur, t_app):
+  delai = delai_base(pupitre) × (1 + stress(operateur)) × (1000 - etat_module)/1000
+  si t_app < t + delai: REFUSE
+  sinon: file[pupitre].enfiler((t_app, cle, valeur))
+
+# Efficacite d'un vivant
+efficacite = competence × min(sante, fatigue, besoins, moral)
+```
+
+## 18. Propositions d'extension du noyau (à discuter)
+
+1. **Brique `combat/pas_tactique`** : état (t, pause, file d'ordres) avec autorité unique sur le temps de combat ; fréquence de calcul déclarée, distincte de l'affichage.
+2. **Brique `combat/signatures`** : modèle de canaux (thermique, radar, optique, émissions, sillage) avec modificateurs de peinture et modes (silence) ; persistance des mesures entre pas.
+3. **Brique `combat/salve`** : assemblage de composants (corps/moteur/charge/nez), élan propre, guidage par canal, minuterie d'autodestruction, têtes multiples, passes.
+4. **Brique `combat/defense_couchee`** : couches ordonnées avec seuils de saturation et coûts (munitions, énergie, chaleur, stocks).
+5. **Brique `combat/intrusion`** : pression par pas, matrice de cibles graduées, contre-mesures, pots de miel, reprise humaine (part non piratable).
+6. **Brique `combat/degats`** : effets par famille d'arme vers (coque, modules, électronique, vivants), dégâts annexes, relève de postes, persistance dans l'état réel de l'entité.
+Chaque brique expose fonction + données + limites explicites, composable facultativement, sans GPU.
